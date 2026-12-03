@@ -275,9 +275,10 @@
       <div class="venue-row"><span class="venue-icon">◷</span><span><span class="venue-label">TIME</span><span class="venue-value">7:00 PM</span></span></div>
       <a class="btn-gold" id="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shubh+Vivah+Banquet+Hall+MG+Road+Gurugram" target="_blank" rel="noopener">➤ GET DIRECTIONS</a>
     </div>
-    <div class="venue-map">
+    <div class="venue-map" id="venue-map">
       <div class="map-fallback"></div>
-      <iframe title="Venue map" loading="lazy" src="https://maps.google.com/maps?q=MG%20Road%2C%20Gurugram&amp;output=embed"></iframe>
+      <iframe title="Venue map" data-src="https://maps.google.com/maps?q=MG%20Road%2C%20Gurugram&amp;output=embed"></iframe>
+      <button class="map-open" id="map-open" type="button">◎ VIEW LIVE MAP</button>
     </div>
   </div>
 </section>
@@ -314,6 +315,12 @@
         <a class="btn-pass" id="entry-pass-link" download="royal-entry-pass.png">↓ SAVE YOUR ENTRY PASS</a>
       </div>
     </form>
+    <!-- Elders' call row: rendered by main.js ONLY when CONFIG.hosts carries
+         real numbers supplied by the client; empty in the demo by design. -->
+    <div class="host-row" id="host-row" hidden>
+      <p class="host-note">We are only a call away</p>
+      <div class="host-btns" id="host-btns"></div>
+    </div>
   </div>
 
   <!-- ================= S12 · WISHES WALL (seeded from CONFIG) ================= -->
@@ -335,6 +342,7 @@
   <p class="closing-date rv">WEDNESDAY, 2 DECEMBER 2026</p>
   <p class="closing-hash rv">#RahulWedsPriya</p>
   <button class="replay-btn rv" id="replay-btn" type="button">↺ RELIVE THE OPENING</button>
+  <button class="replay-btn keepsake-btn rv" id="keepsake-btn" type="button">↓ SAVE THIS INVITATION</button>
 </section>
 <!-- A19: desert footer illustration (static, no parallax — per spec) -->
 <footer class="desert-footer" aria-hidden="true"></footer>

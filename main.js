@@ -48,7 +48,13 @@ const CONFIG = {
     { quote: 'So happy for you both! Wishing you a lifetime of love and laughter', by: "Anjali Mehta, Priya's college friend" },
     { quote: "Finally! Can't wait to dance at your sangeet bhai!", by: "Rohan Verma, Rahul's brother" },
     { quote: 'May your life together be as beautiful as your love story', by: 'A well-wisher' }
-  ]
+  ],
+  /* Elders' call row (Pass 6 — Garv&Isha's one genuinely better idea): the
+     client fills this with REAL numbers only, e.g.
+     [{ name: "Rahul's Father", phone: '+91 98XXX XXXXX', whatsapp: '9198XXXXXXXX' }].
+     Empty (the demo state) → the row simply never renders. Placeholder or
+     invented numbers must NEVER be shipped here. */
+  hosts: []
 };
 
 /* ---------------- helpers ---------------- */
@@ -338,6 +344,28 @@ function rampMusic(to, secs) {
     music.volume = Math.max(0, Math.min(1, to * musicLevel));
   }
 }
+function whoosh() {
+  // the pass-through moment gets a breath of air: filtered noise swelling
+  // up and away as the camera crosses the doorway (Pass 6, gap-list row 4)
+  if (!actx || musicLevel === 0) return;
+  try {
+    const t = actx.currentTime, dur = 1.15;
+    const buf = actx.createBuffer(1, Math.floor(actx.sampleRate * dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(380, t);
+    bp.frequency.exponentialRampToValueAtTime(2600, t + dur * 0.7);
+    bp.frequency.exponentialRampToValueAtTime(500, t + dur);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.045, t + dur * 0.45);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.start(t); src.stop(t + dur + 0.05);
+  } catch (e) {}
+}
 function bellChime(base) {
   // two inharmonic partials, fast decay — a small brass bell, synthesised
   if (!actx || musicLevel === 0) return;
@@ -432,6 +460,42 @@ function startMusic() {
     if (s8Visible && !timer) { step = 0; timer = setInterval(tickStep, 326); }
     if (!s8Visible && timer) { clearInterval(timer); timer = null; }
   }, { threshold: 0.15 }).observe($('#s8'));
+})();
+
+/* ---------------- tanpura stem (Pass 6): the closing drone ----------------
+   The third stem of the layered score: under the desert finale a tanpura
+   breathes its four-string cycle — Pa, Sa, Sa, Sa below — plucked softly
+   and left to ring, the way the drone sits under a closing raga. Same
+   discipline as the nagada: it exists only while the finale is on screen
+   and the music actually plays, and a guest's mute silences it. */
+(function tanpura() {
+  const finale = $('.finale');
+  if (!finale) return;
+  let timer = null, step = 0, finVisible = false;
+  const CYCLE = [196.00, 261.63, 261.63, 130.81]; // Pa · Sa · Sa · Sa(low)
+  function pluck(freq) {
+    const t = actx.currentTime;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.030, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
+    lp.connect(g); g.connect(actx.destination);
+    [[1, 'triangle', 1], [2, 'sine', 0.35]].forEach(([mult, type, mix]) => {
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.type = type; o.frequency.value = freq * mult; og.gain.value = mix;
+      o.connect(og); og.connect(lp); o.start(t); o.stop(t + 2.5);
+    });
+  }
+  function tickStep() {
+    if (!actx || !music || music.paused || musicLevel === 0 || !finVisible) return;
+    pluck(CYCLE[step % 4]); step++;
+  }
+  new IntersectionObserver((es) => {
+    finVisible = es[0].isIntersecting;
+    if (finVisible && !timer) { step = 0; timer = setInterval(tickStep, 1150); }
+    if (!finVisible && timer) { clearInterval(timer); timer = null; }
+  }, { threshold: 0.12 }).observe(finale);
 })();
 
 /* ---------------- guest personalisation (?to= / ?name=) ----------------
@@ -542,7 +606,7 @@ $$('.diya').forEach((d) => {
   hero.classList.add('open');
   $('#hero-zoom').classList.add('zooming');
   startMusic();
-  setTimeout(() => hero.classList.add('wipe'), 1950);           // light bloom, final stretch
+  setTimeout(() => { hero.classList.add('wipe'); whoosh(); }, 1950); // light bloom + the doorway breath, final stretch
   setTimeout(() => {                                            // dolly completes ≈2.6s
     // veil-dissolve handoff: an ivory veil covers the seam, the hero is
     // removed beneath it, and the veil lifts to reveal the sunrise scene
@@ -665,10 +729,26 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   while (target <= Date.now()) { const d = new Date(target); d.setUTCFullYear(d.getUTCFullYear() + 1); target = d.getTime(); }
   const els = { days: $('[data-unit="days"]'), hours: $('[data-unit="hours"]'), minutes: $('[data-unit="minutes"]'), seconds: $('[data-unit="seconds"]') };
   const pad = (n) => String(n).padStart(2, '0');
-  function setUnit(el, v) {
+  let primed = false;
+  /* Tear-off calendar (Pass 6, gap-list row 11): when the day count rolls
+     over, yesterday's page peels off the day plaque and flutters away —
+     the new number is already standing underneath it. Fires only on a
+     genuine rollover (never on the first paint, never under reduced
+     motion); the other units keep their digit flip. */
+  function tearDay(numEl, oldVal) {
+    const tile = numEl.closest('.tile');
+    if (!tile || tile.querySelector('.tear-leaf')) return;
+    const leaf = document.createElement('span');
+    leaf.className = 'tear-leaf'; leaf.textContent = oldVal; leaf.setAttribute('aria-hidden', 'true');
+    tile.appendChild(leaf);
+    setTimeout(() => leaf.remove(), 1050);
+  }
+  function setUnit(el, v, unit) {
     if (el.textContent === v) return;
+    const old = el.textContent;
     el.textContent = v;
     el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); // the changed digit flips
+    if (unit === 'days' && primed && !REDUCED) tearDay(el, old);
   }
   function tick() {
     let diff = Math.max(0, target - Date.now());
@@ -676,10 +756,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     const h = Math.floor(diff / 36e5); diff -= h * 36e5;
     const m = Math.floor(diff / 6e4); diff -= m * 6e4;
     const s = Math.floor(diff / 1e3);
-    setUnit(els.days, pad(d)); setUnit(els.hours, pad(h));
+    setUnit(els.days, pad(d), 'days'); setUnit(els.hours, pad(h));
     setUnit(els.minutes, pad(m)); setUnit(els.seconds, pad(s));
   }
-  tick(); setInterval(tick, 1000);
+  tick(); primed = true; setInterval(tick, 1000);
 })();
 
 /* ---------------- S5 scratch card ---------------- */
@@ -1234,6 +1314,82 @@ watchReveals(document);
   ['cal-btn-1', 'cal-btn-2'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', ics); });
   const replay = $('#replay-btn');
   if (replay) replay.addEventListener('click', () => { scrollTo(0, 0); setTimeout(() => location.reload(), 60); });
+  /* Map facade (Pass 6, gap-list upgrade 10): the venue map is a painted
+     panel until a guest asks for the live map — no third-party iframe is
+     fetched on arrival, and the fallback art is the face everyone sees. */
+  const mapBox = $('#venue-map'), mapBtn = $('#map-open');
+  if (mapBox && mapBtn) mapBtn.addEventListener('click', () => {
+    const fr = mapBox.querySelector('iframe');
+    if (fr && !fr.src) fr.src = fr.dataset.src;
+    mapBox.classList.add('live');
+  });
+  /* Elders' call row (Pass 6): rendered ONLY when CONFIG.hosts carries real
+     numbers the client supplied — with an empty list this stays hidden and
+     the demo ships no contact details at all. */
+  const hostRow = $('#host-row'), hostBtns = $('#host-btns');
+  if (hostRow && hostBtns && Array.isArray(CONFIG.hosts) && CONFIG.hosts.length) {
+    CONFIG.hosts.forEach((h) => {
+      if (h.phone) {
+        const a = document.createElement('a');
+        a.className = 'host-btn'; a.href = 'tel:' + h.phone.replace(/[\s()-]/g, '');
+        a.textContent = '☎ CALL ' + (h.name || 'THE FAMILY').toUpperCase();
+        hostBtns.appendChild(a);
+      }
+      if (h.whatsapp) {
+        const a = document.createElement('a');
+        a.className = 'host-btn'; a.href = 'https://wa.me/' + String(h.whatsapp).replace(/\D/g, '');
+        a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = '✆ WHATSAPP ' + (h.name || 'THE FAMILY').toUpperCase();
+        hostBtns.appendChild(a);
+      }
+    });
+    if (hostBtns.children.length) hostRow.hidden = false;
+  }
+  /* Keepsake card (Pass 6, gap-list differentiator 6): the finale is the
+     screen guests screenshot — this hands them the designed version to
+     take home: palace art, the couple's names, the date and the hashtag,
+     drawn on a client-side canvas. No server, no tracking. */
+  const keepBtn = $('#keepsake-btn');
+  if (keepBtn) keepBtn.addEventListener('click', () => {
+    try {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+          const g = cv.getContext('2d');
+          g.fillStyle = '#f7f0de'; g.fillRect(0, 0, 1080, 1350);
+          g.drawImage(img, 0, 0, 1080, 620);
+          const fade = g.createLinearGradient(0, 430, 0, 660);
+          fade.addColorStop(0, 'rgba(247,240,222,0)'); fade.addColorStop(1, 'rgba(247,240,222,1)');
+          g.fillStyle = fade; g.fillRect(0, 430, 1080, 230);
+          g.strokeStyle = '#c9962e'; g.lineWidth = 3; g.strokeRect(26, 26, 1028, 1298);
+          g.lineWidth = 1; g.strokeRect(40, 40, 1000, 1270);
+          g.textAlign = 'center';
+          g.font = '110px "Great Vibes", cursive'; g.fillStyle = '#8a5a13';
+          g.fillText(CONFIG.monogram, 540, 760);
+          g.font = '84px "Great Vibes", cursive'; g.fillStyle = '#6e1b1b';
+          g.fillText(`${CONFIG.groomName} & ${CONFIG.brideName}`, 540, 880);
+          try { g.letterSpacing = '5px'; } catch (e) {}
+          g.font = '600 30px Jost, sans-serif'; g.fillStyle = '#3a2a1a';
+          g.fillText(CONFIG.dateLong.toUpperCase(), 540, 985);
+          g.font = '500 27px Jost, sans-serif'; g.fillStyle = '#5a4632';
+          g.fillText(CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase() + ', ' + CONFIG.venueAddress, 540, 1040);
+          g.fillText(CONFIG.venueTime + ' onwards', 540, 1090);
+          if (guestName) {
+            g.font = 'italic 34px "Cormorant Garamond", serif'; g.fillStyle = '#8a5a13';
+            g.fillText('With love, for ' + guestName, 540, 1170);
+          }
+          g.font = '600 26px Jost, sans-serif'; g.fillStyle = '#8a5a13';
+          g.fillText(CONFIG.hashtag, 540, 1245);
+          const a = document.createElement('a');
+          a.href = cv.toDataURL('image/png');
+          a.download = 'royal-gateway-keepsake.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        } catch (e) { /* a keepsake must never break the farewell */ }
+      };
+      img.src = 'assets/palace-sunset.webp';
+    } catch (e) {}
+  });
   if (window.matchMedia && matchMedia('(pointer: fine)').matches && !REDUCED) {
     $$('.btn-gold, .nav-btn').forEach((el) => {
       el.addEventListener('pointermove', (e) => {

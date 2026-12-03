@@ -43,7 +43,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .pre-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--script); }
 .pre-bar { width: 190px; height: 2px; margin-top: 16px; background: rgba(169,127,36,.25); border-radius: 2px; overflow: hidden; }
 .pre-bar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, var(--gold-2), var(--gold-1)); transition: transform .25s ease; }
+  background: linear-gradient(90deg, var(--gold-2), var(--gold-1)); transition: transform .25s var(--ease-expo); }
 .pre-pct { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--gold-text); }
 .pre-note { font-family: "Jost", sans-serif; font-size: 9px; letter-spacing: 3px; color: #a08b62; margin-top: 2px; }
 /* ================= SIGNATURE LAYER =================
@@ -107,7 +107,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   background: radial-gradient(ellipse, rgba(20,10,0,.45), transparent 70%); }
 
 /* ---------- finale: lantern wishes over the desert ---------- */
-.finale { position: relative; }
+.finale { position: relative; overflow-x: hidden; overflow-x: clip; } /* Pass 6: clip the 104%-wide drifting desert layer — it was widening the document's scrollable overflow (1464px at a 1440px viewport) in every build since Pass 4 */
 #lantern-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
 .lantern { position: absolute; bottom: -110px; width: 44px; margin-left: -22px; text-align: center; will-change: transform, opacity;
   animation: lantern-rise var(--dur, 16s) linear forwards; }
@@ -874,8 +874,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .diya.holding .diya-glow { opacity: calc(var(--hold, 0) * .85); transition: none; }
 .diya.lighting .diya-flame { transform: translateX(-50%) scale(1); transition: transform .65s var(--ease-expo); }
 .diya.lighting .diya-glow { opacity: 1; transition: opacity .65s ease; }
-/* the world answers the rite: the gateway warms as the lamps catch */
-.gateway { transition: filter 1.1s ease; }
+/* the world answers the rite: the gateway warms as the lamps catch.
+   Pass 6 fix: this shorthand originally REPLACED the gateway's 2.6s transform
+   transition (Pass 5 oversight) — the dolly push-in snapped instead of easing.
+   Both properties are now listed, so the wall eases in AND warms. */
+.gateway { transition: transform 2.6s var(--ease-expo), filter 1.1s ease; }
 #s1.one-lit .gateway { filter: brightness(1.045) saturate(1.04); }
 #s1.both-lit .gateway { filter: brightness(1.08) saturate(1.07); }
 /* no two hanging things swing alike: per-banner pendulum periods + phases */
@@ -892,3 +895,56 @@ body.eco .side-mandala-in { animation: none; }
 body.eco .banner.unrolled { animation: unroll-p4 1.15s var(--ease-expo) both; }
 body.eco .tile::after { animation: none; }
 body.eco .gateway { animation: none; }
+
+/* ================================================================
+   PASS 6 — tear-off calendar, map facade, elders' row, keepsake
+   ================================================================ */
+/* dividers draw themselves in from the centre instead of fade-rising like
+   everything else — one more reveal dialect, so no two section markers
+   enter the same way (anti-slop audit) */
+.divider.rv { transform: scaleX(.25); }
+.divider.rv.in { transform: scaleX(1); }
+
+/* tear-off day plaque: yesterday's page peels from the top hinge, curls
+   and flutters off; the new day already stands beneath it */
+.tear-leaf { position: absolute; inset: 5px; z-index: 3; border-radius: 47px 47px 6px 6px;
+  display: block; text-align: center; padding-top: 29px;
+  font-family: "Cinzel", serif; font-size: 40px; color: #f6e3ac;
+  transform-origin: 50% 0; pointer-events: none;
+  box-shadow: 0 10px 18px rgba(40,8,0,.35);
+  animation: tear-peel 1s cubic-bezier(.5,.05,.75,.4) both; }
+.tile--orange .tear-leaf { background: linear-gradient(160deg, #d05014, #b2360a); }
+.tile--blue .tear-leaf { background: linear-gradient(160deg, #2556d6, #1738a8); }
+.tile--pink .tear-leaf { background: linear-gradient(160deg, #e23680, #be185d); }
+@keyframes tear-peel {
+  0% { transform: rotateX(0deg) translateY(0) rotate(0deg); opacity: 1; }
+  35% { transform: rotateX(-38deg) translateY(2px) rotate(-1.5deg); opacity: 1; }
+  100% { transform: rotateX(-96deg) translateY(30px) rotate(-8deg); opacity: 0; }
+}
+
+/* map facade: the painted panel is the face; the live iframe fades in
+   only when a guest asks for it */
+.venue-map iframe { opacity: 0; pointer-events: none; transition: opacity .8s var(--ease-expo); }
+.venue-map.live iframe { opacity: 1; pointer-events: auto; }
+.map-open { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
+  padding: 10px 20px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 2px;
+  color: var(--maroon); background: linear-gradient(160deg, var(--gold-1), var(--gold-2));
+  border: 1px solid rgba(255,246,214,.8); box-shadow: 0 10px 24px rgba(40,10,0,.35), inset 0 1px 0 rgba(255,255,255,.65);
+  transition: transform .3s var(--ease-expo), box-shadow .3s ease, opacity .4s ease; }
+.map-open:hover { transform: translateX(-50%) translateY(-2px); }
+.map-open:active { transform: translateX(-50%) scale(.97); }
+.venue-map.live .map-open { opacity: 0; pointer-events: none; }
+
+/* elders' call row — only rendered when CONFIG.hosts carries real numbers */
+.host-row { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(233,199,102,.35); }
+.host-note { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; color: #f3d67c; }
+.host-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.host-btn { padding: 10px 18px; border-radius: 999px; text-decoration: none;
+  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px;
+  color: var(--gold-1); border: 1.5px solid var(--gold-2); background: rgba(255,246,214,.06);
+  transition: transform .3s var(--ease-expo), background .3s ease, color .3s ease; }
+.host-btn:hover { background: var(--gold-1); color: var(--maroon); transform: translateY(-2px); }
+
+/* keepsake sits directly under replay in the finale */
+.keepsake-btn { margin-top: -12px; }
