@@ -494,7 +494,7 @@ function bellChime(base) {
   } catch (e) {}
 }
 const muteBtn = $('#mute-toggle');
-function applyMuteUI() { muteBtn.classList.toggle('muted', musicLevel === 0); }
+function applyMuteUI() { muteBtn.classList.toggle('muted', musicLevel === 0); muteBtn.setAttribute('aria-pressed', musicLevel === 0 ? 'true' : 'false'); }
 muteBtn.addEventListener('click', function () {
   musicLevel = musicLevel === 0 ? 1 : 0;
   try { localStorage.setItem('rg-muted', musicLevel === 0 ? '1' : '0'); } catch (e) {}
@@ -713,6 +713,10 @@ $$('.diya').forEach((d) => {
 });function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
+  /* Pass 10: a keyboard guest's focus sits on the open button or a diya —
+     both die with the hero. Remember it now, land focus on the S2 names
+     once the hero is gone (below, beside the 'written' cue). */
+  const hadFocus = hero.contains(document.activeElement);
   hero.classList.add('open');
   $('#hero-zoom').classList.add('zooming');
   startMusic();
@@ -726,6 +730,7 @@ $$('.diya').forEach((d) => {
     document.body.classList.remove('locked');
     scrollTo(0, 0);
     setTimeout(() => $('#s2').classList.add('written'), 350);   // the names write themselves in
+    if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 400);
     if (veil) requestAnimationFrame(() => requestAnimationFrame(() => {
       veil.style.transition = 'opacity 1.1s ease';
       veil.style.opacity = '0';
@@ -743,6 +748,22 @@ openBtn.addEventListener('click', () => {
   setTimeout(() => lightDiya($('#diya-left'), false), 260);
   setTimeout(() => lightDiya($('#diya-right'), false), 720);
   setTimeout(() => { openBtn.classList.remove('shake'); openGateway(); }, 1250);
+});
+
+/* Pass 10 · skip link: keyboard guests jump straight into the invitation.
+   If the gateway is still closed, open it first (the ritual cascade runs),
+   then land focus on the S2 names once the hero is gone (~3.05 s). */
+const skipLink = $('#skip-link');
+if (skipLink) skipLink.addEventListener('click', (e) => {
+  e.preventDefault();
+  const tb = $('#title-block');
+  if (!opened) {
+    openGateway();
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 3050);
+  } else {
+    $('#s2').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
+  }
 });
 
 /* ---------------- S2: scroll-driven sunrise → palace → zoom ---------------- */
@@ -1001,6 +1022,9 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   }
   function complete() {
     if (done) return; done = true;
+    /* Pass 10: a keyboard guest's focus sits on the canvas (or the Reveal
+       button) — both leave the DOM below. Land focus on the revealed date. */
+    const f = document.activeElement;
     canvas.style.opacity = '0';
     confetti($('#scratch-zone'));
     burstPetals();
@@ -1010,6 +1034,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     if (navigator.vibrate) navigator.vibrate(24);
     rampMusic(1, 0.5); setTimeout(() => rampMusic(0.9, 1.6), 1000); // a brief swell at the reveal
     setTimeout(() => canvas.remove(), 550);
+    if (f === canvas || (f && f.id === 'reveal-tag')) setTimeout(() => { const u = $('.scratch-under'); if (u) u.focus({ preventScroll: true }); }, 600);
     $('#reveal-tag').remove();
   }
   canvas.addEventListener('pointerdown', (e) => { interacted = true; drawing = true; last = null; zone.classList.add('touched'); stroke(e); });
@@ -1297,6 +1322,9 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     if (!name) { err.hidden = false; $('#f-name').focus(); return; }
     err.hidden = true;
     $('#rsvp-success').hidden = false;
+    /* Pass 10: move focus to the success line so the confirmation is
+       announced (keyboard + screen-reader guests), not just shown. */
+    $('#rsvp-success').focus({ preventScroll: true });
     // the peacock fans its tail behind the seal — the house motif, with a job
     const fan = $('#peacock-fan');
     if (fan) fan.classList.add('open');
@@ -1552,6 +1580,7 @@ const STR = {
   calAdd2: ['＋ Add to Calendar', '＋ कैलेंडर में जोड़ें'],
   together: ['Together with their families', 'अपने परिवारों के साथ'],
   forever: ['Counting down to Forever', 'अनंत की ओर उलटी गिनती'],
+  cdLabel: ['Counting down to the wedding on 2 December 2026', '२ दिसंबर २०२६ की शादी की उलटी गिनती'],
   muhurat: ['MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL', 'मुहूर्त · शाम ७:०० · शुभ विवाह बैंक्वेट हॉल'],
   scratchTitle: ['SAVE THE DATE', 'तिथि सहेजें'],
   scratchPill: ['✋ Scratch to reveal our date', '✋ हमारी तिथि जानने के लिए खुरचें'],
@@ -1662,6 +1691,7 @@ function applyLangStrings() {
   setWords($('#s4 .script-h:not(.script-h--small)'), S('together'));
   setWords($('.script-h--small'), S('forever'));
   setAllText('.tile-label', [S('days'), S('hours'), S('minutes'), S('seconds')]);
+  $('#countdown').setAttribute('aria-label', S('cdLabel')); // Pass 10: timer label follows the language
   setText('.muhurat-line', S('muhurat'));
   /* typewriter lines: if already typed, swap the full line; if not started,
      the observer will type the translated text when the section arrives */

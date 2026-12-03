@@ -21,6 +21,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked is-loading">
+<!-- Pass 10 · Skip link (elders-first / keyboard): jumps straight into the
+     invitation — opens the gateway if it is still closed, then lands focus
+     on the S2 names. Visible only while focused. -->
+<a class="skip-link" id="skip-link" href="#s2">Skip to the invitation</a>
 
 <!-- Preloader: the gateway is revealed ONLY when every asset is in cache,
      so nothing ever pops in after the guest arrives. -->
@@ -65,7 +69,7 @@
 
 <!-- Music (A22) + mute toggle: four equaliser bars, animated while playing -->
 <audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
-<button id="mute-toggle" type="button" aria-label="Toggle music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<button id="mute-toggle" type="button" aria-label="Toggle music" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <!-- Bilingual toggle (Pass 7): EN/हिंदी on the gate — fixed top-right so it
      survives the hero being removed on opening. Shows the language to switch to. -->
@@ -119,7 +123,7 @@
     <div class="palace-band palace-band--sky" id="palace-sky" aria-hidden="true"></div>
     <div class="palace-band palace-band--fg" id="palace-fg" aria-hidden="true"></div>
     <div class="palace-dusk" id="palace-dusk" aria-hidden="true"></div>
-    <div class="title-block" id="title-block">
+    <div class="title-block" id="title-block" tabindex="-1">
       <div class="title-state title-state--1" id="title-1">
         <p class="shubh">Shubh Vivah</p>
         <p class="name-tc">Rahul</p>
@@ -159,7 +163,7 @@
   <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
   <p class="divider rv">— ◆ —</p>
   <h3 class="script-h script-h--small rv">Counting down to Forever</h3>
-  <div class="countdown" id="countdown">
+  <div class="countdown" id="countdown" role="timer" aria-label="Counting down to the wedding on 2 December 2026">
     <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
     <div class="tile tile--blue rv" style="--d:120ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
     <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
@@ -174,7 +178,7 @@
     <h2 class="scratch-title">SAVE THE DATE</h2>
     <p class="scratch-sub"><span id="typewriter-2"></span><span class="caret caret--dark" id="caret-2">|</span></p>
     <div class="scratch-zone" id="scratch-zone">
-      <div class="scratch-under">
+      <div class="scratch-under" tabindex="-1">
         <p class="su-1">We're Getting Married!</p>
         <p class="su-2">2 December 2026</p>
         <p class="su-3">7:00 PM onwards</p>
@@ -313,7 +317,7 @@
       <label class="f-label" for="f-wish">BLESSINGS FOR THE COUPLE</label>
       <textarea id="f-wish" rows="3" placeholder="Write your wishes…"></textarea>
       <button class="btn-gold btn-submit" type="submit">➤ SEND RSVP</button>
-      <p class="rsvp-success" id="rsvp-success" hidden>Thank you! Your RSVP has been received.</p>
+      <p class="rsvp-success" id="rsvp-success" tabindex="-1" hidden>Thank you! Your RSVP has been received.</p>
       <div class="entry-pass" id="entry-pass" hidden>
         <img id="entry-pass-img" alt="Your royal entry pass">
         <a class="btn-pass" id="entry-pass-link" download="royal-entry-pass.png">↓ SAVE YOUR ENTRY PASS</a>

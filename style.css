@@ -247,19 +247,25 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
   .pre-mandala { animation: none; }
   .eq i, .motes i, .tile.in, .tile-num.flip { animation: none !important; }
   .title-state--1 .shubh, .title-state--1 .name-tc, .title-state--1 .name-amp, .person-script { clip-path: none; transition: none; }
-  .foil, .venue-name, .banner-name, .rsvp-script { animation: none !important; }
+  .foil, .venue-name, .banner-name, .rsvp-script, .closing-hash { animation: none !important; }
   .diya-flame, .diya-bowl, .lantern { animation: none !important; }
   .w { opacity: 1; transform: none; transition: none; }
   .hero-zoom, .gateway, .doorway-glow { transition: none; }
 }
 
 /* Gold-foil shimmer for gold display text: an animated gradient clipped to the
-   glyphs (background-position only, on small elements — cheap to paint). */
-.venue-name, .banner-name, .rsvp-script {
+   glyphs (background-position only, on small elements — cheap to paint).
+   Pass 10: the closing hashtag joins the foil family — the last screen is
+   the screenshot moment, and the treatment already belongs to the build. */
+.venue-name, .banner-name, .rsvp-script, .closing-hash {
   background: linear-gradient(100deg, #c9962e 20%, #e9c766 38%, #fff3c2 50%, #e9c766 62%, #c9962e 80%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: foil 5.5s ease-in-out infinite; }
 @keyframes foil { 0%, 100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
+/* The S13 base rule (.closing-hash, later in this file) sets the maroon text
+   colour at equal specificity, which would paint over the clipped gradient —
+   the section-scoped selector wins the colour back for the foil. */
+.closing-section .closing-hash { color: transparent; }
 
 /* ---------- fixed layers ---------- */
 #petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
@@ -275,17 +281,37 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
 .side-mandala-full { opacity: 0; filter: none; will-change: opacity; }
-#mute-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
+#mute-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
 #mute-toggle.muted { opacity: .45; text-decoration: line-through; }
 /* Pass 7 — bilingual gate toggle (differentiator 3): a small royal pill,
    fixed top-right so it survives the hero being removed on opening.
    It shows the language you can switch TO; the active language is the
    page itself. Persists in localStorage; ?lang=hi deep-links it. */
-.lang-toggle { position: fixed; top: 14px; right: 14px; z-index: 60; height: 30px; padding: 0 12px;
+.lang-toggle { position: fixed; top: 14px; right: 14px; z-index: 60; min-height: 44px; padding: 0 16px;
   border-radius: 999px; border: 1px solid var(--gold-2); background: rgba(247,240,222,.88); color: var(--maroon);
   font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
   box-shadow: 0 4px 14px rgba(60,30,0,.18); backdrop-filter: blur(4px); }
 .lang-toggle:active { transform: scale(.96); }
+
+/* ---------- Pass 10 · keyboard + elders-first ----------
+   Real defects found by audit: (1) no visible focus indicator anywhere
+   except the scratch canvas — the RSVP inputs even carry `outline: none`,
+   so a keyboard guest tabs blind; (2) the fixed toggles and the guest
+   stepper were 30–34 px, below the research's elders-first ≥44 px rule.
+   (3) focus was destroyed whenever a focused element left the DOM (hero
+   removal on open, scratch canvas on reveal) — handled in main.js. */
+:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+.f-field input:focus-visible, #f-wish:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; border-color: var(--gold-2); }
+/* Programmatic focus targets (main.js lands focus here for screen readers):
+   no ring — the focus is an announcement, not a control. */
+#title-block:focus, .scratch-under:focus, #rsvp-success:focus { outline: none; }
+/* Skip link: off-screen until focused, then a gold pill top-left. */
+.skip-link { position: fixed; top: -60px; left: 14px; z-index: 200; padding: 12px 18px;
+  border-radius: 999px; background: var(--maroon); color: var(--gold-1);
+  font-family: "Jost", sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1px;
+  text-decoration: none; border: 1px solid var(--gold-2);
+  box-shadow: 0 8px 24px rgba(60,30,0,.35); transition: top .25s var(--ease-expo); }
+.skip-link:focus-visible { top: 14px; outline: 2px solid var(--gold-1); outline-offset: 2px; }
 
 /* ---------- reveal system ---------- */
 .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease-reveal), transform 1s var(--ease-reveal); transition-delay: var(--d, 0ms); }
@@ -574,7 +600,7 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 .stepper { color: var(--cream); }
 .stepper-text { flex: 1; font-size: 15px; }
 .stepper-ctrl { display: flex; align-items: center; gap: 12px; }
-.stepper-ctrl button { width: 34px; height: 34px; border-radius: 50%; border: none; background: #a52a1e; color: var(--cream); font-size: 19px; cursor: pointer; }
+.stepper-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: none; background: #a52a1e; color: var(--cream); font-size: 19px; cursor: pointer; }
 #guest-count { font-size: 17px; min-width: 16px; text-align: center; }
 #f-wish { width: 100%; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; color: var(--cream); font: inherit; font-size: 16px; padding: 12px 14px; outline: none; resize: vertical; }
 .btn-submit { width: 100%; margin-top: 22px; }
