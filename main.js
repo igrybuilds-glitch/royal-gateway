@@ -66,11 +66,11 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
    on one clock with one easing language instead of stitched loops.
    RG carries the shared scroll state (progress + velocity) that the
    petal wind and the mandala speed read from. */
-const RG = { progress: 0, vel: 0 };
+const RG = { progress: 0, vel: 0, eco: false };
 const TICKERS = [];
 function onTick(fn) { TICKERS.push(fn); }
 (function tickLoop() {
-  let lastSY = scrollY, lastT = performance.now(), docH = 1;
+  let lastSY = scrollY, lastT = performance.now(), docH = 1, emaMs = 16.7, ecoFrames = 0;
   const cache = () => { docH = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
   addEventListener('resize', cache); addEventListener('load', cache); cache();
   (function frame(now) {
@@ -79,6 +79,16 @@ function onTick(fn) { TICKERS.push(fn); }
     RG.vel = lerp(RG.vel, Math.abs(sy - lastSY) / Math.max(dt, 0.001), 0.18); // px per second
     lastSY = sy;
     RG.progress = clamp01(sy / docH);
+    /* performance floor (research checklist #16): if a weak phone sustains
+       >19.5 ms frames, detail drops before frames do — petal count halves,
+       the baraat trail and the gallery pendulum rest, inner rings stop.
+       It recovers automatically if the pressure passes. */
+    emaMs = lerp(emaMs, dt * 1000, 0.04);
+    if (++ecoFrames > 240) {
+      ecoFrames = 0;
+      const shouldEco = emaMs > 19.5;
+      if (shouldEco !== RG.eco) { RG.eco = shouldEco; document.body.classList.toggle('eco', shouldEco); }
+    }
     for (const f of TICKERS) { try { f(now, dt); } catch (e) {} }
     requestAnimationFrame(frame);
   })(performance.now());
@@ -210,12 +220,16 @@ fontsGate.then(ensureRevealIO);
     return 'rgba(217,164,65,.55)';
   }
   const t0 = performance.now();
+  let frameNo = 0;
   (function draw(now) {
+    frameNo++;
+    if (RG.eco && frameNo % 2 === 0) { requestAnimationFrame(draw); return; } // eco: petals at half rate
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = mood(RG.progress);
     const gust = Math.min(46, RG.vel * 0.05);
-    dots.forEach((d) => {
+    const list = RG.eco ? dots.slice(0, 8) : dots;
+    list.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
       ctx.save();
@@ -475,6 +489,9 @@ const openBtn = $('#open-btn'), tapLabel = $('#tap-label');
 function lightDiya(btn, silent) {
   if (!btn || btn.classList.contains('lit')) return;
   btn.classList.add('lit'); diyasLit++;
+  // the world answers the rite: the gateway itself warms as the lamps catch
+  const hero = $('#s1');
+  if (hero) hero.classList.add(diyasLit >= 2 ? 'both-lit' : 'one-lit');
   if (!silent) bellChime(btn.id === 'diya-left' ? 1318 : 1568);
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
@@ -482,8 +499,44 @@ function lightDiya(btn, silent) {
     tapLabel.textContent = 'TAP TO OPEN';
   }
 }
-$$('.diya').forEach((d) => d.addEventListener('click', () => { audioGraph(); if (actx && actx.state === 'suspended') actx.resume(); lightDiya(d, false); }));
-function openGateway() {
+/* Ritual physics (Pass 5, research checklist #1/#4): a diya is lit by
+   BRINGING the flame to it — press and hold ~550 ms while the flame grows
+   under your finger; release early and it falters, then catches slowly on
+   its own (a plain tap still works — no elder is ever trapped). Keyboard
+   lighting is instant. The rite is always skippable via the open button's
+   cascade, and the lit state persists. */
+$$('.diya').forEach((d) => {
+  let raf = 0, t0 = 0, held = false;
+  const HOLD_MS = 550;
+  function grow(now) {
+    const p = Math.min(1, (now - t0) / HOLD_MS);
+    d.style.setProperty('--hold', p.toFixed(3));
+    if (p >= 1) { held = true; d.classList.remove('holding'); lightDiya(d, false); return; }
+    raf = requestAnimationFrame(grow);
+  }
+  d.addEventListener('pointerdown', (e) => {
+    if (d.classList.contains('lit')) return;
+    e.preventDefault();
+    audioGraph(); if (actx && actx.state === 'suspended') actx.resume();
+    held = false; t0 = performance.now();
+    d.classList.add('holding');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(grow);
+  });
+  const release = () => {
+    if (d.classList.contains('lit') || !d.classList.contains('holding')) return;
+    cancelAnimationFrame(raf);
+    d.classList.remove('holding');
+    d.style.setProperty('--hold', '0');
+    if (!held) { // a tap: the flame still catches, just slowly and on its own
+      d.classList.add('lighting');
+      setTimeout(() => { d.classList.remove('lighting'); lightDiya(d, false); }, 650);
+    }
+  };
+  d.addEventListener('pointerup', release);
+  d.addEventListener('pointerleave', release);
+  d.addEventListener('pointercancel', release);
+  d.addEventListener('click', (e) => { if (e.detail === 0) lightDiya(d, false); }); // keyboard only — pointer clicks are handled above
+});function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
   hero.classList.add('open');
@@ -912,8 +965,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       const mid = r.offsetTop + r.offsetHeight / 2;
       banners[i].classList.toggle('passing', Math.abs(mid - carY) < r.offsetHeight * 0.55);
     });
-    // petal + dust trail on the timeline canvas
-    if (tctx && !REDUCED) {
+    // petal + dust trail on the timeline canvas (rested in eco mode)
+    if (tctx && !REDUCED && !RG.eco) {
       const moving = Math.abs(curTop - prev) > 0.4;
       if (moving && now - lastEmit > 110 && motes.length < 90) {
         lastEmit = now;
@@ -962,7 +1015,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      composes with the coverflow transform — the swing never fights it. */
   const swing = slides.map(() => ({ a: 0, v: 0 }));
   onTick((now, dt) => {
-    if (REDUCED) return;
+    if (REDUCED || RG.eco) return;
     const nudge = clamp01(RG.vel / 3000) * 0.35;
     slides.forEach((s, i) => {
       const st = swing[i];
