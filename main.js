@@ -27,7 +27,7 @@ const CONFIG = {
     { side: "The Groom's Family", members: [
       { name: 'ROHAN VERMA', role: 'BROTHER OF THE GROOM', art: 'brother' } ] },
     { side: "The Bride's Family", members: [
-      { name: 'YUKTI SHARMA', role: 'SISTER OF THE BRIDE', art: 'sister' } ] }
+      { name: 'NISHA SHARMA', role: 'SISTER OF THE BRIDE', art: 'sister' } ] }
   ],
   events: [
     { n: 1, name: 'HALDI', icon: 'lotus', note: 'Family only', date: '29 Nov 2026', time: '10:00 AM', venue: 'Sharma Residence' },
