@@ -37,11 +37,11 @@ const CONFIG = {
       { name: 'NISHA SHARMA', role: 'SISTER OF THE BRIDE', art: 'sister' } ] }
   ],
   events: [
-    { n: 1, name: 'HALDI', icon: 'lotus', note: 'Family only', date: '29 Nov 2026', time: '10:00 AM', venue: 'Sharma Residence' },
-    { n: 2, name: 'MEHNDI', icon: 'palette', note: null, date: '30 Nov 2026', time: '4:00 PM', venue: 'The Grand Lawns' },
-    { n: 3, name: 'SANGEET', icon: 'butterfly', note: null, date: '1 Dec 2026', time: '7:00 PM', venue: 'The Grand Lawns' },
-    { n: 4, name: 'WEDDING', icon: 'rings', note: null, date: '2 Dec 2026', time: '7:00 PM', venue: 'Shubh Vivah Banquet Hall' },
-    { n: 5, name: 'RECEPTION', icon: 'elephant', note: null, date: '3 Dec 2026', time: '8:00 PM', venue: 'Shubh Vivah Banquet Hall' }
+    { n: 1, name: 'HALDI', icon: 'lotus', note: 'Family only', date: '29 Nov 2026', time: '10:00 AM', venue: 'Sharma Residence', mood: 'the golden morning' },
+    { n: 2, name: 'MEHNDI', icon: 'palette', note: null, date: '30 Nov 2026', time: '4:00 PM', venue: 'The Grand Lawns', mood: 'henna & laughter' },
+    { n: 3, name: 'SANGEET', icon: 'butterfly', note: null, date: '1 Dec 2026', time: '7:00 PM', venue: 'The Grand Lawns', mood: 'a night of music' },
+    { n: 4, name: 'WEDDING', icon: 'rings', note: null, date: '2 Dec 2026', time: '7:00 PM', venue: 'Shubh Vivah Banquet Hall', mood: 'the sacred vows' },
+    { n: 5, name: 'RECEPTION', icon: 'elephant', note: null, date: '3 Dec 2026', time: '8:00 PM', venue: 'Shubh Vivah Banquet Hall', mood: 'beneath a sky of stars' }
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
@@ -56,6 +56,33 @@ const $ = (s, c) => (c || document).querySelector(s);
 const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* ---------------- ONE motion system (Pass 4) ----------------
+   A single shared ticker drives every scroll-linked value on the page —
+   mandala rotation + saturation, the day→dusk grade, the progress ring,
+   the baraat car, the gallery pendulum — so the whole invitation moves
+   on one clock with one easing language instead of stitched loops.
+   RG carries the shared scroll state (progress + velocity) that the
+   petal wind and the mandala speed read from. */
+const RG = { progress: 0, vel: 0 };
+const TICKERS = [];
+function onTick(fn) { TICKERS.push(fn); }
+(function tickLoop() {
+  let lastSY = scrollY, lastT = performance.now(), docH = 1;
+  const cache = () => { docH = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  addEventListener('resize', cache); addEventListener('load', cache); cache();
+  (function frame(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    const sy = scrollY;
+    RG.vel = lerp(RG.vel, Math.abs(sy - lastSY) / Math.max(dt, 0.001), 0.18); // px per second
+    lastSY = sy;
+    RG.progress = clamp01(sy / docH);
+    for (const f of TICKERS) { try { f(now, dt); } catch (e) {} }
+    requestAnimationFrame(frame);
+  })(performance.now());
+})();
 
 /* ---------------- preloader: EVERYTHING cached before the gateway is shown ----------------
    The hero used to paint while its art was still downloading ("the first thing
@@ -65,7 +92,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
    counts as settled (a broken asset must not trap the guest on the loader), and
    a 15 s failsafe guarantees the same. */
 (function preloader() {
-  const bar = $('#load-fill'), pct = $('#load-pct'), wrap = $('#preloader');
+  const bar = $('#load-fill'), pct = $('#load-pct'), wrap = $('#preloader'), ring = $('#load-ring');
   if (!wrap) return;
   /* Prioritised phases — the gateway's own art loads first, then the page,
      then the music — but the gate still waits for ALL of it (the owner's
@@ -85,15 +112,17 @@ const lerp = (a, b, t) => a + (b - a) * t;
     const p = Math.min(1, done / total);
     if (bar) bar.style.transform = `scaleX(${p})`;
     if (pct) pct.textContent = Math.round(p * 100) + '%';
+    if (ring) ring.style.strokeDashoffset = (339.3 * (1 - p)).toFixed(1); // the ring draws itself with real progress
   };
   const finish = () => {
     if (finished) return; finished = true;
     if (bar) bar.style.transform = 'scaleX(1)';
     if (pct) pct.textContent = '100%';
+    if (ring) ring.style.strokeDashoffset = '0';
     setTimeout(() => {
       wrap.classList.add('done');
       document.body.classList.remove('is-loading');
-      setTimeout(() => wrap.remove(), 800);
+      setTimeout(() => wrap.remove(), 1500); // the two panels part like gates (1.05s + .22s delay)
     }, 250);
   };
   const loadOne = (src) => new Promise((res) => {
@@ -154,38 +183,73 @@ const fontsGate = (document.fonts && document.fonts.ready)
   : Promise.resolve();
 fontsGate.then(ensureRevealIO);
 
-/* ---------------- petals (fixed canvas, ~12 pink dots) ---------------- */
+/* ---------------- petals v2 (Pass 4): shaped petals, flutter, colour moods ----------------
+   Real petal silhouettes (bezier teardrops) that spin and flutter as they
+   fall — not dots. One system, five moods: the colour drifts rose →
+   marigold → rose → dusk-gold with page progress, and a scroll gust
+   (RG.vel) bends their sway, so the air itself answers the guest's hand. */
 (function petals() {
   const cv = $('#petals'), ctx = cv.getContext('2d');
   let W, H; const dots = [];
   function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
   size(); addEventListener('resize', size);
-  for (let i = 0; i < 12; i++) dots.push({
-    x: Math.random(), y: Math.random(), r: 3 + Math.random() * 4,
-    fall: 9 + Math.random() * 7, sway: 12 + Math.random() * 22, ph: Math.random() * Math.PI * 2
+  for (let i = 0; i < 14; i++) dots.push({
+    x: Math.random(), y: Math.random(), r: 3.5 + Math.random() * 4.5,
+    fall: 11 + Math.random() * 8, sway: 12 + Math.random() * 22, ph: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 1.6, flut: 2 + Math.random() * 2.5
   });
+  const STOPS = [[0, [232, 121, 168]], [0.5, [237, 169, 60]], [0.8, [232, 121, 168]], [1, [217, 164, 65]]];
+  function mood(p) {
+    for (let i = 1; i < STOPS.length; i++) {
+      if (p <= STOPS[i][0]) {
+        const t = (p - STOPS[i - 1][0]) / (STOPS[i][0] - STOPS[i - 1][0]);
+        const a = STOPS[i - 1][1], b = STOPS[i][1];
+        return `rgba(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))},.55)`;
+      }
+    }
+    return 'rgba(217,164,65,.55)';
+  }
   const t0 = performance.now();
   (function draw(now) {
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = mood(RG.progress);
+    const gust = Math.min(46, RG.vel * 0.05);
     dots.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
-      const x = d.x * W + Math.sin(t * 0.7 + d.ph) * d.sway;
-      ctx.beginPath(); ctx.ellipse(x, y, d.r, d.r * 0.62, d.ph, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(232,121,168,.55)'; ctx.fill();
+      const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(d.ph + t * d.spin);
+      ctx.scale(1, 0.72 + 0.28 * Math.sin(t * d.flut + d.ph)); // flutter: the petal tips toward and away
+      ctx.beginPath();
+      ctx.moveTo(0, -d.r);
+      ctx.bezierCurveTo(d.r * 0.92, -d.r * 0.4, d.r * 0.7, d.r * 0.62, 0, d.r);
+      ctx.bezierCurveTo(-d.r * 0.7, d.r * 0.62, -d.r * 0.92, -d.r * 0.4, 0, -d.r);
+      ctx.fill();
+      ctx.restore();
     });
     requestAnimationFrame(draw);
   })(t0);
 })();
 
-/* ---------------- side mandalas: pale ↔ full, lerped between section waypoints ----------------
-   Spec §0: opacity/saturation driven by scroll progress — pale (≈.35 / saturate .4)
-   in the palace/date zone and again at the closing; full strength (.95 / 1) from the
-   Invitation section to the Wishes Wall. Ramps run over one viewport height as the
-   S4 / S13 section tops travel from viewport bottom to viewport top. */
+/* ---------------- side mandalas: LIVING ornament (Pass 4) ----------------
+   The reference's side medallions turn; ours stood still — the single
+   biggest "cheap" signal on the page. Now: the outer medallion rotates
+   slowly and continuously (the CSS `rotate` property — composited, no
+   layout, no paint), the inner ring counter-rotates on its own keyframes,
+   and the rotation leans into the guest's hand: scroll velocity briefly
+   multiplies the spin, then it settles back to a barely-alive drift.
+   The pale↔saturated crossfade (spec §0) rides on top, unchanged.
+   The same tick also drives the day→dusk grade and the progress mandala,
+   so the whole page breathes on one clock. */
 (function mandalas() {
-  const els = $$('.side-mandala-full'); // full-colour overlays; pale base stays static beneath
-  let s4top = 0, s13top = 0, target = 0, current = -1;
+  const fulls = $$('.side-mandala-full');       // full-colour overlays (outer + inner rings)
+  const outerL = $$('.side-mandala--left'), outerR = $$('.side-mandala--right');
+  const warm = $('.grade-warm'), dusk = $('.grade-dusk');
+  const pm = $('#progress-mandala'), pmFg = $('#pm-fg'), pmImg = $('#pm-img');
+  let s4top = 0, s13top = 0, target = 0, current = -1, angle = 0;
+  let lastWarm = -1, lastDusk = -1, lastPm = -1, pmShown = false;
   function measure() {
     s4top = $('#s4').offsetTop; s13top = $('#s13').offsetTop;
     const inRamp = clamp01((scrollY + innerHeight - s4top) / innerHeight);
@@ -196,16 +260,40 @@ fontsGate.then(ensureRevealIO);
   addEventListener('resize', measure);
   addEventListener('load', measure);
   measure();
-  (function frame() {
-    // rAF + lerp, opacity only: no per-scroll style writes, no animated filter
+  onTick((now, dt) => {
+    // saturation crossfade (lerped, writes only on change)
     const next = current < 0 ? target : lerp(current, target, 0.09);
     if (Math.abs(next - current) > 0.0015 || current < 0) {
       current = next;
       const o = (current * 0.95).toFixed(3);
-      els.forEach((el) => { el.style.opacity = o; });
+      fulls.forEach((el) => { el.style.opacity = o; });
     }
-    requestAnimationFrame(frame);
-  })();
+    // continuous rotation, velocity-reactive (right side mirrored → sign flipped).
+    // The speed itself breathes on two slow sine periods — a hand-turned
+    // wheel, never a metronome (research checklist #15).
+    if (!REDUCED) {
+      const boost = 1 + Math.min(3, RG.vel * 0.004);
+      const wobble = 1 + 0.16 * Math.sin(now / 7000) + 0.07 * Math.sin(now / 2300 + 1.7);
+      angle = (angle + dt * 2.4 * boost * wobble) % 360; // ≈ one revolution in 150 s
+      const a = angle.toFixed(2);
+      outerL.forEach((el) => { el.style.rotate = a + 'deg'; });
+      outerR.forEach((el) => { el.style.rotate = (-angle).toFixed(2) + 'deg'; });
+    }
+    // day → dusk grade across the whole journey
+    const p = RG.progress;
+    const w = Math.sin(clamp01((p - 0.02) / 0.9) * Math.PI) * 0.30;
+    const d = clamp01((p - 0.62) / 0.3) * 0.55;
+    if (Math.abs(w - lastWarm) > 0.008) { lastWarm = w; if (warm) warm.style.opacity = w.toFixed(3); }
+    if (Math.abs(d - lastDusk) > 0.008) { lastDusk = d; if (dusk) dusk.style.opacity = d.toFixed(3); }
+    // progress mandala: ring fills, medallion turns with the journey
+    if (pm && Math.abs(p - lastPm) > 0.002) {
+      lastPm = p;
+      if (pmFg) pmFg.style.strokeDashoffset = (125.7 * (1 - p)).toFixed(1);
+      if (pmImg && !REDUCED) pmImg.style.rotate = (p * 300).toFixed(1) + 'deg';
+      const show = p > 0.02 && p < 0.995 && !document.getElementById('s1');
+      if (show !== pmShown) { pmShown = show; pm.classList.toggle('show', show); }
+    }
+  });
 })();
 
 /* ---------------- layered music + micro sound design ----------------
@@ -293,6 +381,44 @@ function startMusic() {
   });
   rampMusic(0.9, 2.8); // the shehnai swells as the camera travels in
 }
+
+/* ---------------- nagada stem (Pass 4): the festivities procession ----------------
+   Layered sound, not a flat loop: a soft synthesised nagada pattern fades
+   in ONLY while the Festivities section is on screen and the music is
+   actually playing — the baraat arrives with drums, the rest of the
+   journey stays shehnai-quiet. Two voices (membrane bass + rim tick) on a
+   kaherwa-style 8-step cycle at ~92 bpm, kept deliberately low. A guest's
+   mute silences it instantly; it never starts on its own. */
+(function nagada() {
+  let timer = null, step = 0, s8Visible = false;
+  function hit(freq, peak, dur) {
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.5), t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function tickStep() {
+    if (!actx || !music || music.paused || musicLevel === 0 || !s8Visible) return;
+    const s = step % 8; step++;
+    // kaherwa-ish: dha ge na ti | na ke dhi na — bass on 0/2/4/6, rim between
+    if (s === 0) hit(178, 0.05, 0.22);
+    if (s === 2) { hit(148, 0.042, 0.2); hit(620, 0.014, 0.05); }
+    if (s === 4) hit(196, 0.046, 0.22);
+    if (s === 6) hit(132, 0.05, 0.26);
+    if (s % 2 === 1) hit(620, 0.012, 0.05);
+  }
+  new IntersectionObserver((es) => {
+    s8Visible = es[0].isIntersecting;
+    if (s8Visible && !timer) { step = 0; timer = setInterval(tickStep, 326); }
+    if (!s8Visible && timer) { clearInterval(timer); timer = null; }
+  }, { threshold: 0.15 }).observe($('#s8'));
+})();
 
 /* ---------------- guest personalisation (?to= / ?name=) ----------------
    The guest's name is engraved on a brass plate on the gateway and pre-fills
@@ -395,6 +521,7 @@ openBtn.addEventListener('click', () => {
 /* ---------------- S2: scroll-driven sunrise → palace → zoom ---------------- */
 (function sunrise() {
   const sec = $('#s2'), palace = $('#palace-bg'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block');
+  const sky = $('#palace-sky'), fg = $('#palace-fg'), pdusk = $('#palace-dusk');
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -416,6 +543,13 @@ openBtn.addEventListener('click', () => {
     palace.style.opacity = ph1.toFixed(3);
     palace.style.transform = `scale(${scale.toFixed(4)})`;
     palace.style.transformOrigin = '50% 62%';
+    // Pass 4: the panorama is three masked bands of the same art scrubbed at
+    // different rates — sky drifts least, the foreground terrace rushes most —
+    // so the zoom travels THROUGH the scene instead of scaling a poster.
+    // Feathered masks hide the seams where the bands part company.
+    if (sky) { sky.style.opacity = ph1.toFixed(3); sky.style.transform = `scale(${lerp(1.06, 1.2, ph3).toFixed(4)})`; sky.style.transformOrigin = '50% 30%'; }
+    if (fg) { fg.style.opacity = ph1.toFixed(3); fg.style.transform = `scale(${lerp(1, 3.3, ph3).toFixed(4)})`; fg.style.transformOrigin = '50% 88%'; }
+    if (pdusk) pdusk.style.opacity = (ph3 * 0.55).toFixed(3); // the sky deepens toward dusk as the zoom completes
     // 40–70%: title State1 → State2; title gone by 80%
     const cross = clamp01((p - 0.4) / 0.3);
     const gone = 1 - clamp01((p - 0.7) / 0.1);
@@ -432,6 +566,7 @@ openBtn.addEventListener('click', () => {
     if (Math.abs(cf - lastCf) > 0.004) {
       lastCf = cf;
       block.style.setProperty('--ink', `rgb(${Math.round(lerp(110, 247, cf))},${Math.round(lerp(27, 240, cf))},${Math.round(lerp(27, 222, cf))})`);
+      sec.classList.toggle('ink-light', cf > 0.5); // past halfway the names turn to foil (CSS shimmer)
     }
     }
     requestAnimationFrame(frame);
@@ -470,7 +605,11 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
 
 /* ---------------- S4 countdown (live, from CONFIG date) ---------------- */
 (function countdown() {
-  const target = CONFIG.weddingInstantUTC; // absolute UTC instant — identical for every guest
+  /* absolute UTC instant — identical for every guest. A date that has
+     already passed rolls to its next anniversary instead of reading dead
+     zeros on a review link; a real client's future date is untouched. */
+  let target = CONFIG.weddingInstantUTC;
+  while (target <= Date.now()) { const d = new Date(target); d.setUTCFullYear(d.getUTCFullYear() + 1); target = d.getTime(); }
   const els = { days: $('[data-unit="days"]'), hours: $('[data-unit="hours"]'), minutes: $('[data-unit="minutes"]'), seconds: $('[data-unit="seconds"]') };
   const pad = (n) => String(n).padStart(2, '0');
   function setUnit(el, v) {
@@ -614,7 +753,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     canvas.style.opacity = '0';
     confetti($('#scratch-zone'));
     burstPetals();
-    if (navigator.vibrate) navigator.vibrate(18);
+    // the pandit's seal lands on the revealed date — a ceremony, not confetti alone
+    const stamp = $('#muhurat-stamp');
+    if (stamp) setTimeout(() => { stamp.classList.add('slam'); bellChime(147); }, 320);
+    if (navigator.vibrate) navigator.vibrate(24);
     rampMusic(1, 0.5); setTimeout(() => rampMusic(0.9, 1.6), 1000); // a brief swell at the reveal
     setTimeout(() => canvas.remove(), 550);
     $('#reveal-tag').remove();
@@ -682,12 +824,13 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     row.className = 'event-row' + (i % 2 === 1 ? ' event-row--flip' : '');
     row.innerHTML = `
       <div class="banner-wrap">
-        <div class="banner">
+        <div class="banner banner--ev${ev.n}">
           <div class="banner-rod-art"></div>
           <div class="banner-cloth">
             <p class="banner-event">EVENT ${ev.n}</p>
             <div class="banner-icon"><img src="assets/icon-${ev.icon}.webp" alt=""></div>
             <p class="banner-name">${ev.name}</p>
+            <p class="banner-mood">${ev.mood}</p>
             ${ev.note ? `<p class="banner-note">${ev.note}</p>` : ''}
             <p class="banner-divider">— ◆ —</p>
             <p class="banner-line"><span class="li">▦</span>${ev.date}</p>
@@ -711,6 +854,17 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     }
     motes.innerHTML = mh;
     cloth.appendChild(motes);
+    // Mehndi only: a paisley draws itself in henna-gold once the cloth has
+    // unrolled — the function illustrates its own ritual (Pass 4)
+    if (ev.n === 2) {
+      cloth.insertAdjacentHTML('beforeend',
+        `<svg class="henna" viewBox="0 0 52 72" aria-hidden="true">
+           <path pathLength="100" d="M26 4 C40 20 44 34 44 46 C44 60 36 68 26 68 C16 68 8 60 8 46 C8 34 12 20 26 4 Z"/>
+           <circle pathLength="100" cx="26" cy="45" r="7.5"/>
+           <circle pathLength="100" cx="26" cy="25" r="3.4"/>
+           <path pathLength="100" d="M18 57 C21 60 31 60 34 57"/>
+         </svg>`);
+    }
   });
   // banner unroll on IO 40%
   const unrollIO = new IntersectionObserver((entries) => {
@@ -722,11 +876,22 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rowIO.unobserve(e.target); } });
   }, { threshold: 0.3 });
   $$('.event-row', host).forEach((r) => rowIO.observe(r));
-  // car travel: progress × (container height − 120), rAF-lerped + sway.
-  // Transform-only (the old code animated `top`, forcing layout every frame).
+  // car travel: progress × (container height − 120), lerped + sway on the
+  // shared ticker. Pass 4 makes it a BARAAT: the car sheds marigold petals
+  // and dust as it rides, bounces gently on its suspension, and each banner
+  // it passes glows gold for a moment. Transform-only for the car itself.
   const timeline = $('#timeline'), car = $('#car');
-  let targetTop = 0, curTop = 0, tlHeight = 0;
-  function cacheSize() { tlHeight = timeline.offsetHeight; }
+  const trail = $('#baraat-trail'), tctx = trail ? trail.getContext('2d') : null;
+  const rows = $$('.event-row', host);
+  const banners = rows.map((r) => r.querySelector('.banner'));
+  let targetTop = 0, curTop = 0, tlHeight = 0, tlWidth = 0, carCX = 0;
+  const motes = [];
+  let lastEmit = 0;
+  function cacheSize() {
+    tlHeight = timeline.offsetHeight; tlWidth = timeline.offsetWidth;
+    carCX = car.offsetLeft + car.offsetWidth / 2; // the line sits at 54% on desktop, 28px on phones — read the car, don't assume
+    if (trail) { trail.width = tlWidth; trail.height = tlHeight; }
+  }
   function measure() {
     const r = timeline.getBoundingClientRect();
     const p = clamp01((innerHeight * 0.5 - r.top) / Math.max(1, r.height)); // anchor: car rides beside the row at viewport centre (f_057/f_068)
@@ -736,11 +901,38 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   addEventListener('resize', () => { cacheSize(); measure(); });
   addEventListener('load', () => { cacheSize(); measure(); });
   cacheSize(); measure();
-  (function frame(now) {
+  onTick((now) => {
+    const prev = curTop;
     curTop = lerp(curTop, targetTop, 0.08);
-    car.style.transform = `translate3d(-50%, ${curTop.toFixed(1)}px, 0) rotate(${Math.sin(now / 900) * 2}deg)`;
-    requestAnimationFrame(frame);
-  })(performance.now());
+    const bounce = REDUCED ? 0 : Math.sin(now / 380) * 1.6; // suspension, ~2px
+    car.style.transform = `translate3d(-50%, ${(curTop + bounce).toFixed(1)}px, 0) rotate(${(Math.sin(now / 900) * 2).toFixed(2)}deg)`;
+    // the banner beside the car glows as the procession passes
+    const carY = curTop + 34;
+    rows.forEach((r, i) => {
+      const mid = r.offsetTop + r.offsetHeight / 2;
+      banners[i].classList.toggle('passing', Math.abs(mid - carY) < r.offsetHeight * 0.55);
+    });
+    // petal + dust trail on the timeline canvas
+    if (tctx && !REDUCED) {
+      const moving = Math.abs(curTop - prev) > 0.4;
+      if (moving && now - lastEmit > 110 && motes.length < 90) {
+        lastEmit = now;
+        motes.push({ x: carCX + (Math.random() - 0.5) * 26, y: carY + 16 + Math.random() * 10,
+          vx: (Math.random() - 0.5) * 0.5, vy: 0.5 + Math.random() * 0.7, r: 2 + Math.random() * 2.6,
+          rot: Math.random() * Math.PI, life: 1, gold: Math.random() < 0.6 });
+      }
+      tctx.clearRect(0, 0, tlWidth, tlHeight);
+      for (let i = motes.length - 1; i >= 0; i--) {
+        const m = motes[i];
+        m.x += m.vx + Math.sin(now / 500 + m.rot) * 0.3; m.y += m.vy; m.rot += 0.03; m.life -= 0.011;
+        if (m.life <= 0) { motes.splice(i, 1); continue; }
+        tctx.save(); tctx.translate(m.x, m.y); tctx.rotate(m.rot);
+        tctx.fillStyle = m.gold ? `rgba(233,180,60,${(m.life * 0.75).toFixed(2)})` : `rgba(196,160,120,${(m.life * 0.4).toFixed(2)})`;
+        tctx.beginPath(); tctx.ellipse(0, 0, m.r, m.r * 0.62, 0, 0, Math.PI * 2); tctx.fill();
+        tctx.restore();
+      }
+    }
+  });
 })();
 
 /* ---------------- S9 gallery carousel ---------------- */
@@ -751,7 +943,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     const d = document.createElement('div'); d.className = 'slide';
     d.innerHTML = `<div class="slide-frame">
       <div class="slide-photo"><picture><source srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img src="assets/gallery-${i + 1}.webp" alt="${cap}"></picture></div>
-      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt=""></div>`;
+      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt=""><div class="slide-shine"></div></div>`;
     host.appendChild(d); return d;
   });
   CONFIG.galleryCaptions.forEach((cap, i) => {
@@ -763,17 +955,35 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   });
   const thumbEls = $$('.thumb', thumbs);
   let active = 0, timer = null;
+  /* Pass 4: the frames HANG. Each slide carries a pendulum state (angle +
+     velocity) integrated on the shared ticker with a spring-damper; a slide
+     change kicks the incoming frame, scroll velocity nudges them all, and
+     they settle the way a real jharokha settles. The `rotate` property
+     composes with the coverflow transform — the swing never fights it. */
+  const swing = slides.map(() => ({ a: 0, v: 0 }));
+  onTick((now, dt) => {
+    if (REDUCED) return;
+    const nudge = clamp01(RG.vel / 3000) * 0.35;
+    slides.forEach((s, i) => {
+      const st = swing[i];
+      st.v += (-30 * st.a - 6 * st.v) * dt;
+      st.a += st.v * dt;
+      if (Math.abs(st.a) > 0.01 || Math.abs(st.v) > 0.01) s.style.rotate = st.a.toFixed(2) + 'deg';
+      if (i === active) st.v += nudge * dt * 2;
+    });
+  });
   function layout() {
     slides.forEach((s, i) => {
       let off = i - active;
       if (off > N / 2) off -= N; if (off < -N / 2) off += N;
       const abs = Math.abs(off);
-      s.style.transform = `translateX(${off * 62}%) scale(${abs === 0 ? 1 : 0.82})`;
+      s.style.transform = `translateX(${off * 62}%) scale(${abs === 0 ? 1 : 0.82}) rotateY(${off === 0 ? 0 : (off > 0 ? -10 : 10)}deg)`;
       // dimming is a CSS veil (.slide--side::after opacity) — no JS filter writes
       s.style.opacity = abs > 1 ? '0' : '1';
       s.style.pointerEvents = abs > 1 ? 'none' : 'auto';
       s.style.zIndex = String(10 - abs);
       s.classList.toggle('slide--side', abs !== 0);
+      s.classList.toggle('is-live', abs === 0); // the centre photograph "develops" in (CSS scale)
       // A16: centre slide wears the gold frame; side slides the darker bronze frame
       const fimg = s.querySelector('.slide-frame-img');
       const want = abs === 0 ? 'assets/gallery-frame.webp' : 'assets/gallery-frame-bronze.webp';
@@ -782,12 +992,27 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     thumbEls.forEach((t, i) => t.classList.toggle('is-active', i === active));
     ribbon.textContent = CONFIG.galleryCaptions[active];
   }
-  function go(i) { active = (i + N) % N; layout(); }
+  function go(i) {
+    const dir = i > active ? 1 : -1;
+    active = (i + N) % N; layout();
+    swing[active].v += dir * 2.4; // the arriving frame swings in, then settles
+  }
   function restart() { clearInterval(timer); timer = setInterval(() => go(active + 1), 3500); }
   $('#gal-prev').addEventListener('click', () => { go(active - 1); restart(); });
   $('#gal-next').addEventListener('click', () => { go(active + 1); restart(); });
   host.addEventListener('pointerenter', () => clearInterval(timer));
   host.addEventListener('pointerleave', restart);
+  /* tilt-shine: the gold frame catches the light from the guest's hand —
+     pointer on desktop, device tilt on mobile where the browser offers it
+     without a permission prompt (silently absent otherwise) */
+  host.addEventListener('pointermove', (e) => {
+    const r = host.getBoundingClientRect();
+    host.style.setProperty('--shine', (((e.clientX - r.left) / Math.max(1, r.width)) - 0.5).toFixed(3));
+  });
+  addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null) return;
+    host.style.setProperty('--shine', Math.max(-0.5, Math.min(0.5, e.gamma / 60)).toFixed(3));
+  }, { passive: true });
   layout(); restart();
 })();
 
@@ -818,10 +1043,49 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     if (!name) { err.hidden = false; $('#f-name').focus(); return; }
     err.hidden = true;
     $('#rsvp-success').hidden = false;
+    // the peacock fans its tail behind the seal — the house motif, with a job
+    const fan = $('#peacock-fan');
+    if (fan) fan.classList.add('open');
+    makeEntryPass(name, guests, attend);
     if (window.launchWishLantern) window.launchWishLantern(name); // the guest's name rises over the desert finale
     const wish = $('#f-wish').value.trim();
     if (wish) wishesGrid.prepend(wishNote({ quote: wish, by: name }, true));
   });
+  /* The royal entry pass (Pass 4): after RSVP the guest takes the evening
+     home — a designed pass with their name, party size and the couple's
+     monogram, drawn on a client-side canvas. No server, no tracking. */
+  function makeEntryPass(name, guests, attend) {
+    try {
+      const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 560;
+      const g = cv.getContext('2d');
+      g.fillStyle = '#f7f0de'; g.fillRect(0, 0, 1000, 560);
+      const grad = g.createLinearGradient(0, 0, 1000, 560);
+      grad.addColorStop(0, 'rgba(233,199,102,.20)'); grad.addColorStop(1, 'rgba(201,150,46,.05)');
+      g.fillStyle = grad; g.fillRect(0, 0, 1000, 560);
+      g.strokeStyle = '#c9962e'; g.lineWidth = 3; g.strokeRect(18, 18, 964, 524);
+      g.lineWidth = 1; g.strokeRect(30, 30, 940, 500);
+      g.textAlign = 'center'; g.fillStyle = '#6e1b1b';
+      try { g.letterSpacing = '6px'; } catch (e) {}
+      g.font = '600 25px Jost, sans-serif';
+      g.fillText('ROYAL ENTRY PASS', 500, 92);
+      g.font = '92px "Great Vibes", cursive'; g.fillStyle = '#8a5a13';
+      g.fillText(CONFIG.monogram, 500, 205);
+      g.font = '54px "Playfair Display", serif'; g.fillStyle = '#3a2a1a';
+      g.fillText(name.slice(0, 34), 500, 300);
+      g.font = '500 27px Jost, sans-serif'; g.fillStyle = '#6e1b1b';
+      g.fillText(attend === 'accept' ? `Guests: ${guests} · Joyfully Accepting` : 'With You in Spirit', 500, 356);
+      g.font = '500 24px Jost, sans-serif'; g.fillStyle = '#5a4632';
+      g.fillText(`${CONFIG.dateLong} · ${CONFIG.venueTime} onwards`, 500, 414);
+      g.fillText(CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase() + ', ' + CONFIG.venueAddress, 500, 452);
+      g.font = '600 22px Jost, sans-serif'; g.fillStyle = '#8a5a13';
+      g.fillText(CONFIG.hashtag, 500, 508);
+      const url = cv.toDataURL('image/png');
+      $('#entry-pass-img').src = url;
+      const link = $('#entry-pass-link');
+      link.href = url;
+      $('#entry-pass').hidden = false;
+    } catch (e) { /* the pass is a keepsake, never a blocker */ }
+  }
   $('#write-wish').addEventListener('click', () => {
     $('#f-wish').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => $('#f-wish').focus({ preventScroll: true }), 600);
@@ -870,28 +1134,61 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     CONFIG.wishes.forEach((w, i) => setTimeout(() => spawn(w.by.split(',')[0]), i * 1400));
   }, { threshold: 0.2 });
   seedIO.observe(finale);
+  // night falls on the finale: stars come out over the desert (Pass 4)
+  new IntersectionObserver((es) => {
+    finale.classList.toggle('night', es[0].isIntersecting);
+  }, { threshold: 0.25 }).observe(finale);
 })();
 
-/* ---------------- word-stagger headings ----------------
-   Section headings enter word by word on the shared expo curve (65 ms steps) —
-   the same motion language as every other reveal on the page. Runs before
-   watchReveals() below and takes these headings out of the block-reveal set. */
+/* ---------------- masked word reveals (Pass 4) ----------------
+   Section headings enter word by word, each word rising from behind its
+   own overflow mask on the shared expo curve — the editorial reveal, not
+   a soft fade. The headings stay in the shared .rv reveal set, so they
+   fire on the same fonts-gated observer as everything else. */
 (function wordStagger() {
-  const headings = [];
   $$('.caps-h, .script-h, .overline').forEach((h) => {
+    if (h.closest('#s1, #s2')) return; // hero + sunrise titles run their own choreography
     const words = h.textContent.trim().split(/\s+/);
     if (words.length < 2) return;
-    h.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
-    h.classList.remove('rv'); h.classList.add('words');
-    headings.push(h);
-  });
-  fontsGate.then(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.4 });
-    headings.forEach((h) => io.observe(h));
+    h.innerHTML = words.map((w, i) => `<span class="wmask"><span class="w" style="--wi:${i}">${w}</span></span>`).join(' ');
+    h.classList.add('has-words');
   });
 })();
 
 /* ---------------- static reveals ---------------- */
 watchReveals(document);
+
+/* ---------------- Pass 4 utilities: calendar, replay, magnetic ----------------
+   Add-to-Calendar is a real .ics download built from CONFIG (the wedding
+   instant is already an absolute UTC time — the file is correct in every
+   time zone). Replay re-runs the whole opening for the family member a
+   guest wants to show it to. Magnetic hover is pointer-fine only. */
+(function utilities() {
+  function ics() {
+    const dt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Royal Gateway//Invite//EN', 'BEGIN:VEVENT',
+      `UID:${Date.now()}@royal-gateway`, `DTSTAMP:${dt(Date.now())}`,
+      `DTSTART:${dt(CONFIG.weddingInstantUTC)}`, `DTEND:${dt(CONFIG.weddingInstantUTC + 3 * 36e5)}`,
+      `SUMMARY:${CONFIG.groomName} & ${CONFIG.brideName} — Wedding`,
+      `LOCATION:${CONFIG.venueName}\\, ${CONFIG.venueAddress}`,
+      `DESCRIPTION:${CONFIG.hashtag}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+    a.download = 'rahul-priya-wedding.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  ['cal-btn-1', 'cal-btn-2'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', ics); });
+  const replay = $('#replay-btn');
+  if (replay) replay.addEventListener('click', () => { scrollTo(0, 0); setTimeout(() => location.reload(), 60); });
+  if (window.matchMedia && matchMedia('(pointer: fine)').matches && !REDUCED) {
+    $$('.btn-gold, .nav-btn').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `translate(${(x * 6).toFixed(1)}px, ${(y * 4).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+})();

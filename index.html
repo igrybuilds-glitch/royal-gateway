@@ -25,12 +25,19 @@
 <!-- Preloader: the gateway is revealed ONLY when every asset is in cache,
      so nothing ever pops in after the guest arrives. -->
 <div id="preloader" role="status" aria-label="Loading the invitation">
-  <img class="pre-mandala" src="assets/mandala-teal.webp" alt="" width="92" height="92">
-  <p class="pre-mono">R &amp; P</p>
-  <p class="pre-names">RAHUL &amp; PRIYA</p>
-  <div class="pre-bar"><span id="load-fill"></span></div>
-  <p class="pre-pct" id="load-pct">0%</p>
-  <p class="pre-note">PREPARING YOUR INVITATION</p>
+  <div class="pre-panel pre-panel--l" aria-hidden="true"></div>
+  <div class="pre-panel pre-panel--r" aria-hidden="true"></div>
+  <div class="pre-inner">
+    <div class="pre-ringwrap">
+      <img class="pre-mandala" src="assets/mandala-teal.webp" alt="" width="92" height="92">
+      <svg class="pre-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="pre-ring-bg" cx="60" cy="60" r="54"></circle><circle class="pre-ring-fg" id="load-ring" cx="60" cy="60" r="54"></circle></svg>
+    </div>
+    <p class="pre-mono">R &amp; P</p>
+    <p class="pre-names">RAHUL &amp; PRIYA</p>
+    <div class="pre-bar"><span id="load-fill"></span></div>
+    <p class="pre-pct" id="load-pct">0%</p>
+    <p class="pre-note">PREPARING YOUR INVITATION</p>
+  </div>
 </div>
 
 <!-- Fixed layer 1: falling petals -->
@@ -42,6 +49,19 @@
 <div class="side-mandala side-mandala--right" aria-hidden="true"></div>
 <div class="side-mandala side-mandala-full side-mandala--left" aria-hidden="true"></div>
 <div class="side-mandala side-mandala-full side-mandala--right" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-in--left" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-in--right" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-full side-mandala-in--left" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-full side-mandala-in--right" aria-hidden="true"></div>
+
+<!-- Day→night grade: one cinematic light over the whole journey (JS-driven) -->
+<div id="grade" aria-hidden="true"><div class="grade-warm"></div><div class="grade-dusk"></div></div>
+
+<!-- Scroll-progress mandala: the guest's place in the journey, kept royal -->
+<div id="progress-mandala" aria-hidden="true">
+  <svg viewBox="0 0 48 48"><circle class="pm-bg" cx="24" cy="24" r="20"></circle><circle class="pm-fg" id="pm-fg" cx="24" cy="24" r="20"></circle></svg>
+  <img id="pm-img" src="assets/mandala-teal.webp" alt="">
+</div>
 
 <!-- Music (A22) + mute toggle: four equaliser bars, animated while playing -->
 <audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
@@ -89,8 +109,12 @@
 <section id="s2" class="sunrise">
   <div class="sunrise-stage">
     <div class="sunrise-bg"></div>
-    <!-- A4: palace-sunset panorama -->
+    <!-- A4: palace-sunset panorama — three masked bands of the same art,
+         scrubbed at different rates for true parallax depth -->
     <div class="palace-bg" id="palace-bg"></div>
+    <div class="palace-band palace-band--sky" id="palace-sky" aria-hidden="true"></div>
+    <div class="palace-band palace-band--fg" id="palace-fg" aria-hidden="true"></div>
+    <div class="palace-dusk" id="palace-dusk" aria-hidden="true"></div>
     <div class="title-block" id="title-block">
       <div class="title-state title-state--1" id="title-1">
         <p class="shubh">Shubh Vivah</p>
@@ -120,6 +144,7 @@
     <div class="jaali-door jaali-door--left"></div>
     <div class="jaali-door jaali-door--right"></div>
   </div>
+  <button class="btn-cal rv" id="cal-btn-1" type="button">＋ ADD TO CALENDAR</button>
   <div class="chevron" aria-hidden="true">⌄</div>
 </section>
 
@@ -129,13 +154,14 @@
   <h2 class="script-h rv">Together with their families</h2>
   <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
   <p class="divider rv">— ◆ —</p>
-  <h3 class="script-h script-h--small rv">Counting the moments</h3>
+  <h3 class="script-h script-h--small rv">Counting down to Forever</h3>
   <div class="countdown" id="countdown">
     <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
     <div class="tile tile--blue rv" style="--d:120ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
     <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
     <div class="tile tile--blue rv" style="--d:360ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
   </div>
+  <p class="muhurat-line rv">MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL</p>
 </section>
 
 <!-- ================= S5 · SCRATCH CARD ================= -->
@@ -149,9 +175,11 @@
         <p class="su-2">2 December 2026</p>
         <p class="su-3">7:00 PM onwards</p>
         <p class="su-4">Save the date and join us in celebration</p>
+        <button class="btn-cal btn-cal--dark" id="cal-btn-2" type="button">＋ Add to Calendar</button>
       </div>
       <canvas id="scratch-particles" width="520" height="240" aria-hidden="true"></canvas>
       <canvas id="scratch-canvas" width="520" height="240" tabindex="0" role="button" aria-label="Scratch card. Press Enter to reveal the date."></canvas>
+      <div class="muhurat-stamp" id="muhurat-stamp" aria-hidden="true"><span>शुभ मुहूर्त</span></div>
       <div class="petal-burst" id="petal-burst" aria-hidden="true"></div>
       <button class="reveal-tag" id="reveal-tag" type="button">Reveal</button>
     </div>
@@ -210,6 +238,7 @@
   <p class="divider rv">— ◆ —</p>
   <div class="timeline" id="timeline">
     <div class="timeline-line" aria-hidden="true"></div>
+    <canvas id="baraat-trail" aria-hidden="true"></canvas>
     <!-- A20: top-down yellow vintage car with the couple inside (car-top.webp) -->
     <div class="car" id="car" aria-hidden="true"><img class="car-img" src="assets/car-top.webp" alt=""></div>
     <div id="event-rows"></div>
@@ -257,6 +286,7 @@
 <section id="s11" class="section rsvp-section">
   <div class="rsvp-card rv">
     <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
+    <div class="peacock-fan" id="peacock-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="seal">R &amp; P</div>
     <h2 class="rsvp-script">Will you join us?</h2>
     <p class="rsvp-names">RAHUL &amp; PRIYA</p>
@@ -279,6 +309,10 @@
       <textarea id="f-wish" rows="3" placeholder="Write your wishes…"></textarea>
       <button class="btn-gold btn-submit" type="submit">➤ SEND RSVP</button>
       <p class="rsvp-success" id="rsvp-success" hidden>Thank you! Your RSVP has been received.</p>
+      <div class="entry-pass" id="entry-pass" hidden>
+        <img id="entry-pass-img" alt="Your royal entry pass">
+        <a class="btn-pass" id="entry-pass-link" download="royal-entry-pass.png">↓ SAVE YOUR ENTRY PASS</a>
+      </div>
     </form>
   </div>
 
@@ -292,6 +326,7 @@
 
 <!-- ================= S13 · CLOSING + DESERT FOOTER ================= -->
 <div class="finale">
+<div class="star-layer" aria-hidden="true"></div>
 <div id="lantern-layer" aria-hidden="true"></div>
 <section id="s13" class="closing-section">
   <div class="medallion medallion--teal medallion--small rv" aria-hidden="true"></div>
@@ -299,6 +334,7 @@
   <h2 class="closing-names rv">RAHUL &amp; PRIYA</h2>
   <p class="closing-date rv">WEDNESDAY, 2 DECEMBER 2026</p>
   <p class="closing-hash rv">#RahulWedsPriya</p>
+  <button class="replay-btn rv" id="replay-btn" type="button">↺ RELIVE THE OPENING</button>
 </section>
 <!-- A19: desert footer illustration (static, no parallax — per spec) -->
 <footer class="desert-footer" aria-hidden="true"></footer>

@@ -567,3 +567,301 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
   .carousel { height: 470px; }
   .slide { width: 300px; height: 420px; margin-left: -150px; }
 }
+
+/* ================================================================
+   PASS 4 — glassmorphism, one-motion-system polish, living ornament
+   (appended overrides; same specificity, later cascade wins)
+   ================================================================ */
+
+/* ---------- Preloader as first act: ring + split gates ---------- */
+#preloader { background: transparent; }
+.pre-panel { position: absolute; top: 0; bottom: 0; width: 50.6%; z-index: 0;
+  background: radial-gradient(120% 100% at 50% 0%, #fdf8ea 0%, #f7f0de 55%, #eee0bc 100%);
+  transition: transform 1.05s var(--ease-expo) .22s; }
+.pre-panel--l { left: 0; border-right: 1px solid rgba(201,150,46,.6);
+  box-shadow: inset -22px 0 34px -20px rgba(201,150,46,.55); }
+.pre-panel--r { right: 0; box-shadow: inset 22px 0 34px -20px rgba(201,150,46,.55); }
+.pre-inner { position: relative; z-index: 1; transition: opacity .3s ease, transform .3s ease; }
+#preloader.done { opacity: 1; transition: visibility 0s 1.5s; }
+#preloader.done .pre-inner { opacity: 0; transform: scale(.96); }
+#preloader.done .pre-panel--l { transform: translateX(-103%); }
+#preloader.done .pre-panel--r { transform: translateX(103%); }
+.pre-ringwrap { position: relative; width: 118px; height: 118px; margin: 0 auto; }
+.pre-mandala { position: absolute; inset: 0; margin: auto; width: 86px; height: 86px; }
+.pre-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.pre-ring-bg { fill: none; stroke: rgba(201,150,46,.25); stroke-width: 3; }
+#load-ring { fill: none; stroke: #b57f22; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset .3s ease; }
+
+/* ---------- Hero life: Ken Burns + breathing button glow ---------- */
+.gateway { animation: ken-burns 26s ease-in-out infinite alternate; will-change: scale; }
+@keyframes ken-burns { from { scale: 1; } to { scale: 1.045; } }
+.open-btn { animation: pulse-ring 1.6s ease-out infinite, btn-breathe 3.2s ease-in-out infinite; }
+@keyframes btn-breathe {
+  0%, 100% { box-shadow: 0 6px 18px rgba(94,20,16,.35), 0 0 0 0 rgba(233,199,102,0); }
+  50% { box-shadow: 0 6px 18px rgba(94,20,16,.35), 0 0 26px 5px rgba(233,199,102,.45); } }
+
+/* ---------- Living side mandalas: inner counter-rotating ring ---------- */
+.side-mandala { will-change: rotate, opacity; }
+.side-mandala-in { position: fixed; top: 50%; width: 30vw; height: 30vw; z-index: 1; pointer-events: none;
+  background: url("assets/mandala-side.webp") center/contain no-repeat; opacity: .16;
+  filter: saturate(.25) brightness(1.12); animation: spin-in 110s linear infinite; will-change: rotate; }
+html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"); }
+.side-mandala-in--left { left: -9.4vw; transform: translateY(-50%); }
+.side-mandala-in--right { right: -9.4vw; transform: translateY(-50%) scaleX(-1); animation-direction: reverse; }
+.side-mandala-in.side-mandala-full { filter: none; opacity: 0; }
+/* uneven steps, not a metronome: a hand-turned wheel hurries and lingers */
+@keyframes spin-in { 0% { rotate: 0deg; } 23% { rotate: -88deg; } 51% { rotate: -176deg; }
+  76% { rotate: -268deg; } 100% { rotate: -360deg; } }
+
+/* ---------- Day-to-dusk grade + progress mandala ---------- */
+#grade { position: fixed; inset: 0; z-index: 24; pointer-events: none; }
+.grade-warm { position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(120% 70% at 50% 42%, rgba(255,176,66,.5), rgba(255,140,50,.16) 55%, transparent 78%); }
+.grade-dusk { position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(180deg, rgba(16,20,64,.5), rgba(24,16,54,.26) 45%, rgba(10,10,34,.42)); }
+#progress-mandala { position: fixed; left: 14px; bottom: 14px; width: 46px; height: 46px; z-index: 55;
+  filter: drop-shadow(0 4px 10px rgba(94,20,16,.3));
+  opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+#progress-mandala.show { opacity: 1; transform: none; }
+.pm-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.pm-track { fill: rgba(255,251,238,.94); stroke: rgba(201,150,46,.5); stroke-width: 2; }
+#pm-fg { fill: none; stroke: #c9962e; stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 125.7; stroke-dashoffset: 125.7; }
+#pm-img { position: absolute; left: 9px; top: 9px; width: 28px; height: 28px; }
+
+/* ---------- Masked word reveals + focus-pull ---------- */
+.wmask { display: inline-block; overflow: hidden; vertical-align: bottom;
+  padding: .18em .16em .24em .03em; margin: -.18em -.16em -.24em -.03em; }
+.w { display: inline-block; transform: translateY(122%) rotate(3deg);
+  transition: transform 1.05s var(--ease-expo) calc(var(--d, 0ms) + var(--wi, 0) * 70ms); will-change: transform; }
+.in .w { transform: none; }
+.script-h.has-words.rv, .caps-h.has-words.rv { transform: none; }
+.tile.rv, .medallion.rv, .divider.rv, .date-card.rv { filter: blur(7px); }
+.tile.rv.in, .medallion.rv.in, .divider.rv.in, .date-card.rv.in { filter: blur(0); }
+.rv { transition: opacity 1s var(--ease-expo) var(--d, 0ms), transform 1s var(--ease-expo) var(--d, 0ms),
+  filter 1.1s var(--ease-expo) var(--d, 0ms); }
+
+/* ---------- Foil-shimmer names (zoomed palace state) ---------- */
+#s2.ink-light .hero-names {
+  background: linear-gradient(100deg, #fdf6da 18%, #f3d67c 38%, #fffbe9 50%, #e9c766 62%, #fdf6da 82%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: foil-drift 7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 12px rgba(60,10,5,.45)); }
+@keyframes foil-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
+/* ---------- Layered palace parallax + dusk ---------- */
+.palace-band { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: url("assets/palace-sunset.webp") center/cover no-repeat; will-change: transform;
+  background-image: image-set(url("assets/palace-sunset.avif") type("image/avif"), url("assets/palace-sunset.webp") type("image/webp")); }
+.palace-band--sky { -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 97%);
+  mask-image: linear-gradient(180deg, #000 76%, transparent 97%); }
+.palace-band--fg { -webkit-mask-image: linear-gradient(180deg, transparent 72%, #000 93%);
+  mask-image: linear-gradient(180deg, transparent 72%, #000 93%); }
+.palace-dusk { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, rgba(24,20,66,.5), rgba(46,20,60,.18) 55%, rgba(16,10,40,.34)); }
+
+/* ---------- Glass: countdown tiles ---------- */
+.tile--orange::before { background: linear-gradient(160deg, rgba(208,80,20,.88), rgba(178,54,10,.78));
+  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  border: 1px solid rgba(255,240,200,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,10,0,.25), 0 12px 26px rgba(94,20,16,.22); }
+.tile--blue::before { background: linear-gradient(160deg, rgba(37,86,214,.88), rgba(23,58,168,.78));
+  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  border: 1px solid rgba(220,238,255,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(0,10,50,.28), 0 12px 26px rgba(94,20,16,.22); }
+.tile--pink::before { background: linear-gradient(160deg, rgba(226,54,128,.88), rgba(190,24,93,.78));
+  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  border: 1px solid rgba(255,230,242,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,0,30,.25), 0 12px 26px rgba(94,20,16,.22); }
+.muhurat-line { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; color: var(--gold-deep); }
+
+/* ---------- Glass: date panel + event pill ---------- */
+.date-panel { position: relative; z-index: 1; background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%),
+  linear-gradient(180deg, #fffdf6, #fdf3da); }
+.date-side.event-date { display: inline-block; justify-self: center; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255,253,246,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(201,150,46,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+.date-card::before { content: ""; position: absolute; inset: -12px; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(255,196,86,.55), transparent 70%);
+  opacity: 0; transition: opacity 1.4s ease .15s; }
+.date-card.doors-open::before { opacity: .85; }
+
+/* ---------- Captions & notes: paper, not glass (Pass-4 research ruling) ----------
+   Glassmorphism was pulled back to two accents only (countdown tiles +
+   the event-date pill): as a whole-page system it reads as a 2025 OS
+   default, not as craft. These surfaces get material instead — layered
+   tinted shadows, hairline gold, and a hand-placed irregularity. */
+.door-card figcaption, .member-card figcaption {
+  box-shadow: 0 1px 2px rgba(94,20,16,.08), 0 10px 24px rgba(94,20,16,.14), inset 0 0 0 1px rgba(201,150,46,.25); }
+/* light spill + sheer veil behind the parting jaali doors (doors-open is
+   the class the observers actually add — to the window/frame itself) */
+.door-card__window::before, .member-frame::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; background: linear-gradient(180deg, rgba(255,252,240,.5), rgba(255,252,240,.12));
+  transition: opacity 1.1s ease .55s; }
+.door-card__window::after, .member-frame::after { content: ""; position: absolute; inset: 0; z-index: 1;
+  pointer-events: none; background: radial-gradient(65% 65% at 50% 45%, rgba(255,198,92,.5), transparent 70%);
+  opacity: 0; transition: opacity 1.3s ease .2s; }
+.door-card__window.doors-open::before, .member-frame.doors-open::before { opacity: 0; }
+.door-card__window.doors-open::after, .member-frame.doors-open::after { opacity: .7; }
+
+/* ---------- Doors & portraits: cinematic eases ---------- */
+.leaf { transition: transform 1.7s cubic-bezier(.65,0,.25,1.08); }
+.jaali-door { transition: transform 1.35s cubic-bezier(.22,1,.36,1); }
+.door-card__window .jaali-door, .member-frame .jaali-door { transition-duration: 1.45s; }
+.door-card__window img.portrait, .member-frame img.portrait { transition: transform 1.9s var(--ease-expo) .15s; }
+
+/* ---------- Big surfaces: material, not glass (Pass-4 research ruling) ----------
+   No blur panels over the artwork. The maroon cards keep their depth from
+   layered tinted shadow + a gold hairline + the page's own grain; the light
+   cards carry a faint jaali lattice worked into the paper itself. */
+.scratch-card { background: linear-gradient(rgba(255,253,247,.94), rgba(255,243,214,.92)), url("assets/jaali.webp") center / 90px;
+  border: 1px solid rgba(201,150,46,.4); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 18px 40px rgba(94,20,16,.16), inset 0 1px 0 rgba(255,255,255,.9); }
+.venue-card { background: linear-gradient(168deg, rgba(122,28,22,.97), rgba(94,20,16,.96) 55%, rgba(70,14,12,.98));
+  border: 1px solid rgba(255,220,150,.4);
+  box-shadow: inset 0 1px 0 rgba(255,235,190,.35), inset 0 0 60px rgba(0,0,0,.25), 0 2px 3px rgba(60,10,5,.2), 0 22px 48px rgba(60,10,5,.35); }
+.rsvp-card { background: linear-gradient(170deg, rgba(110,24,20,.97), rgba(94,20,16,.96) 60%, rgba(74,15,13,.98));
+  border: 1px solid rgba(255,220,150,.35);
+  box-shadow: inset 0 1px 0 rgba(255,235,190,.3), inset 0 0 60px rgba(0,0,0,.22), 0 2px 3px rgba(60,10,5,.2), 0 22px 48px rgba(60,10,5,.35); }
+.wishes-card { background: linear-gradient(rgba(255,251,238,.93), rgba(250,238,205,.9)), url("assets/jaali.webp") center / 90px;
+  border: 1px solid rgba(201,150,46,.35); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 18px 40px rgba(94,20,16,.15), inset 0 1px 0 rgba(255,255,255,.9); }
+/* wish notes sit on the wall the way real paper does — never twice at the same angle */
+.wish-note { background: linear-gradient(160deg, #fffef9, #fdf6e3);
+  border: 1px solid rgba(201,150,46,.3); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 8px 20px rgba(94,20,16,.11); }
+.wishes-grid .wish-note:nth-child(odd) { transform: rotate(-.6deg); }
+.wishes-grid .wish-note:nth-child(even) { transform: rotate(.5deg); }
+.wish-note.fresh { transform: rotate(-.4deg) scale(1.02); }
+.f-field, #f-wish { background: linear-gradient(180deg, rgba(255,240,200,.1), rgba(0,0,0,.2));
+  border: 1px solid rgba(233,199,102,.45);
+  box-shadow: inset 0 1px 0 rgba(255,240,200,.18), inset 0 0 18px rgba(0,0,0,.15); }
+.attend-btn { background: linear-gradient(180deg, rgba(255,240,200,.12), rgba(0,0,0,.18));
+  box-shadow: inset 0 1px 0 rgba(255,240,200,.2); }
+.slide-cap { background: linear-gradient(180deg, rgba(255,251,238,.96), rgba(255,244,214,.94)); border: 1px solid rgba(201,150,46,.35); }
+/* countdown tiles: light moves across the hanging plaques (foil = light, not colour) */
+.tile::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 14px;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,248,210,.22) 50%, transparent 65%);
+  background-size: 260% 100%; animation: tile-sheen 5.5s ease-in-out infinite alternate; }
+@keyframes tile-sheen { from { background-position: 110% 0; } to { background-position: -10% 0; } }
+/* reveal variety: not every card arrives the same way (anti-uniformity) */
+.venue-card.rv { transform: translateY(26px) scale(.965); }
+.venue-card.rv.in { transform: none; }
+.wishes-card.rv { transform: translateY(26px) rotate(-.4deg); }
+.wishes-card.rv.in { transform: none; }
+
+/* ---------- Festivities: per-function relight, mood, henna, sway, sheen ---------- */
+.banner--ev1 .banner-cloth::before { background: radial-gradient(ellipse 95% 62% at 50% 0%, rgba(255,176,32,.3), rgba(255,176,32,0) 62%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
+.banner--ev2 .banner-cloth::before { background: radial-gradient(ellipse 95% 62% at 50% 0%, rgba(64,190,105,.28), rgba(64,190,105,0) 62%), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(90,50,20,.28), rgba(90,50,20,0) 60%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
+.banner--ev3 .banner-cloth::before { background: radial-gradient(ellipse 95% 62% at 50% 0%, rgba(64,110,255,.28), rgba(64,110,255,0) 62%), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(8,8,40,.32), rgba(8,8,40,0) 60%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
+.banner--ev4 .banner-cloth::before { background: radial-gradient(ellipse 110% 70% at 50% 112%, rgba(255,116,32,.32), rgba(255,116,32,0) 62%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
+.banner--ev5 .banner-cloth::before { background: radial-gradient(ellipse 95% 62% at 50% 0%, rgba(255,214,140,.16), rgba(255,214,140,0) 55%), radial-gradient(ellipse 120% 100% at 50% 50%, rgba(30,50,140,.26), rgba(30,50,140,0) 75%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
+.banner-mood { font-family: "Great Vibes", cursive; font-size: 21px; line-height: 1.2; color: #ffe9b8;
+  margin-top: 3px; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+.banner.unrolled { animation: unroll-p4 1.15s var(--ease-expo) both, banner-sway 6s ease-in-out 1.9s infinite alternate; }
+@keyframes unroll-p4 { 0% { transform: scaleY(.12); opacity: 0; } 55% { opacity: 1; }
+  72% { transform: scaleY(1.018); } 88% { transform: scaleY(.996); } 100% { transform: scaleY(1); opacity: 1; } }
+@keyframes banner-sway { from { rotate: -.35deg; } to { rotate: .35deg; } }
+.banner-pendant { animation: pendant-sway 3.8s ease-in-out infinite alternate; transform-origin: 50% -16px; }
+@keyframes pendant-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
+.banner.unrolled .banner-cloth::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,246,200,.26) 50%, transparent 60%);
+  background-size: 250% 100%; animation: sheen-sweep 1.7s ease .95s both; }
+@keyframes sheen-sweep { from { background-position: 125% 0; } to { background-position: -25% 0; } }
+.henna { position: absolute; right: 10px; bottom: 8px; width: 52px; height: 72px; opacity: .9; pointer-events: none; }
+.henna path, .henna circle { fill: none; stroke: #ffe1a1; stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; }
+.banner.unrolled .henna path, .banner.unrolled .henna circle { animation: henna-draw 2.2s ease .8s forwards; }
+@keyframes henna-draw { to { stroke-dashoffset: 0; } }
+.banner.passing .banner-cloth { box-shadow: 0 0 0 2px rgba(233,199,102,.85), 0 14px 34px rgba(201,150,46,.4); }
+.banner-cloth { transition: box-shadow .6s ease; }
+#baraat-trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* ---------- Muhurat stamp (scratch ceremony) ---------- */
+.muhurat-stamp { position: absolute; top: 36%; right: 1%; z-index: 6; width: 104px; height: 104px;
+  border-radius: 50%; border: 3px double #a41623; color: #a41623; display: grid; place-items: center;
+  text-align: center; background: rgba(255,248,230,.22); opacity: 0; pointer-events: none;
+  transform: rotate(-14deg) scale(2.4); }
+.muhurat-stamp span { font-size: 18px; font-weight: 700; line-height: 1.3; padding: 0 10px; }
+.muhurat-stamp::after { content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid rgba(164,22,35,.5); opacity: 0; }
+.muhurat-stamp.slam { animation: stamp-slam .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+.muhurat-stamp.slam::after { animation: stamp-ring .6s ease-out .05s both; }
+@keyframes stamp-slam { 0% { opacity: 0; transform: rotate(-14deg) scale(2.4); }
+  60% { opacity: 1; } 100% { opacity: .93; transform: rotate(-14deg) scale(1); } }
+@keyframes stamp-ring { from { opacity: .8; transform: scale(.8); } to { opacity: 0; transform: scale(1.45); } }
+
+/* ---------- Gallery: swinging jharokhas + tilt shine ---------- */
+.carousel { perspective: 1200px; }
+.slide { transition: transform .85s var(--ease-expo), opacity .85s var(--ease-expo); transform-origin: 50% -14px; }
+.slide-photo { transition: transform 1.2s var(--ease-expo); }
+.slide.is-live .slide-photo { transform: scale(1.03); }
+.slide-shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: screen; opacity: .85;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,244,200,.38) 48%, rgba(255,255,255,.12) 54%, transparent 66%);
+  background-size: 250% 100%; background-position: calc(50% + var(--shine, 0) * 60%) 0; }
+
+/* ---------- Buttons & calendar actions ---------- */
+.btn-cal { display: block; margin: 18px auto 0; padding: 12px 24px; border-radius: 999px; cursor: pointer;
+  font-family: "Jost", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .18em; color: var(--maroon);
+  background: linear-gradient(180deg, #fffdf6, #f7ead0); border: 1.5px solid var(--gold-deep);
+  box-shadow: 0 8px 20px rgba(94,20,16,.16), inset 0 1px 0 #fff;
+  transition: transform .3s var(--ease-expo), box-shadow .3s ease; }
+.btn-cal--dark { background: linear-gradient(180deg, #8e231c, #6e1b1b); color: #ffeec2; border-color: #c9962e; margin-top: 16px; }
+.replay-btn { display: block; margin: 20px auto 28px; padding: 11px 22px; border-radius: 999px; cursor: pointer;
+  font-family: "Jost", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--maroon);
+  background: transparent; border: 1.5px solid var(--gold-deep); transition: transform .3s var(--ease-expo), background .3s ease; }
+.btn-gold, .btn-cal, .replay-btn, .nav-btn, .thumb { transition: transform .3s var(--ease-expo), box-shadow .3s ease, background .3s ease, opacity .3s ease; }
+@media (hover: hover) {
+  .btn-gold:hover, .btn-cal:hover, .replay-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(94,20,16,.28), inset 0 1px 0 rgba(255,255,255,.6); }
+  .thumb:hover { transform: translateY(-3px) scale(1.05); }
+  .mute-btn:hover { transform: scale(1.08); }
+}
+.btn-gold:active, .btn-cal:active, .replay-btn:active, .nav-btn:active { transform: scale(.97); }
+.step-btn:active { transform: scale(.9); }
+.mute-btn { transition: transform .3s ease, background .3s ease; }
+
+/* ---------- RSVP success: peacock fan + entry pass ---------- */
+.peacock-fan { position: absolute; left: 50%; top: 66px; z-index: 0; pointer-events: none; }
+.peacock-fan i { position: absolute; left: -13px; top: -62px; width: 26px; height: 66px; opacity: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%;
+  transform: rotate(var(--fr, 0deg)) scale(0);
+  background: radial-gradient(circle at 50% 30%, #f3d67c 0 16%, #1450b4 17% 31%, #0e7a5f 32% 56%, #0a5c46 57% 100%); }
+.peacock-fan i:nth-child(1) { --fr: -54deg; --fi: 0; } .peacock-fan i:nth-child(2) { --fr: -36deg; --fi: 1; }
+.peacock-fan i:nth-child(3) { --fr: -18deg; --fi: 2; } .peacock-fan i:nth-child(4) { --fr: 0deg; --fi: 3; }
+.peacock-fan i:nth-child(5) { --fr: 18deg; --fi: 4; } .peacock-fan i:nth-child(6) { --fr: 36deg; --fi: 5; }
+.peacock-fan i:nth-child(7) { --fr: 54deg; --fi: 6; }
+.peacock-fan.open i { animation: fan-bloom .9s var(--ease-expo) forwards; animation-delay: calc(var(--fi) * 70ms); }
+@keyframes fan-bloom { to { transform: rotate(var(--fr, 0deg)) scale(1); opacity: .5; } }
+.rsvp-card .seal { z-index: 1; }
+.entry-pass { margin-top: 16px; display: grid; gap: 10px; justify-items: center; }
+.entry-pass[hidden] { display: none; }
+.entry-pass img { width: min(320px, 100%); border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.btn-pass { display: inline-block; padding: 10px 20px; border-radius: 999px; text-decoration: none;
+  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; color: #5e1410;
+  background: linear-gradient(180deg, #f6dc8e, #d9ab3c); box-shadow: 0 8px 18px rgba(0,0,0,.3), inset 0 1px 0 #fff8; }
+
+/* ---------- Finale: stars + drifting desert ---------- */
+.finale .desert-footer { z-index: 1; width: 104%; margin-left: -2%;
+  animation: desert-drift 46s ease-in-out infinite alternate; will-change: transform; }
+@keyframes desert-drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+.finale .closing-section { z-index: 3; }
+.finale #lantern-layer { z-index: 4; }
+.star-layer { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity 2.4s ease; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 22px 30px, #fff8e1 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 130px 90px, #ffeec2 50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 240px 40px, #ffffff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 300px 130px, #fff3cf 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 70px 160px, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 190px 195px, #ffe9b8 50%, transparent 51%);
+  background-size: 340px 240px; animation: star-twinkle 3.8s ease-in-out infinite alternate; }
+.finale.night .star-layer { opacity: .8; }
+@keyframes star-twinkle { from { filter: brightness(.75); } to { filter: brightness(1.3); } }
+
+/* ---------- Reduced motion: Pass-4 additions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gateway, .open-btn, .side-mandala-in, .banner.unrolled, .banner-pendant,
+  .finale .desert-footer, .star-layer, #s2.ink-light .hero-names { animation: none !important; }
+  .peacock-fan i { animation: none !important; transform: rotate(var(--fr, 0deg)) scale(1); opacity: .5; }
+  .henna path, .henna circle { stroke-dashoffset: 0; animation: none !important; }
+  .banner.unrolled .banner-cloth::after { animation: none !important; opacity: 0; }
+  .muhurat-stamp.slam { animation-duration: .01s; }
+}
