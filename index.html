@@ -341,6 +341,16 @@
 <div id="lantern-layer" aria-hidden="true"></div>
 <section id="s13" class="closing-section">
   <div class="medallion medallion--teal medallion--small rv" aria-hidden="true"></div>
+  <!-- Pass 8 · Do Dhaage: her red thread and his gold thread tie into a
+       gathbandhan knot as the guest scrolls into the closing (research:
+       "Do Dhaage · Two Threads"). Drawn by scroll; reduced-motion guests
+       see the knot already tied. Decorative — no text, no i18n strings. -->
+  <svg class="gold-thread" viewBox="0 0 600 44" aria-hidden="true">
+    <path class="thread thread--gold" d="M8,22 C60,10 110,32 170,20 C230,10 280,30 330,20 C380,12 430,28 490,20" fill="none"/>
+    <path class="thread thread--red" d="M8,34 C70,26 120,40 180,32 C240,24 290,38 340,30 C390,24 440,36 490,30" fill="none"/>
+    <circle class="thread-knot" cx="497" cy="25" r="7" fill="none"/>
+    <circle class="thread-knot-dot" cx="497" cy="25" r="2.5"/>
+  </svg>
   <p class="closing-script rv">We await your gracious presence</p>
   <h2 class="closing-names rv">RAHUL &amp; PRIYA</h2>
   <p class="closing-date rv">WEDNESDAY, 2 DECEMBER 2026</p>
@@ -349,10 +359,16 @@
   <button class="replay-btn keepsake-btn rv" id="keepsake-btn" type="button">↓ SAVE THIS INVITATION</button>
 </section>
 <!-- A19: desert footer illustration (static, no parallax — per spec) -->
-<!-- Pass 7: the caravan layer is a masked copy of the same plate, drifting
-     against the static base so the riders cross the dunes; dust at their
-     feet, heat shimmer above. Pure CSS — see style.css. -->
-<footer class="desert-footer" aria-hidden="true"><div class="desert-caravan"></div><div class="desert-dust"><i></i><i></i><i></i></div><div class="desert-shimmer"></div></footer>
+<!-- Pass 8: the caravan is now a REAL separate layer — the riders, camels
+     and guide were cut out of the painted plate (pixel surgery, see
+     .p8-scratch/) and the plate was inpainted clean behind them, so the
+     caravan truly travels the open dune band (huts → windmill) and back,
+     fading in/out at the ends like heat-haze. The dust rides inside the
+     caravan layer so it trails behind the walkers; the bob is a nested
+     element so it composes with the traverse. Full edge-to-edge travel
+     would need the foreground (huts / seated camel / tree) split too —
+     not cleanly possible from the single painted plate. Pure CSS. -->
+<footer class="desert-footer" aria-hidden="true"><div class="desert-caravan"><div class="desert-caravan-bob"></div><div class="desert-dust"><i></i><i></i><i></i></div></div><div class="desert-shimmer"></div></footer>
 </div><!-- /.finale -->
 
 </main>

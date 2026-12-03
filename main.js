@@ -183,7 +183,7 @@ function onTick(fn) { TICKERS.push(fn); }
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)];
   const WEBP_NAMES = ['door-left', 'door-right', 'mandala-side', 'mandala-teal', 'jaali', 'lotus', 'seal', 'car-top',
     'brother', 'sister', 'banner-cloth', 'banner-hardware', 'gallery-frame', 'gallery-frame-bronze', 'map-fallback',
-    'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant',
+    'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
   let done = 0, finished = false;
@@ -378,6 +378,50 @@ fontsGate.then(ensureRevealIO);
       if (show !== pmShown) { pmShown = show; pm.classList.toggle('show', show); }
     }
   });
+})();
+
+/* ---------------- Do Dhaage: two threads tie the knot (Pass 8) ----------------
+   From the research: "Do Dhaage · Two Threads" — her red thread and his
+   gold thread follow two lives and tie into a gathbandhan knot as you
+   scroll. The closing section draws them: gold (his) and bridal red
+   (hers), each a hand-drawn wave, converging into a knot loop at the
+   right end as the guest scrolls into the closing. Gold draws first,
+   red follows a beat behind, the knot ties last. Scroll-driven (no
+   continuous animation), so reduced-motion guests see the knot already
+   tied and eco mode leaves it alone. */
+(function threads() {
+  const svg = $('.gold-thread');
+  if (!svg) return;
+  const gold = $('.thread--gold'), red = $('.thread--red'),
+    knot = $('.thread-knot'), dot = $('.thread-knot-dot');
+  const lg = gold.getTotalLength(), lr = red.getTotalLength(), lk = knot.getTotalLength();
+  gold.style.strokeDasharray = lg.toFixed(1);
+  red.style.strokeDasharray = lr.toFixed(1);
+  knot.style.strokeDasharray = lk.toFixed(1);
+  if (REDUCED) { // the knot is already tied
+    gold.style.strokeDashoffset = 0; red.style.strokeDashoffset = 0;
+    knot.style.strokeDashoffset = 0; dot.style.opacity = 1;
+    return;
+  }
+  let last = -1;
+  function draw() {
+    const s13 = $('#s13'); if (!s13) return;
+    // viewport-relative: #s13 sits inside .finale (position: relative),
+    // so offsetTop is relative to .finale, not the document — use the
+    // bounding rect instead (0 when the section top touches the viewport
+    // bottom, 1 when it is three-quarters up).
+    const p = clamp01((innerHeight - s13.getBoundingClientRect().top) / (innerHeight * 0.75));
+    if (last >= 0 && Math.abs(p - last) < 0.002) return; // write only on change
+    last = p;
+    const gp = clamp01(p / 0.7), rp = clamp01((p - 0.1) / 0.7), kp = clamp01((p - 0.8) / 0.2);
+    gold.style.strokeDashoffset = (lg * (1 - gp)).toFixed(1);
+    red.style.strokeDashoffset = (lr * (1 - rp)).toFixed(1);
+    knot.style.strokeDashoffset = (lk * (1 - kp)).toFixed(1);
+    dot.style.opacity = kp.toFixed(2);
+  }
+  onTick(draw);
+  addEventListener('scroll', draw, { passive: true });
+  draw();
 })();
 
 /* ---------------- layered music + micro sound design ----------------
