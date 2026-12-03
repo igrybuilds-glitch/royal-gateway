@@ -4,19 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Royal Gateway — Rahul &amp; Priya</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital@1&family=Great+Vibes&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Fonts are self-hosted (assets/fonts/, @font-face in style.css) — no external
+     stylesheet, so first paint never waits on a font CDN. -->
+<link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/gateway-wall-nodoor.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/door-left.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/door-right.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="locked">
+<body class="locked is-loading">
+
+<!-- Preloader: the gateway is revealed ONLY when every asset is in cache,
+     so nothing ever pops in after the guest arrives. -->
+<div id="preloader" role="status" aria-label="Loading the invitation">
+  <img class="pre-mandala" src="assets/mandala-teal.webp" alt="" width="92" height="92">
+  <p class="pre-mono">R &amp; P</p>
+  <p class="pre-names">RAHUL &amp; PRIYA</p>
+  <div class="pre-bar"><span id="load-fill"></span></div>
+  <p class="pre-pct" id="load-pct">0%</p>
+  <p class="pre-note">PREPARING YOUR INVITATION</p>
+</div>
 
 <!-- Fixed layer 1: falling petals -->
 <canvas id="petals" aria-hidden="true"></canvas>
 
-<!-- Fixed layer 2: side mandala medallions (one asset, mirrored; pale/full by scroll zone) -->
+<!-- Fixed layer 2: side mandala medallions (one asset, mirrored; pale/full by scroll zone).
+     Base layer is statically desaturated; the --full layer crossfades by opacity only. -->
 <div class="side-mandala side-mandala--left" aria-hidden="true"></div>
 <div class="side-mandala side-mandala--right" aria-hidden="true"></div>
+<div class="side-mandala side-mandala-full side-mandala--left" aria-hidden="true"></div>
+<div class="side-mandala side-mandala-full side-mandala--right" aria-hidden="true"></div>
 
 <!-- Music (A22 — file lands later; fails silently until then) + mute toggle -->
 <audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
@@ -70,7 +88,7 @@
 <!-- ================= S3 · DATE CARD ================= -->
 <section id="s3" class="section date-section">
   <div class="date-card rv" id="date-card">
-    <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.png" alt=""></span>
+    <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.webp" alt=""></span>
     <div class="date-panel">
       <p class="date-line">WEDNESDAY, 2</p>
       <p class="date-line">DECEMBER 2026</p>
@@ -90,10 +108,10 @@
   <p class="divider rv">— ◆ —</p>
   <h3 class="script-h script-h--small rv">Counting the moments</h3>
   <div class="countdown" id="countdown">
-    <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
-    <div class="tile tile--blue rv" style="--d:120ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
-    <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
-    <div class="tile tile--blue rv" style="--d:360ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
+    <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
+    <div class="tile tile--blue rv" style="--d:120ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
+    <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
+    <div class="tile tile--blue rv" style="--d:360ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
   </div>
 </section>
 
@@ -122,7 +140,7 @@
   <p class="divider rv">— ◆ —</p>
   <div class="couple-row">
     <figure class="door-card door-card--groom rv">
-      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span></div>
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
       <div class="door-card__window">
         <!-- A9: groom portrait -->
         <div class="portrait portrait--groom"></div>
@@ -136,7 +154,7 @@
       </figcaption>
     </figure>
     <figure class="door-card door-card--bride rv">
-      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span></div>
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
       <div class="door-card__window">
         <!-- A9: bride portrait -->
         <div class="portrait portrait--bride"></div>
@@ -167,8 +185,8 @@
   <p class="divider rv">— ◆ —</p>
   <div class="timeline" id="timeline">
     <div class="timeline-line" aria-hidden="true"></div>
-    <!-- A20: top-down yellow vintage car with the couple inside (car-top.png) -->
-    <div class="car" id="car" aria-hidden="true"><img class="car-img" src="assets/car-top.png" alt=""></div>
+    <!-- A20: top-down yellow vintage car with the couple inside (car-top.webp) -->
+    <div class="car" id="car" aria-hidden="true"><img class="car-img" src="assets/car-top.webp" alt=""></div>
     <div id="event-rows"></div>
   </div>
 </section>

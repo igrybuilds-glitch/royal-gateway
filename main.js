@@ -50,6 +50,63 @@ const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
+/* ---------------- preloader: EVERYTHING cached before the gateway is shown ----------------
+   The hero used to paint while its art was still downloading ("the first thing
+   just loads"). Now the preloader tracks every image + the webfonts + the music
+   file; only when all of them have settled does it fade and reveal Tap to Open,
+   so a guest never sees a pop-in anywhere on the page. A per-asset error still
+   counts as settled (a broken asset must not trap the guest on the loader), and
+   a 15 s failsafe guarantees the same. */
+(function preloader() {
+  const bar = $('#load-fill'), pct = $('#load-pct'), wrap = $('#preloader');
+  if (!wrap) return;
+  const IMAGES = [
+    'gateway-wall-nodoor', 'door-left', 'door-right', 'palace-sunset',
+    'mandala-side', 'mandala-teal', 'jaali', 'lotus', 'seal', 'car-top',
+    'groom', 'bride', 'brother', 'sister', 'banner-cloth', 'banner-hardware',
+    'gallery-frame', 'gallery-frame-bronze', 'desert-footer', 'map-fallback',
+    'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant',
+    ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)
+  ].map((n) => `assets/${n}.webp`);
+  const total = IMAGES.length + 2; // + fonts + music
+  let done = 0, finished = false;
+  const bump = () => {
+    done++;
+    const p = Math.min(1, done / total);
+    if (bar) bar.style.transform = `scaleX(${p})`;
+    if (pct) pct.textContent = Math.round(p * 100) + '%';
+  };
+  const finish = () => {
+    if (finished) return; finished = true;
+    if (bar) bar.style.transform = 'scaleX(1)';
+    if (pct) pct.textContent = '100%';
+    setTimeout(() => {
+      wrap.classList.add('done');
+      document.body.classList.remove('is-loading');
+      setTimeout(() => wrap.remove(), 800);
+    }, 250);
+  };
+  IMAGES.forEach((src) => {
+    const i = new Image();
+    i.onload = i.onerror = bump;
+    i.src = src;
+  });
+  // webfonts: no invisible/swapped text once the gate opens
+  const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(bump, bump);
+  // music: buffered enough that the door click starts it instantly
+  const m = $('#bg-music');
+  if (m) {
+    let mDone = false;
+    const mBump = () => { if (!mDone) { mDone = true; bump(); } };
+    m.addEventListener('canplaythrough', mBump, { once: true });
+    setTimeout(mBump, 5000); // slow networks: don't hold the gate for audio
+    if (m.readyState >= 3) mBump();
+  } else bump();
+  const iv = setInterval(() => { if (done >= total) { clearInterval(iv); finish(); } }, 120);
+  setTimeout(() => { clearInterval(iv); finish(); }, 15000); // failsafe
+})();
+
 /* ---------------- reveal system (IO, .rv → .in) ---------------- */
 const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
@@ -86,18 +143,28 @@ function watchReveals(root) { $$('.rv', root || document).forEach((el) => reveal
    Invitation section to the Wishes Wall. Ramps run over one viewport height as the
    S4 / S13 section tops travel from viewport bottom to viewport top. */
 (function mandalas() {
-  const els = $$('.side-mandala');
-  function onScroll() {
-    const s4top = $('#s4').offsetTop, s13top = $('#s13').offsetTop;
+  const els = $$('.side-mandala-full'); // full-colour overlays; pale base stays static beneath
+  let s4top = 0, s13top = 0, target = 0, current = -1;
+  function measure() {
+    s4top = $('#s4').offsetTop; s13top = $('#s13').offsetTop;
     const inRamp = clamp01((scrollY + innerHeight - s4top) / innerHeight);
     const outRamp = 1 - clamp01((scrollY + innerHeight - s13top) / innerHeight);
-    const v = Math.min(inRamp, outRamp);
-    els.forEach((el) => {
-      el.style.opacity = lerp(0.35, 0.95, v).toFixed(3);
-      el.style.filter = `saturate(${lerp(0.4, 1, v).toFixed(3)})`;
-    });
+    target = Math.min(inRamp, outRamp);
   }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
+  (function frame() {
+    // rAF + lerp, opacity only: no per-scroll style writes, no animated filter
+    const next = current < 0 ? target : lerp(current, target, 0.09);
+    if (Math.abs(next - current) > 0.0015 || current < 0) {
+      current = next;
+      const o = (current * 0.95).toFixed(3);
+      els.forEach((el) => { el.style.opacity = o; });
+    }
+    requestAnimationFrame(frame);
+  })();
 })();
 
 /* ---------------- music (starts only from the door click) ---------------- */
@@ -132,9 +199,12 @@ $('#open-btn').addEventListener('click', () => {
     target = clamp01(-r.top / Math.max(1, total));
   }
   addEventListener('scroll', measure, { passive: true }); measure();
+  let inView = false; // the 260 vh loop only paints while its section is near the viewport
+  new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { rootMargin: '60% 0px' }).observe(sec);
   (function frame() {
-    current = lerp(current, target, 0.12);
-    const p = current;
+    if (inView || Math.abs(target - current) > 0.0005) {
+      current = lerp(current, target, 0.12);
+      const p = current;
     // 0–40%: palace fades in, scale 1.15→1
     const ph1 = clamp01(p / 0.4);
     // 40–100%: palace zoom 1→2.6, origin 50% 62%
@@ -150,7 +220,8 @@ $('#open-btn').addEventListener('click', () => {
     t2.style.opacity = (cross * gone).toFixed(3);
     t1.style.transform = `scale(${lerp(1, 0.92, cross)})`;
     t2.style.transform = `scale(${lerp(1.06, 1, cross)})`;
-    block.style.opacity = gone.toFixed(3);
+      block.style.opacity = gone.toFixed(3);
+    }
     requestAnimationFrame(frame);
   })();
 })();
@@ -232,7 +303,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     ctx.fillStyle = ctx.createPattern(pc, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.restore(); drawPill();
   };
-  jimg.src = 'assets/jaali.png';
+  jimg.src = 'assets/jaali.webp';
   ctx.globalCompositeOperation = 'destination-out';
 
   let drawing = false, done = false, last = null, sampleBusy = false;
@@ -294,7 +365,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     const cards = group.members.map((m) => `
       <figure class="member-card rv">
         <div class="member-frame">
-          <div class="portrait portrait--flat" style="background-image:url('assets/${m.art}.jpg')"></div>
+          <div class="portrait portrait--flat" style="background-image:url('assets/${m.art}.webp')"></div>
           <div class="jaali-door jaali-door--left"></div>
           <div class="jaali-door jaali-door--right"></div>
         </div>
@@ -322,7 +393,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <div class="banner-rod-art"></div>
           <div class="banner-cloth">
             <p class="banner-event">EVENT ${ev.n}</p>
-            <div class="banner-icon"><img src="assets/icon-${ev.icon}.png" alt=""></div>
+            <div class="banner-icon"><img src="assets/icon-${ev.icon}.webp" alt=""></div>
             <p class="banner-name">${ev.name}</p>
             ${ev.note ? `<p class="banner-note">${ev.note}</p>` : ''}
             <p class="banner-divider">— ◆ —</p>
@@ -346,19 +417,23 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rowIO.unobserve(e.target); } });
   }, { threshold: 0.3 });
   $$('.event-row', host).forEach((r) => rowIO.observe(r));
-  // car travel: top = progress × (container height − 120), rAF-lerped + sway
+  // car travel: progress × (container height − 120), rAF-lerped + sway.
+  // Transform-only (the old code animated `top`, forcing layout every frame).
   const timeline = $('#timeline'), car = $('#car');
-  let targetTop = 0, curTop = 0;
+  let targetTop = 0, curTop = 0, tlHeight = 0;
+  function cacheSize() { tlHeight = timeline.offsetHeight; }
   function measure() {
     const r = timeline.getBoundingClientRect();
     const p = clamp01((innerHeight * 0.5 - r.top) / Math.max(1, r.height)); // anchor: car rides beside the row at viewport centre (f_057/f_068)
-    targetTop = p * (timeline.offsetHeight - 120);
+    targetTop = p * (Math.max(1, tlHeight) - 120);
   }
-  addEventListener('scroll', measure, { passive: true }); measure();
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('resize', () => { cacheSize(); measure(); });
+  addEventListener('load', () => { cacheSize(); measure(); });
+  cacheSize(); measure();
   (function frame(now) {
     curTop = lerp(curTop, targetTop, 0.08);
-    car.style.top = curTop.toFixed(1) + 'px';
-    car.style.transform = `translate(-50%,0) rotate(${Math.sin(now / 900) * 2}deg)`;
+    car.style.transform = `translate3d(-50%, ${curTop.toFixed(1)}px, 0) rotate(${Math.sin(now / 900) * 2}deg)`;
     requestAnimationFrame(frame);
   })(performance.now());
 })();
@@ -370,14 +445,14 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   const slides = CONFIG.galleryCaptions.map((cap, i) => {
     const d = document.createElement('div'); d.className = 'slide';
     d.innerHTML = `<div class="slide-frame">
-      <div class="slide-photo"><img src="assets/gallery-${i + 1}.jpg" alt="${cap}"></div>
-      <img class="slide-frame-img" src="assets/gallery-frame.png" alt=""></div>`;
+      <div class="slide-photo"><img src="assets/gallery-${i + 1}.webp" alt="${cap}"></div>
+      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt=""></div>`;
     host.appendChild(d); return d;
   });
   CONFIG.galleryCaptions.forEach((cap, i) => {
     const b = document.createElement('button');
     b.className = 'thumb'; b.type = 'button'; b.setAttribute('aria-label', cap);
-    b.style.backgroundImage = `url('assets/gallery-${i + 1}.jpg')`;
+    b.style.backgroundImage = `url('assets/gallery-${i + 1}.webp')`;
     b.addEventListener('click', () => { go(i); restart(); });
     thumbs.appendChild(b);
   });
@@ -389,14 +464,14 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       if (off > N / 2) off -= N; if (off < -N / 2) off += N;
       const abs = Math.abs(off);
       s.style.transform = `translateX(${off * 62}%) scale(${abs === 0 ? 1 : 0.82})`;
-      s.style.filter = abs === 0 ? 'none' : 'brightness(.75)';
+      // dimming is a CSS veil (.slide--side::after opacity) — no JS filter writes
       s.style.opacity = abs > 1 ? '0' : '1';
       s.style.pointerEvents = abs > 1 ? 'none' : 'auto';
       s.style.zIndex = String(10 - abs);
       s.classList.toggle('slide--side', abs !== 0);
       // A16: centre slide wears the gold frame; side slides the darker bronze frame
       const fimg = s.querySelector('.slide-frame-img');
-      const want = abs === 0 ? 'assets/gallery-frame.png' : 'assets/gallery-frame-bronze.png';
+      const want = abs === 0 ? 'assets/gallery-frame.webp' : 'assets/gallery-frame-bronze.webp';
       if (fimg && !fimg.src.endsWith(want)) fimg.src = want;
     });
     thumbEls.forEach((t, i) => t.classList.toggle('is-active', i === active));
