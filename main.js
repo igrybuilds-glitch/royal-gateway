@@ -524,7 +524,12 @@ function startMusic() {
   if (musicGain) musicGain.gain.value = 0; else music.volume = 0;
   const p = music.play();
   if (p) p.catch(() => {
-    // browser refused the start — re-arm silently on the guest's next touch
+    // browser refused the start: reset the gain first — the ramp scheduled
+    // below would otherwise leave the music at full volume while paused,
+    // so the re-armed retry would arrive with no swell at all (Pass 11)
+    if (musicGain && actx) { musicGain.gain.cancelScheduledValues(actx.currentTime); musicGain.gain.value = 0; }
+    else if (music) music.volume = 0;
+    // re-arm silently on the guest's next touch
     document.addEventListener('pointerdown', function retry() {
       document.removeEventListener('pointerdown', retry);
       const q = music.play(); if (q) q.catch(() => {});
@@ -1293,6 +1298,51 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     host.style.setProperty('--shine', Math.max(-0.5, Math.min(0.5, e.gamma / 60)).toFixed(3));
   }, { passive: true });
   layout(); restart();
+})();
+
+/* ---------------- tilt-reactive gold foil (Pass 11, handmade-craft #9) -----
+   The last open checklist item: foil is light, not colour — the specular
+   band on the gold lettering should follow the guest, the way Dil Se's
+   Velvet Box foil shines as the phone tilts. The slow time shimmer stays
+   (it is also the no-JS fallback); the guest's hand/tilt adds up to ±45%
+   of travel on top of it, lerped on the shared ticker so the light glides
+   instead of jumping. Reduced-motion guests never get the class (their foil
+   stays static, per the kill rules); in eco mode the ambient drift freezes
+   at mid-shine and only the guest-caused light moves. */
+(function foil() {
+  if (REDUCED) return; // static foil under reduced motion — no driver, no class
+  const root = document.documentElement;
+  /* the vars live ON the foil elements, not on :root — a custom property
+     set on :root invalidates the whole document's style every frame and
+     doubled the scroll p95 (16.8 → 33.3 ms in the A/B); scoped writes on
+     the leaf headings cost nothing measurable. */
+  const family = $$('.venue-name, .banner-name, .rsvp-script, .closing-hash');
+  const hero = $$('#title-2 .name-caps');
+  let target = 0, cur = 0, lastX = null, lastX2 = null;
+  addEventListener('pointermove', (e) => {
+    target = Math.max(-0.5, Math.min(0.5, e.clientX / Math.max(1, innerWidth) - 0.5));
+  }, { passive: true });
+  addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null) return;
+    target = Math.max(-0.5, Math.min(0.5, e.gamma / 60));
+  }, { passive: true });
+  onTick((now) => {
+    cur = lerp(cur, target, 0.07);
+    // the ambient drift mirrors the CSS keyframes it replaces: foil is
+    // 5.5 s ease-in-out (110 → −10 → 110, cosine ≈ ease-in-out); the S2
+    // hero names drift on the 7 s alternate (0 → 100 → 0)
+    const drift = RG.eco ? 50 : 50 + 60 * Math.cos(2 * Math.PI * now / 5500);
+    const drift2 = RG.eco ? 50 : 50 - 50 * Math.cos(2 * Math.PI * now / 7000);
+    const x = Math.max(-10, Math.min(110, drift + cur * 90));
+    const x2 = Math.max(0, Math.min(100, drift2 + cur * 70));
+    if (lastX === null || Math.abs(x - lastX) > 0.25) {
+      family.forEach((el) => el.style.setProperty('--foil-x', x.toFixed(1) + '%')); lastX = x;
+    }
+    if (lastX2 === null || Math.abs(x2 - lastX2) > 0.25) {
+      hero.forEach((el) => el.style.setProperty('--foil-x2', x2.toFixed(1) + '%')); lastX2 = x2;
+    }
+    if (!root.classList.contains('foil-live')) root.classList.add('foil-live');
+  });
 })();
 
 /* ---------------- S12 wishes wall (seeded from CONFIG) ---------------- */
