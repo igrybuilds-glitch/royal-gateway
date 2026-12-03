@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Gateway — Rahul &amp; Priya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital@1&family=Great+Vibes&family=Jost:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Fixed layer 1: falling petals -->
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- Fixed layer 2: side mandala medallions (one asset, mirrored; pale/full by scroll zone) -->
+<div class="side-mandala side-mandala--left" aria-hidden="true"></div>
+<div class="side-mandala side-mandala--right" aria-hidden="true"></div>
+
+<!-- Music (A22 — file lands later; fails silently until then) + mute toggle -->
+<audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
+<button id="mute-toggle" type="button" aria-label="Toggle music">♪</button>
+
+<!-- ================= S1 · HERO GATEWAY + DOORS ================= -->
+<section id="s1" class="hero">
+  <div class="hero-zoom" id="hero-zoom">
+    <!-- Layer 1: gateway wall WITHOUT doors, doorway = warm cream glow (A2: gateway-wall-nodoor) -->
+    <div class="gateway gateway--open"></div>
+    <!-- Layers 2–3: door leaves (A3: door-left / door-right) -->
+    <div class="leaf leaf--left"></div>
+    <div class="leaf leaf--right"></div>
+    <div class="hero-ui" id="hero-ui">
+      <button id="open-btn" class="open-btn" type="button" aria-label="Tap to open the invitation">
+        <svg viewBox="0 0 24 24" class="hand-icon"><path d="M9 11.2V5.4a1.4 1.4 0 0 1 2.8 0V10l.6.1V4.6a1.35 1.35 0 0 1 2.7 0v5.9l.7.2V5.9a1.35 1.35 0 0 1 2.7 0v7.3c0 3.9-2.7 6.8-6.4 6.8-2.9 0-4.6-1.2-6.1-3.6L4 13.6c-.5-.9-.4-1.9.3-2.4.6-.5 1.5-.3 2 .4L9 14.6z" fill="currentColor"/></svg>
+      </button>
+      <p class="tap-label">TAP TO OPEN</p>
+      <p class="wedding-of">THE WEDDING OF</p>
+      <p class="hero-names">Rahul &amp; Priya</p>
+    </div>
+  </div>
+  <div class="cream-wipe" id="cream-wipe"></div>
+</section>
+
+<main id="page">
+
+<!-- ================= S2 · NAMES OVER SUNRISE → PALACE ZOOM ================= -->
+<section id="s2" class="sunrise">
+  <div class="sunrise-stage">
+    <div class="sunrise-bg"></div>
+    <!-- A4: palace-sunset panorama -->
+    <div class="palace-bg" id="palace-bg"></div>
+    <div class="title-block" id="title-block">
+      <div class="title-state title-state--1" id="title-1">
+        <p class="shubh">Shubh Vivah</p>
+        <p class="name-tc">Rahul</p>
+        <p class="name-amp">&amp;</p>
+        <p class="name-tc">Priya</p>
+      </div>
+      <div class="title-state title-state--2" id="title-2">
+        <p class="shubh shubh--small">Shubh Vivah</p>
+        <p class="name-caps">RAHUL</p>
+        <p class="name-amp--caps">&amp;</p>
+        <p class="name-caps">PRIYA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S3 · DATE CARD ================= -->
+<section id="s3" class="section date-section">
+  <div class="date-card rv" id="date-card">
+    <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.png" alt=""></span>
+    <div class="date-panel">
+      <p class="date-line">WEDNESDAY, 2</p>
+      <p class="date-line">DECEMBER 2026</p>
+      <p class="date-venue">SHUBH VIVAH BANQUET HALL</p>
+    </div>
+    <div class="jaali-door jaali-door--left"></div>
+    <div class="jaali-door jaali-door--right"></div>
+  </div>
+  <div class="chevron" aria-hidden="true">⌄</div>
+</section>
+
+<!-- ================= S4 · INVITATION TEXT + COUNTDOWN ================= -->
+<section id="s4" class="section invite-section">
+  <div class="medallion medallion--teal rv" aria-hidden="true"></div>
+  <h2 class="script-h rv">Together with their families</h2>
+  <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
+  <p class="divider rv">— ◆ —</p>
+  <h3 class="script-h script-h--small rv">Counting the moments</h3>
+  <div class="countdown" id="countdown">
+    <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
+    <div class="tile tile--blue rv" style="--d:120ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
+    <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
+    <div class="tile tile--blue rv" style="--d:360ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
+  </div>
+</section>
+
+<!-- ================= S5 · SCRATCH CARD ================= -->
+<section id="s5" class="section scratch-section">
+  <div class="scratch-card rv">
+    <h2 class="scratch-title">SAVE THE DATE</h2>
+    <p class="scratch-sub"><span id="typewriter-2"></span><span class="caret caret--dark" id="caret-2">|</span></p>
+    <div class="scratch-zone" id="scratch-zone">
+      <div class="scratch-under">
+        <p class="su-1">We're Getting Married!</p>
+        <p class="su-2">2 December 2026</p>
+        <p class="su-3">7:00 PM onwards</p>
+        <p class="su-4">Save the date and join us in celebration</p>
+      </div>
+      <canvas id="scratch-canvas" width="520" height="240"></canvas>
+      <button class="reveal-tag" id="reveal-tag" type="button">Reveal</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S6 · THE ROYAL COUPLE ================= -->
+<section id="s6" class="section couple-section">
+  <p class="overline rv">With the blessings of our elders</p>
+  <h2 class="caps-h rv">THE ROYAL COUPLE</h2>
+  <p class="divider rv">— ◆ —</p>
+  <div class="couple-row">
+    <figure class="door-card door-card--groom rv">
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span></div>
+      <div class="door-card__window">
+        <!-- A9: groom portrait -->
+        <div class="portrait portrait--groom"></div>
+        <div class="jaali-door jaali-door--left"></div>
+        <div class="jaali-door jaali-door--right"></div>
+      </div>
+      <figcaption>
+        <p class="person-script">The Groom</p>
+        <p class="person-name">RAHUL VERMA</p>
+        <p class="person-parents">Son of Suresh Verma &amp; Anita Verma</p>
+      </figcaption>
+    </figure>
+    <figure class="door-card door-card--bride rv">
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.png" alt=""></span></div>
+      <div class="door-card__window">
+        <!-- A9: bride portrait -->
+        <div class="portrait portrait--bride"></div>
+        <div class="jaali-door jaali-door--left"></div>
+        <div class="jaali-door jaali-door--right"></div>
+      </div>
+      <figcaption>
+        <p class="person-script">The Bride</p>
+        <p class="person-name">PRIYA SHARMA</p>
+        <p class="person-parents">Daughter of Rakesh Sharma &amp; Sunita Sharma</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= S7 · OUR FAMILY (cards rendered from CONFIG) ================= -->
+<section id="s7" class="section family-section">
+  <p class="overline rv">With love and blessings</p>
+  <h2 class="caps-h rv">OUR FAMILY</h2>
+  <p class="divider rv">— ◆ —</p>
+  <div id="family-groups"></div>
+</section>
+
+<!-- ================= S8 · THE ROYAL FESTIVITIES (rows rendered from CONFIG) ================= -->
+<section id="s8" class="section fest-section">
+  <p class="overline rv">5 days of celebration</p>
+  <h2 class="caps-h rv">THE ROYAL FESTIVITIES</h2>
+  <p class="divider rv">— ◆ —</p>
+  <div class="timeline" id="timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+    <!-- A20: top-down yellow vintage car with the couple inside (car-top.png) -->
+    <div class="car" id="car" aria-hidden="true"><img class="car-img" src="assets/car-top.png" alt=""></div>
+    <div id="event-rows"></div>
+  </div>
+</section>
+
+<!-- ================= S9 · ROYAL GALLERY (slides rendered from CONFIG) ================= -->
+<section id="s9" class="section gallery-section">
+  <p class="overline rv">Moments to treasure</p>
+  <h2 class="caps-h rv">ROYAL GALLERY</h2>
+  <p class="divider rv">— ◆ —</p>
+  <div class="carousel rv" id="carousel"></div>
+  <p class="caption-ribbon" id="caption-ribbon">The Wedding Mandap</p>
+  <div class="thumb-row">
+    <button class="nav-btn" id="gal-prev" type="button" aria-label="Previous photo">‹</button>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="nav-btn" id="gal-next" type="button" aria-label="Next photo">›</button>
+  </div>
+</section>
+
+<!-- ================= S10 · THE VENUE ================= -->
+<section id="s10" class="section venue-section">
+  <p class="overline rv">Where hearts unite</p>
+  <h2 class="caps-h rv">THE VENUE</h2>
+  <p class="divider rv">— ◆ —</p>
+  <div class="venue-card rv">
+    <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
+    <div class="venue-left">
+      <p class="venue-script">Join us at</p>
+      <h3 class="venue-name">SHUBH VIVAH BANQUET HALL</h3>
+      <p class="divider divider--gold">— ◆ —</p>
+      <div class="venue-row"><span class="venue-icon">◎</span><span><span class="venue-label">ADDRESS</span><span class="venue-value">MG Road, Gurugram</span></span></div>
+      <div class="venue-row"><span class="venue-icon">▦</span><span><span class="venue-label">DATE</span><span class="venue-value">Wednesday, 2 December 2026</span></span></div>
+      <div class="venue-row"><span class="venue-icon">◷</span><span><span class="venue-label">TIME</span><span class="venue-value">7:00 PM</span></span></div>
+      <a class="btn-gold" id="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shubh+Vivah+Banquet+Hall+MG+Road+Gurugram" target="_blank" rel="noopener">➤ GET DIRECTIONS</a>
+    </div>
+    <div class="venue-map">
+      <div class="map-fallback"></div>
+      <iframe title="Venue map" loading="lazy" src="https://maps.google.com/maps?q=MG%20Road%2C%20Gurugram&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S11 · RSVP ================= -->
+<section id="s11" class="section rsvp-section">
+  <div class="rsvp-card rv">
+    <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
+    <div class="seal">R &amp; P</div>
+    <h2 class="rsvp-script">Will you join us?</h2>
+    <p class="rsvp-names">RAHUL &amp; PRIYA</p>
+    <p class="divider divider--gold">— ◆ —</p>
+    <form id="rsvp-form" novalidate>
+      <label class="f-label" for="f-name">YOUR NAME</label>
+      <div class="f-field"><span class="f-icon">☺</span><input id="f-name" type="text" placeholder="Full name" autocomplete="name"></div>
+      <p class="f-error" id="f-error" hidden>Please tell us your name.</p>
+      <span class="f-label">WILL YOU ATTEND?</span>
+      <div class="attend-row">
+        <button type="button" class="attend-btn is-active" data-attend="accept"><span class="attend-title">♥ JOYFULLY ACCEPT</span><span class="attend-sub">We will be there</span></button>
+        <button type="button" class="attend-btn" data-attend="decline"><span class="attend-title">♡ REGRETFULLY DECLINE</span><span class="attend-sub">With you in spirit</span></button>
+      </div>
+      <span class="f-label">NUMBER OF GUESTS</span>
+      <div class="f-field stepper">
+        <span class="f-icon">👥</span><span class="stepper-text">Including you</span>
+        <span class="stepper-ctrl"><button type="button" id="guest-minus" aria-label="Fewer guests">−</button><span id="guest-count">1</span><button type="button" id="guest-plus" aria-label="More guests">+</button></span>
+      </div>
+      <label class="f-label" for="f-wish">BLESSINGS FOR THE COUPLE</label>
+      <textarea id="f-wish" rows="3" placeholder="Write your wishes…"></textarea>
+      <button class="btn-gold btn-submit" type="submit">➤ SEND RSVP</button>
+      <p class="rsvp-success" id="rsvp-success" hidden>Thank you! Your RSVP has been received.</p>
+    </form>
+  </div>
+
+  <!-- ================= S12 · WISHES WALL (seeded from CONFIG) ================= -->
+  <div class="wishes-card rv">
+    <h2 class="wishes-h">WISHES WALL</h2>
+    <div class="wishes-grid" id="wishes-grid"></div>
+    <button class="btn-maroon" id="write-wish" type="button">WRITE A WISH</button>
+  </div>
+</section>
+
+<!-- ================= S13 · CLOSING + DESERT FOOTER ================= -->
+<section id="s13" class="closing-section">
+  <div class="medallion medallion--teal medallion--small rv" aria-hidden="true"></div>
+  <p class="closing-script rv">We await your gracious presence</p>
+  <h2 class="closing-names rv">RAHUL &amp; PRIYA</h2>
+  <p class="closing-date rv">WEDNESDAY, 2 DECEMBER 2026</p>
+  <p class="closing-hash rv">#RahulWedsPriya</p>
+</section>
+<!-- A19: desert footer illustration (static, no parallax — per spec) -->
+<footer class="desert-footer" aria-hidden="true"></footer>
+
+</main>
+<script src="main.js"></script>
+</body>
+</html>
