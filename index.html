@@ -67,6 +67,10 @@
 <audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
 <button id="mute-toggle" type="button" aria-label="Toggle music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
+<!-- Bilingual toggle (Pass 7): EN/हिंदी on the gate — fixed top-right so it
+     survives the hero being removed on opening. Shows the language to switch to. -->
+<button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Hindi">हिंदी</button>
+
 <!-- Veil for the S1 → S2 dissolve handoff -->
 <div id="veil" aria-hidden="true"></div>
 
@@ -345,7 +349,10 @@
   <button class="replay-btn keepsake-btn rv" id="keepsake-btn" type="button">↓ SAVE THIS INVITATION</button>
 </section>
 <!-- A19: desert footer illustration (static, no parallax — per spec) -->
-<footer class="desert-footer" aria-hidden="true"></footer>
+<!-- Pass 7: the caravan layer is a masked copy of the same plate, drifting
+     against the static base so the riders cross the dunes; dust at their
+     feet, heat shimmer above. Pure CSS — see style.css. -->
+<footer class="desert-footer" aria-hidden="true"><div class="desert-caravan"></div><div class="desert-dust"><i></i><i></i><i></i></div><div class="desert-shimmer"></div></footer>
 </div><!-- /.finale -->
 
 </main>

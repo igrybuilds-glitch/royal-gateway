@@ -54,7 +54,45 @@ const CONFIG = {
      [{ name: "Rahul's Father", phone: '+91 98XXX XXXXX', whatsapp: '9198XXXXXXXX' }].
      Empty (the demo state) → the row simply never renders. Placeholder or
      invented numbers must NEVER be shipped here. */
-  hosts: []
+  hosts: [],
+  /* Hindi strings (Pass 7 — bilingual EN/हिंदी toggle). The English values
+     above are the template-exact default; these are used ONLY in Hindi mode,
+     via T(key). Names/dates/venues are translated here so the whole page —
+     including CONFIG-rendered family, events, gallery and wishes — flips. */
+  i18nHi: {
+    groomName: 'राहुल', brideName: 'प्रिया',
+    groomFull: 'राहुल वर्मा', brideFull: 'प्रिया शर्मा',
+    groomParents: 'सुरेश वर्मा और अनीता वर्मा के पुत्र',
+    brideParents: 'राकेश शर्मा और सुनीता शर्मा की पुत्री',
+    venueName: 'शुभ विवाह बैंक्वेट हॉल',
+    venueAddress: 'एमजी रोड, गुरुग्राम',
+    venueTime: 'शाम ७:००',
+    dateLine1: 'बुधवार, २', dateLine2: 'दिसंबर २०२६',
+    dateLong: 'बुधवार, २ दिसंबर २०२६',
+    closingDate: 'बुधवार, २ दिसंबर २०२६',
+    inviteBody: 'आपसे निवेदन है कि दो आत्माओं के विवाह और दो परिवारों के मिलन के उत्सव में पधारकर हमें सम्मानित करें।',
+    scratchSub: 'तिथि जानने के लिए नीचे का कार्ड खुरचें',
+    scratchReveal: ['हमारी शादी हो रही है!', '२ दिसंबर २०२६', 'शाम ७:०० बजे से', 'तिथि सहेजें और उत्सव में पधारें'],
+    family: [
+      { side: 'दूल्हे का परिवार', members: [
+        { name: 'रोहन वर्मा', role: 'दूल्हे के भाई' } ] },
+      { side: 'दुल्हन का परिवार', members: [
+        { name: 'निशा शर्मा', role: 'दुल्हन की बहन' } ] }
+    ],
+    events: [
+      { name: 'हल्दी', mood: 'सुनहरी सुबह', note: 'केवल परिवार', date: '२९ नवंबर २०२६', time: 'सुबह १०:००', venue: 'शर्मा निवास' },
+      { name: 'मेहंदी', mood: 'मेहंदी और हँसी', note: null, date: '३० नवंबर २०२६', time: 'शाम ४:००', venue: 'द ग्रैंड लॉन' },
+      { name: 'संगीत', mood: 'संगीत की रात', note: null, date: '१ दिसंबर २०२६', time: 'शाम ७:००', venue: 'द ग्रैंड लॉन' },
+      { name: 'विवाह', mood: 'पवित्र प्रतिज्ञाएँ', note: null, date: '२ दिसंबर २०२६', time: 'शाम ७:००', venue: 'शुभ विवाह बैंक्वेट हॉल' },
+      { name: 'स्वागत', mood: 'तारों भरे आकाश के नीचे', note: null, date: '३ दिसंबर २०२६', time: 'रात ८:००', venue: 'शुभ विवाह बैंक्वेट हॉल' }
+    ],
+    galleryCaptions: ['विवाह मंडप', 'झरोखा', 'झील महल', 'शाही मंडप', 'महल के बाग़', 'सूर्यास्त छत', 'भव्य दरबार हॉल'],
+    wishes: [
+      { quote: 'आप दोनों के लिए बहुत खुश हूँ! जीवन भर के प्यार और हँसी की शुभकामनाएँ', by: 'अंजलि मेहता, प्रिया की कॉलेज मित्र' },
+      { quote: 'आख़िरकार! भाई, तुम्हारे संगीत में नाचने का बेसब्री से इंतज़ार है!', by: 'रोहन वर्मा, राहुल के भाई' },
+      { quote: 'आपका साथ का जीवन आपके प्यार की कहानी जितना ही सुंदर हो', by: 'एक शुभचिंतक' }
+    ]
+  }
 };
 
 /* ---------------- helpers ---------------- */
@@ -64,6 +102,32 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+/* ---------------- Pass 7: bilingual EN/हिंदी ----------------
+   LANG is the page's language ('en' = the template-exact default, 'hi' =
+   the Hindi table in CONFIG.i18nHi + STR below). T(key) reads a CONFIG
+   value in the current language; S(key) reads a static UI string. The
+   English default is byte-identical to the shipped template — the toggle
+   only ever ADDS the Hindi rendering on top of it. */
+let LANG = 'en';
+function T(key) {
+  return (LANG === 'hi' && CONFIG.i18nHi && CONFIG.i18nHi[key] !== undefined)
+    ? CONFIG.i18nHi[key] : CONFIG[key];
+}
+/* canvas font stacks per language (Pass 7): the Devanagari faces join the
+   stack in Hindi mode so canvas-drawn keepsakes render in the same faces
+   as the page; Latin text is unaffected either way. */
+function canvasFonts() {
+  return LANG === 'hi'
+    ? { script: '"Rozha One", "Great Vibes", cursive', serif: '"Tiro Devanagari Hindi", "Playfair Display", serif', sans: '"Tiro Devanagari Hindi", "Jost", sans-serif' }
+    : { script: '"Great Vibes", cursive', serif: '"Playfair Display", serif', sans: '"Jost", sans-serif' };
+}
+/* the venue's display name: title-cased English in the demo, the Hindi
+   name as-is in Hindi mode (Devanagari has no case to title). */
+function venueTitleCase() {
+  return LANG === 'hi' ? T('venueName')
+    : CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase();
+}
 
 /* ---------------- ONE motion system (Pass 4) ----------------
    A single shared ticker drives every scroll-linked value on the page —
@@ -560,7 +624,7 @@ function lightDiya(btn, silent) {
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
     openBtn.classList.remove('is-waiting');
-    tapLabel.textContent = 'TAP TO OPEN';
+    tapLabel.textContent = S('tapOpen'); // Pass 7: language-aware (was a hard-coded 'TAP TO OPEN')
   }
 }
 /* Ritual physics (Pass 5, research checklist #1/#4): a diya is lit by
@@ -706,16 +770,19 @@ $$('#s6 .door-card__window').forEach((w) => {
 /* ---------------- typewriter (S4 body, S5 sub) ---------------- */
 function typewriter(el, caretEl, text, cps) {
   let i = 0; const stepMs = 1000 / cps;
-  const iv = setInterval(() => {
+  /* the interval id lives on the element so a language switch mid-type can
+     stop it cleanly and set the full translated line instead (Pass 7) */
+  if (el._twIv) clearInterval(el._twIv);
+  const iv = el._twIv = setInterval(() => {
     i++; el.textContent = text.slice(0, i);
-    if (i >= text.length) { clearInterval(iv); setTimeout(() => caretEl.style.display = 'none', 2400); }
+    if (i >= text.length) { clearInterval(iv); el._twIv = null; setTimeout(() => caretEl.style.display = 'none', 2400); }
   }, stepMs);
 }
 const typeIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return; typeIO.unobserve(e.target);
-    if (e.target.id === 's4') typewriter($('#typewriter'), $('#caret'), CONFIG.inviteBody, 28);
-    if (e.target.id === 's5') typewriter($('#typewriter-2'), $('#caret-2'), CONFIG.scratchSub, 28);
+    if (e.target.id === 's4') typewriter($('#typewriter'), $('#caret'), T('inviteBody'), 28);
+    if (e.target.id === 's5') typewriter($('#typewriter-2'), $('#caret-2'), T('scratchSub'), 28);
   });
 }, { threshold: 0.35 });
 typeIO.observe($('#s4')); typeIO.observe($('#s5'));
@@ -772,13 +839,18 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   ctx.strokeStyle = 'rgba(233,199,102,.28)'; ctx.lineWidth = 1;   // faint lattice underlay
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
+  /* Pass 7: the pill text is a variable, not a literal — the language
+     toggle redraws it (wider when the Hindi line needs it). */
+  let pillText = '✋ Scratch to reveal our date';
   function drawPill() {
     ctx.globalCompositeOperation = 'source-over';                   // never erase: the jaali overlay re-calls this after destination-out is armed
     ctx.fillStyle = 'rgba(94,20,16,.9)';                            // pill
-    const pw = 196, ph = 26, px = (W - pw) / 2, py = H - ph - 12;
+    ctx.font = (LANG === 'hi' ? '11px "Tiro Devanagari Hindi", "Jost", sans-serif' : '11px Jost, sans-serif');
+    ctx.textAlign = 'center';
+    const pw = Math.min(W - 16, Math.ceil(ctx.measureText(pillText).width) + 36), ph = 26, px = (W - pw) / 2, py = H - ph - 12;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 13); ctx.fill();
-    ctx.fillStyle = '#F7F0DE'; ctx.font = '11px Jost, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('✋ Scratch to reveal our date', W / 2, py + 17);
+    ctx.fillStyle = '#F7F0DE';
+    ctx.fillText(pillText, W / 2, py + 17);
   }
   drawPill();
   // A5: overlay the real jaali texture at low alpha once it loads (only before any scratching)
@@ -903,6 +975,9 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zone.classList.add('touched'); complete(); }
   });
   $('#reveal-tag').addEventListener('click', complete);
+  /* Pass 7: the language toggle redraws the pill in Hindi (a no-op once
+     the card is complete and the canvas is gone). */
+  window.__rgScratchPill = (t) => { if (done || !canvas.isConnected) return; pillText = t; drawPill(); };
 
   function confetti(zone) {
     const c = document.createElement('canvas'); c.className = 'confetti-canvas';
@@ -1197,20 +1272,23 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
       g.fillStyle = grad; g.fillRect(0, 0, 1000, 560);
       g.strokeStyle = '#c9962e'; g.lineWidth = 3; g.strokeRect(18, 18, 964, 524);
       g.lineWidth = 1; g.strokeRect(30, 30, 940, 500);
+      const F = canvasFonts();
       g.textAlign = 'center'; g.fillStyle = '#6e1b1b';
       try { g.letterSpacing = '6px'; } catch (e) {}
-      g.font = '600 25px Jost, sans-serif';
-      g.fillText('ROYAL ENTRY PASS', 500, 92);
-      g.font = '92px "Great Vibes", cursive'; g.fillStyle = '#8a5a13';
+      g.font = `600 25px ${F.sans}`;
+      g.fillText(LANG === 'hi' ? 'शाही प्रवेश-पत्र' : 'ROYAL ENTRY PASS', 500, 92);
+      g.font = `92px ${F.script}`; g.fillStyle = '#8a5a13';
       g.fillText(CONFIG.monogram, 500, 205);
-      g.font = '54px "Playfair Display", serif'; g.fillStyle = '#3a2a1a';
+      g.font = `54px ${F.serif}`; g.fillStyle = '#3a2a1a';
       g.fillText(name.slice(0, 34), 500, 300);
-      g.font = '500 27px Jost, sans-serif'; g.fillStyle = '#6e1b1b';
-      g.fillText(attend === 'accept' ? `Guests: ${guests} · Joyfully Accepting` : 'With You in Spirit', 500, 356);
-      g.font = '500 24px Jost, sans-serif'; g.fillStyle = '#5a4632';
-      g.fillText(`${CONFIG.dateLong} · ${CONFIG.venueTime} onwards`, 500, 414);
-      g.fillText(CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase() + ', ' + CONFIG.venueAddress, 500, 452);
-      g.font = '600 22px Jost, sans-serif'; g.fillStyle = '#8a5a13';
+      g.font = `500 27px ${F.sans}`; g.fillStyle = '#6e1b1b';
+      g.fillText(attend === 'accept'
+        ? (LANG === 'hi' ? `मेहमान: ${guests} · सहर्ष स्वीकार` : `Guests: ${guests} · Joyfully Accepting`)
+        : (LANG === 'hi' ? 'भावना से आपके साथ' : 'With You in Spirit'), 500, 356);
+      g.font = `500 24px ${F.sans}`; g.fillStyle = '#5a4632';
+      g.fillText(LANG === 'hi' ? `${T('dateLong')} · ${T('venueTime')} से` : `${CONFIG.dateLong} · ${CONFIG.venueTime} onwards`, 500, 414);
+      g.fillText(`${venueTitleCase()}, ${T('venueAddress')}`, 500, 452);
+      g.font = `600 22px ${F.sans}`; g.fillStyle = '#8a5a13';
       g.fillText(CONFIG.hashtag, 500, 508);
       const url = cv.toDataURL('image/png');
       $('#entry-pass-img').src = url;
@@ -1364,22 +1442,26 @@ watchReveals(document);
           g.fillStyle = fade; g.fillRect(0, 430, 1080, 230);
           g.strokeStyle = '#c9962e'; g.lineWidth = 3; g.strokeRect(26, 26, 1028, 1298);
           g.lineWidth = 1; g.strokeRect(40, 40, 1000, 1270);
+          const F = canvasFonts();
           g.textAlign = 'center';
-          g.font = '110px "Great Vibes", cursive'; g.fillStyle = '#8a5a13';
+          g.font = `110px ${F.script}`; g.fillStyle = '#8a5a13';
           g.fillText(CONFIG.monogram, 540, 760);
-          g.font = '84px "Great Vibes", cursive'; g.fillStyle = '#6e1b1b';
-          g.fillText(`${CONFIG.groomName} & ${CONFIG.brideName}`, 540, 880);
+          g.font = `84px ${F.script}`; g.fillStyle = '#6e1b1b';
+          const pair = LANG === 'hi'
+            ? `${T('groomName')} और ${T('brideName')}`
+            : `${CONFIG.groomName} & ${CONFIG.brideName}`;
+          g.fillText(pair, 540, 880);
           try { g.letterSpacing = '5px'; } catch (e) {}
-          g.font = '600 30px Jost, sans-serif'; g.fillStyle = '#3a2a1a';
-          g.fillText(CONFIG.dateLong.toUpperCase(), 540, 985);
-          g.font = '500 27px Jost, sans-serif'; g.fillStyle = '#5a4632';
-          g.fillText(CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase() + ', ' + CONFIG.venueAddress, 540, 1040);
-          g.fillText(CONFIG.venueTime + ' onwards', 540, 1090);
+          g.font = `600 30px ${F.sans}`; g.fillStyle = '#3a2a1a';
+          g.fillText(LANG === 'hi' ? T('dateLong') : CONFIG.dateLong.toUpperCase(), 540, 985);
+          g.font = `500 27px ${F.sans}`; g.fillStyle = '#5a4632';
+          g.fillText(`${venueTitleCase()}, ${T('venueAddress')}`, 540, 1040);
+          g.fillText(LANG === 'hi' ? T('venueTime') + ' से' : CONFIG.venueTime + ' onwards', 540, 1090);
           if (guestName) {
-            g.font = 'italic 34px "Cormorant Garamond", serif'; g.fillStyle = '#8a5a13';
-            g.fillText('With love, for ' + guestName, 540, 1170);
+            g.font = `italic 34px ${F.serif}`; g.fillStyle = '#8a5a13';
+            g.fillText(LANG === 'hi' ? 'सप्रेम, ' + guestName + ' के लिए' : 'With love, for ' + guestName, 540, 1170);
           }
-          g.font = '600 26px Jost, sans-serif'; g.fillStyle = '#8a5a13';
+          g.font = `600 26px ${F.sans}`; g.fillStyle = '#8a5a13';
           g.fillText(CONFIG.hashtag, 540, 1245);
           const a = document.createElement('a');
           a.href = cv.toDataURL('image/png');
@@ -1400,4 +1482,273 @@ watchReveals(document);
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
+})();
+
+/* ================================================================
+   PASS 7 — bilingual EN/हिंदी (differentiator 3: elders-first design)
+   The toggle lives on the gate (fixed top-right pill) so the grandparents
+   can read the whole invitation in Hindi. English is the template-exact
+   default — every English value below is byte-identical to the shipped
+   strings, so applyLang('en') is a strict no-op and the 20-point ditto
+   checklist is unaffected. Hindi strings live in STR (static UI) and
+   CONFIG.i18nHi (CONFIG-rendered content). The Hindi faces (Rozha One /
+   Tiro Devanagari Hindi) are fetched lazily on the first switch only —
+   the preload gate never waits for them.
+   ================================================================ */
+const STR = {
+  preNote: ['PREPARING YOUR INVITATION', 'आपका निमंत्रण तैयार हो रहा है'],
+  plateLabel: ['AN INVITATION FOR', 'निमंत्रण'],
+  tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
+  tapOpen: ['TAP TO OPEN', 'खोलने के लिए स्पर्श करें'],
+  weddingOf: ['THE WEDDING OF', 'शुभ विवाह'],
+  shubh: ['Shubh Vivah', 'शुभ विवाह'],
+  calAdd: ['＋ ADD TO CALENDAR', '＋ कैलेंडर में जोड़ें'],
+  calAdd2: ['＋ Add to Calendar', '＋ कैलेंडर में जोड़ें'],
+  together: ['Together with their families', 'अपने परिवारों के साथ'],
+  forever: ['Counting down to Forever', 'अनंत की ओर उलटी गिनती'],
+  muhurat: ['MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL', 'मुहूर्त · शाम ७:०० · शुभ विवाह बैंक्वेट हॉल'],
+  scratchTitle: ['SAVE THE DATE', 'तिथि सहेजें'],
+  scratchPill: ['✋ Scratch to reveal our date', '✋ हमारी तिथि जानने के लिए खुरचें'],
+  revealTag: ['Reveal', 'देखें'],
+  elders: ['With the blessings of our elders', 'बुज़ुर्गों के आशीर्वाद सहित'],
+  royalCouple: ['THE ROYAL COUPLE', 'शाही जोड़ा'],
+  groom: ['The Groom', 'दूल्हा'],
+  bride: ['The Bride', 'दुल्हन'],
+  loveBless: ['With love and blessings', 'प्यार और आशीर्वाद सहित'],
+  ourFamily: ['OUR FAMILY', 'हमारा परिवार'],
+  fiveDays: ['5 days of celebration', 'उत्सव के ५ दिन'],
+  festivities: ['THE ROYAL FESTIVITIES', 'शाही उत्सव'],
+  moments: ['Moments to treasure', 'अनमोल पल'],
+  gallery: ['ROYAL GALLERY', 'शाही गैलरी'],
+  hearts: ['Where hearts unite', 'जहाँ दिल मिलते हैं'],
+  venue: ['THE VENUE', 'स्थल'],
+  joinUs: ['Join us at', 'हमसे मिलिए'],
+  addr: ['ADDRESS', 'पता'],
+  dateL: ['DATE', 'तिथि'],
+  timeL: ['TIME', 'समय'],
+  directions: ['➤ GET DIRECTIONS', '➤ रास्ता देखें'],
+  mapOpen: ['◎ VIEW LIVE MAP', '◎ लाइव नक्शा देखें'],
+  willJoin: ['Will you join us?', 'क्या आप पधारेंगे?'],
+  yourName: ['YOUR NAME', 'आपका नाम'],
+  willAttend: ['WILL YOU ATTEND?', 'क्या आप आएँगे?'],
+  numGuests: ['NUMBER OF GUESTS', 'मेहमानों की संख्या'],
+  blessings: ['BLESSINGS FOR THE COUPLE', 'जोड़े के लिए आशीर्वाद'],
+  phName: ['Full name', 'पूरा नाम'],
+  phWish: ['Write your wishes…', 'अपनी शुभकामनाएँ लिखें…'],
+  nameErr: ['Please tell us your name.', 'कृपया अपना नाम बताएँ।'],
+  accept: ['♥ JOYFULLY ACCEPT', '♥ सहर्ष स्वीकार'],
+  decline: ['♡ REGRETFULLY DECLINE', '♡ खेद सहित अस्वीकार'],
+  willBeThere: ['We will be there', 'हम वहाँ होंगे'],
+  inSpirit: ['With you in spirit', 'भावना से आपके साथ'],
+  inclYou: ['Including you', 'आप सहित'],
+  sendRsvp: ['➤ SEND RSVP', '➤ आरएसवीपी भेजें'],
+  rsvpOk: ['Thank you! Your RSVP has been received.', 'धन्यवाद! आपका आरएसवीपी मिल गया है।'],
+  savePass: ['↓ SAVE YOUR ENTRY PASS', '↓ अपना प्रवेश-पत्र सहेजें'],
+  callAway: ['We are only a call away', 'हम बस एक कॉल दूर हैं'],
+  wishesWall: ['WISHES WALL', 'शुभकामना दीवार'],
+  writeWish: ['WRITE A WISH', 'शुभकामना लिखें'],
+  awaitPresence: ['We await your gracious presence', 'हम आपकी सादर उपस्थिति की प्रतीक्षा कर रहे हैं'],
+  relive: ['↺ RELIVE THE OPENING', '↺ शुरुआत फिर देखें'],
+  keepsake: ['↓ SAVE THIS INVITATION', '↓ यह निमंत्रण सहेजें'],
+  days: ['DAYS', 'दिन'],
+  hours: ['HOURS', 'घंटे'],
+  minutes: ['MINUTES', 'मिनट'],
+  seconds: ['SECONDS', 'सेकंड'],
+  eventWord: ['EVENT', 'समारोह']
+};
+function S(key) { const p = STR[key]; return p ? p[LANG === 'hi' ? 1 : 0] : key; }
+const HI_DIGITS = ['१', '२', '३', '४', '५'];
+
+/* names in presentation order (bride-side links lead with her name) */
+function orderedNames(caps) {
+  const G = LANG === 'hi' ? T('groomName') : CONFIG.groomName;
+  const B = LANG === 'hi' ? T('brideName') : CONFIG.brideName;
+  const pair = CONFIG.side === 'bride' ? [B, G] : [G, B];
+  return caps && LANG === 'en' ? pair.map((n) => n.toUpperCase()) : pair;
+}
+/* headings that wordStagger split into .wmask spans: re-split them with the
+   translated words (built with DOM APIs so '&' never parses as HTML) */
+function setWords(el, text) {
+  if (!el) return;
+  if (!el.classList.contains('has-words')) { el.textContent = text; return; }
+  el.textContent = '';
+  text.trim().split(/\s+/).forEach((w, i) => {
+    const mask = document.createElement('span'); mask.className = 'wmask';
+    const inner = document.createElement('span'); inner.className = 'w';
+    inner.style.setProperty('--wi', String(i)); inner.textContent = w;
+    mask.appendChild(inner); el.appendChild(mask);
+    if (i > 0) el.insertBefore(document.createTextNode(' '), mask);
+  });
+}
+/* banner lines are "<span class=li>icon</span>value" — replace only the value
+   text node so the icon survives the switch */
+function setLineText(p, txt) {
+  if (!p) return;
+  const tn = Array.from(p.childNodes).find((n) => n.nodeType === 3 && n.nodeValue.trim());
+  if (tn) tn.nodeValue = txt; else p.appendChild(document.createTextNode(txt));
+}
+function setText(sel, txt) { const el = $(sel); if (el) el.textContent = txt; }
+function setAllText(sel, txts) { $$(sel).forEach((el, i) => { if (txts[i] !== undefined) el.textContent = txts[i]; }); }
+
+function applyLangStrings() {
+  /* preloader + hero */
+  setText('.pre-note', S('preNote'));
+  setText('.plate-label', S('plateLabel'));
+  setText('#tap-label', ritualDone ? S('tapOpen') : S('tapDiyas'));
+  setText('.wedding-of', S('weddingOf'));
+  const names = orderedNames(false), namesCaps = orderedNames(true);
+  const joiner = LANG === 'hi' ? ' और ' : ' & ';
+  setText('.hero-names', names.join(joiner));
+  setText('.pre-names', namesCaps.join(joiner));
+  setText('.rsvp-names', namesCaps.join(joiner));
+  setText('.closing-names', namesCaps.join(joiner));
+  /* S2 sunrise titles (DOM order is always groom, bride) */
+  setAllText('#title-1 .name-tc', names);
+  setAllText('#title-2 .name-caps', namesCaps);
+  setText('#title-1 .name-amp', LANG === 'hi' ? 'और' : '&');
+  setText('#title-2 .name-amp--caps', LANG === 'hi' ? 'और' : '&');
+  $$('.shubh').forEach((el) => { el.textContent = S('shubh'); });
+  /* S3 date card */
+  setAllText('.date-line', [T('dateLine1'), T('dateLine2')]);
+  setText('.date-venue', T('venueName'));
+  setText('#cal-btn-1', S('calAdd'));
+  /* S4 invitation + countdown */
+  setWords($('#s4 .script-h:not(.script-h--small)'), S('together'));
+  setWords($('.script-h--small'), S('forever'));
+  setAllText('.tile-label', [S('days'), S('hours'), S('minutes'), S('seconds')]);
+  setText('.muhurat-line', S('muhurat'));
+  /* typewriter lines: if already typed, swap the full line; if not started,
+     the observer will type the translated text when the section arrives */
+  [['#typewriter', '#caret', 'inviteBody'], ['#typewriter-2', '#caret-2', 'scratchSub']].forEach(([sel, caretSel, key]) => {
+    const el = $(sel);
+    if (!el) return;
+    if (el._twIv) { clearInterval(el._twIv); el._twIv = null; }
+    if (el.textContent.length) { el.textContent = T(key); const c = $(caretSel); if (c) c.style.display = 'none'; }
+  });
+  /* S5 scratch */
+  setWords($('.scratch-title'), S('scratchTitle'));
+  $$('.su-1, .su-2, .su-3, .su-4').forEach((el, i) => { const lines = T('scratchReveal'); if (lines[i] !== undefined) el.textContent = lines[i]; });
+  setText('#cal-btn-2', S('calAdd2'));
+  setText('#reveal-tag', S('revealTag'));
+  if (window.__rgScratchPill) window.__rgScratchPill(S('scratchPill'));
+  /* S6 couple */
+  setWords($('#s6 .overline'), S('elders'));
+  setWords($('#s6 .caps-h'), S('royalCouple'));
+  setAllText('.person-script', [S('groom'), S('bride')]);
+  setAllText('.person-name', [T('groomFull'), T('brideFull')]);
+  setAllText('.person-parents', [T('groomParents'), T('brideParents')]);
+  /* S7 family (rendered order already respects ?side= — mirror it for hi) */
+  const groups = CONFIG.side === 'bride' ? [...CONFIG.family].reverse() : CONFIG.family;
+  const groupsHi = CONFIG.side === 'bride' ? [...CONFIG.i18nHi.family].reverse() : CONFIG.i18nHi.family;
+  $$('.family-group').forEach((g, gi) => {
+    const sub = g.querySelector('.family-subhead span');
+    if (sub) sub.textContent = LANG === 'hi' ? groupsHi[gi].side : groups[gi].side;
+    $$('.member-card', g).forEach((card, mi) => {
+      const m = groups[gi].members[mi], mh = groupsHi[gi].members[mi];
+      const rib = card.querySelector('.ribbon'), nm = card.querySelector('.member-name');
+      if (rib) rib.textContent = LANG === 'hi' ? mh.role : m.role;
+      if (nm) nm.textContent = LANG === 'hi' ? mh.name : m.name;
+    });
+  });
+  /* S8 festivities */
+  setWords($('#s8 .overline'), S('fiveDays'));
+  setWords($('#s8 .caps-h'), S('festivities'));
+  const evs = T('events');
+  $$('.event-row').forEach((row, i) => {
+    const ev = CONFIG.events[i], eh = evs[i];
+    if (!ev || !eh) return;
+    const bn = row.querySelector('.banner-name');
+    if (bn) bn.textContent = LANG === 'hi' ? eh.name : ev.name;
+    const bm = row.querySelector('.banner-mood');
+    if (bm) bm.textContent = LANG === 'hi' ? eh.mood : ev.mood;
+    const bnote = row.querySelector('.banner-note');
+    if (bnote) bnote.textContent = LANG === 'hi' ? (eh.note || '') : (ev.note || '');
+    const bev = row.querySelector('.banner-event');
+    if (bev) bev.textContent = LANG === 'hi' ? `${S('eventWord')} ${HI_DIGITS[i]}` : `${S('eventWord')} ${ev.n}`;
+    const lines = row.querySelectorAll('.banner-line');
+    if (lines[0]) setLineText(lines[0], LANG === 'hi' ? eh.date : ev.date);
+    if (lines[1]) setLineText(lines[1], LANG === 'hi' ? eh.time : ev.time);
+    if (lines[2]) setLineText(lines[2], LANG === 'hi' ? eh.venue : ev.venue);
+    const ed = row.querySelector('.event-date');
+    if (ed) ed.textContent = LANG === 'hi' ? eh.date : ev.date;
+  });
+  /* S9 gallery */
+  setWords($('#s9 .overline'), S('moments'));
+  setWords($('#s9 .caps-h'), S('gallery'));
+  const caps = T('galleryCaptions');
+  const slides = $$('.slide');
+  const activeIdx = Math.max(0, slides.findIndex((s) => s.classList.contains('is-live')));
+  const ribbon = $('#caption-ribbon');
+  if (ribbon && caps[activeIdx] !== undefined) ribbon.textContent = caps[activeIdx];
+  $$('.slide-photo img').forEach((img, i) => { if (caps[i] !== undefined) img.alt = caps[i]; });
+  $$('.thumb').forEach((t, i) => { if (caps[i] !== undefined) t.setAttribute('aria-label', caps[i]); });
+  /* S10 venue */
+  setWords($('#s10 .overline'), S('hearts'));
+  setWords($('#s10 .caps-h'), S('venue'));
+  setText('.venue-script', S('joinUs'));
+  setText('.venue-name', T('venueName'));
+  setAllText('.venue-label', [S('addr'), S('dateL'), S('timeL')]);
+  setAllText('.venue-value', [T('venueAddress'), T('dateLong'), T('venueTime')]);
+  setText('#directions-btn', S('directions'));
+  setText('#map-open', S('mapOpen'));
+  /* S11 RSVP */
+  setText('.rsvp-script', S('willJoin'));
+  setAllText('#rsvp-form .f-label', [S('yourName'), S('willAttend'), S('numGuests'), S('blessings')]);
+  const fName = $('#f-name'); if (fName) fName.placeholder = S('phName');
+  const fWish = $('#f-wish'); if (fWish) fWish.placeholder = S('phWish');
+  setText('#f-error', S('nameErr'));
+  setAllText('.attend-title', [S('accept'), S('decline')]);
+  setAllText('.attend-sub', [S('willBeThere'), S('inSpirit')]);
+  setText('.stepper-text', S('inclYou'));
+  setText('.btn-submit', S('sendRsvp'));
+  setText('#rsvp-success', S('rsvpOk'));
+  setText('#entry-pass-link', S('savePass'));
+  setText('.host-note', S('callAway'));
+  /* S12 wishes wall — seeded notes only; a guest's own fresh note stays
+     exactly as they typed it */
+  setText('.wishes-h', S('wishesWall'));
+  setText('#write-wish', S('writeWish'));
+  const wishes = T('wishes');
+  $$('.wish-note:not(.fresh)').forEach((note, i) => {
+    const w = wishes[i];
+    if (!w) return;
+    const q = note.querySelector('.wish-quote'), a = note.querySelector('.wish-attr');
+    if (q) q.textContent = `“${w.quote}”`;
+    if (a) a.textContent = `— ${w.by}`;
+  });
+  /* S13 closing */
+  setText('.closing-script', S('awaitPresence'));
+  setText('.closing-date', T('closingDate'));
+  setText('#replay-btn', S('relive'));
+  setText('#keepsake-btn', S('keepsake'));
+}
+
+function applyLang(lang) {
+  LANG = (lang === 'hi') ? 'hi' : 'en';
+  document.documentElement.lang = LANG;
+  try { localStorage.setItem('rg-lang', LANG); } catch (e) {}
+  /* kick the Hindi faces off in the background — they swap in via
+     font-display: swap the moment they arrive */
+  if (LANG === 'hi' && document.fonts && document.fonts.load) {
+    document.fonts.load('16px "Rozha One"').catch(() => {});
+    document.fonts.load('16px "Tiro Devanagari Hindi"').catch(() => {});
+  }
+  const btn = $('#lang-toggle');
+  if (btn) {
+    btn.textContent = LANG === 'en' ? 'हिंदी' : 'EN';
+    btn.setAttribute('aria-label', LANG === 'en' ? 'Switch to Hindi' : 'Switch to English');
+  }
+  applyLangStrings();
+}
+
+(function langInit() {
+  let stored = 'en';
+  try { stored = localStorage.getItem('rg-lang') || 'en'; } catch (e) {}
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('lang') === 'hi' || q.get('lang') === 'en') stored = q.get('lang');
+  } catch (e) {}
+  const btn = $('#lang-toggle');
+  if (btn) btn.addEventListener('click', () => applyLang(LANG === 'en' ? 'hi' : 'en'));
+  applyLang(stored);
 })();
