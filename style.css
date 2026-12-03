@@ -46,7 +46,7 @@ html[lang="hi"] .f-field input, html[lang="hi"] .f-field textarea, html[lang="hi
 html[lang="hi"] .wish-attr, html[lang="hi"] .btn-maroon, html[lang="hi"] .closing-date,
 html[lang="hi"] .btn-pass, html[lang="hi"] .replay-btn, html[lang="hi"] .host-note,
 html[lang="hi"] .host-btn, html[lang="hi"] .muhurat-line, html[lang="hi"] .btn-cal,
-html[lang="hi"] .map-open, html[lang="hi"] .lang-toggle { font-family: "Tiro Devanagari Hindi", "Jost", sans-serif; letter-spacing: .5px; }
+html[lang="hi"] .map-open, html[lang="hi"] .lang-toggle, html[lang="hi"] .event-no { font-family: "Tiro Devanagari Hindi", "Jost", sans-serif; letter-spacing: .5px; }
 html[lang="hi"] .wish-quote, html[lang="hi"] .host-note { font-family: "Tiro Devanagari Hindi", "Cormorant Garamond", serif; }
 html[lang="hi"] .caps-h, html[lang="hi"] .date-line, html[lang="hi"] .person-name,
 html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
@@ -471,6 +471,11 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 .event-row .date-side { text-align: left; padding-left: 4.5%; }
 .event-row--flip .date-side { text-align: right; padding-left: 0; padding-right: 4.5%; }
 .event-date { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
+/* Pass 9 — the ceremony programme, numbered 01–05 (beat-the-references
+   differentiator 7: restraint as a feature — a letterspaced caps index
+   above the script date, so the five days read as a numbered programme). */
+.event-no { display: block; font-family: "Cinzel", serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .42em; color: var(--gold-deep); margin-bottom: 4px; }
 .banner { width: 330px; max-width: 88vw; transform-origin: top center; transform: scaleY(.15); opacity: 0; }
 .banner.unrolled { animation: unroll 1.1s var(--ease-expo) both; }
 .date-side { opacity: 0; transform: translateX(34px); transition: opacity .9s var(--ease-reveal), transform .9s var(--ease-reveal); }
@@ -544,7 +549,10 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 .rsvp-card { position: relative; max-width: 520px; margin: 0 auto; border-radius: 16px; padding: 36px;
   background: linear-gradient(150deg, var(--venue-1), var(--venue-2)); border: 1px solid var(--gold-2); text-align: center;
   box-shadow: 0 22px 60px rgba(94,20,16,.35); }
-.seal { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+/* Pass 9 — the seal is hand-pressed, not die-cut: a barely-uneven edge
+   (blob radius) and a 2° tilt, so the wax reads as pressed by a hand. */
+.seal { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
+  transform: rotate(-2deg); display: flex; align-items: center; justify-content: center;
   font-family: "Great Vibes", cursive; font-size: 27px; color: var(--maroon);
   /* A21: gold beaded badge seal art; the monogram sits on its plain centre disc */
   background: url("assets/seal.webp") center / cover no-repeat; }
@@ -779,6 +787,8 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   border: 1px solid rgba(201,150,46,.35); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 18px 40px rgba(94,20,16,.15), inset 0 1px 0 rgba(255,255,255,.9); }
 /* wish notes sit on the wall the way real paper does — never twice at the same angle */
 .wish-note { background: linear-gradient(160deg, #fffef9, #fdf6e3);
+  /* Pass 9 — hand-torn paper corners: no two notes share an edge */
+  border-radius: 3px 4px 2px 5px / 4px 2px 5px 3px;
   border: 1px solid rgba(201,150,46,.3); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 8px 20px rgba(94,20,16,.11); }
 .wishes-grid .wish-note:nth-child(odd) { transform: rotate(-.6deg); }
 .wishes-grid .wish-note:nth-child(even) { transform: rotate(.5deg); }
@@ -1070,3 +1080,24 @@ body.eco .gateway { animation: none; }
 
 /* keepsake sits directly under replay in the finale */
 .keepsake-btn { margin-top: -12px; }
+
+/* ================================================================
+   PASS 9 — reduced-motion completeness + the invisible-banner bug
+   ================================================================
+   Audit found a real defect: under prefers-reduced-motion the Pass-4
+   block kills the banner unroll animation, but the base .banner still
+   sits at scaleY(.15)/opacity 0 — so the whole festivities section was
+   INVISIBLE to reduced-motion guests. Fixed here: unrolled banners snap
+   to their final state. Same pass: the Ken Burns drift, tile sheen,
+   chevron/caret/pulse loops and .rv reveals still moved under reduced
+   motion — all now snap to final states. (JS side: the petal canvas
+   draws one still frame when REDUCED instead of looping.) */
+@media (prefers-reduced-motion: reduce) {
+  .gateway, .tile::after, .chevron, .caret, .open-btn, .open-btn::after,
+  .diya:not(.lit) .diya-bowl, .scratch-zone.attn,
+  .scratch-zone:not(.touched) .reveal-tag { animation: none !important; }
+  .banner.unrolled { animation: none !important; transform: none; opacity: 1; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  .venue-card.rv, .wishes-card.rv, .divider.rv { transform: none; }
+  .date-side { transition: none; }
+}

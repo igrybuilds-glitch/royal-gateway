@@ -313,7 +313,9 @@ fontsGate.then(ensureRevealIO);
       ctx.fill();
       ctx.restore();
     });
-    requestAnimationFrame(draw);
+    /* Pass 9 — reduced-motion guests get one still frame of petals, not a
+       looping canvas: the art stays, the motion stops. */
+    if (!REDUCED) requestAnimationFrame(draw);
   })(t0);
 })();
 
@@ -1092,7 +1094,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <div class="banner-rod"></div><div class="banner-pendant"></div>
         </div>
       </div>
-      <div class="date-side"><span class="event-date">${ev.date}</span></div>`;
+      <div class="date-side"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
     host.appendChild(row);
     // ambient motes drift inside every banner cloth — starlight on silk,
     // a handful of pure-CSS spans per banner (positions/timing randomised)
@@ -1715,6 +1717,8 @@ function applyLangStrings() {
     if (lines[2]) setLineText(lines[2], LANG === 'hi' ? eh.venue : ev.venue);
     const ed = row.querySelector('.event-date');
     if (ed) ed.textContent = LANG === 'hi' ? eh.date : ev.date;
+    const eno = row.querySelector('.event-no');
+    if (eno) eno.textContent = LANG === 'hi' ? HI_DIGITS[i] : String(ev.n).padStart(2, '0');
   });
   /* S9 gallery */
   setWords($('#s9 .overline'), S('moments'));
