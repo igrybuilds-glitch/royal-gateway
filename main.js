@@ -512,6 +512,9 @@ fontsGate.then(ensureRevealIO);
   const outerL = $$('.side-mandala--left'), outerR = $$('.side-mandala--right');
   const warm = $('.grade-warm'), dusk = $('.grade-dusk');
   const pm = $('#progress-mandala'), pmFg = $('#pm-fg'), pmImg = $('#pm-img');
+  /* Stage 12 · idea 6 Lawazma rail + idea 12 ridge parallax */
+  const lawRail = $('#lawazma-rail'), lawEl = $('#lawazma-elephant'),
+    ridgeFar = $('#finale-ridge-far'), ridgeMid = $('#finale-ridge-mid');
   let s4top = 0, s13top = 0, target = 0, current = -1, angle = 0;
   let lastWarm = -1, lastDusk = -1, lastPm = -1, pmShown = false;
   function measure() {
@@ -564,6 +567,16 @@ fontsGate.then(ensureRevealIO);
       const show = p > 0.02 && p < 0.995 && !document.getElementById('s1');
       if (show !== pmShown) { pmShown = show; pm.classList.toggle('show', show); }
     }
+    /* Stage 12 · idea 6 — Shahi Lawazma: the elephant travels the rail with
+       the journey and plants its flag when the guest reaches the RSVP.
+       Idea 12 — the two Aravalli ridges drift at different depths. */
+    if (lawRail) {
+      lawRail.classList.toggle('show', p > 0.02 && p < 0.995 && !document.getElementById('s1'));
+      lawRail.classList.toggle('arrived', p > 0.82);
+      if (lawEl) lawEl.style.top = (4 + p * 88).toFixed(1) + '%';
+    }
+    if (ridgeFar) ridgeFar.style.transform = `translateY(${(p * 26).toFixed(1)}px)`;
+    if (ridgeMid) ridgeMid.style.transform = `translateY(${(p * 52).toFixed(1)}px)`;
   });
 })();
 
@@ -1348,6 +1361,8 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     /* Stage 11 · the Shahi Road beat + its dressings (label, baraat,
        corridor warm wash, title scrim) */
     road = $('#s2-road'), roadlabel = $('#s2-roadlabel'), baraat = $('#s2-baraat'),
+    /* Stage 12 · idea 8 flag + idea 10 checker */
+    flag = $('#s2-flag'), checker = $('#s2-checker'),
     corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim');
   let roadDhol = false;
   let target = 0, current = 0;
@@ -1433,6 +1448,9 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
         arch.style.transformOrigin = '50% 62%';
       }
       if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
+      /* Stage 12 · idea 8 — the flag unfurls with the names and settles
+         as the corridor arrives. */
+      if (flag) flag.style.opacity = (phArch * (1 - phCorr) * 0.95).toFixed(3);
       if (corrlight) corrlight.style.opacity = (phCorr * 0.8).toFixed(3);
       /* .88–.94: corridor — slow lateral pan + settle; one warm light-shaft
          sweep across the jaali shadows, peaking mid-beat */
@@ -1454,7 +1472,14 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCourt = clamp01((p - 0.95) / 0.05);
       if (court) {
         court.style.opacity = phCourt.toFixed(3);
-        court.style.transform = `scale(${lerp(1.06, 1, phCourt).toFixed(4)})`;
+        court.style.transform = `scale(${lerp(1.28, 1.24, phCourt).toFixed(4)})`; /* Stage 12 R4 · S2-2: hold a 24% zoom — the sky still owned ~45% after the 16% zoom */
+      }
+      /* Stage 12 · idea 10 — checkered tile-flip: the checkerboard lays
+         itself down as the courtyard arrives, flipping away tile by tile. */
+      if (checker) {
+        checker.style.opacity = phCourt.toFixed(3);
+        if (phCourt > 0.2 && !checker.classList.contains('checker-in')) checker.classList.add('checker-in'); /* Stage 12 R3 · Idea 10: arm the flip earlier so the tiles are visibly mid-flip as the courtyard arrives */
+        if (phCourt < 0.1) checker.classList.remove('checker-in');
       }
       /* Stage 3 · the garland and the lantern glows arrive with the
          courtyard — the celebration is dressed by the time the guest does. */
@@ -1528,10 +1553,10 @@ function typewriter(el, caretEl, text, cps) {
 const typeIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return; typeIO.unobserve(e.target);
-    if (e.target.id === 's4') typewriter($('#typewriter'), $('#caret'), T('inviteBody'), 28);
+    if (e.target.id === 's4') typewriter($('#typewriter'), $('#caret'), T('inviteBody'), 64); /* Stage 12 R3 · S4-1: 64cps — 48cps still left the line a third untyped 1.5s after arrival */
     if (e.target.id === 's5') typewriter($('#typewriter-2'), $('#caret-2'), T('scratchSub'), 28);
   });
-}, { threshold: 0.35 });
+}, { threshold: 0, rootMargin: '0px 0px 300px 0px' }); /* Stage 12 · S4-1: start 300px before arrival, so the line is mostly typed when the guest gets there */
 typeIO.observe($('#s4')); typeIO.observe($('#s5'));
 
 /* ---------------- S4 countdown (live, from CONFIG date) ---------------- */
@@ -1565,7 +1590,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       if (el.textContent === v) return;
       const old = el.textContent;
       el.textContent = v;
-      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); // the changed digit flips
+      el.classList.remove('flip', 'flip-sec'); void el.offsetWidth; el.classList.add(unit === 'seconds' ? 'flip-sec' : 'flip'); // the changed digit flips (seconds fade — Stage 12 G7, the flip read as clipped)
       if (unit === 'days' && primed && !REDUCED) tearDay(el, old);
     });
   }
@@ -1576,7 +1601,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     const m = Math.floor(diff / 6e4); diff -= m * 6e4;
     const s = Math.floor(diff / 1e3);
     setUnit(els.days, pad(d), 'days'); setUnit(els.hours, pad(h));
-    setUnit(els.minutes, pad(m)); setUnit(els.seconds, pad(s));
+    setUnit(els.minutes, pad(m)); setUnit(els.seconds, pad(s), 'seconds'); /* Stage 12 R3 · G7 root cause: the seconds call never passed the unit, so the flip-sec branch never fired */
   }
   tick(); primed = true; setInterval(tick, 1000);
 })();

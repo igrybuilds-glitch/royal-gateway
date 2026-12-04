@@ -60,6 +60,11 @@
 <!-- Day→night grade: one cinematic light over the whole journey (JS-driven) -->
 <div id="grade" aria-hidden="true"><div class="grade-warm"></div><div class="grade-dusk"></div></div>
 
+<!-- Stage 12 · idea 6 — Shahi Lawazma rail: the procession travels the
+     screen's right edge with the journey (JS-driven on RG.progress) and
+     plants its flag at the RSVP. -->
+<div id="lawazma-rail" aria-hidden="true"><i class="lawazma-line"></i><span id="lawazma-elephant"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M14 66 L10 82 M32 68 L30 82 M84 66 L86 82 M100 64 L104 82 M8 44 C6 26 22 12 44 14 C60 10 78 14 90 24 C102 30 110 42 108 54 C106 62 98 66 90 64 L84 50 C80 44 70 42 60 44 L50 48 C44 54 40 62 34 64 C26 66 12 62 8 44 Z M98 32 C104 28 110 30 112 36 C110 42 102 42 98 38 Z"/></svg></span><span class="lawazma-flag" id="lawazma-flag"></span></div>
+
 <!-- Scroll-progress mandala: the guest's place in the journey, kept royal -->
 <div id="progress-mandala" aria-hidden="true">
   <svg class="pm-ring" viewBox="0 0 48 48"><circle class="pm-bg" cx="24" cy="24" r="20"></circle><circle class="pm-fg" id="pm-fg" cx="24" cy="24" r="20"></circle></svg>
@@ -257,6 +262,13 @@
     <div class="s2-roadlabel" id="s2-roadlabel" aria-hidden="true"><span>Mukhya Dwar</span><em>&mdash; Shahi Road &mdash;</em><span>Kumher Dwar</span></div>
     <div class="s2-baraat" id="s2-baraat" aria-hidden="true"><i class="br-elephant"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M14 66 L10 82 M32 68 L30 82 M84 66 L86 82 M100 64 L104 82 M8 44 C6 26 22 12 44 14 C60 10 78 14 90 24 C102 30 110 42 108 54 C106 62 98 66 90 64 L84 50 C80 44 70 42 60 44 L50 48 C44 54 40 62 34 64 C26 66 12 62 8 44 Z M98 32 C104 28 110 30 112 36 C110 42 102 42 98 38 Z"/></svg></i><i class="br-horse"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18 58 L14 82 M38 60 L36 82 M82 58 L86 82 M96 56 L102 82 M12 44 C10 32 20 24 34 26 L50 28 C62 24 74 26 82 34 C90 40 94 48 92 56 L86 58 C78 52 68 50 58 52 L44 56 C34 60 20 58 12 44 Z M58 28 L56 14 L64 12 L68 26 Z M54 14 C54 8 60 6 64 8 C68 10 68 16 64 18 C60 20 54 18 54 14 Z"/></svg></i><i class="br-dhol"><svg viewBox="0 0 60 84" aria-hidden="true"><circle cx="30" cy="14" r="8"/><path d="M22 24 L38 24 L42 52 L18 52 Z M24 52 L20 82 M36 52 L40 82 M20 30 L8 46 M40 30 L52 46"/><rect x="12" y="34" width="36" height="18" rx="7"/></svg></i></div>
     <div class="s2-archlight" id="s2-archlight" aria-hidden="true"></div>
+    <!-- Stage 12 · idea 8 — the arch's flag unfurls with the names (M&A in
+         gold on the yellow-blue Lohagarh flag), driven by the S2 ticker. -->
+    <div class="s2-flag" id="s2-flag" aria-hidden="true"><i class="s2-flag-pole"></i><span class="s2-flag-cloth">M&amp;A</span></div>
+    <!-- Stage 12 · idea 10 — checkered tile-flip: a marble checkerboard lays
+         itself down tile by tile as the courtyard arrives (40 tiles, delays
+         by row+col), driven by the S2 ticker. -->
+    <div class="s2-checker" id="s2-checker" aria-hidden="true"><i style="--d:0ms"></i><i style="--d:35ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:35ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:350ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:350ms"></i><i style="--d:385ms"></i></div>
     <div class="s2-layer s2-corridor" id="s2-corridor"></div>
     <div class="s2-corridorlight" id="s2-corridorlight" aria-hidden="true"></div>
     <!-- Stage 11 · warm wash over the corridor plate (E5): the pale
@@ -528,7 +540,7 @@
   <p class="closing-date rv">MONDAY, 25 JANUARY 2027</p>
   <p class="closing-venue rv">LOHAGARH FORT RESORT · KUKAS, JAIPUR</p>
   <div class="finale-night rv">
-    <svg class="finale-trace" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><circle cx="18" cy="9" r="2.3" style="--i:0"/><circle cx="36" cy="15" r="2.3" style="--i:1"/><circle cx="54" cy="9" r="2.3" style="--i:2"/><circle cx="72" cy="15" r="2.3" style="--i:3"/><circle cx="90" cy="9" r="2.3" style="--i:4"/><circle cx="108" cy="15" r="2.3" style="--i:5"/><circle cx="126" cy="9" r="2.3" style="--i:6"/><circle cx="144" cy="15" r="2.3" style="--i:7"/><circle cx="162" cy="9" r="2.3" style="--i:8"/><circle cx="180" cy="15" r="2.3" style="--i:9"/><circle cx="198" cy="9" r="2.3" style="--i:10"/><circle cx="216" cy="15" r="2.3" style="--i:11"/><circle cx="234" cy="9" r="2.3" style="--i:12"/><circle cx="252" cy="15" r="2.3" style="--i:13"/><circle cx="270" cy="9" r="2.3" style="--i:14"/><circle cx="288" cy="15" r="2.3" style="--i:15"/><circle cx="306" cy="9" r="2.3" style="--i:16"/><circle cx="324" cy="15" r="2.3" style="--i:17"/><circle cx="342" cy="9" r="2.3" style="--i:18"/></svg>
+    <svg class="finale-trace" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fairyGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c766"/><stop offset="1" stop-color="#c9962e"/></linearGradient></defs><path class="finale-trace-wire" d="M18,9 Q27,15 36,15 Q45,9 54,9 Q63,15 72,15 Q81,9 90,9 Q99,15 108,15 Q117,9 126,9 Q135,15 144,15 Q153,9 162,9 Q171,15 180,15 Q189,9 198,9 Q207,15 216,15 Q225,9 234,9 Q243,15 252,15 Q261,9 270,9 Q279,15 288,15 Q297,9 306,9 Q315,15 324,15 Q333,9 342,9" fill="none" stroke="url(#fairyGrad)" stroke-width="1.6" style="filter: drop-shadow(0 0 4px rgba(255,220,150,.9))"/><circle cx="18" cy="9" r="2.8" style="--i:0"/><circle cx="36" cy="15" r="2.8" style="--i:1"/><circle cx="54" cy="9" r="2.8" style="--i:2"/><circle cx="72" cy="15" r="2.8" style="--i:3"/><circle cx="90" cy="9" r="2.8" style="--i:4"/><circle cx="108" cy="15" r="2.8" style="--i:5"/><circle cx="126" cy="9" r="2.8" style="--i:6"/><circle cx="144" cy="15" r="2.8" style="--i:7"/><circle cx="162" cy="9" r="2.8" style="--i:8"/><circle cx="180" cy="15" r="2.8" style="--i:9"/><circle cx="198" cy="9" r="2.8" style="--i:10"/><circle cx="216" cy="15" r="2.8" style="--i:11"/><circle cx="234" cy="9" r="2.8" style="--i:12"/><circle cx="252" cy="15" r="2.8" style="--i:13"/><circle cx="270" cy="9" r="2.8" style="--i:14"/><circle cx="288" cy="15" r="2.8" style="--i:15"/><circle cx="306" cy="9" r="2.8" style="--i:16"/><circle cx="324" cy="15" r="2.8" style="--i:17"/><circle cx="342" cy="9" r="2.8" style="--i:18"/></svg>
     <h3 class="script-h script-h--small">Counting down to Forever</h3>
     <div class="countdown countdown--finale" id="countdown-finale" role="timer" aria-label="Counting down to the wedding on 25 January 2027">
     <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
@@ -543,6 +555,10 @@
   <p class="closing-rsvp rv">RSVP — Parth Goyal · <a href="tel:+917597110008">+91 75971 10008</a> · <a href="https://wa.me/917597110008" target="_blank" rel="noopener">WhatsApp</a></p>
   <button class="replay-btn rv" id="replay-btn" type="button">↺ RELIVE THE OPENING</button>
   <button class="replay-btn keepsake-btn rv" id="keepsake-btn" type="button">↓ SAVE THIS INVITATION</button>
+  <!-- Stage 12 · idea 12 — Aravalli ridge parallax: two silhouettes in the
+       closing's bottom band, drifting at different depths (JS-driven). -->
+  <div class="finale-ridge finale-ridge--far" id="finale-ridge-far" aria-hidden="true"></div>
+  <div class="finale-ridge finale-ridge--mid" id="finale-ridge-mid" aria-hidden="true"></div>
 </section>
 <!-- A19: desert footer illustration (static, no parallax — per spec) -->
 <!-- Pass 8: the caravan is now a REAL separate layer — the riders, camels
