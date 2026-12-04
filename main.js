@@ -433,7 +433,7 @@ fontsGate.then(ensureRevealIO);
    at the scratch reveal. If WebAudio is unavailable the element's own
    volume is ramped instead — same feel, no dependency. */
 const music = $('#bg-music');
-let actx = null, musicGain = null, musicLevel = 1;
+let actx = null, musicGain = null, musicLevel = 1, stemGain = null;
 try { musicLevel = localStorage.getItem('rg-muted') === '1' ? 0 : 1; } catch (e) {}
 function audioGraph() {
   if (actx || !music) return;
@@ -442,8 +442,26 @@ function audioGraph() {
     const src = actx.createMediaElementSource(music);
     musicGain = actx.createGain(); musicGain.gain.value = 0;
     src.connect(musicGain); musicGain.connect(actx.destination);
+    /* Pass 15 · the mute bus: every synthesised voice routes through
+       stemGain, so a guest's mute silences the whole score — before this
+       the stems connected straight to the destination and a tanpura pluck
+       rang up to 2.4 s after muting. */
+    stemGain = actx.createGain(); stemGain.gain.value = musicLevel;
+    stemGain.connect(actx.destination);
   } catch (e) { actx = null; }
 }
+function stemOut() { return stemGain || actx.destination; }
+/* Pass 15 · probe hook for the sound layer (same pattern as
+   window.__rgScratchPill): level, the mute-bus node, the section-fade
+   nodes, and the interruption flag — so the mute bus and the fades are
+   behaviourally verifiable headlessly. Invisible to guests. */
+const RG_AUDIO = window.__rgAudio = {
+  get level() { return musicLevel; },
+  get stem() { return stemGain; },
+  get musicGain() { return musicGain; },
+  get actx() { return actx; },
+  get interrupted() { return interrupted; },
+};
 function rampMusic(to, secs) {
   if (musicGain && actx) {
     const t = actx.currentTime;
@@ -472,7 +490,7 @@ function whoosh() {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.045, t + dur * 0.45);
     g.gain.linearRampToValueAtTime(0, t + dur);
-    src.connect(bp); bp.connect(g); g.connect(actx.destination);
+    src.connect(bp); bp.connect(g); g.connect(stemOut());
     src.start(t); src.stop(t + dur + 0.05);
   } catch (e) {}
 }
@@ -488,7 +506,7 @@ function bellChime(base) {
       g.gain.setValueAtTime(0, t);
       g.gain.linearRampToValueAtTime(peak, t + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6 - i * 0.35);
-      o.connect(g); g.connect(actx.destination);
+      o.connect(g); g.connect(stemOut());
       o.start(t); o.stop(t + 1.7);
     });
   } catch (e) {}
@@ -499,6 +517,10 @@ muteBtn.addEventListener('click', function () {
   musicLevel = musicLevel === 0 ? 1 : 0;
   try { localStorage.setItem('rg-muted', musicLevel === 0 ? '1' : '0'); } catch (e) {}
   applyMuteUI();
+  /* Pass 15: the mute bus follows instantly — in-flight stem voices die
+     in ~50 ms (setTargetAtTime, no click); before this the stems rang on
+     after muting because they bypassed the music gain. */
+  if (stemGain && actx) stemGain.gain.setTargetAtTime(musicLevel, actx.currentTime, 0.02);
   if (music && !music.paused) rampMusic(musicLevel === 0 ? 0 : 0.9, 0.4);
 });
 applyMuteUI();
@@ -516,7 +538,12 @@ function resumeAfterInterruption() {
   if (!interrupted || !music || musicLevel === 0) return;
   interrupted = false;
   if (actx && actx.state === 'suspended') actx.resume();
-  const p = music.play(); if (p) p.catch(() => {});
+  const p = music.play();
+  /* Pass 15: if the retry is refused, re-arm like startMusic does —
+     reset the gain first (the ramp below would otherwise leave it at
+     full volume while paused) and leave `interrupted` set so the next
+     touch tries again. */
+  if (p) p.catch(() => { interrupted = true; if (musicGain && actx) { musicGain.gain.cancelScheduledValues(actx.currentTime); musicGain.gain.value = 0; } });
   rampMusic(0.9, 0.8);
 }
 if (music) {
@@ -531,7 +558,10 @@ if (music) {
       if (!music.paused) { pausedByHide = true; music.pause(); }
     } else if (pausedByHide) {
       pausedByHide = false;
-      if (musicLevel > 0) { const p = music.play(); if (p) p.catch(() => {}); rampMusic(0.9, 0.8); }
+      /* Pass 15: a refused resume re-arms on the next touch (same pattern
+         as startMusic) instead of leaving the music dead with the gain
+         already ramped to full while paused. */
+      if (musicLevel > 0) { const p = music.play(); if (p) p.catch(() => { interrupted = true; if (musicGain && actx) { musicGain.gain.cancelScheduledValues(actx.currentTime); musicGain.gain.value = 0; } }); rampMusic(0.9, 0.8); }
     } else if (interrupted) {
       resumeAfterInterruption();
     }
@@ -566,7 +596,16 @@ function startMusic() {
    kaherwa-style 8-step cycle at ~92 bpm, kept deliberately low. A guest's
    mute silences it instantly; it never starts on its own. */
 (function nagada() {
-  let timer = null, step = 0, s8Visible = false;
+  let timer = null, step = 0, s8Visible = false, secGain = null;
+  /* Pass 15 · section fade: the drum pattern used to start/stop at full
+     volume the instant S8 crossed the threshold — a hard on/off. Voices
+     now pass through a per-stem gain that fades in over ~1.5 s on entry
+     and out over ~1 s on exit, so the baraat arrives and leaves instead
+     of switching. */
+  function out() {
+    if (!secGain && actx) { secGain = actx.createGain(); secGain.gain.value = 0; secGain.connect(stemOut()); RG_AUDIO.nagadaGain = secGain; }
+    return secGain || (actx ? actx.destination : null);
+  }
   function hit(freq, peak, dur) {
     const t = actx.currentTime;
     const o = actx.createOscillator(), g = actx.createGain();
@@ -576,7 +615,7 @@ function startMusic() {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(peak, t + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(actx.destination);
+    o.connect(g); g.connect(out());
     o.start(t); o.stop(t + dur + 0.05);
   }
   function tickStep() {
@@ -591,8 +630,8 @@ function startMusic() {
   }
   new IntersectionObserver((es) => {
     s8Visible = es[0].isIntersecting;
-    if (s8Visible && !timer) { step = 0; timer = setInterval(tickStep, 326); }
-    if (!s8Visible && timer) { clearInterval(timer); timer = null; }
+    if (s8Visible && !timer) { step = 0; timer = setInterval(tickStep, 326); if (actx) out().gain.setTargetAtTime(1, actx.currentTime, 0.5); }
+    if (!s8Visible && timer) { clearInterval(timer); timer = null; if (actx) out().gain.setTargetAtTime(0, actx.currentTime, 0.35); }
   }, { threshold: 0.15 }).observe($('#s8'));
 })();
 
@@ -605,8 +644,16 @@ function startMusic() {
 (function tanpura() {
   const finale = $('.finale');
   if (!finale) return;
-  let timer = null, step = 0, finVisible = false;
+  let timer = null, step = 0, finVisible = false, secGain = null;
   const CYCLE = [196.00, 261.63, 261.63, 130.81]; // Pa · Sa · Sa · Sa(low)
+  /* Pass 15 · section fade, same as the nagada: the drone used to start
+     at full volume on the first pluck after the finale crossed the
+     threshold. Voices pass through a per-stem gain that fades in over
+     ~1.5 s and out over ~1 s. */
+  function out() {
+    if (!secGain && actx) { secGain = actx.createGain(); secGain.gain.value = 0; secGain.connect(stemOut()); RG_AUDIO.tanpuraGain = secGain; }
+    return secGain || (actx ? actx.destination : null);
+  }
   function pluck(freq) {
     const t = actx.currentTime;
     const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
@@ -614,7 +661,7 @@ function startMusic() {
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(0.030, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-    lp.connect(g); g.connect(actx.destination);
+    lp.connect(g); g.connect(out());
     [[1, 'triangle', 1], [2, 'sine', 0.35]].forEach(([mult, type, mix]) => {
       const o = actx.createOscillator(), og = actx.createGain();
       o.type = type; o.frequency.value = freq * mult; og.gain.value = mix;
@@ -627,8 +674,8 @@ function startMusic() {
   }
   new IntersectionObserver((es) => {
     finVisible = es[0].isIntersecting;
-    if (finVisible && !timer) { step = 0; timer = setInterval(tickStep, 1150); }
-    if (!finVisible && timer) { clearInterval(timer); timer = null; }
+    if (finVisible && !timer) { step = 0; timer = setInterval(tickStep, 1150); if (actx) out().gain.setTargetAtTime(1, actx.currentTime, 0.5); }
+    if (!finVisible && timer) { clearInterval(timer); timer = null; if (actx) out().gain.setTargetAtTime(0, actx.currentTime, 0.35); }
   }, { threshold: 0.12 }).observe(finale);
 })();
 
