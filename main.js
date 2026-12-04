@@ -294,9 +294,12 @@ onTick((now) => {
        their AVIF files exist (no alpha — verified by pix_fmt) and are
        10-37% lighter; the CSS image-set rules serve the same files. */
     'jaali', 'banner-cloth', 'map-fallback',
+    /* Stage 7 · brother / sister portraits: opaque (yuv420p), SVT crf 34,
+       45.6+53.7 KB WebP → 34.4+40.5 KB AVIF; served via image-set below. */
+    'brother', 'sister',
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)];
   const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'lotus', 'seal', 'car-top',
-    'brother', 'sister', 'banner-hardware', 'gallery-frame', 'gallery-frame-bronze',
+    'banner-hardware', 'gallery-frame', 'gallery-frame-bronze',
     'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
@@ -1639,7 +1642,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     const cards = group.members.map((m) => `
       <figure class="member-card rv">
         <div class="member-frame">
-          <div class="portrait portrait--flat" style="background-image:url('assets/${m.art}.webp')"></div>
+          <div class="portrait portrait--flat" style="background-image:image-set(url('assets/${m.art}.avif') type('image/avif'), url('assets/${m.art}.webp') type('image/webp'))"></div>
           <div class="jaali-door jaali-door--left"></div>
           <div class="jaali-door jaali-door--right"></div>
         </div>
@@ -2041,8 +2044,42 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     makeEntryPass(name, guests, attend);
     if (window.launchWishLantern) window.launchWishLantern(name); // the guest's name rises over the desert finale
     const wish = $('#f-wish').value.trim();
-    if (wish) wishesGrid.prepend(wishNote({ quote: wish, by: name }, true));
+    if (wish) {
+      /* Stage 7 · the wish LANDS: the fresh note is not just prepended —
+         it is welcomed. A gold halo pulses once around it, petals burst
+         over the wall, the three-note bloom answers 400ms after the RSVP
+         chime (a second beat, not a pile-up), and the success line says
+         plainly that the wish is on the wall. */
+      const note = wishNote({ quote: wish, by: name }, true);
+      wishesGrid.prepend(note);
+      note.classList.add('wish-landed');
+      setTimeout(() => note.classList.remove('wish-landed'), 2600);
+      burstWishPetals();
+      setTimeout(() => sfxChime3(), 400);
+      const wn = $('#rsvp-wish-note');
+      if (wn) { setText('#rsvp-wish-note', S('wishPosted')); wn.hidden = false; }
+    }
   });
+  /* Stage 7 · petals pre-spawned over the wishes wall (same WAAPI pattern
+     as the scratch burst), so the landing burst is visible the same frame
+     the note appears — no spawn lag. */
+  const wishBurstHost = $('#wish-burst');
+  const wishPetalsPre = [];
+  if (wishBurstHost) for (let i = 0; i < 9; i++) {
+    const el = document.createElement('i');
+    el.style.left = (38 + Math.random() * 24) + '%';
+    wishBurstHost.appendChild(el); wishPetalsPre.push(el);
+  }
+  function burstWishPetals() {
+    wishPetalsPre.forEach((el, i) => {
+      const dx = (Math.random() - 0.5) * 300, up = 46 + Math.random() * 52, drop = 110 + Math.random() * 70;
+      el.animate([
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${(dx * 0.7).toFixed(0)}px,${(-up).toFixed(0)}px) rotate(${(Math.random() * 160 - 80).toFixed(0)}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${dx.toFixed(0)}px,${drop.toFixed(0)}px) rotate(${(Math.random() * 320 - 160).toFixed(0)}deg)`, opacity: 0 }
+      ], { duration: 950 + i * 70, delay: i * 35, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    });
+  }
   /* The royal entry pass (Pass 4): after RSVP the guest takes the evening
      home — a designed pass with their name, party size and the couple's
      monogram, drawn on a client-side canvas. No server, no tracking. */
@@ -2348,6 +2385,9 @@ const STR = {
   inclYou: ['Including you', 'आप सहित'],
   sendRsvp: ['➤ SEND RSVP', '➤ आरएसवीपी भेजें'],
   rsvpOk: ['Thank you! Your RSVP has been received.', 'धन्यवाद! आपका आरएसवीपी मिल गया है।'],
+  /* Stage 7 · the wish-landing line: shown only when the guest actually
+     wrote a wish, so the success always tells the truth about the wall. */
+  wishPosted: ['Your wish is now on the Wishes Wall.', 'आपकी शुभकामना अब शुभकामना दीवार पर है।'],
   savePass: ['↓ SAVE YOUR ENTRY PASS', '↓ अपना प्रवेश-पत्र सहेजें'],
   callAway: ['We are only a call away', 'हम बस एक कॉल दूर हैं'],
   wishesWall: ['WISHES WALL', 'शुभकामना दीवार'],
@@ -2516,6 +2556,7 @@ function applyLangStrings() {
   setText('.stepper-text', S('inclYou'));
   setText('.btn-submit', S('sendRsvp'));
   setText('#rsvp-success', S('rsvpOk'));
+  const wn = $('#rsvp-wish-note'); if (wn && !wn.hidden) setText('#rsvp-wish-note', S('wishPosted'));
   setText('#entry-pass-link', S('savePass'));
   setText('.host-note', S('callAway'));
   /* S12 wishes wall — seeded notes only; a guest's own fresh note stays

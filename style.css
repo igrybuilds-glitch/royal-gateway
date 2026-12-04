@@ -837,6 +837,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #f-wish { width: 100%; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; color: var(--cream); font: inherit; font-size: 16px; padding: 12px 14px; outline: none; resize: vertical; }
 .btn-submit { width: 100%; margin-top: 22px; }
 .rsvp-success { text-align: center; color: var(--gold-1); font-size: 17px; margin-top: 16px; }
+/* Stage 7 · the wish-landing line under the success line — same voice, one
+   notch quieter, so the success always tells the truth about the wall. */
+.rsvp-wish-note { text-align: center; color: var(--gold-1); font-size: 15px; margin-top: 6px; }
 
 /* ---------- S12 wishes ---------- */
 .wishes-card { max-width: 880px; margin: 28px auto 0; background: var(--cream); border-radius: 18px; padding: 34px; border: 1px solid rgba(201,150,46,.4);
@@ -1476,6 +1479,24 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: -60%; width
 .door-card__band { box-shadow: inset 0 -1px 0 rgba(233,199,102,.55), inset 0 1px 0 rgba(255,255,255,.25); }
 /* wish notes: a hand-pressed wax seal dot on each note + a warmer glow */
 .wish-note { position: relative; box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 1px rgba(201,150,46,.2); }
+/* Stage 7 · the wish LANDS: a gold halo pulses once around the fresh note
+   (box-shadow only, so it composes with the fresh note's wish-in slide —
+   no transform is touched here). Reduced-motion / eco guests get a steady
+   gold outline instead of the pulse. */
+.wish-note.wish-landed { animation: wish-in .8s ease, wish-land 2.5s var(--ease-royal) both; }
+@keyframes wish-land {
+  0% { box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 1px rgba(201,150,46,.2), 0 0 0 0 rgba(201,150,46,.85); }
+  35% { box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 1px rgba(201,150,46,.2), 0 0 0 7px rgba(201,150,46,.35); }
+  100% { box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 1px rgba(201,150,46,.2), 0 0 0 0 rgba(201,150,46,0); }
+}
+@media (prefers-reduced-motion: reduce) { .wish-note.wish-landed { animation: none; box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 2px rgba(201,150,46,.65); } }
+body.eco .wish-note.wish-landed { animation: none; box-shadow: 0 2px 8px rgba(110,27,27,.08), inset 0 0 0 2px rgba(201,150,46,.65); }
+/* Stage 7 · petal burst over the wishes wall (same pink petals as the
+   scratch burst); the host needs the card to be the positioning parent. */
+.wishes-card { position: relative; }
+.wish-burst { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.wish-burst i { position: absolute; left: 50%; top: 12%; width: 11px; height: 8px; border-radius: 80% 4px 80% 4px;
+  background: radial-gradient(60% 60% at 40% 40%, #f6a8c8, #e879a9); opacity: 0; }
 .wish-note::before { content: ""; position: absolute; top: 10px; right: 10px; width: 14px; height: 14px;
   border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e05252, #6e1b1b);
   border: 1px solid var(--gold-2); }
