@@ -44,7 +44,7 @@ const CONFIG = {
   events: [
     { n: 1, name: 'SANGEET', icon: 'butterfly', note: null, date: '24 Jan 2027', time: '6:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Starlit Soirée' },
     { n: 2, name: 'HALDI', icon: 'lotus', note: null, date: '25 Jan 2027', time: '10:30 AM', venue: 'Lohagarh Fort Resort', mood: 'The Sun-Kissed Soirée' },
-    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: 'Pheras at the Jal Mandap — on the water, beneath the sacred tree', date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
+    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: 'Pheras at the Jal Mandap<br>on the water, beneath the sacred tree', date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
@@ -1626,10 +1626,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      the sheens, above the lattice; the pill band at the bottom stays clear. */
   ctx.save();
   ctx.translate(W / 2, H / 2 - 10);
-  ctx.strokeStyle = 'rgba(110,35,5,.34)'; ctx.lineWidth = 3; /* Stage 14 - R3 (T12b): the light-gold .20 lotus was invisible on the light copper — a dark engraved line at .34, slightly larger, reads as an embossed motif */
-  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 28, 0, 17, 56, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
-  ctx.beginPath(); ctx.ellipse(0, 0, 88, 70, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, 0, 68, 52, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(110,35,5,.45)'; ctx.lineWidth = 4; /* Stage 14 - R3 (T12b): the light-gold .20 lotus was invisible on the light copper — a dark engraved line at .34, slightly larger, reads as an embossed motif */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
   /* Stage 11 · a metallic sheen band across the foil — the flat orange
      slope reads as foil in a still, not a solid fill. */
@@ -1934,17 +1934,11 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
            <div class="jal-bridge"><i></i><i></i><i></i><i></i><i></i></div>
          </div>`);
     }
-    // Mehndi only: a paisley draws itself in henna-gold once the cloth has
-    // unrolled — the function illustrates its own ritual (Pass 4)
-    if (ev.n === 2) {
-      cloth.insertAdjacentHTML('beforeend',
-        `<svg class="henna" viewBox="0 0 52 72" aria-hidden="true">
-           <path pathLength="100" d="M26 4 C40 20 44 34 44 46 C44 60 36 68 26 68 C16 68 8 60 8 46 C8 34 12 20 26 4 Z"/>
-           <circle pathLength="100" cx="26" cy="45" r="7.5"/>
-           <circle pathLength="100" cx="26" cy="25" r="3.4"/>
-           <path pathLength="100" d="M18 57 C21 60 31 60 34 57"/>
-         </svg>`);
-    }
+    // Stage 15 · T5: the Mehndi paisley is REMOVED, not moved. The ev.n === 2
+    // condition meant Mehndi in the 5-event template; in the real 3-event
+    // programme n=2 is Haldi, so the stroke-only paisley drew itself on the
+    // Haldi cloth and read as a white lightbulb outline. No Mehndi event
+    // exists in this invitation, so the motif has no cloth to live on.
   });
   // banner unroll on IO 40%
   const unrollIO = new IntersectionObserver((entries) => {
@@ -2119,7 +2113,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       let off = i - active;
       if (off > N / 2) off -= N; if (off < -N / 2) off += N;
       const abs = Math.abs(off);
-      s.style.transform = `translateX(${off * 62}%) scale(${abs === 0 ? 1 : 0.82}) rotateY(${off === 0 ? 0 : (off > 0 ? -10 : 10)}deg)`;
+      const mob = innerWidth <= 720; /* Stage 15 · T6: on a phone the 62%/0.82 side slides are mostly off-screen — cropped slivers. Pull them in (56%) and shrink (.72) so the peek reads as a preview, not a broken crop. */
+      s.style.transform = `translateX(${off * (mob ? 56 : 62)}%) scale(${abs === 0 ? 1 : (mob ? 0.72 : 0.82)}) rotateY(${off === 0 ? 0 : (off > 0 ? -10 : 10)}deg)`;
       // dimming is a CSS veil (.slide--side::after opacity) — no JS filter writes
       s.style.opacity = abs > 1 ? '0' : '1';
       s.style.pointerEvents = abs > 1 ? 'none' : 'auto';

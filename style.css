@@ -353,9 +353,14 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Idea 8 — the arch's flag unfurls with the names: the yellow-blue Lohagarh
    flag waves once with M&A in gold, then settles as the corridor arrives.
    Opacity is driven by the S2 ticker (phArch). */
-.s2-flag { position: absolute; top: 8%; left: 50%; /* Stage 14 - T9: at 3.5% the flag was clipped by the viewport top during the zoom phase */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
+.s2-flag { position: absolute; top: 21%; left: 62%; /* Stage 15 · T3 R2: Round 2 caught it — even the smaller swallowtail still covered one carved letter. The flag now hangs BELOW the name band, over the carved frieze, so no letter is ever covered. */ /* Stage 14 - T9: at 3.5% the flag was clipped by the viewport top during the zoom phase */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
 .s2-flag-pole { display: block; width: 3px; height: 58px; margin: 0 auto; background: linear-gradient(180deg, var(--gold-1), #6b4a12); }
-.s2-flag-cloth { display: block; margin-top: -58px; margin-left: 4px; padding: 7px 13px; background: linear-gradient(90deg, #f2b705 0 50%, #1450b4 50% 100%); color: #fff3c2; font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-shadow: 0 1px 2px rgba(0,0,0,.55); border-radius: 0 3px 3px 0; transform-origin: left center; animation: flag-wave 2.6s ease-in-out infinite; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.s2-flag-cloth { display: block; margin-top: -58px; margin-left: 4px; padding: 6px 10px; background: linear-gradient(90deg, #f2b705 0 50%, #1450b4 50% 100%); color: #fff3c2; font-family: "Cinzel", serif; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-shadow: 0 1px 2px rgba(0,0,0,.55); transform-origin: left center; animation: flag-wave 2.6s ease-in-out infinite; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  /* Stage 15 · T3: the flat rectangle read as a sticker pasted over the carved
+     "LOHAGARH" letters. A swallowtail fly end + cloth-fold shading make it a
+     flag; slightly smaller so it covers less of the name. */
+  clip-path: polygon(0 0, 100% 0, 88% 50%, 100% 100%, 0 100%);
+  background-image: repeating-linear-gradient(100deg, rgba(255,255,255,.14) 0 6px, rgba(0,0,0,.10) 6px 12px), linear-gradient(90deg, #f2b705 0 50%, #1450b4 50% 100%); }
 @keyframes flag-wave { 0%, 100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); } 50% { transform: perspective(200px) rotateY(-14deg) skewY(2deg); } }
 /* Idea 10 — checkered tile-flip: a marble checkerboard lays itself down
    tile by tile as the courtyard arrives, then flips away to reveal the
@@ -395,8 +400,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
      warmth so the saturated state is gold-peacock, never grey. */
   opacity: .30; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); /* Stage 14 - T2: probe winner D — the old sepia(.82) left the peacock blue-grey; D is a rich warm gold at every opacity */
 }
-.side-mandala--left { left: 0; transform: translate(-38%, -50%); }
-.side-mandala--right { right: 0; transform: translate(38%, -50%) scaleX(-1); }
+.side-mandala--left { left: 0; transform: translate(-46%, -50%); } /* Stage 15 · T7 */
+.side-mandala--right { right: 0; transform: translate(46%, -50%) scaleX(-1); } /* Stage 15 · T7 */
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
 .side-mandala-full { opacity: 0; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); will-change: opacity; } /* Stage 14 - T2: same warmth as the pale base — the saturated state is gold-peacock now, never blue */
@@ -881,11 +886,19 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .s2-baraat { position: absolute; left: 0; right: 0; bottom: 16%; height: 84px; z-index: 3; pointer-events: none; opacity: 0; }
 .s2-baraat i { position: absolute; bottom: 0; display: block; }
 .s2-baraat i svg { display: block; width: 100%; height: 100%; fill: #3a1c0a; stroke: rgba(233,199,102,.9); stroke-width: 1.2; opacity: .98; } /* Stage 13 R2 · 2.5u rim ate the 7u legs — the silhouettes read as gold sticks */
+/* Stage 15 · T2: the baraat is dressed, not flat — painted gradient fills, gold
+   blanket/howdah, tusk + eye. The path classes beat the inherited flat fill
+   from the svg rule above (direct rules win over inheritance). */
+.baraat-svg .bd { fill: url(#baraatBody); stroke: rgba(233,199,102,.9); stroke-width: 1.2; }
+.baraat-svg .gd { fill: url(#baraatGold); stroke: #6b4a12; stroke-width: .8; }
+.baraat-svg .mr { fill: #7c1d12; stroke: #e9c766; stroke-width: .8; }
+.baraat-svg .iv { fill: #f7f0de; }
+.baraat-svg .ey { fill: #e9c766; stroke: none; }
 .s2-baraat i::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -6px; height: 8px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.45), rgba(40,10,0,0) 70%); }
 .s2-baraat i { filter: drop-shadow(0 0 10px rgba(255,220,150,.35)); }
-.br-elephant { left: 6%; width: 140px; height: 98px; /* Stage 12 · S2-1: the elephant was too small to resolve */ animation: walk-bob 1.3s ease-in-out infinite alternate; }
-.br-horse { left: 44%; width: 122px; height: 86px; /* Stage 12 · S2-1: the horse was too small to resolve */ animation: walk-bob 1.1s ease-in-out infinite alternate; animation-delay: -.4s; }
-.br-dhol { left: 78%; width: 52px; height: 73px; animation: walk-bob 1.2s ease-in-out infinite alternate; animation-delay: -.7s; }
+.br-elephant { left: 12%; width: 140px; /* Stage 15 · T2: tighter formation */ height: 98px; /* Stage 12 · S2-1: the elephant was too small to resolve */ animation: walk-bob 1.3s ease-in-out infinite alternate; }
+.br-horse { left: 42%; width: 122px; /* Stage 15 · T2 */ height: 86px; /* Stage 12 · S2-1: the horse was too small to resolve */ animation: walk-bob 1.1s ease-in-out infinite alternate; animation-delay: -.4s; }
+.br-dhol { left: 64%; width: 52px; /* Stage 15 · T2 */ height: 73px; animation: walk-bob 1.2s ease-in-out infinite alternate; animation-delay: -.7s; }
 /* Stage 14 - T1: on desktop the baraat was three stickers spread across the
    whole road (6/44/78%). A tight centre formation reads as one procession. */
 @media (min-width: 900px) {
@@ -1196,6 +1209,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .slide-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: rgba(24,10,4,.34); opacity: 0; transition: opacity .7s ease; }
 .slide--side .slide-photo::after { opacity: 1; }
+@media (max-width: 720px) { .slide--side .slide-photo::after { background: rgba(24,10,4,.22); } /* Stage 15 · T6: lighter veil on phones — the right sliver was a dark fragment */ }
 .slide-photo { position: absolute; left: 15%; right: 15%; top: 24%; height: 62%; border-radius: 120px 120px 4px 4px; overflow: hidden; background: #efe3c2; }
 .slide-photo picture { display: block; width: 100%; height: 100%; }
 .slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1429,7 +1443,8 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 /* Stage 10 · the giant grey discs at desktop: cap the mandalas' size
    and pale opacity so they ornament the frame instead of owning it */
 @media (min-width: 900px) {
-  .side-mandala { width: 28vw; max-width: 380px; opacity: .12; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
+  .invite-section { padding-top: 48px; } /* Stage 15 · T10: the S4 top band was ~25% empty cream on desktop */
+  .side-mandala { width: 28vw; max-width: 300px; opacity: .12; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
   .side-mandala-in { width: 22vw; height: 22vw; opacity: .11; }
   .tap-label { top: calc(50% + 132px); }
 }
