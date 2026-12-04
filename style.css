@@ -92,7 +92,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   background: radial-gradient(120% 90% at 50% 30%, #fdf8ea 0%, var(--ivory) 55%, #efe3c2 100%);
   transition: opacity .7s ease, visibility .7s; }
 #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
-.pre-mandala { width: 92px; height: 92px; animation: pre-spin 16s linear infinite; filter: drop-shadow(0 6px 14px rgba(110,27,27,.25)); }
+.pre-mandala { width: 92px; height: 92px; animation: pre-spin 16s linear infinite; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02) drop-shadow(0 6px 14px rgba(110,27,27,.25)); } /* Stage 14 - T2: the loader medallion was the same cold blue */
 @keyframes pre-spin { to { transform: rotate(360deg); } }
 .pre-mono { font-family: "Great Vibes", cursive; font-size: 46px; color: var(--maroon); line-height: 1; margin-top: 4px; }
 .pre-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--script); }
@@ -118,7 +118,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   text-shadow: 0 1px 0 rgba(255,244,200,.7), 0 -1px 1px rgba(60,40,0,.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- diya ritual ---------- */
-.diya { position: absolute; bottom: 13%; width: 96px; height: 96px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6;
+.diya { position: absolute; bottom: 1%; width: 96px; height: 96px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6; /* Stage 14 - T5: the bowls sat in the plaque's band and covered the "M" of Manuj — the lamps stand on the floor below the plaque now, flame + bowl clear of the names on every width */
   /* Stage 8 · the lamps flank the name plaque, fully in-frame (never
      half-cut at the screen edge as before). They are ritual objects,
      present from the first beat — the guest lights them while the gate
@@ -198,7 +198,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .in .w { opacity: 1; transform: none; }
 
 @media (max-width: 720px) {
-  .diya { width: 72px; height: 72px; bottom: 17%; }
+  .diya { width: 72px; height: 72px; bottom: 1%; } /* Stage 14 - T5: same floor move on phones (measured: plaque bottom 769/844, diya top 764 — flame + bowl clear) */
   .diya--left { left: 6%; } .diya--right { right: 6%; }
   .diya-bowl { width: 52px; height: 19px; }
   .diya-flame { bottom: 22px; width: 13px; height: 24px; }
@@ -324,8 +324,8 @@ body.playing #mute-toggle::before { display: none; }
   /* background-image, NOT the background shorthand: the shorthand
      resets background-clip to border-box and kills the text clip —
      the names painted as solid gold bars (caught on the foil probe). */
-  background-image: linear-gradient(100deg, #a87f24 20%, #d4a437 38%, #e9c766 50%, #d4a437 62%, #a87f24 80%);
-  filter: drop-shadow(0 1px 1px rgba(247,240,222,.95)) drop-shadow(0 0 6px rgba(247,240,222,.7)); }
+  background-image: linear-gradient(100deg, #8a6420 20%, #b58a2e 38%, #c9962e 50%, #b58a2e 62%, #8a6420 80%);
+  filter: drop-shadow(0 1px 1px rgba(247,240,222,.95)) drop-shadow(0 0 6px rgba(247,240,222,.7)) drop-shadow(0 1px 2px rgba(110,27,27,.45)); } /* Stage 14 - R3-2: the #e9c766 mid-stop flashed pale at the shimmer's bright phase over the ivory halo on mobile — deep gold throughout, plus a maroon edge shadow so the glyphs hold at every phase (the hashtag is unaffected: its own later rules override this background-image) */
 /* Stage 11 · the hashtag still washed pale at the foil's light phase on
    ivory — it gets its own deeper foil (no bright stop) plus a stronger
    ivory halo, so #ManujWedsAngel reads at every shimmer phase. */
@@ -353,7 +353,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Idea 8 — the arch's flag unfurls with the names: the yellow-blue Lohagarh
    flag waves once with M&A in gold, then settles as the corridor arrives.
    Opacity is driven by the S2 ticker (phArch). */
-.s2-flag { position: absolute; top: 3.5%; left: 50%; /* Stage 12 R2: lifted clear of the LOHAGARH sign */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
+.s2-flag { position: absolute; top: 8%; left: 50%; /* Stage 14 - T9: at 3.5% the flag was clipped by the viewport top during the zoom phase */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
 .s2-flag-pole { display: block; width: 3px; height: 58px; margin: 0 auto; background: linear-gradient(180deg, var(--gold-1), #6b4a12); }
 .s2-flag-cloth { display: block; margin-top: -58px; margin-left: 4px; padding: 7px 13px; background: linear-gradient(90deg, #f2b705 0 50%, #1450b4 50% 100%); color: #fff3c2; font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .12em; text-shadow: 0 1px 2px rgba(0,0,0,.55); border-radius: 0 3px 3px 0; transform-origin: left center; animation: flag-wave 2.6s ease-in-out infinite; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 @keyframes flag-wave { 0%, 100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); } 50% { transform: perspective(200px) rotateY(-14deg) skewY(2deg); } }
@@ -393,13 +393,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
      peacock asset) — the "dirty smudge" the teardown caught in every
      section. Sepia warms it to pale gold; the full layer gets the same
      warmth so the saturated state is gold-peacock, never grey. */
-  opacity: .30; filter: sepia(.82) saturate(1.35) hue-rotate(-20deg) brightness(1.08); /* pale base layer — filter is STATIC (painted once) */
+  opacity: .30; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); /* Stage 14 - T2: probe winner D — the old sepia(.82) left the peacock blue-grey; D is a rich warm gold at every opacity */
 }
 .side-mandala--left { left: 0; transform: translate(-38%, -50%); }
 .side-mandala--right { right: 0; transform: translate(38%, -50%) scaleX(-1); }
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
-.side-mandala-full { opacity: 0; filter: sepia(.78) saturate(1.6) hue-rotate(-18deg) brightness(1.04); will-change: opacity; }
+.side-mandala-full { opacity: 0; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); will-change: opacity; } /* Stage 14 - T2: same warmth as the pale base — the saturated state is gold-peacock now, never blue */
 #mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
 #mute-toggle.muted { opacity: .45; }
 /* Stage 9 · muted reads at a glance: a gold slash across the button
@@ -502,7 +502,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .script-h { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 44px; color: var(--script); }
 .script-h--small { font-size: 34px; }
 .medallion--teal { width: 92px; height: 92px; margin: 0 auto 18px;
-  background: url("assets/mandala-teal.webp") center / contain no-repeat; }
+  background: url("assets/mandala-teal.webp") center / contain no-repeat; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the small medallion had no warm filter — it read as a grey-blue coin */
 .medallion--small { width: 76px; height: 76px; }
 .lotus { color: var(--pink); font-size: 15px; }
 .lotus-img { width: 17px; height: 17px; object-fit: contain; vertical-align: middle; }
@@ -691,8 +691,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   #s1.lg-b5 .vine--outer2 { opacity: .65; }
   .lg-bow { width: 320px; height: 240px; top: -38px; } /* Stage 12 · E1: the centre cluster was a small island in the maroon field */
   .lg-door::before { opacity: .45; } /* Stage 12 · E1: the wood grain was invisible at desktop scale */
-  .diya::after { content: ""; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); width: 120px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(201,150,46,.6), rgba(201,150,46,0) 70%); } /* Stage 12 · E2: a gold stand-shadow anchors each diya to the ground */
-  .diya { width: 110px; height: 110px; bottom: 12%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.45)); }
+  .diya::after { content: ""; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 120px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(201,150,46,.6), rgba(201,150,46,0) 70%); } /* Stage 14 - T5: the stand-shadow was at -16px, below the viewport once the diya drops to the floor — pulled up to the diya's base */
+  .diya { width: 110px; height: 110px; bottom: 1%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.45)); } /* Stage 14 - T5: same floor move on desktop (measured: flame 832-864, plaque bottom 820) */
 }
 .vine-stem { stroke: #c9962e; stroke-width: 3; fill: none;
   stroke-dasharray: 1200; stroke-dashoffset: 1200; }
@@ -886,6 +886,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .br-elephant { left: 6%; width: 140px; height: 98px; /* Stage 12 · S2-1: the elephant was too small to resolve */ animation: walk-bob 1.3s ease-in-out infinite alternate; }
 .br-horse { left: 44%; width: 122px; height: 86px; /* Stage 12 · S2-1: the horse was too small to resolve */ animation: walk-bob 1.1s ease-in-out infinite alternate; animation-delay: -.4s; }
 .br-dhol { left: 78%; width: 52px; height: 73px; animation: walk-bob 1.2s ease-in-out infinite alternate; animation-delay: -.7s; }
+/* Stage 14 - T1: on desktop the baraat was three stickers spread across the
+   whole road (6/44/78%). A tight centre formation reads as one procession. */
+@media (min-width: 900px) {
+  .br-elephant { left: 30%; width: 120px; height: 84px; }
+  .br-horse { left: 46%; width: 104px; height: 73px; }
+  .br-dhol { left: 60%; width: 46px; height: 65px; }
+}
 @keyframes walk-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 .s2-corrwarm { position: absolute; inset: -4%; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(120% 90% at 50% 40%, rgba(214,150,60,.34), rgba(120,60,20,.16) 70%, transparent); mix-blend-mode: multiply; }
@@ -896,6 +903,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
     radial-gradient(22% 14% at 78% 12%, rgba(255,214,130,.9), rgba(255,190,90,.35) 55%, transparent 75%),
     radial-gradient(30% 8% at 30% 18%, rgba(255,250,235,.5), transparent 70%),
     radial-gradient(24% 7% at 62% 27%, rgba(255,250,235,.4), transparent 70%),
+    radial-gradient(38% 9% at 22% 40%, rgba(255,250,235,.45), transparent 70%),
+    radial-gradient(34% 8% at 74% 54%, rgba(255,250,235,.4), transparent 70%), /* Stage 14 - T16: two more cloud bands lower down — the top 40% of the courtyard was still flat empty wash */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'><g fill='none' stroke='%233a2410' stroke-width='2.2' stroke-linecap='round'><path d='M28 34 q7 -7 14 0 q7 -7 14 0'/><path d='M180 22 q6 -6 12 0 q6 -6 12 0'/><path d='M300 40 q5 -5 10 0 q5 -5 10 0'/><path d='M120 52 q5 -5 10 0 q5 -5 10 0'/><path d='M340 18 q4 -4 8 0 q4 -4 8 0'/></g></svg>") 50% 10% / 72% auto no-repeat; }
 /* Stage 13 · T14: the road plate's murky top band gets a golden-hour wash,
    driven with phRoad. */
@@ -914,8 +923,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    same phases as the plates they dress. */
 .s2-archlight { position: absolute; left: 0; right: 0; top: 0; height: 34%; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(55% 70% at 50% 32%, rgba(255,224,150,.42), rgba(255,210,130,.12) 55%, transparent 78%); }
-.s2-corridorlight { position: absolute; left: 0; right: 0; top: 8%; height: 48%; z-index: 2; pointer-events: none; opacity: 0;
-  background: radial-gradient(52% 62% at 50% 48%, rgba(255,200,110,.30), transparent 76%); }
+.s2-corridorlight { position: absolute; left: 0; right: 0; top: 8%; height: 80%; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(55% 70% at 50% 55%, rgba(255,200,110,.32), transparent 78%); } /* Stage 14 - T9: the lift stopped at 56% height, so the corridor's lower third stayed murky — it now covers to 88% */
 /* the arch interior darkens as the camera passes through the doorway */
 .s2-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(38% 30% at 50% 62%, transparent 52%, rgba(0,0,0,.88) 100%); }
@@ -967,9 +976,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    Stage 10 · the halo widens (the mandala still showed through at the
    edges) and covers the festivity date-sides and family subheads too —
    every gold script that crosses the mandala gets one. */
-.invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
-.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -20px -48px; z-index: -1;
-  background: radial-gradient(72% 82% at 50% 50%, rgba(247,240,222,.98), rgba(247,240,222,0) 78%); pointer-events: none; } /* Stage 12 · G4: wider + stronger — the saturated mandala was crossing the script */
+.invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .closing-venue, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
+.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -28px -64px; z-index: -1;
+  background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.97), rgba(247,240,222,.88) 62%, rgba(247,240,222,0) 88%); pointer-events: none; } /* Stage 14 - R2-2: the mandala is warm gold now, so gold script on gold mandala lost contrast — the halo gets a bigger solid core (was .98 fading by 78%) */
 /* ---------- S3 date card ---------- */
 .date-card { position: relative; width: min(560px, 92vw); height: 250px; margin: 0 auto; background: var(--cream);
   border: 3px solid var(--orange); outline: 1px solid var(--gold-2); outline-offset: -9px; border-radius: 8px; overflow: hidden;
@@ -1006,8 +1015,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .caret { color: var(--gold-2); font-style: normal; animation: blink .8s steps(1) infinite; }
 .caret--dark { color: #888; }
 @keyframes blink { 50% { opacity: 0; } }
-.countdown { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-.tile { width: 104px; height: 150px; border-radius: 52px 52px 10px 10px; padding: 5px; position: relative;
+.countdown { display: flex; gap: 12px; justify-content: center; flex-wrap: nowrap; margin-top: 8px; } /* Stage 14 - T3: one shape everywhere — 4 across, never 3+1 or 2x2 */
+.tile { flex: 1 1 0; min-width: 0; max-width: 104px; height: 150px; border-radius: 52px 52px 10px 10px; padding: 5px; position: relative;
   /* Stage 10 · a gold inner hairline frames each plaque */
   box-shadow: inset 0 0 0 1px rgba(233,199,102,.75), inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.16), 0 10px 22px rgba(94,20,16,.28); }
 /* Stage 9 · a glass sheen across the tile tops — the countdown tiles
@@ -1016,7 +1025,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: linear-gradient(180deg, rgba(255,255,255,.30), transparent); pointer-events: none; }
 /* Stage 10 · enamel, not candy: deeper jewel tones so the plaques read
    as Meenakari, not plastic */
-.tile--orange { background: linear-gradient(180deg, #c98a2e, #9e440c 55%, #7a330a); } .tile--blue { background: linear-gradient(180deg, #2a63c8, #123a7d 55%, #0c2a5e); } .tile--pink { background: linear-gradient(180deg, #d63a72, #8f1742 55%, #6d1030); }
+.tile--orange { background: linear-gradient(180deg, #c98a2e, #9e440c 55%, #7a330a); } .tile--blue { background: linear-gradient(180deg, #2a63c8, #123a7d 55%, #0c2a5e); } /* Stage 14 - T3: the hot-magenta MINUTES tile clashed with the royal palette — minutes is deep maroon now, seconds deep indigo, so the four plaques read as one royal set */
+.tile--maroon { background: linear-gradient(180deg, #8a2a20, #5e150c 55%, #47100a); } .tile--indigo { background: linear-gradient(180deg, #3a2a7a, #241757 55%, #1a1042); }
 .tile::before { content: ""; position: absolute; inset: 7px; border-radius: 46px 46px 7px 7px; background: var(--tile-maroon); }
 .tile-finial { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .tile-num { position: relative; display: block; margin-top: 34px; font-family: "Cinzel", serif; font-size: 40px; color: #f6e3ac; }
@@ -1065,7 +1075,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .door-card--groom .door-card__band { background-color: var(--orange); } /* Stage 12 · E3: background-color, not the shorthand — the shorthand reset the jaali image */
 /* Stage 11 · the orange band was a flat empty slab — a faint jaali
    lattice (same tile as the scratch foil) gives it a woven texture. */
-.door-card__band { background-image: image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp")); background-size: 54px; background-blend-mode: overlay; box-shadow: inset 0 -16px 24px rgba(60,8,0,.38), inset 0 10px 18px rgba(255,220,150,.28), inset 0 0 0 2px rgba(233,199,102,.42); } /* Stage 12 · E3: denser weave + depth — the band was a flat slab */
+.door-card__band { background-image: repeating-linear-gradient(45deg, rgba(60,15,0,.20) 0 2px, transparent 2px 16px), repeating-linear-gradient(-45deg, rgba(60,15,0,.20) 0 2px, transparent 2px 16px), image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp")); background-size: auto, auto, 68px; background-blend-mode: overlay; box-shadow: inset 0 -16px 24px rgba(60,8,0,.38), inset 0 10px 18px rgba(255,220,150,.28), inset 0 0 0 2px rgba(233,199,102,.42); } /* Stage 14 - T7: the jaali tile is light-on-light and invisible at 54px — a dark diamond weave under it + a bigger tile, so the band reads as woven silk, not a flat slab */
 .door-card--bride .door-card__band { background-color: var(--blue); } /* Stage 12 · E3: same shorthand bug — the bride's band had no jaali at all */
 /* Stage 10 · the arch windows hold a painted motif now, not a wireframe:
    a gold lotus on a warm wash behind a solid gold hairline arch */
@@ -1118,8 +1128,21 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .timeline { position: relative; max-width: 1080px; margin: 0 auto; padding: 10px 0 30px; }
 .timeline-line { position: absolute; top: 0; bottom: 0; left: 54%; width: 2px; transform: translateX(-50%);
   background: linear-gradient(180deg, var(--gold-1), var(--gold-2), var(--gold-1)); }
+/* Stage 14 - T4: the car rode a 2px gold thread through empty cream — a toy on
+   a wire. A stone road band (same palette as the S2 road plate) runs under the
+   car now, so it reads as travelling, not floating. */
+.timeline-road { position: absolute; top: 0; bottom: 0; left: 54%; width: 140px; transform: translateX(-50%); z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--gold-2) 0, var(--gold-2) 2px, transparent 2px, transparent calc(100% - 2px), var(--gold-2) calc(100% - 2px), var(--gold-2) 100%),
+    repeating-linear-gradient(180deg, rgba(120,90,40,.07) 0 1px, transparent 1px 64px),
+    linear-gradient(90deg, transparent, rgba(255,250,235,.32) 50%, transparent),
+    linear-gradient(180deg, #eadfc0, #e2d3ac 50%, #eadfc0);
+  box-shadow: inset 0 0 24px rgba(120,90,40,.18), -8px 0 18px rgba(120,90,40,.10), 8px 0 18px rgba(120,90,40,.10);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%); } /* Stage 14 - R2-1: the slab lines read as ruled notebook paper at 46px/.16 — fainter, wider, with a soft centre light and faded ends, so the band reads as stone */
 .car { position: absolute; left: 54%; top: 0; width: 124px; z-index: 1; will-change: transform; filter: drop-shadow(0 5px 9px rgba(60,20,0,.5)) drop-shadow(0 0 7px rgba(255,220,150,.8)); } /* Stage 12 · G3: bigger + gold-rimmed — the car read as a yellow toy blob */ /* Stage 11 · was z-index 5 — the car sat ON the date-side text ("24 Jan 2027" half-hidden on desktop). Rows are z-index 2 now, so the baraat passes BEHIND the signage and the dates stay readable. */
 .car-img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(94,20,16,.35)); }
+.car::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -12px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.42), rgba(40,10,0,0) 70%); } /* Stage 14 - T4: a ground shadow on desktop too — the car sits ON the road, not pasted over it */
 .event-row { position: relative; z-index: 2; display: flex; align-items: center; min-height: 460px; margin-bottom: 18px; } /* Stage 11 · rows ride above the timeline car, so the car never clips a date */
 .event-row .banner-wrap { width: 46%; display: flex; }
 .event-row .date-side { width: 46%; }
@@ -1156,7 +1179,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .banner-event { font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 3px; color: #f0d48a; }
 .banner-icon { margin: 10px auto 2px; width: 28px; height: 28px; }
 .banner-icon img { width: 100%; height: 100%; object-fit: contain; }
-.banner-name { font-family: "Cinzel", serif; font-size: 30px; color: var(--gold-1); margin-top: 6px; }
+.banner-name { font-family: "Cinzel", serif; font-size: clamp(22px, 6.8vw, 30px); color: var(--gold-1); margin-top: 6px; white-space: nowrap; } /* Stage 14 - T11: "WEDDING CEREMONY" wrapped to two lines at 30px on a ~300px banner — 6.8vw = 26.5px at 390px, ~263px wide, fits */
 .banner-note { font-family: "Great Vibes", cursive; font-size: 22px; color: var(--cream); }
 .banner-divider { color: var(--gold-1); font-size: 10px; letter-spacing: 3px; margin: 10px 0; }
 .banner-line { font-size: 13.5px; color: #f7ead0; margin: 4px 0; }
@@ -1208,7 +1231,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .stud--tl { top: 12px; left: 12px; } .stud--tr { top: 12px; right: 12px; } .stud--bl { bottom: 12px; left: 12px; } .stud--br { bottom: 12px; right: 12px; }
 .venue-left { flex: 0 0 55%; }
 .venue-script { font-family: "Great Vibes", cursive; font-size: 30px; color: var(--gold-1); }
-.venue-name { font-family: "Cinzel", serif; font-size: clamp(22px, 6.2vw, 40px); color: var(--gold-1); margin-top: 6px; }
+.venue-name { font-family: "Cinzel", serif; font-size: clamp(18px, 5.2vw, 40px); color: var(--gold-1); margin-top: 6px; white-space: nowrap; } /* Stage 14 - T6: Stage 13's clamp(22px, 6.2vw) never fit the ~346px card — "RESORT" still wrapped alone. 5.2vw = 20.3px at 390px, ~252px wide, fits with room. */
 .venue-row { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
 .venue-icon { flex: none; width: 46px; height: 46px; border: 1.5px solid var(--gold-1); border-radius: 50%; color: var(--gold-1); display: flex; align-items: center; justify-content: center; font-size: 19px; }
 .venue-label { display: block; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; }
@@ -1301,8 +1324,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* ---------- S13 closing ---------- */
 .closing-section { position: relative; z-index: 2; padding: 90px 20px 190px; text-align: center; overflow-x: clip; } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12) */
 .closing-script { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
-.closing-names { font-family: "Cinzel", serif; font-size: clamp(32px, 7vw, 54px); color: var(--maroon); margin-top: 8px; }
-.closing-date { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #7a6a58; margin-top: 10px; }
+.closing-names { font-family: "Cinzel", serif; font-size: clamp(32px, 7vw, 54px); color: var(--maroon); margin-top: 8px; position: relative; z-index: 2; } /* Stage 14 - R4-1: the closing-script's halo (28px past its element, later-painting sibling context) covered the foil names -- foil text is the element background, so a neighbour halo paints over it. z-index 2 lifts the names above every z-index:1 halo in the closing; nothing else overlaps this band. */
+.closing-date { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 10px; position: relative; z-index: 2; } /* Stage 14 - R4-1: same family as the names -- the venue's halo washed the date's bottom, and #7a6a58 was too light at 11px over the mandala. Deep gold + z-index 2. */
 /* Stage 10 · Garvitisha structure — venue named in the hero plaque with
    their tagline; the closing carries the venue line, a LIVE countdown
    finale, the blessings honour-roll, the special-request line and the
@@ -1310,7 +1333,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .hero-plaque .hero-venue { margin: 7px 0 0; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #8a6420; }
 .hero-plaque .hero-tag { margin: 1px 0 0; font-family: "Great Vibes", cursive; font-size: 21px; line-height: 1.25; color: #a03a2a; }
 .countdown--finale { margin: 16px 0 4px; }
-.closing-venue { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #8a6420; margin-top: 5px; }
+.closing-venue { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 5px; } /* Stage 14 - R3-1: 11px #8a6420 over the pale mandala was nearly invisible — deep gold, and it joins the halo family below */
+/* Stage 14 - R5: the halo chain -- the shared halo reaches 28px past its
+   element while the closing's lines sit 5-10px apart, so each halo
+   overlapped and washed the next line (the venue went pale on desktop
+   under the date's halo). Tight vertical inset here: no halo reaches
+   the next element, and the ivory field still sits behind its own glyphs. */
+.closing-section .closing-script::before, .closing-section .closing-hash::before, .closing-section .closing-date::before, .closing-section .closing-venue::before { inset: -6px -64px; }
 .closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #7a6a58; margin-top: 9px; }
 .closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 .closing-rsvp a { color: #8a6420; text-decoration: underline; text-underline-offset: 3px; }
@@ -1321,6 +1350,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
      desert plate. The caravan now walks the Shahi Road in the garden. */
   background: url("assets/aravalli-footer.webp") center bottom / cover no-repeat #f3e3bc;
   background-image: image-set(url("assets/aravalli-footer.avif") type("image/avif"), url("assets/aravalli-footer.webp") type("image/webp")); }
+.aravalli-footer { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 90px); mask-image: linear-gradient(180deg, transparent 0, #000 90px); } /* Stage 14 - R2-3: the footer image's hazy top edge read as a dirty pink-grey streak across the closing on desktop — it melts into the cream now */
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
@@ -1335,8 +1365,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   .event-row, .event-row--flip { flex-direction: column; min-height: 0; gap: 10px; margin-bottom: 44px; }
   /* on mobile the gold line + car move to the left edge and banners shift right,
      so the car travels beside the banners instead of across their text */
-  .timeline-line { left: 28px; }
-  .car { left: 28px; width: 112px; } /* Stage 13 · T8: 96px still read small */
+  .timeline-line { left: 64px; } /* Stage 14 - T4: the line sat at 28px with a 112px car centred on it — the car spanned -28..84px, half-clipped by the viewport. 64px clears the edge. */
+  .timeline-road { left: 64px; width: 128px; }
+  .car { left: 64px; width: 112px; } /* Stage 14 - T4: same move as the line — the car now spans 8..120px, fully inside the viewport */
 .car::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -10px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.4), rgba(40,10,0,0) 70%); }
   .event-row .banner-wrap, .event-row--flip .banner-wrap { width: 100%; justify-content: center; padding: 0 0 0 48px; }
   .event-row .date-side, .event-row--flip .date-side { width: 100%; text-align: center; padding: 0; order: -1; }
@@ -1384,20 +1415,21 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* ---------- Living side mandalas: inner counter-rotating ring ---------- */
 .side-mandala { will-change: rotate, opacity; }
 .side-mandala-in { position: fixed; top: 50%; width: 30vw; height: 30vw; z-index: 1; pointer-events: none;
-  /* Stage 11 · the inner ring had NO warm filter at all — it was the grey
-     wheel the teardown kept catching. Same warmth as the pale base. */
-  filter: sepia(.82) saturate(1.35) hue-rotate(-20deg) brightness(1.08);
+  /* Stage 14 - T2: this rule carried TWO filter declarations and the second,
+     weaker one (sepia .68) won — a duplicate-declaration bug, same family as
+     Stage 13's wax-dot duplicate. One filter now: probe winner D. */
+  filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02);
   background: url("assets/mandala-side.webp") center/contain no-repeat; opacity: .13;
-  filter: sepia(.68) saturate(1.05) hue-rotate(-16deg) brightness(1.09); animation: spin-in 110s linear infinite; will-change: rotate; }
+  animation: spin-in 110s linear infinite; will-change: rotate; }
 html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"); }
 .side-mandala-in--left { left: -9.4vw; transform: translateY(-50%); }
 .side-mandala-in--right { right: -9.4vw; transform: translateY(-50%) scaleX(-1); animation-direction: reverse; }
-.side-mandala-in.side-mandala-full { filter: sepia(.78) saturate(1.6) hue-rotate(-18deg) brightness(1.04); opacity: 0; } /* Stage 11 · same warmth as the outer full (was sepia(.5), overridden) */
+.side-mandala-in.side-mandala-full { filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); opacity: 0; } /* Stage 14 - T2: probe winner D */
 /* uneven steps, not a metronome: a hand-turned wheel hurries and lingers */
 /* Stage 10 · the giant grey discs at desktop: cap the mandalas' size
    and pale opacity so they ornament the frame instead of owning it */
 @media (min-width: 900px) {
-  .side-mandala { width: 28vw; max-width: 380px; opacity: .12; filter: sepia(.35) saturate(1.15); } /* Stage 12 · G1: smaller, paler, warmer — the grey discs owned the desktop closing */
+  .side-mandala { width: 28vw; max-width: 380px; opacity: .12; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
   .side-mandala-in { width: 22vw; height: 22vw; opacity: .11; }
   .tap-label { top: calc(50% + 132px); }
 }
@@ -1467,12 +1499,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
   border: 1px solid rgba(220,238,255,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(0,10,50,.28), 0 12px 26px rgba(94,20,16,.22); }
-.tile--pink::before { background: linear-gradient(160deg, rgba(226,54,128,.88), rgba(190,24,93,.78));
+.tile--indigo::before { background: linear-gradient(160deg, rgba(58,42,122,.88), rgba(36,23,87,.78));
   backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
-  border: 1px solid rgba(255,230,242,.5);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,0,30,.25), 0 12px 26px rgba(94,20,16,.22); }
+  border: 1px solid rgba(220,225,255,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(10,5,50,.28), 0 12px 26px rgba(94,20,16,.22); } /* Stage 14 - R6: the pink tile is gone (T3) so its glass rule was dead -- replaced by the indigo seconds tile's own colour-matched glass, which had been falling back to the maroon base */
 .muhurat-line { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; color: var(--gold-deep); white-space: normal; max-width: 94%; margin-left: auto; margin-right: auto; line-height: 1.8; }
 @media (max-width: 720px) { .muhurat-line { font-size: 10px; letter-spacing: .14em; } }
+/* Stage 14 - T3: 4 tiles in ~350px needs an 8px gap on phones */
+@media (max-width: 720px) { .countdown { gap: 8px; } .tile { height: 138px; } .tile-num { font-size: 34px; } }
 
 /* ---------- Glass: event-date pill (one of the two glass accents) ----------
    Pass 17: the .date-panel glass rule that used to sit here is DELETED.
@@ -1884,8 +1918,7 @@ body.eco .lg-colour { animation: none; }
   animation: tear-peel 1s cubic-bezier(.5,.05,.75,.4) both; }
 .tile--orange .tear-leaf { background: linear-gradient(160deg, #d05014, #b2360a); }
 .tile--blue .tear-leaf { background: linear-gradient(160deg, #2556d6, #1738a8); }
-.tile--pink .tear-leaf { background: linear-gradient(160deg, #e23680, #be185d); }
-@keyframes tear-peel {
+.tile--indigo .tear-leaf { background: linear-gradient(160deg, #3a2a7a, #241757); } /* Stage 14 - R6: same swap for the tear-leaf tint -- the pink rule was dead */@keyframes tear-peel {
   0% { transform: rotateX(0deg) translateY(0) rotate(0deg); opacity: 1; }
   35% { transform: rotateX(-38deg) translateY(2px) rotate(-1.5deg); opacity: 1; }
   100% { transform: rotateX(-96deg) translateY(30px) rotate(-8deg); opacity: 0; }

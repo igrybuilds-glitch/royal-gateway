@@ -1621,6 +1621,16 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   ctx.strokeStyle = 'rgba(233,199,102,.65)'; ctx.lineWidth = 1.5;   // faint lattice underlay
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
+  /* Stage 14 - T12: a faint painted lotus watermark in the foil's centre, so
+     the 520x240 field has a focal motif instead of empty copper. Drawn under
+     the sheens, above the lattice; the pill band at the bottom stays clear. */
+  ctx.save();
+  ctx.translate(W / 2, H / 2 - 10);
+  ctx.strokeStyle = 'rgba(110,35,5,.34)'; ctx.lineWidth = 3; /* Stage 14 - R3 (T12b): the light-gold .20 lotus was invisible on the light copper — a dark engraved line at .34, slightly larger, reads as an embossed motif */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 28, 0, 17, 56, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 88, 70, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 68, 52, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
   /* Stage 11 · a metallic sheen band across the foil — the flat orange
      slope reads as foil in a still, not a solid fill. */
   ctx.save();
