@@ -177,7 +177,13 @@ function onTick(fn) { TICKERS.push(fn); }
     emaMs = lerp(emaMs, dt * 1000, 0.04);
     if (++ecoFrames > 240) {
       ecoFrames = 0;
-      const shouldEco = emaMs > 19.5;
+      let shouldEco = emaMs > 19.5;
+      /* Stage 6 · probe hook (harness only): window.__rgNoEco holds eco
+         off so ambient-motion proofs can run under software rendering,
+         where frames are slow for reasons that don't exist on a guest's
+         phone (no hardware compositing). Guests never set the flag, so
+         the governor behaves exactly as before for them. */
+      if (window.__rgNoEco) shouldEco = false;
       if (shouldEco !== RG.eco) { RG.eco = shouldEco; document.body.classList.toggle('eco', shouldEco); }
     }
     for (const f of TICKERS) { try { f(now, dt); } catch (e) {} }
@@ -284,9 +290,13 @@ onTick((now) => {
      supports it (~45% lighter), WebP otherwise; the format is sniffed with a
      1-pixel test image so the preloader fetches exactly what the page will. */
   const AVIF_NAMES = ['lohagarh-aerial', 'lohagarh-approach', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'desert-footer', 'groom', 'bride',
+    /* Stage 6 · jaali / banner-cloth / map-fallback moved here from WEBP_NAMES:
+       their AVIF files exist (no alpha — verified by pix_fmt) and are
+       10-37% lighter; the CSS image-set rules serve the same files. */
+    'jaali', 'banner-cloth', 'map-fallback',
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)];
-  const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'jaali', 'lotus', 'seal', 'car-top',
-    'brother', 'sister', 'banner-cloth', 'banner-hardware', 'gallery-frame', 'gallery-frame-bronze', 'map-fallback',
+  const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'lotus', 'seal', 'car-top',
+    'brother', 'sister', 'banner-hardware', 'gallery-frame', 'gallery-frame-bronze',
     'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
@@ -324,7 +334,13 @@ onTick((now) => {
     t.src = AVIF_TEST;
   });
   avifOK.then((ok) => {
-    const fmt = (n) => `assets/${n}.${ok && AVIF_NAMES.includes(n) ? 'avif' : 'webp'}`;
+    /* Stage 6 · the S2 chain plates are lazy (never in the gate) but their
+       AVIF files exist and are ~38% lighter than the WebP the lazy loader
+       used to fetch (arch 223->120KB, corridor 291->186KB, courtyard
+       154->112KB, couple 209->120KB) — AVIF_LAZY routes them through AVIF
+       without pulling them into the gate (AVIF_NAMES is the gate list). */
+    const AVIF_LAZY = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'couple-lohagarh'];
+    const fmt = (n) => `assets/${n}.${ok && (AVIF_NAMES.includes(n) || AVIF_LAZY.includes(n)) ? 'avif' : 'webp'}`;
     const phaseA = ['lohagarh-aerial', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset'].map(fmt);
     const phaseB = [...AVIF_NAMES, ...WEBP_NAMES].filter((n) => !phaseA.includes(fmt(n))).map(fmt);
     const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
@@ -932,6 +948,58 @@ function startMusic() {
     if (finVisible && !timer) { step = 0; timer = setInterval(tickStep, 1150); if (actx) out().gain.setTargetAtTime(1, actx.currentTime, 0.5); }
     if (!finVisible && timer) { clearInterval(timer); timer = null; if (actx) out().gain.setTargetAtTime(0, actx.currentTime, 0.35); }
   }, { threshold: 0.12 }).observe(finale);
+})();
+
+/* ---------------- bell stem (Stage 6): the invitation chime ----------------
+   The third per-section colour of the layered score: while the date card
+   and the invitation are on screen, a soft temple bell sounds every few
+   seconds — C5, then G5, a fifth apart, so it can never clash with the
+   shehnai loop the way a melody could. Same discipline as the nagada
+   and tanpura stems: it exists only while its sections are visible and
+   the music is actually playing, fades in/out through its own stem gain,
+   and a guest's mute silences it instantly (it routes through stemOut()).
+   Probe hook window.__rgBells logs every chime (freq + ms). */
+const RG_BELLS = window.__rgBells = [];
+(function bells() {
+  let timer = null, step = 0, visibleCount = 0, secGain = null;
+  const NOTES = [523.25, 783.99]; // C5 · G5 — a temple-bell fifth
+  function out() {
+    if (!secGain && actx) { secGain = actx.createGain(); secGain.gain.value = 0; secGain.connect(stemOut()); RG_AUDIO.bellGain = secGain; }
+    return secGain || (actx ? actx.destination : null);
+  }
+  function chime(freq) {
+    if (!actx) return;
+    try {
+      const t = actx.currentTime;
+      [freq, freq * 1.34, freq * 2.02].forEach((f, i) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        const peak = 0.055 / (i + 1);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6 - i * 0.35);
+        o.connect(g); g.connect(out());
+        o.start(t); o.stop(t + 1.7);
+      });
+      RG_BELLS.push({ freq, t: Math.round(performance.now()) });
+      if (RG_BELLS.length > 50) RG_BELLS.shift();
+    } catch (e) {}
+  }
+  function tickStep() {
+    if (!actx || !music || music.paused || musicLevel === 0 || visibleCount === 0) return;
+    chime(NOTES[step % 2]); step++;
+  }
+  function setVisible(on) {
+    const was = visibleCount > 0;
+    visibleCount += on ? 1 : -1;
+    if (visibleCount < 0) visibleCount = 0;
+    const now = visibleCount > 0;
+    if (now && !was && !timer) { step = 0; timer = setInterval(tickStep, 2900); if (actx) out().gain.setTargetAtTime(1, actx.currentTime, 0.5); }
+    if (!now && was && timer) { clearInterval(timer); timer = null; if (actx) out().gain.setTargetAtTime(0, actx.currentTime, 0.35); }
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => setVisible(e.isIntersecting)), { threshold: 0.12 });
+  if ($('#s3')) io.observe($('#s3'));
+  if ($('#s4')) io.observe($('#s4'));
 })();
 
 /* ---------------- guest personalisation (?to= / ?name=) ----------------
