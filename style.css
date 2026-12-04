@@ -572,6 +572,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .caption-ribbon { display: inline-block; margin-top: 6px; background: var(--maroon); color: var(--gold-1); font-family: "Great Vibes", cursive; font-size: 24px; padding: 8px 34px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
 .thumb-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; }
 .nav-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 24px; cursor: pointer; flex: none; }
+/* Pass 14 — keyboard hint under the gallery (desktop only: it names a
+   keyboard feature, so it shows only where a keyboard exists). */
+.gal-hint { display: none; margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; color: rgba(110,27,27,.55); text-transform: uppercase; }
+@media (hover: hover) { .gal-hint { display: block; } }
+/* Pass 14 — side slides are clickable (click-to-focus); the pointer is the affordance. */
+.slide--side { cursor: pointer; }
 .thumbs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .thumb { width: 44px; height: 58px; border-radius: 22px 22px 5px 5px; border: 2px solid transparent; opacity: .55; cursor: pointer; padding: 0; background-size: cover; background-position: center; background-color: #efe3c2; }
 .thumb.is-active { opacity: 1; border-color: var(--gold-2); box-shadow: 0 0 0 2px var(--gold-1); }
@@ -935,6 +941,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   .btn-gold:hover, .btn-cal:hover, .replay-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(94,20,16,.28), inset 0 1px 0 rgba(255,255,255,.6); }
   .thumb:hover { transform: translateY(-3px) scale(1.05); }
   .mute-btn:hover { transform: scale(1.08); }
+  /* Pass 14 — desktop-first: the two controls that had no hover answer.
+     The gallery nav inverts to gold (it is a round maroon button, so the
+     lift alone read as nothing); the lang pill warms to gold. */
+  .nav-btn:hover { transform: translateY(-2px); background: var(--gold-2); color: var(--maroon); box-shadow: 0 10px 22px rgba(94,20,16,.30); }
+  .lang-toggle:hover { background: var(--gold-1); color: var(--maroon); transform: translateY(-1px); }
+  /* Pass 14 — side slides are clickable now (click-to-focus); the hover
+     lift is the affordance that says so. Centre slide keeps its 1.03. */
+  .slide--side:hover .slide-photo { transform: scale(1.02); }
 }
 .btn-gold:active, .btn-cal:active, .replay-btn:active, .nav-btn:active { transform: scale(.97); }
 .step-btn:active { transform: scale(.9); }

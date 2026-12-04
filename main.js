@@ -1247,9 +1247,19 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   const N = CONFIG.galleryCaptions.length;
   const slides = CONFIG.galleryCaptions.map((cap, i) => {
     const d = document.createElement('div'); d.className = 'slide';
+    /* Pass 14 — desktop-first: the carousel is a keyboard surface now.
+       Slides carry APG carousel semantics (role group + "n of 7: caption");
+       the label is refreshed from the active language in layout() and in
+       applyLang, the same way img alt + thumb labels already were. */
+    d.setAttribute('role', 'group');
+    d.setAttribute('aria-roledescription', 'slide');
     d.innerHTML = `<div class="slide-frame">
       <div class="slide-photo"><picture><source srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img src="assets/gallery-${i + 1}.webp" alt="${cap}"></picture></div>
       <img class="slide-frame-img" src="assets/gallery-frame.webp" alt=""><div class="slide-shine"></div></div>`;
+    /* Pass 14 — click-to-focus: on desktop a guest clicking a side photo
+       expects it to come forward; before this the side slides had
+       pointer-events auto but no handler at all. */
+    d.addEventListener('click', () => { go(i); restart(); });
     host.appendChild(d); return d;
   });
   CONFIG.galleryCaptions.forEach((cap, i) => {
@@ -1290,6 +1300,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       s.style.zIndex = String(10 - abs);
       s.classList.toggle('slide--side', abs !== 0);
       s.classList.toggle('is-live', abs === 0); // the centre photograph "develops" in (CSS scale)
+      /* Pass 14 — APG carousel label, in the guest's language (T() reads
+         the active language's captions; applyLang refreshes it too). */
+      const capNow = T('galleryCaptions')[i];
+      if (capNow !== undefined) s.setAttribute('aria-label', (i + 1) + ' of ' + N + ': ' + capNow);
       // A16: centre slide wears the gold frame; side slides the darker bronze frame
       const fimg = s.querySelector('.slide-frame-img');
       const want = abs === 0 ? 'assets/gallery-frame.webp' : 'assets/gallery-frame-bronze.webp';
@@ -1303,9 +1317,32 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     active = (i + N) % N; layout();
     swing[active].v += dir * 2.4; // the arriving frame swings in, then settles
   }
-  function restart() { clearInterval(timer); timer = setInterval(() => go(active + 1), 3500); }
+  /* Pass 14 — restart() is a no-op while keyboard focus sits inside the
+     carousel: the keydown handler calls restart() after every arrow step,
+     and without this guard it would re-arm autoplay under a keyboard
+     guest mid-browse (caught by verify-p14: the slide advanced 4.2 s
+     after focus). focusout re-arms it via the handler below. */
+  function restart(force) { if (!force && host.contains(document.activeElement)) return; clearInterval(timer); timer = setInterval(() => go(active + 1), 3500); }
   $('#gal-prev').addEventListener('click', () => { go(active - 1); restart(); });
   $('#gal-next').addEventListener('click', () => { go(active + 1); restart(); });
+  /* Pass 14 — keyboard gallery: arrows step, Home/End jump. The carousel
+     host is tabindex 0 (index.html) so this is the keyboard path the
+     Pass-10 audit left open — thumbs were buttons, the carousel itself was
+     click-only. preventDefault on the arrows so the page does not scroll
+     under the guest while they browse. */
+  host.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); restart(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); restart(); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); restart(); }
+    else if (e.key === 'End') { e.preventDefault(); go(N - 1); restart(); }
+  });
+  /* Pass 14 — autoplay pauses while the carousel holds keyboard focus
+     (same courtesy as the pointer hover-pause above): a slide must not
+     change under a keyboard guest mid-browse. */
+  host.addEventListener('focusin', () => clearInterval(timer));
+  /* focusout re-arms with force: during focusout activeElement may still
+     read as the carousel, so the plain restart() guard would block it. */
+  host.addEventListener('focusout', (e) => { if (e.relatedTarget && host.contains(e.relatedTarget)) return; restart(true); });
   host.addEventListener('pointerenter', () => clearInterval(timer));
   host.addEventListener('pointerleave', restart);
   /* tilt-shine: the gold frame catches the light from the guest's hand —
@@ -1667,6 +1704,7 @@ const STR = {
   festivities: ['THE ROYAL FESTIVITIES', 'शाही उत्सव'],
   moments: ['Moments to treasure', 'अनमोल पल'],
   gallery: ['ROYAL GALLERY', 'शाही गैलरी'],
+  galHint: ['Use ← → keys to browse', 'ब्राउज़ करने के लिए ← → कुंजियाँ दबाएँ'],
   hearts: ['Where hearts unite', 'जहाँ दिल मिलते हैं'],
   venue: ['THE VENUE', 'स्थल'],
   joinUs: ['Join us at', 'हमसे मिलिए'],
@@ -1832,6 +1870,12 @@ function applyLangStrings() {
   if (ribbon && caps[activeIdx] !== undefined) ribbon.textContent = caps[activeIdx];
   $$('.slide-photo img').forEach((img, i) => { if (caps[i] !== undefined) img.alt = caps[i]; });
   $$('.thumb').forEach((t, i) => { if (caps[i] !== undefined) t.setAttribute('aria-label', caps[i]); });
+  /* Pass 14 — the carousel's own labels follow the language too (the
+     layout() driver covers the next slide change; this covers the switch). */
+  const carousel = $('#carousel');
+  if (carousel) carousel.setAttribute('aria-label', S('gallery'));
+  slides.forEach((s, i) => { if (caps[i] !== undefined) s.setAttribute('aria-label', (i + 1) + ' of ' + caps.length + ': ' + caps[i]); });
+  const gh = $('#gal-hint'); if (gh) gh.textContent = S('galHint');
   /* S10 venue */
   setWords($('#s10 .overline'), S('hearts'));
   setWords($('#s10 .caps-h'), S('venue'));
