@@ -612,6 +612,11 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .seal { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
   transform: rotate(-2deg); display: flex; align-items: center; justify-content: center;
   font-family: "Great Vibes", cursive; font-size: 27px; color: var(--maroon);
+  /* Pass 18 — the monogram measures ~78px wide but the seal art's plain
+     centre disc is only ~30px, so the script spilled onto the beaded rings
+     and read muddy. A soft ivory halo lifts the letters off the beads
+     without touching the art. */
+  text-shadow: 0 0 5px rgba(255,253,246,.95), 0 0 12px rgba(255,253,246,.7);
   /* A21: gold beaded badge seal art; the monogram sits on its plain centre disc */
   background: url("assets/seal.webp") center / cover no-repeat; }
 .rsvp-script { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 40px; color: var(--gold-1); }
@@ -743,7 +748,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
 #progress-mandala.show { opacity: 1; transform: none; }
 .pm-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-.pm-track { fill: rgba(255,251,238,.94); stroke: rgba(201,150,46,.5); stroke-width: 2; }
+/* Pass 18 — the track rule existed but nothing used class .pm-track: the
+   circle in the markup is .pm-bg, which had NO rule, so SVG's default
+   black fill painted a black disc behind the medallion on every screen.
+   .pm-bg now gets the intended ivory fill + gold stroke. */
+.pm-bg, .pm-track { fill: rgba(255,251,238,.94); stroke: rgba(201,150,46,.5); stroke-width: 2; }
 #pm-fg { fill: none; stroke: #c9962e; stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 125.7; stroke-dashoffset: 125.7; }
 #pm-img { position: absolute; left: 9px; top: 9px; width: 28px; height: 28px; }
@@ -941,7 +950,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .btn-cal--dark { background: linear-gradient(180deg, #8e231c, #6e1b1b); color: #ffeec2; border-color: #c9962e; margin-top: 16px; }
 .replay-btn { display: block; margin: 20px auto 28px; padding: 11px 22px; border-radius: 999px; cursor: pointer;
   font-family: "Jost", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--maroon);
-  background: transparent; border: 1.5px solid var(--gold-deep); transition: transform .3s var(--ease-expo), background .3s ease; }
+  /* Pass 18 — was background: transparent: on mobile the two side mandalas
+     meet behind the closing buttons and maroon small-caps over the busy blue
+     eye pattern was barely legible. An ivory fill makes them proper pills
+     over any background (same treatment .btn-cal already has). */
+  background: #fffdf6; border: 1.5px solid var(--gold-deep); transition: transform .3s var(--ease-expo), background .3s ease; }
 .btn-gold, .btn-cal, .replay-btn, .nav-btn, .thumb { transition: transform .3s var(--ease-expo), box-shadow .3s ease, background .3s ease, opacity .3s ease; }
 @media (hover: hover) {
   .btn-gold:hover, .btn-cal:hover, .replay-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(94,20,16,.28), inset 0 1px 0 rgba(255,255,255,.6); }
