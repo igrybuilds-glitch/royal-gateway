@@ -44,7 +44,7 @@ const CONFIG = {
   events: [
     { n: 1, name: 'SANGEET', icon: 'butterfly', note: null, date: '24 Jan 2027', time: '6:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Starlit Soirée' },
     { n: 2, name: 'HALDI', icon: 'lotus', note: null, date: '25 Jan 2027', time: '10:30 AM', venue: 'Lohagarh Fort Resort', mood: 'The Sun-Kissed Soirée' },
-    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: null, date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
+    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: 'Pheras at the Jal Mandap — on the water, beneath the sacred tree', date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
@@ -86,7 +86,7 @@ const CONFIG = {
     events: [
       { name: 'संगीत', mood: 'तारों भरी शाम', note: null, date: '२४ जनवरी २०२७', time: 'शाम ६:००', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' },
       { name: 'हल्दी', mood: 'धूप भरी सुबह', note: null, date: '२५ जनवरी २०२७', time: 'सुबह १०:३०', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' },
-      { name: 'विवाह समारोह', mood: 'शाही फेरे', note: null, date: '२५ जनवरी २०२७', time: 'शाम ७:००', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' }
+      { name: 'विवाह समारोह', mood: 'शाही फेरे', note: 'जल मंडप में फेरे — पानी पर, पवित्र वृक्ष के नीचे', date: '२५ जनवरी २०२७', time: 'शाम ७:००', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' }
     ],
     galleryCaptions: ['विवाह मंडप', 'झरोखा', 'झील महल', 'शाही मंडप', 'महल के बाग़', 'सूर्यास्त छत', 'भव्य दरबार हॉल'],
     wishes: [
@@ -291,7 +291,7 @@ onTick((now) => {
      rule: everything is in before the guest arrives). AVIF where the browser
      supports it (~45% lighter), WebP otherwise; the format is sniffed with a
      1-pixel test image so the preloader fetches exactly what the page will. */
-  const AVIF_NAMES = ['lohagarh-aerial', 'lohagarh-approach', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'desert-footer', 'groom', 'bride',
+  const AVIF_NAMES = ['lohagarh-aerial', 'lohagarh-approach', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'aravalli-footer', 'groom', 'bride',
     /* Stage 6 · jaali / banner-cloth / map-fallback moved here from WEBP_NAMES:
        their AVIF files exist (no alpha — verified by pix_fmt) and are
        10-37% lighter; the CSS image-set rules serve the same files. */
@@ -351,7 +351,7 @@ onTick((now) => {
        used to fetch (arch 223->120KB, corridor 291->186KB, courtyard
        154->112KB, couple 209->120KB) — AVIF_LAZY routes them through AVIF
        without pulling them into the gate (AVIF_NAMES is the gate list). */
-    const AVIF_LAZY = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'couple-lohagarh'];
+    const AVIF_LAZY = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'couple-lohagarh', 'shahi-road'];
     const fmt = (n) => `assets/${n}.${ok && (AVIF_NAMES.includes(n) || AVIF_LAZY.includes(n)) ? 'avif' : 'webp'}`;
     const phaseA = ['lohagarh-aerial', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset'].map(fmt);
     const phaseB = [...AVIF_NAMES, ...WEBP_NAMES].filter((n) => !phaseA.includes(fmt(n))).map(fmt);
@@ -375,7 +375,7 @@ onTick((now) => {
        cache, and the gate never waits for them. Each layer gets its
        background the moment its file lands (the S2 scrub reads them). */
     lazyKick = () => {
-      const LAZY_LAYERS = { 'lohagarh-arch': '#s2-arch', 'lohagarh-corridor': '#s2-corridor', 'lohagarh-courtyard': '#s2-courtyard', 'couple-lohagarh': '#s2-couple' };
+      const LAZY_LAYERS = { 'lohagarh-arch': '#s2-arch', 'lohagarh-corridor': '#s2-corridor', 'lohagarh-courtyard': '#s2-courtyard', 'couple-lohagarh': '#s2-couple', 'shahi-road': '#s2-road' };
       Object.entries(LAZY_LAYERS).forEach(([n, sel]) => {
         const im = new Image();
         im.onload = () => { const el = document.querySelector(sel); if (el) el.style.backgroundImage = `url("${fmt(n)}")`; };
@@ -452,17 +452,33 @@ fontsGate.then(ensureRevealIO);
        cover is sealed — they read as dirt on the doors. The rects are
        read once per frame (the canvas is viewport-fixed, so the rects
        align); once the hero is open the exclusion lifts. */
-    let sealR = null, plaqueR = null;
+    let sealR = null, plaqueR = null, closeR = null, s4R = null, closeNamesR = null, closeHashR = null;
     if (document.querySelector('#s1')) {
       const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
       if (sealEl) sealR = sealEl.getBoundingClientRect();
       if (plaqueEl) plaqueR = plaqueEl.getBoundingClientRect();
     }
+    /* Stage 11 · the same exclusion covers the closing script and the S4
+       invitation script — petals were landing on both (teardown G5). */
+    const closeEl = document.querySelector('.closing-script');
+    if (closeEl) closeR = closeEl.getBoundingClientRect();
+    const s4El = document.querySelector('.invite-section .script-h');
+    if (s4El) s4R = s4El.getBoundingClientRect();
+    /* Stage 11 · same for the closing names + hashtag — a petal sat on
+       #ManujWedsAngel in the Round 2 closing still. */
+    const closeNamesEl = document.querySelector('.closing-names');
+    if (closeNamesEl) closeNamesR = closeNamesEl.getBoundingClientRect();
+    const closeHashEl = document.querySelector('.closing-hash');
+    if (closeHashEl) closeHashR = closeHashEl.getBoundingClientRect();
     list.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
       if (sealR && x > sealR.left - 14 && x < sealR.right + 14 && y > sealR.top - 14 && y < sealR.bottom + 14) return;
       if (plaqueR && x > plaqueR.left - 10 && x < plaqueR.right + 10 && y > plaqueR.top - 10 && y < plaqueR.bottom + 10) return;
+      if (closeR && x > closeR.left - 10 && x < closeR.right + 10 && y > closeR.top - 10 && y < closeR.bottom + 10) return;
+      if (s4R && x > s4R.left - 10 && x < s4R.right + 10 && y > s4R.top - 10 && y < s4R.bottom + 10) return;
+      if (closeNamesR && x > closeNamesR.left - 10 && x < closeNamesR.right + 10 && y > closeNamesR.top - 10 && y < closeNamesR.bottom + 10) return;
+      if (closeHashR && x > closeHashR.left - 10 && x < closeHashR.right + 10 && y > closeHashR.top - 10 && y < closeHashR.bottom + 10) return;
       ctx.fillStyle = `rgba(${mc[0]},${mc[1]},${mc[2]},${d.a.toFixed(2)})`;
       ctx.save();
       ctx.translate(x, y);
@@ -499,7 +515,14 @@ fontsGate.then(ensureRevealIO);
   let s4top = 0, s13top = 0, target = 0, current = -1, angle = 0;
   let lastWarm = -1, lastDusk = -1, lastPm = -1, pmShown = false;
   function measure() {
-    s4top = $('#s4').offsetTop; s13top = $('#s13').offsetTop;
+    /* Stage 11 · offsetTop is relative to the offsetParent, and #s13's
+       offsetParent is .finale (position: relative) — s13top read as ~100
+       instead of the document offset, outRamp was 0 forever, and the
+       saturated mandala state NEVER engaged (the grey stain the teardown
+       kept catching was the pale base alone, at 0.26 opacity). Document
+       offsets via getBoundingClientRect + scrollY. */
+    s4top = $('#s4').getBoundingClientRect().top + scrollY;
+    s13top = $('#s13').getBoundingClientRect().top + scrollY;
     const inRamp = clamp01((scrollY + innerHeight - s4top) / innerHeight);
     const outRamp = 1 - clamp01((scrollY + innerHeight - s13top) / innerHeight);
     target = Math.min(inRamp, outRamp);
@@ -513,7 +536,7 @@ fontsGate.then(ensureRevealIO);
     const next = current < 0 ? target : lerp(current, target, 0.09);
     if (Math.abs(next - current) > 0.0015 || current < 0) {
       current = next;
-      const o = (current * 0.95).toFixed(3);
+      const o = (current * 0.8).toFixed(3); /* Stage 11 · peak 0.95 was loud — the dense teal feathers owned the frame */
       fulls.forEach((el) => { el.style.opacity = o; });
     }
     // continuous rotation, velocity-reactive (right side mirrored → sign flipped).
@@ -733,6 +756,9 @@ function sfxTick(freq) { if (sfxTone(freq || 880, 0.028, 0.14, 'sine')) sfxLog('
 function sfxNo() { const a = sfxTone(196, 0.02, 0.22, 'sine'); setTimeout(() => { if (sfxLive()) sfxTone(164.81, 0.018, 0.3, 'sine'); }, 130); if (a) sfxLog('no'); }
 /* paper swish — gallery slides changing (swipe, arrows, thumbs, keys) */
 function sfxSwish() { if (sfxNoise(0.35, 0.022, 'bandpass', 900, 300)) sfxLog('swish'); }
+function sfxDhol() { /* Stage 11 · the Shahi Road beat: two soft membrane hits as the baraat arrives */
+  if (sfxTone(118, 0.05, 0.2, 'sine')) sfxLog('dhol');
+  setTimeout(() => { if (sfxLive()) sfxTone(88, 0.04, 0.26, 'sine'); }, 220); }
 /* dry rustle — scratch strokes. Stage 2: the rustle follows the hand —
    a fast drag patters louder and quicker, a slow one whispers (velocity
    0..1 from the stroke handler); the throttle adapts with it, so a fast
@@ -1318,7 +1344,12 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     garland = $('#s2-garland'), lanterns = $('#s2-lanterns'),
     motes = $('#s2-motes'), shaft2 = $('#s2-shaft2'),
     /* Stage 9 · the sign + corridor lights (see style.css) */
-    archlight = $('#s2-archlight'), corrlight = $('#s2-corridorlight');
+    archlight = $('#s2-archlight'), corrlight = $('#s2-corridorlight'),
+    /* Stage 11 · the Shahi Road beat + its dressings (label, baraat,
+       corridor warm wash, title scrim) */
+    road = $('#s2-road'), roadlabel = $('#s2-roadlabel'), baraat = $('#s2-baraat'),
+    corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim');
+  let roadDhol = false;
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -1349,15 +1380,35 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          ±0.8% laterally against the sunrise sky, which drifts up slowly
          behind it, so the zoom reads as travelling through depth, not
          scaling a poster. */
-      const phZoom = clamp01((p - 0.35) / 0.4);
+      const phZoom = clamp01((p - 0.30) / 0.30);
       const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.6, smooth01(phZoom));
       const bright = phZoom < 0.5 ? lerp(1, 1.06, phZoom * 2) : 1.06;
-      /* .75–.83: crossfade to the named arch at 1.25, settling to 1.0 */
-      const phArch = clamp01((p - 0.75) / 0.08);
+      /* Stage 11 · .58–.80: the Shahi Road beat — the camera leaves the
+         gate and rides the tree-lined road from Mukhya Dwar to Kumher
+         Dwar, the baraat walking its edges. The gate fades with the road's
+         arrival, not with the arch, so the zoom no longer ends in a
+         blank white wall (teardown E3). */
+      const phRoadIn = clamp01((p - 0.58) / 0.08);
+      const phRoadOut = 1 - clamp01((p - 0.72) / 0.06);
+      const phRoad = phRoadIn * phRoadOut;
+      const roadProg = clamp01((p - 0.58) / 0.22);
+      if (road) {
+        road.style.opacity = phRoad.toFixed(3);
+        road.style.transform = `translateX(${lerp(-3, 3, roadProg).toFixed(2)}%) scale(${lerp(1.1, 1, phRoadIn).toFixed(4)})`;
+      }
+      if (roadlabel) roadlabel.style.opacity = phRoad.toFixed(3);
+      if (baraat) {
+        baraat.style.opacity = phRoad.toFixed(3);
+        baraat.style.transform = `translateX(${lerp(-6, 6, roadProg).toFixed(2)}%)`;
+      }
+      if (phRoadIn > 0.15 && !roadDhol) { roadDhol = true; sfxDhol(); }
+      if (p < 0.45) roadDhol = false;
+      /* .78–.86: crossfade to the named arch at 1.12, settling to 1.0 */
+      const phArch = clamp01((p - 0.78) / 0.08);
       /* Stage 10 · the arch settles from 1.12, not 1.25 — the carved band
          at the plate's top clears the viewport instead of cropping. */
-      const archSettle = smooth01(clamp01((p - 0.75) / 0.15));
-      gate.style.opacity = (phGate * (1 - phArch)).toFixed(3);
+      const archSettle = smooth01(clamp01((p - 0.78) / 0.15));
+      gate.style.opacity = (phGate * (1 - phRoadIn)).toFixed(3);
       gate.style.transform = `translateX(${(Math.sin(p * Math.PI) * 0.8).toFixed(2)}%) scale(${zScale.toFixed(4)})`;
       gate.style.transformOrigin = '50% 62%';
       gate.style.filter = `brightness(${bright.toFixed(3)})`;
@@ -1367,12 +1418,15 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          glowing. It now starts at 0.7 (p≈0.63) and reaches 0.53 by p=.70,
          full 0.85 by the pass-through, same eased shape. */
       if (vig) vig.style.opacity = (smooth01(clamp01((phZoom - 0.7) / 0.3)) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
+      /* Stage 11 · the title scrim (E4): a soft ivory glow behind the
+         names during the zoom, so the flagpole never bisects them. */
+      if (titlescrim) titlescrim.style.opacity = ((1 - clamp01((p - 0.47) / 0.15)) * 0.55).toFixed(3);
       /* Stage 9 · the corridor phase, computed early: the arch must fade
          OUT as the corridor arrives, or the two different "LOHAGARH"
          signs (bright watercolour over dark carved wood) overlap at
          similar opacity and read as one muddy smear — the exact flaw the
          Stage 9 teardown caught mid-crossfade. */
-      const phCorr = clamp01((p - 0.86) / 0.07);
+      const phCorr = clamp01((p - 0.88) / 0.06);
       if (arch) {
         arch.style.opacity = (phArch * (1 - phCorr)).toFixed(3);
         arch.style.transform = `scale(${lerp(1.12, 1, archSettle).toFixed(4)})`;
@@ -1380,13 +1434,17 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       }
       if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
       if (corrlight) corrlight.style.opacity = (phCorr * 0.8).toFixed(3);
-      /* .86–.93: corridor — slow lateral pan + settle; one warm light-shaft
+      /* .88–.94: corridor — slow lateral pan + settle; one warm light-shaft
          sweep across the jaali shadows, peaking mid-beat */
-      const corrPan = smooth01(clamp01((p - 0.86) / 0.11));
+      const corrPan = smooth01(clamp01((p - 0.88) / 0.10));
       if (corr) {
-        corr.style.opacity = phCorr.toFixed(3);
+        /* Stage 11 · the corridor fades OUT as the courtyard arrives (E5):
+           the pale corridor plate no longer ghosts over the courtyard as
+           a muddy double exposure — same handoff as arch→corridor. */
+        corr.style.opacity = (phCorr * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
         corr.style.transform = `translateX(${lerp(-3.5, 3.5, corrPan).toFixed(2)}%) scale(${lerp(1.08, 1, corrPan).toFixed(4)})`;
       }
+      if (corrrwarm) corrrwarm.style.opacity = (phCorr * 0.45 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
       if (shaft) shaft.style.opacity = (clamp01(1 - Math.abs(p - 0.91) / 0.03) * 0.9).toFixed(3);
       /* Stage 3 · the second shaft crosses the first at 60% strength, and
          the dust motes drift only while the corridor is the plate. */
@@ -1413,20 +1471,20 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          p=.93 — while the corridor was already at 1.0 and the courtyard
          at 0.6, a triple exposure. They leave by .93 now, before the
          courtyard arrives at .95. */
-      const t2o = clamp01((p - 0.72) / 0.06) * (1 - clamp01((p - 0.88) / 0.05));
+      const t2o = clamp01((p - 0.80) / 0.06) * (1 - clamp01((p - 0.90) / 0.05));
       t1.style.opacity = t1o.toFixed(3);
       t2.style.opacity = t2o.toFixed(3);
       t1.style.transform = `scale(${lerp(1, 0.92, 1 - t1o).toFixed(3)})`;
-      t2.style.transform = `scale(${lerp(1.06, 1, clamp01((p - 0.78) / 0.07)).toFixed(3)})`;
+      t2.style.transform = `scale(${lerp(1.06, 1, clamp01((p - 0.82) / 0.07)).toFixed(3)})`;
       block.style.opacity = Math.max(t1o, t2o).toFixed(3);
-      block.style.transform = `translateY(${lerp(0, 9, clamp01((p - 0.75) / 0.15)).toFixed(1)}vh)`;
-      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.88) / 0.05))).toFixed(3);
+      block.style.transform = `translateY(${lerp(0, 9, clamp01((p - 0.78) / 0.15)).toFixed(1)}vh)`;
+      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.90) / 0.05))).toFixed(3);
       /* the hand-painted couple rises in their gold arch frame below the
          caps names, and leaves with them as the courtyard arrives */
-      const cpl = clamp01((p - 0.80) / 0.08) * (1 - clamp01((p - 0.88) / 0.05));
+      const cpl = clamp01((p - 0.84) / 0.06) * (1 - clamp01((p - 0.90) / 0.05));
       if (couple) {
         couple.style.opacity = cpl.toFixed(3);
-        couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.80) / 0.08)).toFixed(1)}px)`;
+        couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.84) / 0.06)).toFixed(1)}px)`;
       }
       /* ink follows the light: deep maroon over the bright gate, crossfading
          to ivory as the named arch arrives — the title stays legible at
@@ -1535,6 +1593,23 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   ctx.strokeStyle = 'rgba(233,199,102,.45)'; ctx.lineWidth = 1;   // faint lattice underlay
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
+  /* Stage 11 · a metallic sheen band across the foil — the flat orange
+     slope reads as foil in a still, not a solid fill. */
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.rotate(-0.5);
+  const sheen = ctx.createLinearGradient(-130, 0, 130, 0);
+  sheen.addColorStop(0, 'rgba(255,205,120,0)');
+  sheen.addColorStop(0.5, 'rgba(255,235,180,.45)');
+  sheen.addColorStop(1, 'rgba(255,205,120,0)');
+  ctx.fillStyle = sheen; ctx.fillRect(-130, -H, 260, H * 2);
+  /* bright core: a thin hot line down the sheen's middle, so the metal
+     reads even after the jaali overlay mutes the band */
+  const core = ctx.createLinearGradient(-22, 0, 22, 0);
+  core.addColorStop(0, 'rgba(255,240,200,0)');
+  core.addColorStop(0.5, 'rgba(255,244,210,.5)');
+  core.addColorStop(1, 'rgba(255,240,200,0)');
+  ctx.fillStyle = core; ctx.fillRect(-22, -H, 44, H * 2);
+  ctx.restore();
   /* Pass 7: the pill text is a variable, not a literal — the language
      toggle redraws it (wider when the Hindi line needs it). */
   let pillText = '✋ Scratch to reveal our date';
@@ -1788,6 +1863,29 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     }
     motes.innerHTML = mh;
     cloth.appendChild(motes);
+    // Stage 11 · Sangeet only: a Sheesh Mahal mirror burst — 18 small
+    // mirror diamonds down the cloth's edges, flipping in one by one as
+    // the banner unrolls, then twinkling slowly (the sangeet room is the
+    // mirror hall). The tiles frame the text, never cover it.
+    if (ev.n === 1) {
+      let mb = '<span class="mirror-burst" aria-hidden="true">';
+      for (let k = 0; k < 18; k++) {
+        const left = k % 2 === 0 ? (7 + Math.random() * 5) : (87 + Math.random() * 5);
+        mb += `<i style="left:${left.toFixed(1)}%;top:${(8 + Math.floor(k / 2) * 10 + Math.random() * 4).toFixed(1)}%;--d:${(0.15 + k * 0.07).toFixed(2)}s"></i>`;
+      }
+      cloth.insertAdjacentHTML('beforeend', mb + '</span>');
+    }
+    // Stage 11 · Wedding only: the Jal Mandap — a white domed pavilion on
+    // the water with a wooden bridge, hanging below the cloth (the pheras
+    // happen on the water, beneath the sacred tree).
+    if (ev.n === 3) {
+      cloth.insertAdjacentHTML('afterend',
+        `<div class="jal" aria-hidden="true">
+           <svg class="jal-pavilion" viewBox="0 0 120 64"><path d="M60 4 L78 22 L42 22 Z"/><path d="M40 22 C40 12 48 8 60 8 C72 8 80 12 80 22 L76 22 C76 15 69 12 60 12 C51 12 44 15 44 22 Z"/><rect x="46" y="22" width="28" height="26"/><rect x="52" y="30" width="16" height="18" rx="8"/><path d="M38 48 L82 48 L86 54 L34 54 Z"/></svg>
+           <div class="jal-water"><i></i><i></i><i></i></div>
+           <div class="jal-bridge"><i></i><i></i><i></i><i></i><i></i></div>
+         </div>`);
+    }
     // Mehndi only: a paisley draws itself in henna-gold once the cloth has
     // unrolled — the function illustrates its own ritual (Pass 4)
     if (ev.n === 2) {
@@ -1867,6 +1965,53 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       }
     }
   });
+})();
+
+/* ---------------- Stage 11 · sacred-tree leaf-fall ----------------
+   Peepal leaves drift over the family blessings (S7) and the closing
+   (S13) — the 300-year-old sacred tree shedding over the ceremony.
+   IO-gated (only while the section is near), eco-aware, reduced-motion
+   off. A canopy moment: when the closing first enters, ten leaves fall
+   together over the names. */
+(function leaffall() {
+  if (REDUCED) return;
+  const LEAF = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30"><path d="M12 1 C19 7 22 14 21 20 C20 25 16 28 12 29 C8 28 4 25 3 20 C2 14 5 7 12 1 Z" fill="%234a7c2e"/><path d="M12 2 L12 28" stroke="%236ba344" stroke-width="1"/></svg>';
+  const secs = [document.querySelector('#s7'), document.querySelector('.finale')].filter(Boolean);
+  if (!secs.length) return;
+  const states = secs.map((sec, i) => {
+    const host = document.createElement('div');
+    host.className = 'leaf-fall'; host.setAttribute('aria-hidden', 'true');
+    sec.appendChild(host);
+    return { sec, host, timer: null, canopyDone: false, closing: i === secs.length - 1 && sec.classList.contains('finale') };
+  });
+  function spawn(st, burst) {
+    if (RG.eco) return;
+    if (st.host.childElementCount > 12) return;
+    const el = document.createElement('i');
+    el.className = 'leaf';
+    const size = 12 + Math.random() * 10;
+    el.style.width = size + 'px'; el.style.height = (size * 1.25) + 'px';
+    el.style.backgroundImage = `url("${LEAF}")`;
+    el.style.left = burst ? (30 + Math.random() * 40).toFixed(1) + '%' : (Math.random() * 96).toFixed(1) + '%';
+    el.style.animationDuration = (burst ? 6 + Math.random() * 3 : 8 + Math.random() * 5) + 's';
+    el.style.animationDelay = (-Math.random() * 6).toFixed(2) + 's';
+    st.host.appendChild(el);
+    setTimeout(() => el.remove(), 16000);
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const st = states.find((x) => x.sec === e.target);
+      if (!st) return;
+      if (e.isIntersecting) {
+        if (st.closing && !st.canopyDone) {
+          st.canopyDone = true;
+          for (let k = 0; k < 10; k++) spawn(st, true);
+        }
+        if (!st.timer) st.timer = setInterval(() => spawn(st, false), 1100);
+      } else if (st.timer) { clearInterval(st.timer); st.timer = null; }
+    });
+  }, { rootMargin: '20% 0px' });
+  states.forEach((st) => io.observe(st.sec));
 })();
 
 /* ---------------- S9 gallery carousel ---------------- */
@@ -2144,6 +2289,10 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     }
     err.hidden = true;
     sfxChime2(); // Stage 1: the two-note royal chime marks the RSVP landing
+    /* Stage 11 · the cannon petal salute: on a Joyfully Accept RSVP the
+       gate cannons answer — a marigold-and-rose petal burst over the card
+       plus one soft boom (≤0.08 gain) through the mute bus. */
+    if (attend === 'accept') cannonSalute();
     $('#rsvp-success').hidden = false;
     /* Pass 10: move focus to the success line so the confirmation is
        announced (keyboard + screen-reader guests), not just shown. */
@@ -2170,6 +2319,34 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
       if (wn) { setText('#rsvp-wish-note', S('wishPosted')); wn.hidden = false; }
     }
   });
+  /* Stage 11 · cannon salute: 24 petals pre-spawned over the RSVP card
+     (same WAAPI pattern as the scratch/wish bursts), fired on accept. */
+  const saluteHost = $('#salute-burst');
+  const salutePetals = [];
+  if (saluteHost) for (let i = 0; i < 24; i++) {
+    const el = document.createElement('i');
+    if (i % 3 === 0) el.className = 'sal-rose';
+    saluteHost.appendChild(el); salutePetals.push(el);
+  }
+  function sfxBoom() {
+    if (sfxTone(72, 0.07, 0.45, 'sine')) sfxLog('boom');
+    sfxNoise(0.3, 0.02, 'lowpass', 500, 120);
+  }
+  function cannonSalute() {
+    if (!saluteHost) return;
+    salutePetals.forEach((el, i) => {
+      const ang = (Math.PI * 2 * i) / salutePetals.length + Math.random() * 0.4;
+      const dist = 90 + Math.random() * 150;
+      const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 60;
+      el.animate([
+        { transform: 'translate(-50%,0) rotate(0deg) scale(.6)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx.toFixed(0)}px), ${(dy * 0.6).toFixed(0)}px) rotate(${(Math.random() * 200 - 100).toFixed(0)}deg) scale(1)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(calc(-50% + ${dx.toFixed(0)}px), ${(dy + 120).toFixed(0)}px) rotate(${(Math.random() * 360 - 180).toFixed(0)}deg) scale(.9)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, delay: i * 12, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    });
+    sfxBoom();
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
   /* Stage 7 · petals pre-spawned over the wishes wall (same WAAPI pattern
      as the scratch burst), so the landing burst is visible the same frame
      the note appears — no spawn lag. */
