@@ -1316,7 +1316,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      set on :root invalidates the whole document's style every frame and
      doubled the scroll p95 (16.8 → 33.3 ms in the A/B); scoped writes on
      the leaf headings cost nothing measurable. */
-  const family = $$('.venue-name, .banner-name, .rsvp-script, .closing-hash');
+  const family = $$('.venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names');
   const hero = $$('#title-2 .name-caps');
   let target = 0, cur = 0, lastX = null, lastX2 = null;
   addEventListener('pointermove', (e) => {

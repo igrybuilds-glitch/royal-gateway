@@ -247,7 +247,7 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
   .pre-mandala { animation: none; }
   .eq i, .motes i, .tile.in, .tile-num.flip { animation: none !important; }
   .title-state--1 .shubh, .title-state--1 .name-tc, .title-state--1 .name-amp, .person-script { clip-path: none; transition: none; }
-  .foil, .venue-name, .banner-name, .rsvp-script, .closing-hash { animation: none !important; }
+  .foil, .venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names { animation: none !important; }
   .diya-flame, .diya-bowl, .lantern { animation: none !important; }
   .w { opacity: 1; transform: none; transition: none; }
   .hero-zoom, .gateway, .doorway-glow { transition: none; }
@@ -256,16 +256,20 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 /* Gold-foil shimmer for gold display text: an animated gradient clipped to the
    glyphs (background-position only, on small elements — cheap to paint).
    Pass 10: the closing hashtag joins the foil family — the last screen is
-   the screenshot moment, and the treatment already belongs to the build. */
-.venue-name, .banner-name, .rsvp-script, .closing-hash {
+   the screenshot moment, and the treatment already belongs to the build.
+   Pass 12: the closing NAMES join too — they were the last name-bearing
+   surface still flat maroon (the S2 caps and the hashtag already foil);
+   the final screen now catches the guest's hand light on the names. */
+.venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names {
   background: linear-gradient(100deg, #c9962e 20%, #e9c766 38%, #fff3c2 50%, #e9c766 62%, #c9962e 80%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: foil 5.5s ease-in-out infinite; }
 @keyframes foil { 0%, 100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
-/* The S13 base rule (.closing-hash, later in this file) sets the maroon text
-   colour at equal specificity, which would paint over the clipped gradient —
-   the section-scoped selector wins the colour back for the foil. */
+/* The S13 base rules (.closing-hash / .closing-names, later in this file) set
+   the maroon text colour at equal specificity, which would paint over the
+   clipped gradient — the section-scoped selectors win the colour back. */
 .closing-section .closing-hash { color: transparent; }
+.closing-section .closing-names { color: transparent; }
 
 /* Pass 11 · tilt-reactive foil (handmade-craft checklist #9): the specular
    band on the gold lettering follows the guest's hand (pointer) or phone
@@ -275,7 +279,7 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
    :root write invalidated the whole document per frame and doubled the
    scroll p95 — measured in the Pass-11 A/B); without JS the animated
    gradient above is the fallback, and reduced-motion never gets the class. */
-html.foil-live .venue-name, html.foil-live .banner-name, html.foil-live .rsvp-script, html.foil-live .closing-hash {
+html.foil-live .venue-name, html.foil-live .banner-name, html.foil-live .rsvp-script, html.foil-live .closing-hash, html.foil-live .closing-names {
   animation: none; background-position: var(--foil-x, 50%) 0; }
 html.foil-live #s2.ink-light #title-2 .name-caps {
   animation: none; background-position: var(--foil-x2, 50%) 0; }
