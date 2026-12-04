@@ -122,6 +122,21 @@ function canvasFonts() {
     ? { script: '"Rozha One", "Great Vibes", cursive', serif: '"Tiro Devanagari Hindi", "Playfair Display", serif', sans: '"Tiro Devanagari Hindi", "Jost", sans-serif' }
     : { script: '"Great Vibes", cursive', serif: '"Playfair Display", serif', sans: '"Jost", sans-serif' };
 }
+/* Pass 16 · fit a guest's name inside the card: a name typed in ALL CAPS
+   (or a 42-char ?to= name) measures wider than the canvas — the entry
+   pass drew it straight past the gold frame. Shrink the font until the
+   line fits maxW, never below ~55% of the base size (below that it reads
+   as a different hierarchy, not a name). No truncation — the whole name
+   stays on the card. */
+function fitFont(g, text, px, maxW, stack, style) {
+  let s = px;
+  const font = (n) => `${style ? style + ' ' : ''}${n}px ${stack}`;
+  g.font = font(s);
+  while (s > Math.round(px * 0.55) && g.measureText(text).width > maxW) {
+    s = Math.max(Math.round(px * 0.55), Math.round(s * 0.92));
+    g.font = font(s);
+  }
+}
 /* the venue's display name: title-cased English in the demo, the Hindi
    name as-is in Hindi mode (Devanagari has no case to title). */
 function venueTitleCase() {
@@ -1509,7 +1524,7 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
       g.fillText(LANG === 'hi' ? 'शाही प्रवेश-पत्र' : 'ROYAL ENTRY PASS', 500, 92);
       g.font = `92px ${F.script}`; g.fillStyle = '#8a5a13';
       g.fillText(CONFIG.monogram, 500, 205);
-      g.font = `54px ${F.serif}`; g.fillStyle = '#3a2a1a';
+      fitFont(g, name.slice(0, 34), 54, 900, F.serif); g.fillStyle = '#3a2a1a';
       g.fillText(name.slice(0, 34), 500, 300);
       g.font = `500 27px ${F.sans}`; g.fillStyle = '#6e1b1b';
       g.fillText(attend === 'accept'
@@ -1688,8 +1703,9 @@ watchReveals(document);
           g.fillText(`${venueTitleCase()}, ${T('venueAddress')}`, 540, 1040);
           g.fillText(LANG === 'hi' ? T('venueTime') + ' से' : CONFIG.venueTime + ' onwards', 540, 1090);
           if (guestName) {
-            g.font = `italic 34px ${F.serif}`; g.fillStyle = '#8a5a13';
-            g.fillText(LANG === 'hi' ? 'सप्रेम, ' + guestName + ' के लिए' : 'With love, for ' + guestName, 540, 1170);
+            const line = LANG === 'hi' ? 'सप्रेम, ' + guestName + ' के लिए' : 'With love, for ' + guestName;
+            fitFont(g, line, 34, 960, F.serif, 'italic'); g.fillStyle = '#8a5a13';
+            g.fillText(line, 540, 1170);
           }
           g.font = `600 26px ${F.sans}`; g.fillStyle = '#8a5a13';
           g.fillText(CONFIG.hashtag, 540, 1245);
