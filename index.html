@@ -114,6 +114,11 @@
         <div class="lg-band lg-band--l"></div>
         <div class="lg-band lg-band--r"></div>
         <svg class="lg-bow" viewBox="0 0 120 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="bow-silk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a83a2c"/><stop offset="45%" stop-color="#7c1d12"/><stop offset="62%" stop-color="#c25a3a"/><stop offset="100%" stop-color="#571310"/>
+            </linearGradient>
+          </defs>
           <g class="bow-loop bow-loop--l"><path d="M60 48 C30 8 6 20 14 46 C20 64 44 56 60 48 Z"/></g>
           <g class="bow-loop bow-loop--r"><path d="M60 48 C90 8 114 20 106 46 C100 64 76 56 60 48 Z"/></g>
           <path class="bow-tail bow-tail--l" d="M56 52 L44 90 L56 80 L60 90 Z"/>
@@ -123,18 +128,83 @@
         <div class="lg-swag"></div>
       </div>
       <div class="lg-diyaflare" aria-hidden="true"></div>
+      <!-- Stage 8 · the sealed gates (Garvitisha × Lohagarh): two scalloped
+           doors in deep maroon with hand-embroidered rose vines (hand-drawn
+           SVG, never repeating, never symmetric), arriving from the SIDES
+           once the gate is painted (Beat 5) and parting again on the seal
+           tap. The doors are the cover; the painted gate is the reward
+           behind them. The bow and seal sit on the doors' meeting point. -->
+      <div class="lg-doors" id="lg-doors" aria-hidden="true">
+        <div class="lg-door lg-door--l">
+          <svg class="vine vine--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stem vine-stem--s" d="M96 300 C 60 272 44 240 52 208"/>
+              <path class="vine-stem vine-stem--s" d="M98 196 C 132 168 148 138 140 104"/>
+              <path class="vine-stem vine-stem--s" d="M100 92 C 76 66 66 40 74 16"/>
+            </g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            <g class="vine-rose">
+              <g transform="translate(100,140)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(88,248) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(112,52) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="lg-door lg-door--r">
+          <svg class="vine vine--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M96 418 C 138 336 48 276 104 194 C 142 138 72 88 100 8"/>
+              <path class="vine-stem vine-stem--s" d="M104 310 C 140 284 154 250 146 216"/>
+              <path class="vine-stem vine-stem--s" d="M102 200 C 68 172 54 142 62 108"/>
+              <path class="vine-stem vine-stem--s" d="M100 96 C 124 70 132 44 124 18"/>
+            </g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M104 310 q 26 -6 34 -30 q -26 -4 -34 30 Z"/><path d="M102 200 q -28 -4 -36 -28 q 26 -6 36 28 Z"/><path d="M100 96 q 24 -8 30 -30 q -24 -2 -30 30 Z"/><path d="M96 418 q -26 -8 -34 -32 q 26 -2 34 32 Z"/></g>
+            <g class="vine-rose">
+              <g transform="translate(96,168)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(110,282) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(88,66) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
     <div class="hero-ui" id="hero-ui">
       <div class="guest-plate" id="guest-plate" hidden>
         <span class="plate-label">AN INVITATION FOR</span>
         <span class="plate-name" id="guest-name"></span>
       </div>
-      <button id="open-btn" class="open-btn is-waiting" type="button" aria-label="Tap to open the invitation">
-        <svg viewBox="0 0 24 24" class="hand-icon"><path d="M9 11.2V5.4a1.4 1.4 0 0 1 2.8 0V10l.6.1V4.6a1.35 1.35 0 0 1 2.7 0v5.9l.7.2V5.9a1.35 1.35 0 0 1 2.7 0v7.3c0 3.9-2.7 6.8-6.4 6.8-2.9 0-4.6-1.2-6.1-3.6L4 13.6c-.5-.9-.4-1.9.3-2.4.6-.5 1.5-.3 2 .4L9 14.6z" fill="currentColor"/></svg>
+      <!-- Stage 8 · the tap target is the wax seal itself (Garvitisha:
+           "TAP THE SEAL TO OPEN") — a deep-maroon wax seal, pressed
+           imperfectly, embossed with the hand-drawn R&P monogram. The
+           generic round button with the clip-art hand is gone. -->
+      <button id="open-btn" class="seal-btn is-waiting" type="button" aria-label="Tap the seal to open the invitation">
+        <svg class="seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="seal-wax" cx="42%" cy="38%" r="75%">
+              <stop offset="0%" stop-color="#a83a2c"/><stop offset="55%" stop-color="#7c1d12"/><stop offset="100%" stop-color="#4d0f08"/>
+            </radialGradient>
+            <clipPath id="seal-half-l"><rect x="0" y="0" width="60" height="120"/></clipPath>
+            <clipPath id="seal-half-r"><rect x="60" y="0" width="60" height="120"/></clipPath>
+          </defs>
+          <g class="seal-half seal-half--l" clip-path="url(#seal-half-l)">
+            <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
+            <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f0d48a">R&amp;P</text>
+          </g>
+          <g class="seal-half seal-half--r" clip-path="url(#seal-half-r)">
+            <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
+            <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f0d48a">R&amp;P</text>
+          </g>
+          <path class="seal-crack" d="M58 12 L 64 34 L 56 52 L 66 72 L 58 92 L 63 110" fill="none" stroke="#2a0803" stroke-width="2" stroke-linecap="round" opacity="0"/>
+        </svg>
       </button>
       <p class="tap-label" id="tap-label">LIGHT THE DIYAS</p>
-      <p class="wedding-of">THE WEDDING OF</p>
-      <p class="hero-names">Rahul &amp; Priya</p>
+      <div class="hero-plaque">
+        <p class="wedding-of">THE WEDDING OF</p>
+        <p class="hero-names">Rahul &amp; Priya</p>
+      </div>
     </div>
   </div>
   <!-- The signature ritual: two brass diyas flank the gateway. The guest lights
@@ -198,8 +268,8 @@
 </section>
 
 <!-- ================= S3 · DATE CARD ================= -->
-<section id="s3" class="section date-section">
-  <div class="date-card rv" id="date-card">
+<section id="s3" class="section date-section painted">
+  <div class="date-card rv rv--l" id="date-card">
     <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.webp" alt=""></span>
     <div class="date-panel">
       <p class="date-line">WEDNESDAY, 2</p>
@@ -209,14 +279,14 @@
     <div class="jaali-door jaali-door--left"></div>
     <div class="jaali-door jaali-door--right"></div>
   </div>
-  <button class="btn-cal rv" id="cal-btn-1" type="button">＋ ADD TO CALENDAR</button>
+  <button class="btn-cal rv rv--r" id="cal-btn-1" type="button">＋ ADD TO CALENDAR</button>
   <div class="chevron" aria-hidden="true">⌄</div>
 </section>
 
 <!-- ================= S4 · INVITATION TEXT + COUNTDOWN ================= -->
-<section id="s4" class="section invite-section">
-  <div class="medallion medallion--teal rv" aria-hidden="true"></div>
-  <h2 class="script-h rv">Together with their families</h2>
+<section id="s4" class="section invite-section painted">
+  <div class="medallion medallion--teal rv rv--l" aria-hidden="true"></div>
+  <h2 class="script-h rv rv--r">Together with their families</h2>
   <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
   <p class="divider rv">— ◆ —</p>
   <h3 class="script-h script-h--small rv">Counting down to Forever</h3>
@@ -226,12 +296,12 @@
     <div class="tile tile--pink rv" style="--d:240ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
     <div class="tile tile--blue rv" style="--d:360ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
   </div>
-  <p class="muhurat-line rv">MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL</p>
+  <p class="muhurat-line rv rv--r">MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL</p>
 </section>
 
 <!-- ================= S5 · SCRATCH CARD ================= -->
-<section id="s5" class="section scratch-section">
-  <div class="scratch-card rv">
+<section id="s5" class="section scratch-section painted">
+  <div class="scratch-card rv rv--l">
     <h2 class="scratch-title">SAVE THE DATE</h2>
     <p class="scratch-sub"><span id="typewriter-2"></span><span class="caret caret--dark" id="caret-2">|</span></p>
     <div class="scratch-zone" id="scratch-zone">
@@ -253,12 +323,12 @@
 </section>
 
 <!-- ================= S6 · THE ROYAL COUPLE ================= -->
-<section id="s6" class="section couple-section">
+<section id="s6" class="section couple-section painted">
   <p class="overline rv">With the blessings of our elders</p>
   <h2 class="caps-h rv">THE ROYAL COUPLE</h2>
   <p class="divider rv">— ◆ —</p>
   <div class="couple-row">
-    <figure class="door-card door-card--groom rv">
+    <figure class="door-card door-card--groom rv rv--l">
       <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
       <div class="door-card__window">
         <!-- A9: groom portrait -->
@@ -272,7 +342,7 @@
         <p class="person-parents">Son of Suresh Verma &amp; Anita Verma</p>
       </figcaption>
     </figure>
-    <figure class="door-card door-card--bride rv">
+    <figure class="door-card door-card--bride rv rv--r">
       <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
       <div class="door-card__window">
         <!-- A9: bride portrait -->
@@ -287,10 +357,11 @@
       </figcaption>
     </figure>
   </div>
+<div class="sprig" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
 </section>
 
 <!-- ================= S7 · OUR FAMILY (cards rendered from CONFIG) ================= -->
-<section id="s7" class="section family-section">
+<section id="s7" class="section family-section painted">
   <p class="overline rv">With love and blessings</p>
   <h2 class="caps-h rv">OUR FAMILY</h2>
   <p class="divider rv">— ◆ —</p>
@@ -298,7 +369,7 @@
 </section>
 
 <!-- ================= S8 · THE ROYAL FESTIVITIES (rows rendered from CONFIG) ================= -->
-<section id="s8" class="section fest-section">
+<section id="s8" class="section fest-section painted">
   <p class="overline rv">5 days of celebration</p>
   <h2 class="caps-h rv">THE ROYAL FESTIVITIES</h2>
   <p class="divider rv">— ◆ —</p>
@@ -312,11 +383,11 @@
 </section>
 
 <!-- ================= S9 · ROYAL GALLERY (slides rendered from CONFIG) ================= -->
-<section id="s9" class="section gallery-section">
+<section id="s9" class="section gallery-section painted">
   <p class="overline rv">Moments to treasure</p>
   <h2 class="caps-h rv">ROYAL GALLERY</h2>
   <p class="divider rv">— ◆ —</p>
-  <div class="carousel rv" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Royal gallery"></div>
+  <div class="carousel rv rv--r" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Royal gallery"></div>
   <p class="caption-ribbon" id="caption-ribbon" aria-live="polite">The Wedding Mandap</p>
   <div class="thumb-row">
     <button class="nav-btn" id="gal-prev" type="button" aria-label="Previous photo">‹</button>
@@ -324,10 +395,11 @@
     <button class="nav-btn" id="gal-next" type="button" aria-label="Next photo">›</button>
   </div>
   <p class="gal-hint" id="gal-hint">Use ← → keys to browse</p>
+  <div class="sprig sprig--r" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
 </section>
 
 <!-- ================= S10 · THE VENUE ================= -->
-<section id="s10" class="section venue-section">
+<section id="s10" class="section venue-section painted">
   <p class="overline rv">Where hearts unite</p>
   <h2 class="caps-h rv">THE VENUE</h2>
   <p class="divider rv">— ◆ —</p>
@@ -351,8 +423,8 @@
 </section>
 
 <!-- ================= S11 · RSVP ================= -->
-<section id="s11" class="section rsvp-section">
-  <div class="rsvp-card rv">
+<section id="s11" class="section rsvp-section painted">
+  <div class="rsvp-card rv rv--r">
     <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
     <div class="peacock-fan" id="peacock-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="seal">R &amp; P</div>
@@ -391,6 +463,7 @@
     </div>
   </div>
 
+<div class="sprig" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
   <!-- ================= S12 · WISHES WALL (seeded from CONFIG) ================= -->
   <div class="wishes-card rv">
     <h2 class="wishes-h">WISHES WALL</h2>

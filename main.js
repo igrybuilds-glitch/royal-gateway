@@ -336,7 +336,11 @@ onTick((now) => {
     t.onerror = () => res(false);
     t.src = AVIF_TEST;
   });
+  window.__rgAvifP = avifOK; // Stage 8 · the scratch canvas init runs at script
+  // load, before this promise resolves — it awaits the same promise instead
+  // of reading the (still unset) window.__rgAvif flag and falling back to WebP.
   avifOK.then((ok) => {
+    window.__rgAvif = ok; // Stage 8 · probe hook + scratch-canvas texture choice (guests never set it)
     /* Stage 6 · the S2 chain plates are lazy (never in the gate) but their
        AVIF files exist and are ~38% lighter than the WebP the lazy loader
        used to fetch (arch 223->120KB, corridor 291->186KB, courtyard
@@ -736,6 +740,13 @@ function sfxSilk() {
   bellChime(1568);
   if (ok) sfxLog('silk');
 }
+/* wax seal crack — a short dry snap as the seal breaks (Stage 8): a
+   highpassed noise snap plus one low wooden thock underneath */
+function sfxCrack() {
+  const ok = sfxNoise(0.1, 0.028, 'highpass', 1400, 700);
+  if (sfxTone(220, 0.02, 0.16, 'triangle')) sfxLog('crack');
+  return ok;
+}
 /* pencil sketch — one soft graphite tick as Beat 2 begins (only audible
    if the guest has already woken the audio graph with a diya press) */
 function sfxPencil() { if (sfxNoise(0.22, 0.012, 'highpass', 2600, 2600)) sfxLog('pencil'); }
@@ -1070,7 +1081,11 @@ function lightDiya(btn, silent) {
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
     openBtn.classList.remove('is-waiting');
-    tapLabel.textContent = S('tapOpen'); // Pass 7: language-aware (was a hard-coded 'TAP TO OPEN')
+    /* Stage 8 · the label names the seal (Garvitisha: "TAP THE SEAL TO
+       OPEN") — but only once the cover has assembled (Beat 5); before
+       that the seal is not on screen yet, so the label stays LIGHT THE
+       DIYAS and Beat 5 flips it (see lgSetBeat). */
+    if (lgBeat >= 5) tapLabel.textContent = S('tapSeal');
   }
 }
 /* Ritual physics (Pass 5, research checklist #1/#4): a diya is lit by
@@ -1140,8 +1155,10 @@ $$('.diya').forEach((d) => {
    The ceremony, timed from the moment the preloader parts: Beat 0
    aerial (2.6 s) → Beat 1 approach (1.6 s) → Beat 2 the sketch draws
    itself (1.6 s + 0.3 s hold) → Beat 3 sketch → 3D colour (2.0 s) →
-   Beat 4 the alive gate, ribbon dressed, diya ritual live. A guest who
-   taps open early skips straight to the alive gate (lgSkipToAlive).
+   Beat 4 the alive gate, ribbon dressed, diya ritual live → Beat 5
+   (Stage 8) the sealed gates: doors close in from the sides, silk bow +
+   wax seal land, TAP THE SEAL TO OPEN. A guest who taps open early
+   skips straight to the assembled cover (lgSkipToAlive).
    Reduced motion: no ceremony at all — the alive gate, ribbon dressed. */
 const lgTimers = [];
 function lgLater(fn, ms) { lgTimers.push(setTimeout(fn, ms)); }
@@ -1154,27 +1171,39 @@ function lgSetBeat(n) {
     hero.style.setProperty('--lg-glow', '0.6');
     hero.style.setProperty('--lg-flare', '0.9');
   }
-  for (let i = 0; i <= 4; i++) hero.classList.toggle('lg-b' + i, i <= n);
+  for (let i = 0; i <= 5; i++) hero.classList.toggle('lg-b' + i, i <= n);
+  /* Stage 8 · Beat 5 is the cover assembling (doors in from the sides,
+     seal + plaque landing). If the ritual is already done, the label
+     becomes TAP THE SEAL TO OPEN now that the seal is on screen. */
+  if (n >= 5 && ritualDone) tapLabel.textContent = S('tapSeal');
 }
 function lgSkipToAlive() {
   lgTimers.forEach(clearTimeout); lgTimers.length = 0;
   const hero = $('#s1');
   if (!hero) return;
   hero.classList.add('lg-instant');
-  lgSetBeat(4);
+  lgSetBeat(5); // Stage 8: skipping lands on the assembled cover (doors closed, seal on) — never a half-painted gate, never half-open doors
 }
 function startLohagarhBeats() {
   if (!$('#s1')) return;
-  if (REDUCED) { lgSetBeat(4); return; }
+  if (REDUCED) { lgSetBeat(5); return; }
   lgSetBeat(0);
   lgLater(() => lgSetBeat(1), 2600);                       // Beat 1 — approach
   lgLater(() => { lgSetBeat(2); sfxPencil(); }, 4200);     // Beat 2 — the sketch draws
   lgLater(() => { lgSetBeat(3); sfxBloom(); }, 6100);      // Beat 3 — sketch → 3D colour
   lgLater(() => lgSetBeat(4), 8100);                       // Beat 4 — alive gate + ribbon
+  lgLater(() => lgSetBeat(5), 9600);                       // Beat 5 — Stage 8: the sealed gates close over the gate (doors in from the sides, seal + plaque land)
 }
 function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
+  /* Stage 8 · the seal breaks FIRST: halves split, crack line shows,
+     snap sound — the guest sees the seal break before anything else
+     moves. The rest of the ceremony runs 550 ms later, so the crack is
+     a beat, not a frame. */
+  hero.classList.add('seal-cracked');
+  sfxCrack();
+  setTimeout(() => {
   /* Stage 1: a guest tapping open early jumps straight to the alive gate
      (lg-instant freezes the beat transitions so no half-drawn sketch is
      ever caught mid-dolly); the ribbon unties with its silk sound, and
@@ -1186,9 +1215,11 @@ function openGateway() {
      stylesheet's 1.24 scale can never snap in ahead of the ticker. */
   hero.classList.add('dolly-js');
   hero.classList.add('ribbon-open');
+  hero.classList.add('doors-open'); // Stage 8: the sealed gates part from the sides as the camera pushes in
   sfxSilk();
+  sfxSlide(); // the doors parting — a soft slide under the silk
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
-  /* Pass 10: a keyboard guest's focus sits on the open button or a diya —
+  /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (below, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
@@ -1215,6 +1246,7 @@ function openGateway() {
   }, 3500); // Stage 2 Round 2: the JS dolly runs 3.4 s — the old 2.6 s removal
   // (matched to the retired CSS dolly) killed it before q≈0.85, so the
   // swell never fired and the hero was already gone at the 3.3 s end-sample
+  }, 550); // Stage 8: close the seal-crack beat — everything above runs 550 ms after the seal breaks
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;
@@ -1239,7 +1271,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 3950); // Stage 2: the dolly now runs 3.4 s
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 4500); // Stage 8: 550 ms seal-crack beat + 3.4 s dolly + removal — focus lands after the hero is gone
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
@@ -1480,7 +1512,16 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     ctx.fillStyle = ctx.createPattern(pc, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.restore(); drawPill();
   };
-  jimg.src = 'assets/jaali.webp';
+  /* Stage 8 · the scratch foil draws the jaali tile into canvas: use the AVIF
+     tile (9,022 B) when the browser proved AVIF support in the preloader,
+     else the WebP tile (13,916 B). Both are 200x200 opaque yuv420p, so the
+     pattern is identical. This IIFE runs at script load — BEFORE the
+     preloader's AVIF sniff resolves — so it awaits the shared promise
+     (window.__rgAvifP) instead of reading the unset flag: the first version
+     read the flag and always took WebP, fetching BOTH tiles (gate = AVIF,
+     canvas = WebP). One tile now, AVIF on supporting browsers. */
+  const setJimg = () => { jimg.src = window.__rgAvif === true ? 'assets/jaali.avif' : 'assets/jaali.webp'; };
+  if (window.__rgAvifP) window.__rgAvifP.then(setJimg); else setJimg();
   ctx.globalCompositeOperation = 'destination-out';
 
   let drawing = false, done = false, last = null, sampleBusy = false;
@@ -1639,8 +1680,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   const groups = CONFIG.side === 'bride' ? [...CONFIG.family].reverse() : CONFIG.family;
   groups.forEach((group) => {
     const wrap = document.createElement('div'); wrap.className = 'family-group';
-    const cards = group.members.map((m) => `
-      <figure class="member-card rv">
+    const cards = group.members.map((m, j) => `
+      <figure class="member-card rv ${j % 2 === 0 ? 'rv--l' : 'rv--r'}">
         <div class="member-frame">
           <div class="portrait portrait--flat" style="background-image:image-set(url('assets/${m.art}.avif') type('image/avif'), url('assets/${m.art}.webp') type('image/webp'))"></div>
           <div class="jaali-door jaali-door--left"></div>
@@ -1682,7 +1723,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <div class="banner-rod"></div><div class="banner-pendant"></div>
         </div>
       </div>
-      <div class="date-side"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
+      <div class="date-side rv ${i % 2 === 1 ? 'rv--l' : 'rv--r'}"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
     host.appendChild(row);
     // ambient motes drift inside every banner cloth — starlight on silk,
     // a handful of pure-CSS spans per banner (positions/timing randomised)
@@ -2339,7 +2380,7 @@ const STR = {
   preNote: ['PREPARING YOUR INVITATION', 'आपका निमंत्रण तैयार हो रहा है'],
   plateLabel: ['AN INVITATION FOR', 'निमंत्रण'],
   tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
-  tapOpen: ['TAP TO OPEN', 'खोलने के लिए स्पर्श करें'],
+  tapSeal: ['TAP THE SEAL TO OPEN', 'मुहर छूकर खोलें'],
   weddingOf: ['THE WEDDING OF', 'शुभ विवाह'],
   shubh: ['Shubh Vivah', 'शुभ विवाह'],
   calAdd: ['＋ ADD TO CALENDAR', '＋ कैलेंडर में जोड़ें'],
@@ -2439,7 +2480,7 @@ function applyLangStrings() {
   /* preloader + hero */
   setText('.pre-note', S('preNote'));
   setText('.plate-label', S('plateLabel'));
-  setText('#tap-label', ritualDone ? S('tapOpen') : S('tapDiyas'));
+  setText('#tap-label', ritualDone ? S('tapSeal') : S('tapDiyas'));
   setText('.wedding-of', S('weddingOf'));
   const names = orderedNames(false), namesCaps = orderedNames(true);
   const joiner = LANG === 'hi' ? ' और ' : ' & ';
