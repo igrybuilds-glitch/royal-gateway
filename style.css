@@ -60,6 +60,10 @@ html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
   --ease-reveal: cubic-bezier(.16,1,.3,1); --ease-door: cubic-bezier(.7,0,.2,1); --ease-expo: cubic-bezier(.16,1,.3,1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* Pass 13 · mobile-first: no pull-to-refresh yank during the pinned S2
+   scrub, and no double-tap-zoom delay on older Android WebViews. */
+html, body { overscroll-behavior: none; }
+button { touch-action: manipulation; }
 html { scroll-behavior: smooth; }
 body { font-family: "Playfair Display", Georgia, serif; background: var(--ivory); color: #3a2a1a; overflow-x: hidden; }
 body.locked { overflow: hidden; }
@@ -101,7 +105,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   text-shadow: 0 1px 0 rgba(255,244,200,.7), 0 -1px 1px rgba(60,40,0,.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- diya ritual ---------- */
-.diya { position: absolute; bottom: 15%; width: 84px; height: 84px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6; }
+.diya { position: absolute; bottom: 15%; width: 84px; height: 84px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6;
+  /* Pass 13: a 550 ms press-and-hold must never become an iOS long-press
+     callout, a text selection, or a scroll — the finger owns the lamp. */
+  touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .diya--left { left: 23%; } .diya--right { right: 23%; }
 .diya-bowl { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 58px; height: 21px;
   background: radial-gradient(ellipse 90% 130% at 50% 18%, #f6d67c 0%, #c9962e 52%, #7c5410 100%);
@@ -298,13 +305,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
 .side-mandala-full { opacity: 0; filter: none; will-change: opacity; }
-#mute-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
+#mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
 #mute-toggle.muted { opacity: .45; text-decoration: line-through; }
 /* Pass 7 — bilingual gate toggle (differentiator 3): a small royal pill,
    fixed top-right so it survives the hero being removed on opening.
    It shows the language you can switch TO; the active language is the
    page itself. Persists in localStorage; ?lang=hi deep-links it. */
-.lang-toggle { position: fixed; top: 14px; right: 14px; z-index: 60; min-height: 44px; padding: 0 16px;
+.lang-toggle { position: fixed; top: 14px; right: 14px; top: max(14px, env(safe-area-inset-top, 14px)); right: max(14px, env(safe-area-inset-right, 14px)); z-index: 60; min-height: 44px; padding: 0 16px;
   border-radius: 999px; border: 1px solid var(--gold-2); background: rgba(247,240,222,.88); color: var(--maroon);
   font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
   box-shadow: 0 4px 14px rgba(60,30,0,.18); backdrop-filter: blur(4px); }
@@ -323,12 +330,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    no ring — the focus is an announcement, not a control. */
 #title-block:focus, .scratch-under:focus, #rsvp-success:focus { outline: none; }
 /* Skip link: off-screen until focused, then a gold pill top-left. */
-.skip-link { position: fixed; top: -60px; left: 14px; z-index: 200; padding: 12px 18px;
+.skip-link { position: fixed; top: -60px; left: 14px; left: max(14px, env(safe-area-inset-left, 14px)); z-index: 200; padding: 12px 18px;
   border-radius: 999px; background: var(--maroon); color: var(--gold-1);
   font-family: "Jost", sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1px;
   text-decoration: none; border: 1px solid var(--gold-2);
   box-shadow: 0 8px 24px rgba(60,30,0,.35); transition: top .25s var(--ease-expo); }
-.skip-link:focus-visible { top: 14px; outline: 2px solid var(--gold-1); outline-offset: 2px; }
+.skip-link:focus-visible { top: 14px; top: max(14px, env(safe-area-inset-top, 14px)); outline: 2px solid var(--gold-1); outline-offset: 2px; }
 
 /* ---------- reveal system ---------- */
 .rv { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease-reveal), transform 1s var(--ease-reveal); transition-delay: var(--d, 0ms); }
@@ -392,7 +399,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 
 /* ---------- S2 sunrise → palace ---------- */
 .sunrise { position: relative; height: 260vh; z-index: 2; }
-.sunrise-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.sunrise-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+  /* Pass 13: 100vh alone jumps when the mobile URL bar collapses/expands
+     mid-scrub; dvh tracks the real viewport (hero already had it). */
 .sunrise-bg { position: absolute; inset: 0; background:
   radial-gradient(circle 34vmin at 50% 68%, rgba(255,214,130,.95) 0%, rgba(255,183,102,.45) 45%, transparent 70%),
   linear-gradient(180deg, #f9efdb 0%, #f7d9ae 42%, #f0a868 78%, #e08b4e 100%); }
@@ -723,7 +732,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   background: radial-gradient(120% 70% at 50% 42%, rgba(255,176,66,.5), rgba(255,140,50,.16) 55%, transparent 78%); }
 .grade-dusk { position: absolute; inset: 0; opacity: 0;
   background: linear-gradient(180deg, rgba(16,20,64,.5), rgba(24,16,54,.26) 45%, rgba(10,10,34,.42)); }
-#progress-mandala { position: fixed; left: 14px; bottom: 14px; width: 46px; height: 46px; z-index: 55;
+#progress-mandala { position: fixed; left: 14px; bottom: 14px; left: max(14px, env(safe-area-inset-left, 14px)); bottom: max(14px, env(safe-area-inset-bottom, 14px)); width: 46px; height: 46px; z-index: 55;
   filter: drop-shadow(0 4px 10px rgba(94,20,16,.3));
   opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
 #progress-mandala.show { opacity: 1; transform: none; }

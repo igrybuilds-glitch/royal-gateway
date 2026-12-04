@@ -505,16 +505,35 @@ applyMuteUI();
 /* music discipline: the equaliser bars dance only while the music actually
    plays; a hidden tab pauses the music, and returning resumes it ONLY if the
    tab-hide is what paused it — a guest's own mute is never overridden. */
-let pausedByHide = false;
+let pausedByHide = false, interrupted = false;
+/* Pass 13 · iOS/Android interruption resume: the OS can pause the element
+   WITHOUT hiding the page (incoming call, Siri, another app's audio taking
+   the session). Our own tab-hide pause sets pausedByHide FIRST, so a pause
+   with the page visible and pausedByHide false is external — resume on the
+   guest's next touch (the only gesture iOS trusts) or when the page
+   becomes visible again. A guest's own mute is never overridden. */
+function resumeAfterInterruption() {
+  if (!interrupted || !music || musicLevel === 0) return;
+  interrupted = false;
+  if (actx && actx.state === 'suspended') actx.resume();
+  const p = music.play(); if (p) p.catch(() => {});
+  rampMusic(0.9, 0.8);
+}
 if (music) {
   music.addEventListener('play', () => document.body.classList.add('playing'));
-  music.addEventListener('pause', () => document.body.classList.remove('playing'));
+  music.addEventListener('pause', () => {
+    document.body.classList.remove('playing');
+    if (!document.hidden && !pausedByHide && musicLevel > 0 && !music.ended) interrupted = true;
+  });
+  document.addEventListener('pointerdown', resumeAfterInterruption);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (!music.paused) { pausedByHide = true; music.pause(); }
     } else if (pausedByHide) {
       pausedByHide = false;
       if (musicLevel > 0) { const p = music.play(); if (p) p.catch(() => {}); rampMusic(0.9, 0.8); }
+    } else if (interrupted) {
+      resumeAfterInterruption();
     }
   });
 }
@@ -672,6 +691,9 @@ function lightDiya(btn, silent) {
   const hero = $('#s1');
   if (hero) hero.classList.add(diyasLit >= 2 ? 'both-lit' : 'one-lit');
   if (!silent) bellChime(btn.id === 'diya-left' ? 1318 : 1568);
+  // Pass 13 · the lamp's catch, felt in the hand: one soft 12 ms buzz on
+  // phones (feature-detected; silent everywhere else, incl. desktop).
+  if (navigator.vibrate) navigator.vibrate(12);
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
     openBtn.classList.remove('is-waiting');
