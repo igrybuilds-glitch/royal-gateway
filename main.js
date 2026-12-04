@@ -1934,11 +1934,12 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
            <div class="jal-bridge"><i></i><i></i><i></i><i></i><i></i></div>
          </div>`);
     }
-    // Stage 15 · T5: the Mehndi paisley is REMOVED, not moved. The ev.n === 2
-    // condition meant Mehndi in the 5-event template; in the real 3-event
-    // programme n=2 is Haldi, so the stroke-only paisley drew itself on the
-    // Haldi cloth and read as a white lightbulb outline. No Mehndi event
-    // exists in this invitation, so the motif has no cloth to live on.
+    // Stage 15 · T5: the paisley motif is REMOVED, not moved. The ev.n === 2
+    // condition meant the fourth event in the 5-event template; in the real
+    // 3-event programme n=2 is Haldi, so the stroke-only paisley drew itself
+    // on the Haldi cloth and read as a white lightbulb outline. The motif
+    // belongs to an event this invitation does not have, so it has no cloth
+    // to live on.
   });
   // banner unroll on IO 40%
   const unrollIO = new IntersectionObserver((entries) => {
