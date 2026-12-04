@@ -683,6 +683,9 @@ function sfxNoise(dur, peak, fType, f0, f1) {
 }
 /* gold tick — every button, toggle and stepper step (pitch varies by role) */
 function sfxTick(freq) { if (sfxTone(freq || 880, 0.028, 0.14, 'sine')) sfxLog('tick'); }
+/* Stage 4 · gentle refusal — two low soft tones for a blocked action
+   (empty RSVP name): a "no" that still sounds royal, never a buzz. */
+function sfxNo() { const a = sfxTone(196, 0.02, 0.22, 'sine'); setTimeout(() => { if (sfxLive()) sfxTone(164.81, 0.018, 0.3, 'sine'); }, 130); if (a) sfxLog('no'); }
 /* paper swish — gallery slides changing (swipe, arrows, thumbs, keys) */
 function sfxSwish() { if (sfxNoise(0.35, 0.022, 'bandpass', 900, 300)) sfxLog('swish'); }
 /* dry rustle — scratch strokes. Stage 2: the rustle follows the hand —
@@ -1006,10 +1009,34 @@ function lightDiya(btn, silent) {
 $$('.diya').forEach((d) => {
   let raf = 0, t0 = 0, held = false;
   const HOLD_MS = 550;
+  /* Stage 4 · the hold is HEARD as well as seen: one soft sine rises
+     with the flame (523 → 784 Hz) while the finger holds, and dies the
+     moment the finger leaves or the lamp catches. Very quiet (≤0.012),
+     through the mute bus — a muted guest hears nothing, and a tap that
+     never holds never starts it. */
+  let holdOsc = null, holdGain = null;
+  function holdStart() {
+    if (holdOsc || !actx || musicLevel === 0) return;
+    try {
+      const t = actx.currentTime;
+      holdOsc = actx.createOscillator(); holdGain = actx.createGain();
+      holdOsc.type = 'sine'; holdOsc.frequency.value = 523.25;
+      holdGain.gain.setValueAtTime(0, t);
+      holdGain.gain.linearRampToValueAtTime(0.012, t + 0.15);
+      holdOsc.connect(holdGain); holdGain.connect(stemOut());
+      holdOsc.start(t); sfxLog('hold');
+    } catch (e) { holdOsc = null; holdGain = null; }
+  }
+  function holdStop() {
+    if (!holdOsc) return;
+    try { const t = actx.currentTime; holdGain.gain.setTargetAtTime(0, t, 0.05); holdOsc.stop(t + 0.3); } catch (e) {}
+    holdOsc = null; holdGain = null;
+  }
   function grow(now) {
     const p = Math.min(1, (now - t0) / HOLD_MS);
     d.style.setProperty('--hold', p.toFixed(3));
-    if (p >= 1) { held = true; d.classList.remove('holding'); lightDiya(d, false); return; }
+    if (holdOsc) { try { holdOsc.frequency.setTargetAtTime(523.25 + p * 261.75, actx.currentTime, 0.03); } catch (e) {} }
+    if (p >= 1) { held = true; d.classList.remove('holding'); holdStop(); lightDiya(d, false); return; }
     raf = requestAnimationFrame(grow);
   }
   d.addEventListener('pointerdown', (e) => {
@@ -1018,11 +1045,13 @@ $$('.diya').forEach((d) => {
     audioGraph(); if (actx && actx.state === 'suspended') actx.resume();
     held = false; t0 = performance.now();
     d.classList.add('holding');
+    holdStart();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(grow);
   });
   const release = () => {
     if (d.classList.contains('lit') || !d.classList.contains('holding')) return;
     cancelAnimationFrame(raf);
+    holdStop();
     d.classList.remove('holding');
     d.style.setProperty('--hold', '0');
     if (!held) { // a tap: the flame still catches, just slowly and on its own
@@ -1460,13 +1489,22 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     }
     last = p; check();
   }
+  /* Stage 4 · the card answers the hand: a hairline gold progress bar
+     (visible after the first touch) fills as the foil comes off, so the
+     guest can feel how close the reveal is instead of scratching blind.
+     The fraction is also exposed for probes. */
+  let scratchFrac = 0;
+  window.__rgScratchFrac = () => scratchFrac;
   function check() {
     if (done || sampleBusy) return; sampleBusy = true;
     requestAnimationFrame(() => {
       sampleBusy = false; if (done) return;
       const d = ctx.getImageData(0, 0, W, H).data; let clear = 0, total = 0;
       for (let i = 3; i < d.length; i += 16) { total++; if (d[i] < 128) clear++; } // <128 ≈ visibly erased (anti-aliased stroke edges count, as in the video's ~55–70% area trigger)
-      if (clear / total >= 0.55) complete();
+      scratchFrac = total ? clear / total : 0;
+      const pb = zone.querySelector('.scratch-progress i');
+      if (pb) pb.style.width = (scratchFrac * 100).toFixed(1) + '%';
+      if (scratchFrac >= 0.55) complete();
     });
   }
   function complete() {
@@ -1476,6 +1514,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
        button) — both leave the DOM below. Land focus on the revealed date. */
     const f = document.activeElement;
     canvas.style.opacity = '0';
+    const pb = zone.querySelector('.scratch-progress'); // Stage 4: the progress hairline retires with the foil
+    if (pb) pb.style.opacity = '0';
     confetti($('#scratch-zone'));
     burstPetals();
     // the pandit's seal lands on the revealed date — a ceremony, not confetti alone
@@ -1676,9 +1716,14 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
        applyLang, the same way img alt + thumb labels already were. */
     d.setAttribute('role', 'group');
     d.setAttribute('aria-roledescription', 'slide');
+    /* Stage 4: draggable="false" on both images — without it, a mouse
+       drag on the photo starts the browser's native image drag, which
+       fires pointercancel on the pointer stream and kills the swipe
+       before the threshold (caught by probe-s4-swipe: one pointermove,
+       then pointercancel; touch drags were unaffected). */
     d.innerHTML = `<div class="slide-frame">
-      <div class="slide-photo"><picture><source srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img src="assets/gallery-${i + 1}.webp" alt="${cap}"></picture></div>
-      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt=""><div class="slide-shine"></div></div>`;
+      <div class="slide-photo"><picture><source srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img src="assets/gallery-${i + 1}.webp" alt="${cap}" draggable="false"></picture></div>
+      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt="" draggable="false"><div class="slide-shine"></div></div>`;
     /* Pass 14 — click-to-focus: on desktop a guest clicking a side photo
        expects it to come forward; before this the side slides had
        pointer-events auto but no handler at all. */
@@ -1762,6 +1807,29 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     else if (e.key === 'Home') { e.preventDefault(); go(0, true); restart(); }
     else if (e.key === 'End') { e.preventDefault(); go(N - 1, true); restart(); }
   });
+  /* Stage 4 · touch swipe — the gallery is the phone-first section and
+     it was tap/keyboard-only. A horizontal drag steps the carousel (the
+     live drag follows the finger at 25% so the frame feels held, not
+     teleported); a tap still clicks through. Vertical drags belong to
+     the page (CSS touch-action: pan-y). A swipe's trailing click is
+     swallowed in capture phase so the slide under the finger doesn't
+     double-step. */
+  let dragX0 = null, dragY0 = null, dragDX = 0, dragLive = false, dragSwiped = false;
+  host.addEventListener('pointerdown', (e) => { dragX0 = e.clientX; dragY0 = e.clientY; dragDX = 0; dragLive = false; dragSwiped = false; });
+  host.addEventListener('pointermove', (e) => {
+    if (dragX0 === null) return;
+    const dx = e.clientX - dragX0, dy = e.clientY - dragY0;
+    if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) { dragLive = true; dragDX = dx; host.style.translate = (dx * 0.25).toFixed(1) + 'px 0'; }
+  });
+  function dragEnd() {
+    if (dragX0 === null) return;
+    dragX0 = dragY0 = null; host.style.translate = '';
+    if (dragLive && Math.abs(dragDX) > 48) { dragSwiped = true; go(active + (dragDX < 0 ? 1 : -1), true); restart(); }
+    dragDX = 0; dragLive = false;
+  }
+  host.addEventListener('pointerup', dragEnd);
+  host.addEventListener('pointercancel', dragEnd);
+  host.addEventListener('click', (e) => { if (dragSwiped) { e.stopPropagation(); e.preventDefault(); dragSwiped = false; } }, true);
   /* Pass 14 — autoplay pauses while the carousel holds keyboard focus
      (same courtesy as the pointer hover-pause above): a slide must not
      change under a keyboard guest mid-browse. */
@@ -1846,19 +1914,51 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
 /* ---------------- S11 RSVP ---------------- */
 (function rsvp() {
   let attend = 'accept', guests = 1;
-  $$('.attend-btn').forEach((b) => b.addEventListener('click', () => {
-    $$('.attend-btn').forEach((x) => x.classList.remove('is-active'));
-    b.classList.add('is-active'); attend = b.dataset.attend;
-    sfxTick(660);
-  }));
+  /* Stage 4 · the choice answers back: pressed state for screen readers,
+     and a distinct voice per choice — accept rings warm, decline answers
+     a touch lower and softer (the same bells, a different mood). */
+  $$('.attend-btn').forEach((b) => {
+    b.setAttribute('aria-pressed', b.classList.contains('is-active') ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      $$('.attend-btn').forEach((x) => { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('is-active'); b.setAttribute('aria-pressed', 'true'); attend = b.dataset.attend;
+      if (attend === 'accept') sfxTick(660); else sfxTick(494);
+    });
+  });
   const count = $('#guest-count');
-  $('#guest-minus').addEventListener('click', () => { guests = Math.max(1, guests - 1); count.textContent = guests; sfxTick(520); });
-  $('#guest-plus').addEventListener('click', () => { guests = Math.min(10, guests + 1); count.textContent = guests; sfxTick(520); });
+  count.setAttribute('aria-live', 'polite');
+  /* Stage 4 · the stepper answers in the hand and the ear: the count
+     pulses, the phone taps once, and the pitch differs per direction —
+     down is lower, up is higher, so the number is heard as well as seen.
+     At the bound (1 or 10) there is only the pulse + a soft buzz — the
+     number doesn't move, and the guest is told so without a sound. */
+  function step(dir) {
+    const before = guests;
+    guests = Math.max(1, Math.min(10, guests + dir));
+    count.textContent = guests;
+    count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump');
+    if (guests === before) { if (navigator.vibrate) navigator.vibrate(6); return; }
+    sfxTick(dir > 0 ? 587 : 440);
+    if (navigator.vibrate) navigator.vibrate(8);
+  }
+  $('#guest-minus').addEventListener('click', () => step(-1));
+  $('#guest-plus').addEventListener('click', () => step(1));
   $('#rsvp-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('#f-name').value.trim();
     const err = $('#f-error');
-    if (!name) { err.hidden = false; $('#f-name').focus(); sfxTick(220); return; }
+    if (!name) {
+      /* Stage 4 · a blocked submit answers, it doesn't just sit there:
+         the field shakes once, the error is announced (role=alert in the
+         markup), the refusal is two low soft tones, and the phone buzzes
+         twice — the guest knows exactly what is missing. */
+      err.hidden = false;
+      const field = $('#f-name').closest('.f-field');
+      if (field) { field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake'); }
+      $('#f-name').focus(); sfxNo();
+      if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+      return;
+    }
     err.hidden = true;
     sfxChime2(); // Stage 1: the two-note royal chime marks the RSVP landing
     $('#rsvp-success').hidden = false;

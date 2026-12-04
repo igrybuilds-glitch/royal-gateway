@@ -285,6 +285,28 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
    clipped gradient — the section-scoped selectors win the colour back. */
 .closing-section .closing-hash { color: transparent; }
 .closing-section .closing-names { color: transparent; }
+/* Stage 4: ivory halo behind the closing foil text. In Hindi mode the
+   3-line closing heading pushes the names down onto the closing mandala,
+   where the foil's light shimmer phase washed the gold out against the
+   pale blue (caught on the Stage 4 Hindi eyeball — "प्रिया और राहुल"
+   barely readable). drop-shadow follows the rendered text alpha, so the
+   halo hugs the glyphs; text-shadow would bleed THROUGH the transparent
+   fill and blur the letterforms. The halo is static — it never moves with
+   the shimmer, and reduced-motion guests keep it too (it is legibility,
+   not motion).
+   Round 2 of the same fix: the halo alone was NOT enough — the foil's
+   near-white specular stop (#fff3c2) still vanished against the pale
+   mandala at mid-cycle. The closing pair therefore gets its own foil
+   gradient with NO near-white stop: deep gold throughout, so the names
+   read at every shimmer phase over both ivory and blue. The light still
+   travels (the position animation is untouched); it just travels between
+   deep gold and bright gold instead of flashing white. */
+.closing-names, .closing-hash {
+  /* background-image, NOT the background shorthand: the shorthand
+     resets background-clip to border-box and kills the text clip —
+     the names painted as solid gold bars (caught on the foil probe). */
+  background-image: linear-gradient(100deg, #a87f24 20%, #d4a437 38%, #e9c766 50%, #d4a437 62%, #a87f24 80%);
+  filter: drop-shadow(0 1px 1px rgba(247,240,222,.95)) drop-shadow(0 0 6px rgba(247,240,222,.7)); }
 
 /* Pass 11 · tilt-reactive foil (handmade-craft checklist #9): the specular
    band on the gold lettering follows the guest's hand (pointer) or phone
@@ -618,7 +640,16 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .scratch-title { font-family: "Cinzel", serif; font-size: 26px; color: var(--maroon); }
 .scratch-sub { font-family: "Jost", sans-serif; font-size: 13px; color: #888; margin: 8px 0 20px; min-height: 1.2em; }
 .scratch-zone { position: relative; width: min(520px, 100%); height: 240px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
-.scratch-under { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+/* Stage 4: the foil pill lives in the bottom band of the canvas
+   (y 202–228 of 240). The revealed content used to be centred on the full
+   240px, so the Add to Calendar button's bottom edge landed at ~205px —
+   inside the pill band. At partial scratch both showed at once and the
+   button covered the pill's top (caught on the Stage 4 partial-scratch
+   eyeball: "Scratch to reveal our date" half-hidden under the button).
+   The under-content now centres in the top 202px only, leaving the pill
+   band clear; the revealed block sits ~19px high, which no guest can
+   measure against the template. */
+.scratch-under { position: absolute; inset: 0 0 38px 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
 .su-1 { font-weight: 700; font-size: 26px; color: #33302b; }
 .su-2 { font-size: 20px; color: #33302b; } .su-3 { font-size: 15px; color: #33302b; }
 .su-4 { font-size: 12.5px; color: #8a8378; }
@@ -1516,3 +1547,28 @@ body::after { content: ""; position: fixed; top: 0; bottom: 0; left: -60%; width
   .lg-stone, .lg-jaali { transition: opacity .3s ease !important; }
 }
 body.eco .s2-lanterns { animation: none; }
+
+/* ================================================================
+   STAGE 4 — Interaction & personalisation (appended overrides)
+   ================================================================ */
+/* Gallery swipe: vertical drags belong to the page; horizontal drags
+   come to the carousel (JS pointer handlers do the stepping). */
+.carousel { touch-action: pan-y; }
+/* Stage 4: the photos must never start a native image drag — the swipe
+   handler owns the drag (the draggable="false" attributes in main.js do
+   the same job; this is the belt-and-braces for any img in the carousel). */
+.carousel img { -webkit-user-drag: none; user-select: none; }
+/* RSVP micro-feedback: the error shake, the count pulse, the pressed
+   stepper button — the form answers the hand, it doesn't just sit. */
+.f-field.shake { animation: shake .4s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+#guest-count { display: inline-block; }
+#guest-count.bump { animation: count-bump .25s ease; }
+@keyframes count-bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.stepper-ctrl button:active { transform: scale(.92); }
+/* Scratch progress hairline: a 3px gold line across the TOP edge of the
+   foil (clear of the pill and the Reveal tag), visible after the first
+   touch, filling as the foil comes off; it retires with the reveal. */
+.scratch-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(233,199,102,.25); opacity: 0; transition: opacity .4s ease; pointer-events: none; z-index: 2; }
+.scratch-zone.touched .scratch-progress { opacity: 1; }
+.scratch-progress i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold-2), var(--gold-1)); transition: width .2s ease; }
