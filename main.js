@@ -415,8 +415,8 @@ fontsGate.then(ensureRevealIO);
   let W, H; const dots = [];
   function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
   size(); addEventListener('resize', size);
-  for (let i = 0; i < 14; i++) dots.push({
-    x: Math.random(), y: Math.random(), r: 3.5 + Math.random() * 4.5,
+  for (let i = 0; i < 11; i++) dots.push({
+    x: Math.random(), y: Math.random(), r: 5 + Math.random() * 5,
     fall: 11 + Math.random() * 8, sway: 12 + Math.random() * 22, ph: Math.random() * Math.PI * 2,
     spin: (Math.random() - 0.5) * 1.6, flut: 2 + Math.random() * 2.5
   });
@@ -441,9 +441,21 @@ fontsGate.then(ensureRevealIO);
     ctx.fillStyle = mood(RG.progress);
     const gust = Math.min(46, RG.vel * 0.05);
     const list = RG.eco ? dots.slice(0, 8) : dots;
+    /* Stage 9 · petals never cross the seal or the name plaque while the
+       cover is sealed — they read as dirt on the doors. The rects are
+       read once per frame (the canvas is viewport-fixed, so the rects
+       align); once the hero is open the exclusion lifts. */
+    let sealR = null, plaqueR = null;
+    if (document.querySelector('#s1')) {
+      const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
+      if (sealEl) sealR = sealEl.getBoundingClientRect();
+      if (plaqueEl) plaqueR = plaqueEl.getBoundingClientRect();
+    }
     list.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
+      if (sealR && x > sealR.left - 14 && x < sealR.right + 14 && y > sealR.top - 14 && y < sealR.bottom + 14) return;
+      if (plaqueR && x > plaqueR.left - 10 && x < plaqueR.right + 10 && y > plaqueR.top - 10 && y < plaqueR.bottom + 10) return;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(d.ph + t * d.spin);
@@ -1296,7 +1308,9 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
        phases as the plates they dress (garland + lanterns with the
        courtyard, motes + second shaft with the corridor). */
     garland = $('#s2-garland'), lanterns = $('#s2-lanterns'),
-    motes = $('#s2-motes'), shaft2 = $('#s2-shaft2');
+    motes = $('#s2-motes'), shaft2 = $('#s2-shaft2'),
+    /* Stage 9 · the sign + corridor lights (see style.css) */
+    archlight = $('#s2-archlight'), corrlight = $('#s2-corridorlight');
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -1308,7 +1322,13 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { rootMargin: '60% 0px' }).observe(sec);
   (function frame() {
     if (inView || Math.abs(target - current) > 0.0005) {
-      current = lerp(current, target, 0.12);
+      /* Stage 9 · the follow rate 0.12 → 0.18: on a busy phone the scene
+         lagged a third of a beat behind the guest's hand (the Stage 9
+         regression caught the eased value ~0.3 behind the probe's jumps
+         while the main thread decoded images). 0.18 still eases — the
+         camera settles rather than snaps — but tracks the scroll
+         ~50% faster, so the arch/corridor/courtyard arrive on time. */
+      current = lerp(current, target, 0.18);
       const p = current;
       /* 0–.2: the alive gate fades in, scale 1.15→1 (fast — the pale
          watercolour must not ghost over the sunrise gradient) */
@@ -1337,14 +1357,21 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          glowing. It now starts at 0.7 (p≈0.63) and reaches 0.53 by p=.70,
          full 0.85 by the pass-through, same eased shape. */
       if (vig) vig.style.opacity = (smooth01(clamp01((phZoom - 0.7) / 0.3)) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
+      /* Stage 9 · the corridor phase, computed early: the arch must fade
+         OUT as the corridor arrives, or the two different "LOHAGARH"
+         signs (bright watercolour over dark carved wood) overlap at
+         similar opacity and read as one muddy smear — the exact flaw the
+         Stage 9 teardown caught mid-crossfade. */
+      const phCorr = clamp01((p - 0.86) / 0.07);
       if (arch) {
-        arch.style.opacity = phArch.toFixed(3);
+        arch.style.opacity = (phArch * (1 - phCorr)).toFixed(3);
         arch.style.transform = `scale(${lerp(1.25, 1, archSettle).toFixed(4)})`;
         arch.style.transformOrigin = '50% 62%';
       }
+      if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
+      if (corrlight) corrlight.style.opacity = (phCorr * 0.8).toFixed(3);
       /* .86–.93: corridor — slow lateral pan + settle; one warm light-shaft
          sweep across the jaali shadows, peaking mid-beat */
-      const phCorr = clamp01((p - 0.86) / 0.07);
       const corrPan = smooth01(clamp01((p - 0.86) / 0.11));
       if (corr) {
         corr.style.opacity = phCorr.toFixed(3);
@@ -1628,6 +1655,9 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
        button) — both leave the DOM below. Land focus on the revealed date. */
     const f = document.activeElement;
     canvas.style.opacity = '0';
+    /* Stage 9 Round 3 · the foil sheen retires with the foil */
+    const sh = $('#scratch-sheen');
+    if (sh) { sh.style.opacity = '0'; setTimeout(() => sh.remove(), 550); }
     const pb = zone.querySelector('.scratch-progress'); // Stage 4: the progress hairline retires with the foil
     if (pb) pb.style.opacity = '0';
     confetti($('#scratch-zone'));

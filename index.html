@@ -119,11 +119,12 @@
               <stop offset="0%" stop-color="#a83a2c"/><stop offset="45%" stop-color="#7c1d12"/><stop offset="62%" stop-color="#c25a3a"/><stop offset="100%" stop-color="#571310"/>
             </linearGradient>
           </defs>
-          <g class="bow-loop bow-loop--l"><path d="M60 48 C30 8 6 20 14 46 C20 64 44 56 60 48 Z"/></g>
-          <g class="bow-loop bow-loop--r"><path d="M60 48 C90 8 114 20 106 46 C100 64 76 56 60 48 Z"/></g>
-          <path class="bow-tail bow-tail--l" d="M56 52 L44 90 L56 80 L60 90 Z"/>
-          <path class="bow-tail bow-tail--r" d="M64 52 L76 90 L64 80 L60 90 Z"/>
+          <g class="bow-loop bow-loop--l"><path d="M60 48 C28 4 2 14 10 44 C16 66 42 58 60 48 Z"/><path class="bow-sheen" d="M20 30 C32 16 48 14 56 22" fill="none" stroke="#e08a5a" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+          <g class="bow-loop bow-loop--r"><path d="M60 48 C92 4 118 14 110 44 C104 66 78 58 60 48 Z"/><path class="bow-sheen" d="M100 30 C88 16 72 14 64 22" fill="none" stroke="#e08a5a" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+          <path class="bow-tail bow-tail--l" d="M56 52 L40 94 L56 82 L60 94 Z"/>
+          <path class="bow-tail bow-tail--r" d="M64 52 L80 94 L64 82 L60 94 Z"/>
           <circle class="bow-knot" cx="60" cy="48" r="9"/>
+          <circle cx="57" cy="45" r="2.5" fill="#d97a52" opacity=".8"/>
         </svg>
         <div class="lg-swag"></div>
       </div>
@@ -136,36 +137,44 @@
            behind them. The bow and seal sit on the doors' meeting point. -->
       <div class="lg-doors" id="lg-doors" aria-hidden="true">
         <div class="lg-door lg-door--l">
-          <svg class="vine vine--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+          <svg id="vine-l" class="vine vine--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
             <g fill="none" stroke-linecap="round">
               <path class="vine-stem" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stitch" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
               <path class="vine-stem vine-stem--s" d="M96 300 C 60 272 44 240 52 208"/>
               <path class="vine-stem vine-stem--s" d="M98 196 C 132 168 148 138 140 104"/>
               <path class="vine-stem vine-stem--s" d="M100 92 C 76 66 66 40 74 16"/>
-            </g>
-            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            
+              <path class="vine-stem vine-stem--s" d="M66 330 C 84 318 96 306 100 292"/></g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M66 330 q 20 -10 30 -26 q -20 -2 -30 26 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M96 300 L 62 270"/><path d="M98 196 L 134 168"/><path d="M100 92 L 70 62"/><path d="M104 418 L 138 386"/></g>
             <g class="vine-rose">
-              <g transform="translate(100,140)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
-              <g transform="translate(88,248) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
-              <g transform="translate(112,52) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(100,140)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(88,248) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(112,52) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
             </g>
           </svg>
+          <svg class="vine vine--l vine--outer vine--outer--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#vine-l" transform="translate(0,36)"/></svg>
         </div>
         <div class="lg-door lg-door--r">
-          <svg class="vine vine--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+          <svg id="vine-r" class="vine vine--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
             <g fill="none" stroke-linecap="round">
               <path class="vine-stem" d="M96 418 C 138 336 48 276 104 194 C 142 138 72 88 100 8"/>
+              <path class="vine-stitch" d="M96 418 C 138 336 48 276 104 194 C 142 138 72 88 100 8"/>
               <path class="vine-stem vine-stem--s" d="M104 310 C 140 284 154 250 146 216"/>
               <path class="vine-stem vine-stem--s" d="M102 200 C 68 172 54 142 62 108"/>
               <path class="vine-stem vine-stem--s" d="M100 96 C 124 70 132 44 124 18"/>
             </g>
             <g class="vine-leaf" fill="#7a8b5a"><path d="M104 310 q 26 -6 34 -30 q -26 -4 -34 30 Z"/><path d="M102 200 q -28 -4 -36 -28 q 26 -6 36 28 Z"/><path d="M100 96 q 24 -8 30 -30 q -24 -2 -30 30 Z"/><path d="M96 418 q -26 -8 -34 -32 q 26 -2 34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M104 310 L 138 280"/><path d="M102 200 L 66 172"/><path d="M100 96 L 130 66"/><path d="M96 418 L 62 386"/></g>
             <g class="vine-rose">
-              <g transform="translate(96,168)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
-              <g transform="translate(110,282) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
-              <g transform="translate(88,66) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="15" fill="#a63a4b"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(96,168)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(110,282) scale(.8)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
+              <g transform="translate(88,66) scale(.62)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g>
+              <g transform="translate(126,332) scale(.48)"><g fill="#8a2a3a"><circle cx="0" cy="-14" r="5"/><circle cx="13.3" cy="-4.3" r="5"/><circle cx="8.2" cy="11.3" r="5"/><circle cx="-8.2" cy="11.3" r="5"/><circle cx="-13.3" cy="-4.3" r="5"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g><circle r="16.5" fill="#6e1b25" transform="translate(0,2)"/><circle r="15" fill="#a63a4b"/><path d="M-9 -6 a10 10 0 0 1 9 -6" fill="none" stroke="#e8a0a8" stroke-width="2.5" opacity=".8"/><path d="M-8 -2 a8 8 0 1 1 8 8 a5 5 0 1 1 -5 -5" fill="none" stroke="#e8a0a8" stroke-width="2"/><circle r="3" fill="#c9962e"/></g>
             </g>
           </svg>
+          <svg class="vine vine--r vine--outer vine--outer--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#vine-r" transform="translate(0,36)"/></svg>
         </div>
       </div>
     </div>
@@ -182,21 +191,23 @@
         <svg class="seal-svg" viewBox="0 0 120 120" aria-hidden="true">
           <defs>
             <radialGradient id="seal-wax" cx="42%" cy="38%" r="75%">
-              <stop offset="0%" stop-color="#a83a2c"/><stop offset="55%" stop-color="#7c1d12"/><stop offset="100%" stop-color="#4d0f08"/>
+              <stop offset="0%" stop-color="#c04536"/><stop offset="55%" stop-color="#8a2118"/><stop offset="100%" stop-color="#6e1b12"/>
             </radialGradient>
             <clipPath id="seal-half-l"><rect x="0" y="0" width="60" height="120"/></clipPath>
             <clipPath id="seal-half-r"><rect x="60" y="0" width="60" height="120"/></clipPath>
+            <clipPath id="seal-full"><path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z"/></clipPath>
           </defs>
           <g class="seal-half seal-half--l" clip-path="url(#seal-half-l)">
             <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
             <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
-            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f0d48a">R&amp;P</text>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f7e3a1" stroke="#4d0f08" stroke-width=".7" paint-order="stroke">R&amp;P</text>
           </g>
           <g class="seal-half seal-half--r" clip-path="url(#seal-half-r)">
             <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
             <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
-            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f0d48a">R&amp;P</text>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f7e3a1" stroke="#4d0f08" stroke-width=".7" paint-order="stroke">R&amp;P</text>
           </g>
+          <ellipse cx="42" cy="30" rx="26" ry="16" fill="#ffffff" opacity=".16" clip-path="url(#seal-full)" transform="rotate(-18 42 30)"/>
           <path class="seal-crack" d="M58 12 L 64 34 L 56 52 L 66 72 L 58 92 L 63 110" fill="none" stroke="#2a0803" stroke-width="2" stroke-linecap="round" opacity="0"/>
         </svg>
       </button>
@@ -234,7 +245,9 @@
     <div class="s2-layer s2-gate" id="s2-gate"></div>
     <div class="s2-vignette" id="s2-vignette" aria-hidden="true"></div>
     <div class="s2-layer s2-arch" id="s2-arch"></div>
+    <div class="s2-archlight" id="s2-archlight" aria-hidden="true"></div>
     <div class="s2-layer s2-corridor" id="s2-corridor"></div>
+    <div class="s2-corridorlight" id="s2-corridorlight" aria-hidden="true"></div>
     <div class="s2-shaft" id="s2-shaft" aria-hidden="true"></div>
     <div class="s2-layer s2-courtyard" id="s2-courtyard"></div>
     <!-- Stage 3 · courtyard/corridor craft overlays (CSS only): marigold
@@ -314,6 +327,7 @@
       </div>
       <canvas id="scratch-particles" width="520" height="240" aria-hidden="true"></canvas>
       <canvas id="scratch-canvas" width="520" height="240" tabindex="0" role="button" aria-label="Scratch card. Press Enter to reveal the date."></canvas>
+      <div class="scratch-sheen" id="scratch-sheen" aria-hidden="true"></div>
       <div class="muhurat-stamp" id="muhurat-stamp" aria-hidden="true"><span>शुभ मुहूर्त</span></div>
       <div class="petal-burst" id="petal-burst" aria-hidden="true"></div>
       <button class="reveal-tag" id="reveal-tag" type="button">Reveal</button>
@@ -372,7 +386,7 @@
 <section id="s8" class="section fest-section painted">
   <p class="overline rv">5 days of celebration</p>
   <h2 class="caps-h rv">THE ROYAL FESTIVITIES</h2>
-  <p class="divider rv">— ◆ —</p>
+  <p class="divider divider--lines rv">— ◆ —</p>
   <div class="timeline" id="timeline">
     <div class="timeline-line" aria-hidden="true"></div>
     <canvas id="baraat-trail" aria-hidden="true"></canvas>
@@ -402,7 +416,7 @@
 <section id="s10" class="section venue-section painted">
   <p class="overline rv">Where hearts unite</p>
   <h2 class="caps-h rv">THE VENUE</h2>
-  <p class="divider rv">— ◆ —</p>
+  <p class="divider divider--lines rv">— ◆ —</p>
   <div class="venue-card rv">
     <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
     <div class="venue-left">

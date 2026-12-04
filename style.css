@@ -57,6 +57,11 @@ html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
   --gold-1: #E9C766; --gold-2: #C9962E; --gold-text: #A87F24; --gold-deep: #A87F24; --script: #8A6D3B;
   --orange: #F07D18; --blue: #1D6FD1; --pink: #D6336C; --green: #1E9E57;
   --venue-1: #651815; --venue-2: #7A2015;
+  /* Stage 9 · the paper grain, defined once (it was pasted inline in
+     five places) — var() refs below, ~700 B saved, same pixels. */
+  --grain-05: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.05'/></svg>");
+  --grain-06: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.06'/></svg>");
+  --grain-09: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.09'/></svg>");
   --ease-reveal: cubic-bezier(.16,1,.3,1); --ease-door: cubic-bezier(.7,0,.2,1); --ease-expo: cubic-bezier(.16,1,.3,1);
   /* Stage 2 · one motion system: every entry/hero easing is one of these
      named tokens — no bare `ease` / `ease-in-out` / inline curves in the
@@ -113,7 +118,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   text-shadow: 0 1px 0 rgba(255,244,200,.7), 0 -1px 1px rgba(60,40,0,.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- diya ritual ---------- */
-.diya { position: absolute; bottom: 13%; width: 84px; height: 84px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6;
+.diya { position: absolute; bottom: 13%; width: 96px; height: 96px; padding: 0; background: none; border: none; cursor: pointer; z-index: 6;
   /* Stage 8 · the lamps flank the name plaque, fully in-frame (never
      half-cut at the screen edge as before). They are ritual objects,
      present from the first beat — the guest lights them while the gate
@@ -122,13 +127,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
      callout, a text selection, or a scroll — the finger owns the lamp. */
   touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 .diya--left { left: 15%; } .diya--right { right: 15%; }
-.diya-bowl { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 58px; height: 21px;
+.diya-bowl { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 68px; height: 24px;
   background: radial-gradient(ellipse 90% 130% at 50% 18%, #f6d67c 0%, #c9962e 52%, #7c5410 100%);
   border-radius: 6px 6px 50% 50% / 6px 6px 110% 110%;
   box-shadow: 0 5px 12px rgba(0,0,0,.55), inset 0 -4px 6px rgba(80,50,0,.5); }
 .diya-bowl::before { content: ""; position: absolute; top: -3px; left: 6%; right: 6%; height: 7px; border-radius: 50%;
   background: radial-gradient(ellipse at 50% 40%, #ffe9a8, #b9822e 75%); }
-.diya-flame { position: absolute; bottom: 24px; left: 50%; width: 15px; height: 28px; z-index: 2;
+.diya-flame { position: absolute; bottom: 27px; left: 50%; width: 17px; height: 32px; z-index: 2;
   transform: translateX(-50%) scale(0); transform-origin: 50% 100%;
   background: radial-gradient(50% 100% at 50% 88%, #fff6c8 0%, #ffd34d 38%, #ff9a1f 68%, rgba(255,90,0,0) 80%);
   border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
@@ -140,7 +145,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .diya--left.lit .diya-flame { animation-duration: 1.5s; }
 .diya--right.lit .diya-flame { animation-duration: 1.95s; animation-delay: -.7s; }
 @keyframes flick { from { transform: translateX(-53%) scale(1,1) rotate(-2.5deg); } to { transform: translateX(-47%) scale(1.07,1.15) rotate(2.5deg); } }
-.diya-glow { position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); width: 132px; height: 132px; border-radius: 50%;
+.diya-glow { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); width: 150px; height: 150px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,196,86,.55) 0%, rgba(255,150,40,.20) 46%, transparent 70%); opacity: 0; transition: opacity .9s ease; }
 .diya.lit .diya-glow { opacity: 1; }
 .diya:not(.lit) .diya-bowl { animation: diya-hint 2.6s ease-in-out infinite; }
@@ -193,11 +198,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .in .w { opacity: 1; transform: none; }
 
 @media (max-width: 720px) {
-  .diya { width: 64px; height: 64px; bottom: 17%; }
+  .diya { width: 72px; height: 72px; bottom: 17%; }
   .diya--left { left: 6%; } .diya--right { right: 6%; }
-  .diya-bowl { width: 46px; height: 17px; }
-  .diya-flame { bottom: 19px; width: 12px; height: 22px; }
-  .diya-glow { width: 100px; height: 100px; }
+  .diya-bowl { width: 52px; height: 19px; }
+  .diya-flame { bottom: 22px; width: 13px; height: 24px; }
+  .diya-glow { width: 112px; height: 112px; }
 }
 /* ================= GARV&ISHA ADD-ONS =================
    Touches adopted from a hand-rolled reference build (study on file).
@@ -209,7 +214,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 /* ---------- equaliser-bars music button ---------- */
 #mute-toggle { display: flex; align-items: center; justify-content: center; }
 .eq { display: flex; align-items: flex-end; gap: 2.5px; height: 13px; }
-.eq i { display: block; width: 3px; height: 5px; background: var(--gold-1); border-radius: 1px; }
+.eq i { display: block; width: 3px; height: 7px; background: var(--gold-1); border-radius: 1px; }
 body.playing .eq i { animation: eq-bounce 0.9s ease-in-out infinite alternate; }
 body.playing .eq i:nth-child(2) { animation-duration: 0.7s; animation-delay: 0.12s; }
 body.playing .eq i:nth-child(3) { animation-duration: 1.05s; animation-delay: 0.05s; }
@@ -217,7 +222,12 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
 @keyframes eq-bounce { from { height: 4px; } to { height: 13px; } }
 #mute-toggle.muted .eq i { animation: none; height: 4px; opacity: .5; }
 
-/* ---------- handwriting clip-path wipes ---------- */
+/* Stage 9 · at rest the button shows a single note, not four dots that
+   read as a "more" menu — the equaliser bars only appear while the
+   music is actually playing */
+body:not(.playing) #mute-toggle .eq { display: none; }
+body:not(.playing) #mute-toggle::before { content: "♪"; color: var(--gold-1); font-size: 19px; line-height: 1; }
+body.playing #mute-toggle::before { display: none; }
 .title-state--1 .shubh, .title-state--1 .name-tc, .title-state--1 .name-amp {
   clip-path: inset(-14% 103% -14% -3%); transition: clip-path 1.4s var(--ease-expo); }
 .title-state--1 .name-tc { transition-delay: .18s; }
@@ -337,15 +347,18 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    so scrolling never repaints a filter on these large fixed layers. */
 .side-mandala-full { opacity: 0; filter: none; will-change: opacity; }
 #mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
-#mute-toggle.muted { opacity: .45; text-decoration: line-through; }
+#mute-toggle.muted { opacity: .45; }
+/* Stage 9 · muted reads at a glance: a gold slash across the button
+   (the old line-through struck nothing — the content is bars, not text) */
+#mute-toggle.muted::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 2px; margin-top: -1px; background: var(--gold-1); transform: rotate(-45deg); border-radius: 1px; }
 /* Pass 7 — bilingual gate toggle (differentiator 3): a small royal pill,
    fixed top-right so it survives the hero being removed on opening.
    It shows the language you can switch TO; the active language is the
    page itself. Persists in localStorage; ?lang=hi deep-links it. */
-.lang-toggle { position: fixed; top: 14px; right: 14px; top: max(14px, env(safe-area-inset-top, 14px)); right: max(14px, env(safe-area-inset-right, 14px)); z-index: 60; min-height: 44px; padding: 0 16px;
-  border-radius: 999px; border: 1px solid var(--gold-2); background: rgba(247,240,222,.88); color: var(--maroon);
-  font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; cursor: pointer;
-  box-shadow: 0 4px 14px rgba(60,30,0,.18); backdrop-filter: blur(4px); }
+.lang-toggle { position: fixed; top: 14px; right: 14px; top: max(14px, env(safe-area-inset-top, 14px)); right: max(14px, env(safe-area-inset-right, 14px)); z-index: 60; width: 44px; height: 44px; min-height: 44px; padding: 0;
+  border-radius: 50%; border: 2px solid var(--gold-2); background: var(--maroon); color: var(--gold-1);
+  font-family: "Jost", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(60,30,0,.35), inset 0 0 0 2px rgba(233,199,102,.25); }
 .lang-toggle:active { transform: scale(.96); }
 
 /* ---------- Pass 10 · keyboard + elders-first ----------
@@ -385,23 +398,27 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    layered wash (two or three soft radial washes in the section's own
    colours) over a faint paper grain (inline SVG turbulence, no new
    asset). The top wash from .section is kept as the first layer. */
-.painted { --wash-a: rgba(201,150,46,.10); --wash-b: rgba(110,27,27,.07); --wash-c: rgba(233,199,102,.07);
+.painted { --wash-a: rgba(201,150,46,.17); --wash-b: rgba(110,27,27,.13); --wash-c: rgba(233,199,102,.12); --wash-d: rgba(110,27,27,.08);
   background:
   radial-gradient(130% 70% at 50% 0%, rgba(255,253,246,.85) 0%, rgba(255,253,246,0) 60%),
-  radial-gradient(60% 42% at 10% 6%, var(--wash-a, rgba(201,150,46,.10)), transparent 70%),
-  radial-gradient(55% 48% at 90% 94%, var(--wash-b, rgba(110,27,27,.07)), transparent 70%),
-  radial-gradient(38% 30% at 82% 8%, var(--wash-c, rgba(233,199,102,.07)), transparent 70%),
-  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.05'/></svg>"),
-  var(--ivory); }
-#s3 { --wash-a: rgba(201,150,46,.13); --wash-b: rgba(110,27,27,.08); }
-#s4 { --wash-a: rgba(240,168,104,.13); --wash-b: rgba(233,199,102,.09); }
-#s5 { --wash-a: rgba(166,58,75,.10); --wash-b: rgba(201,150,46,.09); }
-#s6 { --wash-a: rgba(110,27,27,.09); --wash-b: rgba(233,199,102,.10); }
-#s7 { --wash-a: rgba(232,160,168,.11); --wash-b: rgba(122,139,90,.08); }
-#s8 { --wash-a: rgba(20,80,180,.07); --wash-b: rgba(201,150,46,.10); }
-#s9 { --wash-a: rgba(240,180,90,.11); --wash-b: rgba(110,27,27,.07); }
-#s10 { --wash-a: rgba(122,139,90,.10); --wash-b: rgba(201,150,46,.09); }
-#s11 { --wash-a: rgba(110,27,27,.09); --wash-b: rgba(232,160,168,.09); }
+  radial-gradient(60% 42% at 10% 6%, var(--wash-a, rgba(201,150,46,.17)), transparent 70%),
+  radial-gradient(55% 48% at 90% 94%, var(--wash-b, rgba(110,27,27,.13)), transparent 70%),
+  radial-gradient(38% 30% at 82% 8%, var(--wash-c, rgba(233,199,102,.12)), transparent 70%),
+  radial-gradient(70% 34% at 50% 100%, var(--wash-d, rgba(110,27,27,.08)), transparent 72%),
+  var(--grain-09),
+  var(--ivory);
+  /* a hairline top and bottom per section — each section is a defined
+     painted panel now, not a stretch of floating ivory */
+  box-shadow: inset 0 1px 0 rgba(201,150,46,.28), inset 0 -1px 0 rgba(201,150,46,.20); }
+#s3 { --wash-a: rgba(201,150,46,.20); --wash-b: rgba(110,27,27,.12); }
+#s4 { --wash-a: rgba(240,168,104,.20); --wash-b: rgba(233,199,102,.14); }
+#s5 { --wash-a: rgba(166,58,75,.16); --wash-b: rgba(201,150,46,.14); }
+#s6 { --wash-a: rgba(110,27,27,.14); --wash-b: rgba(233,199,102,.15); }
+#s7 { --wash-a: rgba(232,160,168,.17); --wash-b: rgba(122,139,90,.13); }
+#s8 { --wash-a: rgba(20,80,180,.11); --wash-b: rgba(201,150,46,.15); }
+#s9 { --wash-a: rgba(240,180,90,.17); --wash-b: rgba(110,27,27,.11); }
+#s10 { --wash-a: rgba(122,139,90,.15); --wash-b: rgba(201,150,46,.14); }
+#s11 { --wash-a: rgba(110,27,27,.14); --wash-b: rgba(232,160,168,.14); }
 /* ---------- Stage 8 · rose sprig divider ----------
    A hand-drawn sprig (one stem, two leaves, three small roses) between
    the big movements. Irregular by rule: each sprig is tilted a little
@@ -418,6 +435,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   text-shadow: 0 1px 0 rgba(255,253,246,.9), 0 3px 10px rgba(110,27,27,.16); }
 .divider { color: var(--gold-2); font-size: 13px; letter-spacing: 4px; margin: 12px 0 34px; }
 .divider--gold { color: var(--gold-1); }
+/* Stage 9 · the heading formula breaks here and there: S8 and S10 use a
+   single gold hairline with a centre diamond instead of "— ◆ —", so the
+   divider is not the same shape thirteen times. (The script-over-caps
+   heading order itself is template-locked by the ditto check.) */
+.divider--lines { color: transparent; position: relative; height: 14px; }
+.divider--lines::before { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 1px; margin-left: -60px; background: var(--gold-2); }
+.divider--lines::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--gold-2); transform: rotate(45deg); }
 .script-h { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 44px; color: var(--script); }
 .script-h--small { font-size: 34px; }
 .medallion--teal { width: 92px; height: 92px; margin: 0 auto 18px;
@@ -525,7 +549,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   transition: transform .7s var(--ease-settle), opacity .7s var(--ease-soft); }
 .lg-band--l { left: 0; transform-origin: 0 50%; }
 .lg-band--r { right: 0; transform-origin: 100% 50%; }
-.lg-bow { position: absolute; left: 50%; top: -24px; width: 172px; height: 138px;
+.lg-bow { position: absolute; left: 50%; top: -24px; width: 200px; height: 150px;
   transform: translateX(-50%); overflow: visible; }
 /* Stage 8 Round 2: the bow was 124 px wide and the 96 px seal covered
    all but a sliver of it — a "grand bow" must show its loops either side
@@ -535,10 +559,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .bow-knot { fill: #571310; stroke: var(--gold-2); stroke-width: 2; }
 .bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
 .lg-swag { position: absolute; left: 12%; right: 12%; top: 38px; height: 22px;
-  background-image: radial-gradient(circle 5px at 8px 11px, #f59b23 96%, transparent),
-    radial-gradient(circle 4px at 26px 6px, #e08b1f 96%, transparent),
-    radial-gradient(circle 5px at 44px 12px, #f7b733 96%, transparent),
-    radial-gradient(circle 4px at 62px 7px, #e08b1f 96%, transparent);
+  /* Stage 9 · real marigolds, not dots: an SVG cluster (orange petals,
+     yellow heart, green leaf between) repeated along the band */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='22'><g><circle cx='10' cy='11' r='6' fill='%23f59b23'/><circle cx='10' cy='11' r='2.5' fill='%23f7b733'/><circle cx='36' cy='8' r='5' fill='%23e08b1f'/><circle cx='36' cy='8' r='2' fill='%23f7d774'/><circle cx='60' cy='12' r='6' fill='%23f59b23'/><circle cx='60' cy='12' r='2.5' fill='%23f7b733'/><path d='M22 16 q6 -6 12 0 q-6 4 -12 0 Z' fill='%237a8b5a'/><path d='M48 17 q6 -6 12 0 q-6 4 -12 0 Z' fill='%237a8b5a'/></g></svg>");
   background-size: 72px 22px; background-repeat: repeat-x; opacity: .95;
   transition: opacity .7s var(--ease-soft) .1s; }
 /* the untie: bow loops spring open, the knot vanishes, the two band halves
@@ -560,16 +583,22 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    frame; ornaments rotated unevenly; nothing tiled or mirrored. */
 .lg-doors { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .lg-door { position: absolute; top: 0; bottom: 0; width: 50.6%;
-  /* layered maroon — a flat field would read as a template; the jaali
-     lattice sits faintly behind the vines, the gold inlay frames them */
-  background: linear-gradient(168deg, #7c1d12 0%, #6e1b1b 42%, #571310 100%);
+  /* Stage 9 · the flat field is gone: vertical wood grain, carved plank
+     seams and light falling from the top — the doors read as painted
+     timber, not a template fill. The jaali lattice sits behind the vines. */
+  background-color: #6e1b1b;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(0,0,0,.10) 34px 35px, transparent 35px 71px, rgba(255,220,160,.05) 71px 72px, transparent 72px 118px),
+    repeating-linear-gradient(90deg, transparent 0 89px, rgba(0,0,0,.16) 89px 91px, transparent 91px 180px),
+    linear-gradient(180deg, rgba(255,214,140,.14), transparent 22%),
+    linear-gradient(168deg, #7c1d12 0%, #6e1b1b 42%, #571310 100%);
   box-shadow: inset 0 0 0 2px rgba(233,199,102,.55), inset 0 0 0 7px rgba(110,27,27,.9),
     inset 0 0 60px rgba(0,0,0,.35);
   transition: transform 1.25s var(--ease-settle), opacity .6s var(--ease-soft);
   will-change: transform; }
 .lg-door::before { content: ""; position: absolute; inset: 7px;
   background-image: image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp"));
-  background-size: 84px; opacity: .16; pointer-events: none; }
+  background-size: 84px; opacity: .26; pointer-events: none; }
 .lg-door--l { left: 0; border-radius: 0 46% 0 0 / 0 64px 0 0; transform: translateX(-106%); }
 .lg-door--r { right: 0; border-radius: 46% 0 0 0 / 64px 0 0 0; transform: translateX(106%); }
 /* the scalloped gold trim that runs the doors' meeting edge + arch top */
@@ -584,21 +613,42 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.doors-open .lg-door--l { transform: translateX(-106%) rotateY(7deg); transition: transform 1.4s var(--ease-expo); }
 #s1.doors-open .lg-door--r { transform: translateX(106%) rotateY(-7deg); transition: transform 1.4s var(--ease-expo); transition-delay: .06s; }
 .vine { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s var(--ease-soft) .35s; }
+/* Stage 9 · on wide screens a second, fainter vine pair fills the doors'
+   outer thirds — the 1440 px field is no longer two thin lines in a sea
+   of maroon. Hidden on phones, where the single vine already fills. */
+.vine--outer { display: none; }
+@media (min-width: 900px) {
+  .vine--outer { display: block; }
+  .vine--outer--l { left: -16%; width: 74%; right: auto; }
+  .vine--outer--r { right: -16%; width: 74%; left: auto; }
+}
 .vine-stem { stroke: #c9962e; stroke-width: 3; fill: none;
   stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+/* Stage 9 Round 2 · the stitch: a dotted running-stitch overlay on each
+   main stem, arriving with the leaves — the vine reads as embroidered,
+   not drawn. (Dots, not dashes: dasharray 0.1/7 with round caps.) */
+.vine-stitch { fill: none; stroke: #e8c88a; stroke-width: 1.5; stroke-linecap: round;
+  stroke-dasharray: 0.1 7; opacity: 0; transition: opacity .6s var(--ease-soft); }
 .vine-stem--s { stroke-width: 2; stroke-dasharray: 400; stroke-dashoffset: 400; }
 .vine-leaf { opacity: 0; transition: opacity .6s var(--ease-soft); }
 .vine-rose { opacity: 0; transition: opacity .6s var(--ease-soft); }
+/* Stage 9 · the leaf veins arrive with the leaves (same Beat 5 delay) */
+.vine-vein { opacity: 0; transition: opacity .6s var(--ease-soft); }
 #s1.lg-b5 .vine { opacity: 1; }
+/* Stage 9 · the outer pair is a faint echo, never a second full vine */
+#s1.lg-b5 .vine--outer { opacity: .45; }
 #s1.lg-b5 .vine-stem { animation: vine-draw 1.5s var(--ease-settle) .2s forwards; }
 #s1.lg-b5 .vine-stem--s { animation-duration: 1s; }
 #s1.lg-b5 .vine-leaf { opacity: 1; transition-delay: .9s; }
 #s1.lg-b5 .vine-rose { opacity: 1; transition-delay: 1.15s; }
+#s1.lg-b5 .vine-vein { opacity: 1; transition-delay: .9s; }
+#s1.lg-b5 .vine-stitch { opacity: .8; transition-delay: 1s; }
 @keyframes vine-draw { to { stroke-dashoffset: 0; } }
 /* the bow, re-dressed as silk: sheen gradients, a real shadow, and the
    handmade −1.5° tilt (never perfectly straight) */
 .lg-bow { transform: translateX(-50%) rotate(-1.5deg); filter: drop-shadow(0 6px 10px rgba(20,5,0,.5)); }
-.bow-loop path { fill: url(#bow-silk); stroke: var(--gold-2); stroke-width: 2; }
+.bow-loop path:not(.bow-sheen) { fill: url(#bow-silk); stroke: var(--gold-2); stroke-width: 2; }
+.bow-sheen { fill: none; }
 .bow-tail { fill: url(#bow-silk); stroke: var(--gold-2); stroke-width: 1.5; }
 /* the wax seal — the tap target. Pressed imperfectly (the blob path is
    hand-drawn, slightly off-centre), maroon wax, gold ring, R&P monogram.
@@ -609,7 +659,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   transition: filter .7s ease, transform .9s var(--ease-settle), opacity .7s var(--ease-soft); }
 /* the seal settles onto the bow at Beat 5, from a touch small + faint */
 #s1:not(.lg-b5) .seal-btn { opacity: 0; transform: translate(-50%, -50%) scale(.72); }
-.seal-btn.is-waiting { filter: saturate(.45) brightness(.72) drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+.seal-btn.is-waiting { filter: saturate(.72) brightness(.88) drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
 .seal-btn.is-waiting::after { content: ""; position: absolute; inset: -4px; border-radius: 50%;
   border: 2px solid var(--gold-1); opacity: .35; animation: none; }
 .seal-btn:not(.is-waiting)::after { content: ""; position: absolute; inset: -4px; border-radius: 50%;
@@ -626,11 +676,16 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.seal-cracked .seal-btn { filter: saturate(.7) brightness(.85) drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
 /* the names, on a painted plaque — never floating text over the art */
 .hero-plaque { position: absolute; left: 0; right: 0; bottom: 9%; padding: 14px 12px 12px;
-  background: linear-gradient(180deg, rgba(247,240,222,.96), rgba(240,228,196,.96));
+  background:
+  var(--grain-06),
+  linear-gradient(180deg, rgba(247,240,222,.96), rgba(240,228,196,.96));
   border-top: 1px solid rgba(201,150,46,.7); border-bottom: 1px solid rgba(201,150,46,.7);
   box-shadow: 0 -1px 0 rgba(233,199,102,.4), 0 10px 30px rgba(20,5,0,.35);
   opacity: 0; transform: translateY(26px) rotate(-.3deg);
   transition: opacity .8s var(--ease-soft) .45s, transform .9s var(--ease-settle) .45s; }
+/* Stage 9 · a gold diamond crowns the plaque's top edge — the plaque is a
+   painted object now, not a flat card */
+.hero-plaque::after { content: ""; position: absolute; top: -6px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; background: var(--gold-2); transform: rotate(45deg); border: 1px solid #8a6420; }
 #s1.lg-b5 .hero-plaque { opacity: 1; transform: translateY(0) rotate(-.3deg); }
 .hero-plaque::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(201,150,46,.45); pointer-events: none; }
 /* the painted diya rows on the steps flare once as the ribbon parts —
@@ -668,10 +723,14 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .guest-plate { position: absolute; top: 8%; left: 50%; transform: translateX(-50%); margin: 0;
   opacity: 0; transition: opacity .7s var(--ease-soft) .2s; }
 #s1.lg-b5 .guest-plate { opacity: 1; }
-.tap-label { position: absolute; top: calc(50% + 66px); left: 0; right: 0; margin: 0;
-  font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #fdf6dd;
-  text-shadow: 0 1px 12px rgba(43, 16, 0, .5), 0 0 3px rgba(43, 16, 0, .35);
+.tap-label { position: absolute; top: calc(50% + 66px); left: 50%; transform: translateX(-50%); width: max-content; margin: 0;
+  font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #f0d48a;
+  text-shadow: 0 1px 12px rgba(43, 16, 0, .6), 0 0 3px rgba(43, 16, 0, .4);
   opacity: 0; transition: opacity .7s var(--ease-soft) .55s; }
+/* Stage 9 · the label is a ceremonial line now, not bare caps: a gold
+   diamond either side of the words */
+.tap-label::before, .tap-label::after { content: ""; position: absolute; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--gold-2); transform: rotate(45deg); }
+.tap-label::before { left: -16px; } .tap-label::after { right: -16px; }
 #s1.lg-b5 .tap-label { opacity: 1; }
 /* the plaque rises from below at Beat 5; its ink is maroon on ivory
    paper — the old floating white-on-gate text is gone */
@@ -690,7 +749,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Stage 2 · the sunrise sky drifts up slowly as the gate zooms in (JS,
    on the shared ticker) — the -3% inset is the bleed so no edge shows. */
 .sunrise-bg { position: absolute; inset: -3%; will-change: transform; background:
+  var(--grain-05),
   radial-gradient(circle 34vmin at 50% 68%, rgba(255,214,130,.95) 0%, rgba(255,183,102,.45) 45%, transparent 70%),
+  /* Stage 9 Round 3 · painted clouds: two soft warm washes break the
+     smooth multi-stop gradient, so the sky reads as painted, not a fill */
+  radial-gradient(46% 18% at 22% 30%, rgba(255,236,190,.5), transparent 70%),
+  radial-gradient(40% 16% at 78% 22%, rgba(255,226,170,.45), transparent 70%),
   linear-gradient(180deg, #f9efdb 0%, #f7d9ae 42%, #f0a868 78%, #e08b4e 100%); }
 /* Stage 1 · the Lohagarh chain: gate → named arch → corridor → courtyard.
    All four are opaque plates (cover, arch mouth 50% / 62%); the gate is
@@ -705,6 +769,15 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .s2-arch { background-position: 50% 50%; background-color: #e8d9b0; }
 .s2-corridor { background-position: 50% 50%; background-color: #e8d9b0; }
 .s2-courtyard { background-position: 50% 62%; background-color: #e8d9b0; }
+/* Stage 9 · S2 sign + corridor lights: a warm lift over the carved
+   LOHAGARH sign band and a golden glow behind the caps names while the
+   corridor is the plate — the dark-on-dark muddle of the crossfade is
+   lit from inside instead. Opacity is written by the S2 ticker, on the
+   same phases as the plates they dress. */
+.s2-archlight { position: absolute; left: 0; right: 0; top: 0; height: 34%; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(55% 70% at 50% 32%, rgba(255,224,150,.42), rgba(255,210,130,.12) 55%, transparent 78%); }
+.s2-corridorlight { position: absolute; left: 0; right: 0; top: 8%; height: 48%; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(52% 62% at 50% 48%, rgba(255,200,110,.30), transparent 76%); }
 /* the arch interior darkens as the camera passes through the doorway */
 .s2-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(38% 30% at 50% 62%, transparent 52%, rgba(0,0,0,.88) 100%); }
@@ -737,6 +810,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .name-amp--caps { font-family: "Cinzel", serif; font-size: 30px; color: var(--ink, #6E1B1B); line-height: 1.1; }
 @media (max-width: 560px) { .name-tc { font-size: 48px; } }
 
+/* Stage 9 · script headings never sit on a busy mandala bare: an ivory
+   halo behind the words, so "Counting down to Forever" and the closing
+   script read clean at every scroll position */
+.invite-section .script-h, .closing-script, .closing-hash, .closing-date { position: relative; z-index: 1; }
+.invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before { content: ""; position: absolute; inset: -16px -36px; z-index: -1;
+  background: radial-gradient(50% 62% at 50% 50%, rgba(247,240,222,.96), rgba(247,240,222,0) 78%); pointer-events: none; }
 /* ---------- S3 date card ---------- */
 .date-card { position: relative; width: min(560px, 92vw); height: 250px; margin: 0 auto; background: var(--cream);
   border: 3px solid var(--orange); outline: 1px solid var(--gold-2); outline-offset: -9px; border-radius: 8px; overflow: hidden;
@@ -768,7 +847,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .caret--dark { color: #888; }
 @keyframes blink { 50% { opacity: 0; } }
 .countdown { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
-.tile { width: 104px; height: 150px; border-radius: 52px 52px 10px 10px; padding: 5px; position: relative; }
+.tile { width: 104px; height: 150px; border-radius: 52px 52px 10px 10px; padding: 5px; position: relative;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.16), 0 10px 22px rgba(94,20,16,.28); }
+/* Stage 9 · a glass sheen across the tile tops — the countdown tiles
+   read as jewelled arches now, not flat plastic slabs */
+.tile::after { content: ""; position: absolute; left: 10%; right: 10%; top: 8px; height: 32%; border-radius: 40px 40px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.30), transparent); pointer-events: none; }
 .tile--orange { background: var(--orange); } .tile--blue { background: var(--blue); } .tile--pink { background: var(--pink); }
 .tile::before { content: ""; position: absolute; inset: 7px; border-radius: 46px 46px 7px 7px; background: var(--tile-maroon); }
 .tile-finial { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); z-index: 2; }
@@ -795,6 +879,14 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .su-2 { font-size: 20px; color: #33302b; } .su-3 { font-size: 15px; color: #33302b; }
 .su-4 { font-size: 12.5px; color: #8a8378; }
 #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity .5s ease; z-index: 1; }
+/* Stage 9 Round 3 · the foil shimmers: a slow light sweep across the
+   scratch foil, so it reads as foil, not flat orange paint. It sits above
+   the canvas (z 2) and below the Reveal button (z 3), never intercepts a
+   pointer, and retires with the foil on reveal (see complete()). */
+.scratch-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: 12px;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.16) 50%, transparent 68%);
+  background-size: 250% 100%; background-position: 120% 0; animation: foil-sheen 6s ease-in-out infinite; transition: opacity .5s ease; }
+@keyframes foil-sheen { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
 #scratch-canvas:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
 .reveal-tag { position: absolute; right: 8px; bottom: 8px; z-index: 3; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 1px; background: rgba(94,20,16,.85); color: var(--gold-1); border: 1px solid var(--gold-2); border-radius: 99px; padding: 3px 10px; cursor: pointer; }
 .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
@@ -900,9 +992,11 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .slide-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide-frame-img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   filter: drop-shadow(0 16px 30px rgba(110,27,27,.30)); }
-.caption-ribbon { display: inline-block; margin-top: 6px; background: var(--maroon); color: var(--gold-1); font-family: "Great Vibes", cursive; font-size: 24px; padding: 8px 34px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); }
+.caption-ribbon { display: inline-block; margin-top: 6px; background: linear-gradient(180deg, #8a2a22, #571310); color: var(--gold-1); font-family: "Great Vibes", cursive; font-size: 24px; padding: 8px 34px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); filter: drop-shadow(0 6px 12px rgba(94,20,16,.35)); }
 .thumb-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; }
-.nav-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 24px; cursor: pointer; flex: none; }
+.nav-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold-2);
+  background: radial-gradient(circle at 35% 30%, #8a2a22, var(--maroon) 70%); color: var(--gold-1); font-size: 24px; cursor: pointer; flex: none;
+  box-shadow: 0 6px 16px rgba(94,20,16,.35), inset 0 1px 0 rgba(255,240,200,.35); }
 /* Pass 14 — keyboard hint under the gallery (desktop only: it names a
    keyboard feature, so it shows only where a keyboard exists). */
 .gal-hint { display: none; margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; color: rgba(110,27,27,.55); text-transform: uppercase; }
@@ -915,7 +1009,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 
 /* ---------- S10/S11 maroon cards ---------- */
 .venue-card { position: relative; max-width: 1020px; min-height: 430px; margin: 0 auto; border-radius: 14px; padding: 40px;
-  background: linear-gradient(140deg, var(--venue-1), var(--venue-2)); border: 1px solid var(--gold-2);
+  background:
+  var(--grain-05),
+  linear-gradient(140deg, var(--venue-1), var(--venue-2)); border: 1px solid var(--gold-2);
   box-shadow: inset 0 0 0 6px rgba(233,199,102,.14), 0 22px 60px rgba(94,20,16,.35); display: flex; gap: 36px; text-align: left; overflow: hidden; }
 .venue-card::after { content: ""; position: absolute; top: 0; bottom: 0; width: 130px; left: -180px; transform: skewX(-18deg);
   background: linear-gradient(90deg, transparent, rgba(255,240,200,.20), transparent); }
@@ -929,17 +1025,24 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .venue-icon { flex: none; width: 46px; height: 46px; border: 1.5px solid var(--gold-1); border-radius: 50%; color: var(--gold-1); display: flex; align-items: center; justify-content: center; font-size: 19px; }
 .venue-label { display: block; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; }
 .venue-value { display: block; font-size: 19px; color: var(--cream); margin-top: 2px; }
-.btn-gold { display: inline-block; margin-top: 18px; padding: 13px 30px; border: none; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(160deg, var(--gold-1), var(--gold-2)); color: #4a1408; font-family: "Jost", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-decoration: none; }
-.venue-map { flex: 1; position: relative; border-radius: 10px; overflow: hidden; min-height: 300px; }
+.btn-gold { display: inline-block; margin-top: 18px; padding: 13px 30px; border: 1px solid #8a6420; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(160deg, var(--gold-1), var(--gold-2)); color: #4a1408; font-family: "Jost", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px rgba(94,20,16,.30); }
+.venue-map { flex: 1; position: relative; border-radius: 10px; overflow: hidden; min-height: 300px;
+  /* Stage 9 Round 2 · the map is a painted panel now: a gold frame and a
+     warm wash over the fallback art, so it reads as part of the invitation */
+  border: 2px solid var(--gold-2); outline: 1px solid rgba(233,199,102,.5); outline-offset: 3px; }
+.map-fallback { filter: sepia(.22) saturate(1.12); }
 .venue-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map-fallback { position: absolute; inset: 0; background: url("assets/map-fallback.webp") center / cover no-repeat #dce8dd;
   /* Stage 6 · AVIF where supported (WebP line above stays the fallback). */
   background-image: image-set(url("assets/map-fallback.avif") type("image/avif"), url("assets/map-fallback.webp") type("image/webp")); }
 
 .rsvp-card { position: relative; max-width: 520px; margin: 0 auto; border-radius: 16px; padding: 36px;
-  background: linear-gradient(150deg, var(--venue-1), var(--venue-2)); border: 1px solid var(--gold-2); text-align: center;
-  box-shadow: 0 22px 60px rgba(94,20,16,.35); }
+  background:
+  var(--grain-05),
+  linear-gradient(150deg, var(--venue-1), var(--venue-2)); border: 1px solid var(--gold-2); text-align: center;
+  box-shadow: inset 0 0 0 6px rgba(233,199,102,.14), inset 0 0 0 7px rgba(110,27,27,.9), 0 22px 60px rgba(94,20,16,.35); }
 /* Pass 9 — the seal is hand-pressed, not die-cut: a barely-uneven edge
    (blob radius) and a 2° tilt, so the wax reads as pressed by a hand. */
 .seal { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
@@ -956,7 +1059,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .rsvp-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #f0d48a; margin-top: 4px; }
 #rsvp-form { text-align: left; }
 .f-label { display: block; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; margin: 18px 0 7px; }
-.f-field { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; padding: 0 14px; min-height: 50px; }
+.f-field { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; padding: 0 14px; min-height: 50px;
+  /* Stage 9 · the fields are dressed ivory-on-maroon, not bare boxes:
+     a warm inner glow at the top edge, a gold hairline that reads */
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,240,200,.18); }
 .f-icon { color: var(--gold-1); font-size: 16px; }
 .f-field input { flex: 1; background: none; border: none; outline: none; color: var(--cream); font: inherit; font-size: 16px; height: 48px; }
 .f-field input::placeholder, #f-wish::placeholder { color: rgba(250,243,222,.5); }
@@ -1288,7 +1394,10 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
      meet behind the closing buttons and maroon small-caps over the busy blue
      eye pattern was barely legible. An ivory fill makes them proper pills
      over any background (same treatment .btn-cal already has). */
-  background: #fffdf6; border: 1.5px solid var(--gold-deep); transition: transform .3s var(--ease-expo), background .3s ease; }
+  background: #fffdf6; border: 1.5px solid var(--gold-deep); transition: transform .3s var(--ease-expo), background .3s ease;
+  /* Stage 9 · the closing pills are dressed, not stock: a double gold
+     edge (outer border + inner hairline) and a soft lift */
+  box-shadow: inset 0 0 0 3px rgba(233,199,102,.35), 0 8px 20px rgba(94,20,16,.22); }
 .btn-gold, .btn-cal, .replay-btn, .nav-btn, .thumb { transition: transform .3s var(--ease-expo), box-shadow .3s ease, background .3s ease, opacity .3s ease; }
 @media (hover: hover) {
   .btn-gold:hover, .btn-cal:hover, .replay-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(94,20,16,.28), inset 0 1px 0 rgba(255,255,255,.6); }
@@ -1527,7 +1636,7 @@ body.eco .lg-colour { animation: none; }
    draws one still frame when REDUCED instead of looping.) */
 @media (prefers-reduced-motion: reduce) {
   .lg-colour, .tile::after, .chevron, .caret, .seal-btn, .seal-btn::after,
-  .diya:not(.lit) .diya-bowl, .scratch-zone.attn,
+  .diya:not(.lit) .diya-bowl, .scratch-zone.attn, .scratch-sheen,
   .scratch-zone:not(.touched) .reveal-tag { animation: none !important; }
   /* Stage 8 · the sealed gates, reduced motion: doors closed, seal and
      plaque simply present — no side arrival, no vine drawing, no crack */
