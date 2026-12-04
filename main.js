@@ -1,95 +1,97 @@
 /* ================================================================
    THE ROYAL GATEWAY — hand-coded replica v2 (per BUILD-SPEC.md)
    ALL client-editable content lives in CONFIG below. Swap names,
-   dates, venues, family, events and wishes here only — the later
-   client phase depends on this. Demo content = template content,
-   reproduced exactly for the ditto check.
+   dates, venues, family, events and wishes here only.
+   Stage 10: the demo couple is REPLACED by the real client —
+   Manuj Arora & Angel Rajput, Lohagarh Fort Resort, Jaipur,
+   24–25 January 2027 — per CLIENT-DETAILS.md (4 Dec 2026). Main text
+   follows the Garv & Isha invite (garvitisha.in) per the client's
+   own requirement; design/motion stays Royal Gateway + Lohagarh.
    ================================================================ */
 const CONFIG = {
   /* Which family's link this is: 'groom' (default, the template as filmed) or
      'bride' — swaps name order, couple-card order and family order so ONE build
      serves both sides' personalised links (?side=bride). Demo default: groom. */
   side: 'groom',
-  groomName: 'Rahul', brideName: 'Priya',
-  groomFull: 'RAHUL VERMA', brideFull: 'PRIYA SHARMA',
-  groomParents: 'Son of Suresh Verma & Anita Verma',
-  brideParents: 'Daughter of Rakesh Sharma & Sunita Sharma',
-  monogram: 'R & P',
-  hashtag: '#RahulWedsPriya',
-  weddingDateISO: '2026-12-02T19:00:00+05:30',
+  groomName: 'Manuj', brideName: 'Angel',
+  groomFull: 'MANUJ ARORA', brideFull: 'ANGEL RAJPUT',
+  groomParents: 'Son of Mrs. Hema & Mr. Ramesh Arora',
+  brideParents: 'Daughter of Mrs. Kamini & Mr. Rohit Rajput',
+  monogram: 'M & A',
+  hashtag: '#ManujWedsAngel',
+  weddingDateISO: '2027-01-25T19:00:00+05:30',
   /* the same moment pinned as an absolute UTC instant (19:00 IST = 13:30 UTC),
      so every guest worldwide counts down to the identical second */
-  weddingInstantUTC: Date.UTC(2026, 11, 2, 13, 30, 0),
-  dateLine1: 'WEDNESDAY, 2', dateLine2: 'DECEMBER 2026',
-  dateLong: 'Wednesday, 2 December 2026',
-  closingDate: 'WEDNESDAY, 2 DECEMBER 2026',
-  venueName: 'SHUBH VIVAH BANQUET HALL',
-  venueAddress: 'MG Road, Gurugram',
+  weddingInstantUTC: Date.UTC(2027, 0, 25, 13, 30, 0),
+  dateLine1: 'MONDAY, 25', dateLine2: 'JANUARY 2027',
+  dateLong: 'Monday, 25 January 2027',
+  closingDate: 'MONDAY, 25 JANUARY 2027',
+  venueName: 'LOHAGARH FORT RESORT',
+  venueAddress: 'NH-8, Kukas, Jaipur',
   venueTime: '7:00 PM',
-  mapsQuery: 'Shubh Vivah Banquet Hall MG Road Gurugram',
-  inviteBody: 'request the honour of your presence to celebrate the wedding of two souls and the joining of two families.',
-  scratchSub: 'Scratch the card below to reveal it',
-  scratchReveal: ["We're Getting Married!", '2 December 2026', '7:00 PM onwards', 'Save the date and join us in celebration'],
+  mapsQuery: 'Lohagarh Fort Resort Kukas Jaipur',
+  inviteBody: 'Mrs. Kamini & Mr. Rohit Rajput solicit your gracious presence & blessings on the auspicious occasion of the wedding of their daughter Angel with Manuj, son of Mrs. Hema & Mr. Ramesh Arora.',
+  scratchSub: 'Scratch to unveil the dates',
+  scratchReveal: ["We're Getting Married!", '24 – 25 January 2027', '7:00 PM onwards', 'Save the date and join us in celebration'],
   family: [
     { side: "The Groom's Family", members: [
-      { name: 'ROHAN VERMA', role: 'BROTHER OF THE GROOM', art: 'brother' } ] },
+      { name: 'RAMESH ARORA', role: 'FATHER OF THE GROOM', art: 'brother' },
+      { name: 'HEMA ARORA', role: 'MOTHER OF THE GROOM', art: 'sister' } ] },
     { side: "The Bride's Family", members: [
-      { name: 'NISHA SHARMA', role: 'SISTER OF THE BRIDE', art: 'sister' } ] }
+      { name: 'ROHIT RAJPUT', role: 'FATHER OF THE BRIDE', art: 'brother' },
+      { name: 'KAMINI RAJPUT', role: 'MOTHER OF THE BRIDE', art: 'sister' } ] }
   ],
   events: [
-    { n: 1, name: 'HALDI', icon: 'lotus', note: 'Family only', date: '29 Nov 2026', time: '10:00 AM', venue: 'Sharma Residence', mood: 'the golden morning' },
-    { n: 2, name: 'MEHNDI', icon: 'palette', note: null, date: '30 Nov 2026', time: '4:00 PM', venue: 'The Grand Lawns', mood: 'henna & laughter' },
-    { n: 3, name: 'SANGEET', icon: 'butterfly', note: null, date: '1 Dec 2026', time: '7:00 PM', venue: 'The Grand Lawns', mood: 'a night of music' },
-    { n: 4, name: 'WEDDING', icon: 'rings', note: null, date: '2 Dec 2026', time: '7:00 PM', venue: 'Shubh Vivah Banquet Hall', mood: 'the sacred vows' },
-    { n: 5, name: 'RECEPTION', icon: 'elephant', note: null, date: '3 Dec 2026', time: '8:00 PM', venue: 'Shubh Vivah Banquet Hall', mood: 'beneath a sky of stars' }
+    { n: 1, name: 'SANGEET', icon: 'butterfly', note: null, date: '24 Jan 2027', time: '6:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Starlit Soirée' },
+    { n: 2, name: 'HALDI', icon: 'lotus', note: null, date: '25 Jan 2027', time: '10:30 AM', venue: 'Lohagarh Fort Resort', mood: 'The Sun-Kissed Soirée' },
+    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: null, date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
-    { quote: 'So happy for you both! Wishing you a lifetime of love and laughter', by: "Anjali Mehta, Priya's college friend" },
-    { quote: "Finally! Can't wait to dance at your sangeet bhai!", by: "Rohan Verma, Rahul's brother" },
+    { quote: 'So happy for you both! Wishing you a lifetime of love and laughter', by: 'A family friend' },
+    { quote: "Can't wait to dance at your sangeet!", by: 'A well-wisher' },
     { quote: 'May your life together be as beautiful as your love story', by: 'A well-wisher' }
   ],
-  /* Elders' call row (Pass 6 — Garv&Isha's one genuinely better idea): the
-     client fills this with REAL numbers only, e.g.
-     [{ name: "Rahul's Father", phone: '+91 98XXX XXXXX', whatsapp: '9198XXXXXXXX' }].
-     Empty (the demo state) → the row simply never renders. Placeholder or
-     invented numbers must NEVER be shipped here. */
-  hosts: [],
+  /* Elders' call row (Pass 6 — Garv&Isha's one genuinely better idea):
+     REAL client-supplied numbers only. Stage 10: the client's RSVP
+     contact goes live — Parth Goyal (CLIENT-DETAILS.md, 4 Dec 2026).
+     Placeholder or invented numbers must NEVER be shipped here. */
+  hosts: [{ name: 'Parth Goyal', phone: '+91 75971 10008', whatsapp: '917597110008' }],
   /* Hindi strings (Pass 7 — bilingual EN/हिंदी toggle). The English values
      above are the template-exact default; these are used ONLY in Hindi mode,
      via T(key). Names/dates/venues are translated here so the whole page —
      including CONFIG-rendered family, events, gallery and wishes — flips. */
   i18nHi: {
-    groomName: 'राहुल', brideName: 'प्रिया',
-    groomFull: 'राहुल वर्मा', brideFull: 'प्रिया शर्मा',
-    groomParents: 'सुरेश वर्मा और अनीता वर्मा के पुत्र',
-    brideParents: 'राकेश शर्मा और सुनीता शर्मा की पुत्री',
-    venueName: 'शुभ विवाह बैंक्वेट हॉल',
-    venueAddress: 'एमजी रोड, गुरुग्राम',
+    groomName: 'मनुज', brideName: 'एंजेल',
+    groomFull: 'मनुज अरोड़ा', brideFull: 'एंजेल राजपूत',
+    groomParents: 'श्रीमती हेमा और श्री रमेश अरोड़ा के पुत्र',
+    brideParents: 'श्रीमती कामिनी और श्री रोहित राजपूत की पुत्री',
+    venueName: 'लोहागढ़ फोर्ट रिसॉर्ट',
+    venueAddress: 'एनएच-८, कुकास, जयपुर',
     venueTime: 'शाम ७:००',
-    dateLine1: 'बुधवार, २', dateLine2: 'दिसंबर २०२६',
-    dateLong: 'बुधवार, २ दिसंबर २०२६',
-    closingDate: 'बुधवार, २ दिसंबर २०२६',
-    inviteBody: 'आपसे निवेदन है कि दो आत्माओं के विवाह और दो परिवारों के मिलन के उत्सव में पधारकर हमें सम्मानित करें।',
-    scratchSub: 'तिथि जानने के लिए नीचे का कार्ड खुरचें',
-    scratchReveal: ['हमारी शादी हो रही है!', '२ दिसंबर २०२६', 'शाम ७:०० बजे से', 'तिथि सहेजें और उत्सव में पधारें'],
+    dateLine1: 'सोमवार, २५', dateLine2: 'जनवरी २०२७',
+    dateLong: 'सोमवार, २५ जनवरी २०२७',
+    closingDate: 'सोमवार, २५ जनवरी २०२७',
+    inviteBody: 'श्रीमती कामिनी और श्री रोहित राजपूत अपनी पुत्री एंजेल के, श्रीमती हेमा और श्री रमेश अरोड़ा के पुत्र मनुज के साथ विवाह के पावन अवसर पर आपकी गरिमामयी उपस्थिति और आशीर्वाद की कामना करते हैं।',
+    scratchSub: 'तिथियाँ जानने के लिए खुरचें',
+    scratchReveal: ['हमारी शादी हो रही है!', '२४ – २५ जनवरी २०२७', 'शाम ७:०० बजे से', 'तिथि सहेजें और उत्सव में पधारें'],
     family: [
       { side: 'दूल्हे का परिवार', members: [
-        { name: 'रोहन वर्मा', role: 'दूल्हे के भाई' } ] },
+        { name: 'रमेश अरोड़ा', role: 'दूल्हे के पिता' },
+        { name: 'हेमा अरोड़ा', role: 'दूल्हे की माता' } ] },
       { side: 'दुल्हन का परिवार', members: [
-        { name: 'निशा शर्मा', role: 'दुल्हन की बहन' } ] }
+        { name: 'रोहित राजपूत', role: 'दुल्हन के पिता' },
+        { name: 'कामिनी राजपूत', role: 'दुल्हन की माता' } ] }
     ],
     events: [
-      { name: 'हल्दी', mood: 'सुनहरी सुबह', note: 'केवल परिवार', date: '२९ नवंबर २०२६', time: 'सुबह १०:००', venue: 'शर्मा निवास' },
-      { name: 'मेहंदी', mood: 'मेहंदी और हँसी', note: null, date: '३० नवंबर २०२६', time: 'शाम ४:००', venue: 'द ग्रैंड लॉन' },
-      { name: 'संगीत', mood: 'संगीत की रात', note: null, date: '१ दिसंबर २०२६', time: 'शाम ७:००', venue: 'द ग्रैंड लॉन' },
-      { name: 'विवाह', mood: 'पवित्र प्रतिज्ञाएँ', note: null, date: '२ दिसंबर २०२६', time: 'शाम ७:००', venue: 'शुभ विवाह बैंक्वेट हॉल' },
-      { name: 'स्वागत', mood: 'तारों भरे आकाश के नीचे', note: null, date: '३ दिसंबर २०२६', time: 'रात ८:००', venue: 'शुभ विवाह बैंक्वेट हॉल' }
+      { name: 'संगीत', mood: 'तारों भरी शाम', note: null, date: '२४ जनवरी २०२७', time: 'शाम ६:००', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' },
+      { name: 'हल्दी', mood: 'धूप भरी सुबह', note: null, date: '२५ जनवरी २०२७', time: 'सुबह १०:३०', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' },
+      { name: 'विवाह समारोह', mood: 'शाही फेरे', note: null, date: '२५ जनवरी २०२७', time: 'शाम ७:००', venue: 'लोहागढ़ फोर्ट रिसॉर्ट' }
     ],
     galleryCaptions: ['विवाह मंडप', 'झरोखा', 'झील महल', 'शाही मंडप', 'महल के बाग़', 'सूर्यास्त छत', 'भव्य दरबार हॉल'],
     wishes: [
-      { quote: 'आप दोनों के लिए बहुत खुश हूँ! जीवन भर के प्यार और हँसी की शुभकामनाएँ', by: 'अंजलि मेहता, प्रिया की कॉलेज मित्र' },
-      { quote: 'आख़िरकार! भाई, तुम्हारे संगीत में नाचने का बेसब्री से इंतज़ार है!', by: 'रोहन वर्मा, राहुल के भाई' },
+      { quote: 'आप दोनों के लिए बहुत खुश हूँ! जीवन भर के प्यार और हँसी की शुभकामनाएँ', by: 'एक पारिवारिक मित्र' },
+      { quote: 'आपके संगीत में नाचने का बेसब्री से इंतज़ार है!', by: 'एक शुभचिंतक' },
       { quote: 'आपका साथ का जीवन आपके प्यार की कहानी जितना ही सुंदर हो', by: 'एक शुभचिंतक' }
     ]
   }
@@ -144,7 +146,7 @@ function fitFont(g, text, px, maxW, stack, style) {
 /* the venue's display name: title-cased English in the demo, the Hindi
    name as-is in Hindi mode (Devanagari has no case to title). Stage 5:
    per-word title case — the old first-letter-only form painted the entry
-   pass and keepsake as "Shubh vivah banquet hall". */
+   pass and keepsake as the venue name in sentence case. */
 function venueTitleCase() {
   return LANG === 'hi' ? T('venueName')
     : CONFIG.venueName.toLowerCase().split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -296,10 +298,13 @@ onTick((now) => {
     'jaali', 'banner-cloth', 'map-fallback',
     /* Stage 7 · brother / sister portraits: opaque (yuv420p), SVT crf 34,
        45.6+53.7 KB WebP → 34.4+40.5 KB AVIF; served via image-set below. */
-    'brother', 'sister',
-    ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)];
+    'brother', 'sister'];
+  /* Option A (applied Stage 10, owner's go-ahead 4 Dec 22:55 IST): the S9
+     gallery full photos + frames are NOT in the preload gate — the thumbs
+     stay gated. The gallery arms lazily ~1000 px before S9 (see gallery()
+     below). Saves ~883 KB (AVIF) / ~1.24 MB (WebP-only) off the gate. */
   const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'lotus', 'seal', 'car-top',
-    'banner-hardware', 'gallery-frame', 'gallery-frame-bronze',
+    'banner-hardware',
     'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
@@ -415,8 +420,10 @@ fontsGate.then(ensureRevealIO);
   let W, H; const dots = [];
   function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
   size(); addEventListener('resize', size);
-  for (let i = 0; i < 11; i++) dots.push({
-    x: Math.random(), y: Math.random(), r: 5 + Math.random() * 5,
+  /* Stage 10 · the petals read as sprinkles (11 small uniform dots).
+     Fewer, bigger, each with its own opacity, so they read as petals. */
+  for (let i = 0; i < 9; i++) dots.push({
+    x: Math.random(), y: Math.random(), r: 7 + Math.random() * 6, a: .45 + Math.random() * .3,
     fall: 11 + Math.random() * 8, sway: 12 + Math.random() * 22, ph: Math.random() * Math.PI * 2,
     spin: (Math.random() - 0.5) * 1.6, flut: 2 + Math.random() * 2.5
   });
@@ -426,10 +433,10 @@ fontsGate.then(ensureRevealIO);
       if (p <= STOPS[i][0]) {
         const t = (p - STOPS[i - 1][0]) / (STOPS[i][0] - STOPS[i - 1][0]);
         const a = STOPS[i - 1][1], b = STOPS[i][1];
-        return `rgba(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))},.55)`;
+        return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
       }
     }
-    return 'rgba(217,164,65,.55)';
+    return [217, 164, 65];
   }
   const t0 = performance.now();
   let frameNo = 0;
@@ -438,7 +445,7 @@ fontsGate.then(ensureRevealIO);
     if (RG.eco && frameNo % 2 === 0) { requestAnimationFrame(draw); return; } // eco: petals at half rate
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = mood(RG.progress);
+    const mc = mood(RG.progress);
     const gust = Math.min(46, RG.vel * 0.05);
     const list = RG.eco ? dots.slice(0, 8) : dots;
     /* Stage 9 · petals never cross the seal or the name plaque while the
@@ -456,6 +463,7 @@ fontsGate.then(ensureRevealIO);
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
       if (sealR && x > sealR.left - 14 && x < sealR.right + 14 && y > sealR.top - 14 && y < sealR.bottom + 14) return;
       if (plaqueR && x > plaqueR.left - 10 && x < plaqueR.right + 10 && y > plaqueR.top - 10 && y < plaqueR.bottom + 10) return;
+      ctx.fillStyle = `rgba(${mc[0]},${mc[1]},${mc[2]},${d.a.toFixed(2)})`;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(d.ph + t * d.spin);
@@ -1346,6 +1354,8 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const bright = phZoom < 0.5 ? lerp(1, 1.06, phZoom * 2) : 1.06;
       /* .75–.83: crossfade to the named arch at 1.25, settling to 1.0 */
       const phArch = clamp01((p - 0.75) / 0.08);
+      /* Stage 10 · the arch settles from 1.12, not 1.25 — the carved band
+         at the plate's top clears the viewport instead of cropping. */
       const archSettle = smooth01(clamp01((p - 0.75) / 0.15));
       gate.style.opacity = (phGate * (1 - phArch)).toFixed(3);
       gate.style.transform = `translateX(${(Math.sin(p * Math.PI) * 0.8).toFixed(2)}%) scale(${zScale.toFixed(4)})`;
@@ -1365,7 +1375,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCorr = clamp01((p - 0.86) / 0.07);
       if (arch) {
         arch.style.opacity = (phArch * (1 - phCorr)).toFixed(3);
-        arch.style.transform = `scale(${lerp(1.25, 1, archSettle).toFixed(4)})`;
+        arch.style.transform = `scale(${lerp(1.12, 1, archSettle).toFixed(4)})`;
         arch.style.transformOrigin = '50% 62%';
       }
       if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
@@ -1399,17 +1409,21 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          The block drifts down toward the glowing opening as the arch
          arrives; the halo keeps the gold foil legible on the bright arch. */
       const t1o = 1 - clamp01((p - 0.47) / 0.15);
-      const t2o = clamp01((p - 0.72) / 0.06) * (1 - clamp01((p - 0.93) / 0.07));
+      /* Stage 10 · the couple, the caps names and the halo all left by
+         p=.93 — while the corridor was already at 1.0 and the courtyard
+         at 0.6, a triple exposure. They leave by .93 now, before the
+         courtyard arrives at .95. */
+      const t2o = clamp01((p - 0.72) / 0.06) * (1 - clamp01((p - 0.88) / 0.05));
       t1.style.opacity = t1o.toFixed(3);
       t2.style.opacity = t2o.toFixed(3);
       t1.style.transform = `scale(${lerp(1, 0.92, 1 - t1o).toFixed(3)})`;
       t2.style.transform = `scale(${lerp(1.06, 1, clamp01((p - 0.78) / 0.07)).toFixed(3)})`;
       block.style.opacity = Math.max(t1o, t2o).toFixed(3);
       block.style.transform = `translateY(${lerp(0, 9, clamp01((p - 0.75) / 0.15)).toFixed(1)}vh)`;
-      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.93) / 0.07))).toFixed(3);
+      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.88) / 0.05))).toFixed(3);
       /* the hand-painted couple rises in their gold arch frame below the
          caps names, and leaves with them as the courtyard arrives */
-      const cpl = clamp01((p - 0.80) / 0.08) * (1 - clamp01((p - 0.93) / 0.07));
+      const cpl = clamp01((p - 0.80) / 0.08) * (1 - clamp01((p - 0.88) / 0.05));
       if (couple) {
         couple.style.opacity = cpl.toFixed(3);
         couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.80) / 0.08)).toFixed(1)}px)`;
@@ -1469,7 +1483,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      zeros on a review link; a real client's future date is untouched. */
   let target = CONFIG.weddingInstantUTC;
   while (target <= Date.now()) { const d = new Date(target); d.setUTCFullYear(d.getUTCFullYear() + 1); target = d.getTime(); }
-  const els = { days: $('[data-unit="days"]'), hours: $('[data-unit="hours"]'), minutes: $('[data-unit="minutes"]'), seconds: $('[data-unit="seconds"]') };
+  /* Stage 10 · the countdown drives BOTH tile sets — S4's and the S13
+     finale's (the client's hard requirement: a live countdown at the end,
+     Garvitisha manner). Every [data-unit] tile on the page ticks. */
+  const els = { days: $$('[data-unit="days"]'), hours: $$('[data-unit="hours"]'), minutes: $$('[data-unit="minutes"]'), seconds: $$('[data-unit="seconds"]') };
   const pad = (n) => String(n).padStart(2, '0');
   let primed = false;
   /* Tear-off calendar (Pass 6, gap-list row 11): when the day count rolls
@@ -1485,12 +1502,14 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     tile.appendChild(leaf);
     setTimeout(() => leaf.remove(), 1050);
   }
-  function setUnit(el, v, unit) {
-    if (el.textContent === v) return;
-    const old = el.textContent;
-    el.textContent = v;
-    el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); // the changed digit flips
-    if (unit === 'days' && primed && !REDUCED) tearDay(el, old);
+  function setUnit(elsArr, v, unit) {
+    elsArr.forEach((el) => {
+      if (el.textContent === v) return;
+      const old = el.textContent;
+      el.textContent = v;
+      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); // the changed digit flips
+      if (unit === 'days' && primed && !REDUCED) tearDay(el, old);
+    });
   }
   function tick() {
     let diff = Math.max(0, target - Date.now());
@@ -1509,9 +1528,11 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   const canvas = $('#scratch-canvas'), ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, '#F2600C'); grad.addColorStop(1, '#C22E12');
+  /* Stage 10 · the foil was one flat orange slope — a three-stop metallic
+     range plus a stronger lattice, so the foil reads as foil in a still. */
+  grad.addColorStop(0, '#F2600C'); grad.addColorStop(.5, '#D84A08'); grad.addColorStop(1, '#A81F0D');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(233,199,102,.28)'; ctx.lineWidth = 1;   // faint lattice underlay
+  ctx.strokeStyle = 'rgba(233,199,102,.45)'; ctx.lineWidth = 1;   // faint lattice underlay
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
   /* Pass 7: the pill text is a variable, not a literal — the language
@@ -1535,7 +1556,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     if (interacted) return;
     const pc = document.createElement('canvas'); pc.width = pc.height = 90;
     pc.getContext('2d').drawImage(jimg, 0, 0, 90, 90);
-    ctx.save(); ctx.globalAlpha = 0.20; ctx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.globalAlpha = 0.32; ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = ctx.createPattern(pc, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.restore(); drawPill();
   };
@@ -1742,8 +1763,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <div class="banner-cloth">
             <p class="banner-event">EVENT ${ev.n}</p>
             <div class="banner-icon"><img src="assets/icon-${ev.icon}.webp" alt=""></div>
-            <p class="banner-name">${ev.name}</p>
             <p class="banner-mood">${ev.mood}</p>
+            <p class="banner-name">${ev.name}</p>
             ${ev.note ? `<p class="banner-note">${ev.note}</p>` : ''}
             <p class="banner-divider">— ◆ —</p>
             <p class="banner-line"><span class="li">▦</span>${ev.date}</p>
@@ -1866,8 +1887,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
        before the threshold (caught by probe-s4-swipe: one pointermove,
        then pointercancel; touch drags were unaffected). */
     d.innerHTML = `<div class="slide-frame">
-      <div class="slide-photo"><picture><source srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img src="assets/gallery-${i + 1}.webp" alt="${cap}" draggable="false"></picture></div>
-      <img class="slide-frame-img" src="assets/gallery-frame.webp" alt="" draggable="false"><div class="slide-shine"></div></div>`;
+      <div class="slide-photo"><picture><source data-srcset="assets/gallery-${i + 1}.avif" type="image/avif"><img data-src="assets/gallery-${i + 1}.webp" alt="${cap}" draggable="false"></picture></div>
+      <img class="slide-frame-img" data-frame-gold="assets/gallery-frame.webp" data-frame-bronze="assets/gallery-frame-bronze.webp" alt="" draggable="false"><div class="slide-shine"></div></div>`;
     /* Pass 14 — click-to-focus: on desktop a guest clicking a side photo
        expects it to come forward; before this the side slides had
        pointer-events auto but no handler at all. */
@@ -1882,7 +1903,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     thumbs.appendChild(b);
   });
   const thumbEls = $$('.thumb', thumbs);
-  let active = 0, timer = null;
+  let active = 0, timer = null, galleryArmed = false;
   /* Pass 4: the frames HANG. Each slide carries a pendulum state (angle +
      velocity) integrated on the shared ticker with a spring-damper; a slide
      change kicks the incoming frame, scroll velocity nudges them all, and
@@ -1918,8 +1939,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
       if (capNow !== undefined) s.setAttribute('aria-label', (i + 1) + ' of ' + N + ': ' + capNow);
       // A16: centre slide wears the gold frame; side slides the darker bronze frame
       const fimg = s.querySelector('.slide-frame-img');
-      const want = abs === 0 ? 'assets/gallery-frame.webp' : 'assets/gallery-frame-bronze.webp';
-      if (fimg && !fimg.src.endsWith(want)) fimg.src = want;
+      if (fimg && galleryArmed) {
+        const want = abs === 0 ? fimg.dataset.frameGold : fimg.dataset.frameBronze;
+        if (!fimg.src.endsWith(want)) fimg.src = want;
+      }
     });
     thumbEls.forEach((t, i) => t.classList.toggle('is-active', i === active));
     ribbon.textContent = CONFIG.galleryCaptions[active];
@@ -1938,6 +1961,22 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      guest mid-browse (caught by verify-p14: the slide advanced 4.2 s
      after focus). focusout re-arms it via the handler below. */
   function restart(force) { if (!force && host.contains(document.activeElement)) return; clearInterval(timer); timer = setInterval(() => go(active + 1), 3500); }
+  /* Option A lazy-load: arm the gallery when it comes within ~1000 px of
+     the viewport (long before a scrolling guest reaches S9), then swap
+     data-src into real src/srcset. Until then the slides stay empty; the
+     thumb row is preloaded and always visible. */
+  function armGallery() {
+    if (galleryArmed) return; galleryArmed = true;
+    slides.forEach((s) => {
+      s.querySelectorAll('source[data-srcset]').forEach((el) => { el.srcset = el.dataset.srcset; });
+      s.querySelectorAll('img[data-src]').forEach((el) => { el.src = el.dataset.src; });
+    });
+    layout();
+  }
+  if ('IntersectionObserver' in window) {
+    const galIO = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { armGallery(); galIO.disconnect(); } }, { rootMargin: '1000px' });
+    galIO.observe(host);
+  } else { armGallery(); }
   $('#gal-prev').addEventListener('click', () => { go(active - 1, true); restart(); });
   $('#gal-next').addEventListener('click', () => { go(active + 1, true); restart(); });
   /* Pass 14 — keyboard gallery: arrows step, Home/End jump. The carousel
@@ -2279,7 +2318,7 @@ watchReveals(document);
       `DESCRIPTION:${CONFIG.hashtag}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
-    a.download = 'rahul-priya-wedding.ics';
+    a.download = 'manuj-angel-wedding.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
@@ -2411,14 +2450,14 @@ const STR = {
   plateLabel: ['AN INVITATION FOR', 'निमंत्रण'],
   tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
   tapSeal: ['TAP THE SEAL TO OPEN', 'मुहर छूकर खोलें'],
-  weddingOf: ['THE WEDDING OF', 'शुभ विवाह'],
-  shubh: ['Shubh Vivah', 'शुभ विवाह'],
+  weddingOf: ['THE WEDDING CELEBRATION OF', 'शुभ विवाह'],
+  shubh: ['The Wedding Celebration of', 'शुभ विवाह'],
   calAdd: ['＋ ADD TO CALENDAR', '＋ कैलेंडर में जोड़ें'],
   calAdd2: ['＋ Add to Calendar', '＋ कैलेंडर में जोड़ें'],
-  together: ['Together with their families', 'अपने परिवारों के साथ'],
+  together: ['With the blessings of', 'आशीर्वाद सहित'],
   forever: ['Counting down to Forever', 'अनंत की ओर उलटी गिनती'],
-  cdLabel: ['Counting down to the wedding on 2 December 2026', '२ दिसंबर २०२६ की शादी की उलटी गिनती'],
-  muhurat: ['MUHURAT · 7:00 PM · SHUBH VIVAH BANQUET HALL', 'मुहूर्त · शाम ७:०० · शुभ विवाह बैंक्वेट हॉल'],
+  cdLabel: ['Counting down to the wedding on 25 January 2027', '२५ जनवरी २०२७ की शादी की उलटी गिनती'],
+  muhurat: ['MUHURAT · 7:00 PM · LOHAGARH FORT RESORT', 'मुहूर्त · शाम ७:०० · लोहागढ़ फोर्ट रिसॉर्ट'],
   scratchTitle: ['SAVE THE DATE', 'तिथि सहेजें'],
   scratchPill: ['✋ Scratch to reveal our date', '✋ हमारी तिथि जानने के लिए खुरचें'],
   revealTag: ['Reveal', 'देखें'],
@@ -2428,7 +2467,7 @@ const STR = {
   bride: ['The Bride', 'दुल्हन'],
   loveBless: ['With love and blessings', 'प्यार और आशीर्वाद सहित'],
   ourFamily: ['OUR FAMILY', 'हमारा परिवार'],
-  fiveDays: ['5 days of celebration', 'उत्सव के ५ दिन'],
+  fiveDays: ['2 days of celebration', 'उत्सव के २ दिन'],
   festivities: ['THE ROYAL FESTIVITIES', 'शाही उत्सव'],
   moments: ['Moments to treasure', 'अनमोल पल'],
   gallery: ['ROYAL GALLERY', 'शाही गैलरी'],
@@ -2460,10 +2499,10 @@ const STR = {
      wrote a wish, so the success always tells the truth about the wall. */
   wishPosted: ['Your wish is now on the Wishes Wall.', 'आपकी शुभकामना अब शुभकामना दीवार पर है।'],
   savePass: ['↓ SAVE YOUR ENTRY PASS', '↓ अपना प्रवेश-पत्र सहेजें'],
-  callAway: ['We are only a call away', 'हम बस एक कॉल दूर हैं'],
+  callAway: ['We are only a call away — for timings, travel, or anything at all.', 'हम बस एक कॉल दूर हैं — समय, यात्रा या किसी भी बात के लिए'],
   wishesWall: ['WISHES WALL', 'शुभकामना दीवार'],
   writeWish: ['WRITE A WISH', 'शुभकामना लिखें'],
-  awaitPresence: ['We await your gracious presence', 'हम आपकी सादर उपस्थिति की प्रतीक्षा कर रहे हैं'],
+  awaitPresence: ['With love, awaiting your gracious presence', 'प्रेम सहित, आपकी सादर उपस्थिति की प्रतीक्षा है'],
   relive: ['↺ RELIVE THE OPENING', '↺ शुरुआत फिर देखें'],
   keepsake: ['↓ SAVE THIS INVITATION', '↓ यह निमंत्रण सहेजें'],
   days: ['DAYS', 'दिन'],
@@ -2530,9 +2569,10 @@ function applyLangStrings() {
   setText('#cal-btn-1', S('calAdd'));
   /* S4 invitation + countdown */
   setWords($('#s4 .script-h:not(.script-h--small)'), S('together'));
-  setWords($('.script-h--small'), S('forever'));
+  $$('.script-h--small').forEach((el) => setWords(el, S('forever'))); // Stage 10: S4 + the S13 finale both carry the line
   setAllText('.tile-label', [S('days'), S('hours'), S('minutes'), S('seconds')]);
   $('#countdown').setAttribute('aria-label', S('cdLabel')); // Pass 10: timer label follows the language
+  const cdf = $('#countdown-finale'); if (cdf) cdf.setAttribute('aria-label', S('cdLabel')); // Stage 10: the finale timer too
   setText('.muhurat-line', S('muhurat'));
   /* typewriter lines: if already typed, swap the full line; if not started,
      the observer will type the translated text when the section arrives */
