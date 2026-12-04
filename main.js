@@ -715,11 +715,21 @@ function sfxSilk() {
 /* pencil sketch — one soft graphite tick as Beat 2 begins (only audible
    if the guest has already woken the audio graph with a diya press) */
 function sfxPencil() { if (sfxNoise(0.22, 0.012, 'highpass', 2600, 2600)) sfxLog('pencil'); }
-/* colour bloom — a warm two-note swell as the sketch comes alive (Beat 3) */
+/* colour bloom — a warm swell as the sketch comes alive (Beat 3). Stage 3:
+   three notes now (523/659/784) — the bloom has a top voice, like a chord
+   resolving, not a plain interval. */
 function sfxBloom() {
   const a = sfxTone(523.25, 0.026, 0.9, 'sine');
   setTimeout(() => { if (sfxLive()) sfxTone(659.25, 0.024, 0.9, 'sine'); }, 90);
+  setTimeout(() => { if (sfxLive()) sfxTone(783.99, 0.02, 0.9, 'sine'); }, 180);
   if (a) sfxLog('bloom');
+}
+/* low drone — the deep foundation under the entry bell chord: two low
+   voices (98 + 147 Hz) swelling slowly as the gate opens. Stage 3. */
+function sfxDrone() {
+  const a = sfxTone(98, 0.012, 2.6, 'sine');
+  setTimeout(() => { if (sfxLive()) sfxTone(147, 0.01, 2.4, 'sine'); }, 200);
+  if (a) sfxLog('drone');
 }
 /* the dolly's air — a long soft swell as the camera glides through the
    arch (Stage 2, fired at q≈0.45 of the JS dolly); the attack is slow
@@ -738,6 +748,15 @@ function sfxChime2() {
   bellChime(1046);
   setTimeout(() => { if (sfxLive()) bellChime(1318); }, 140);
   sfxLog('chime2');
+}
+/* three-note keepsake chime — the guest takes the invitation home (Stage 3):
+   the same royal bells, one voice higher, so the keepsake feels like the
+   top of the arc rather than a repeat of the RSVP landing. */
+function sfxChime3() {
+  bellChime(1046);
+  setTimeout(() => { if (sfxLive()) bellChime(1318); }, 140);
+  setTimeout(() => { if (sfxLive()) bellChime(1568); }, 280);
+  sfxLog('chime3');
 }
 const muteBtn = $('#mute-toggle');
 function applyMuteUI() { muteBtn.classList.toggle('muted', musicLevel === 0); muteBtn.setAttribute('aria-pressed', musicLevel === 0 ? 'true' : 'false'); }
@@ -1066,6 +1085,7 @@ function openGateway() {
   hero.classList.add('dolly-js');
   hero.classList.add('ribbon-open');
   sfxSilk();
+  sfxDrone(); // Stage 3: the low drone beds the entry bell chord
   /* Pass 10: a keyboard guest's focus sits on the open button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (below, beside the 'written' cue). */
@@ -1137,7 +1157,12 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     arch = $('#s2-arch'), corr = $('#s2-corridor'), shaft = $('#s2-shaft'),
     court = $('#s2-courtyard'), flash = $('#s2-flash'), couple = $('#s2-couple'),
     halo = $('#s2-namehalo'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block'),
-    bg = document.getElementById('sunrise-bg');
+    bg = document.getElementById('sunrise-bg'),
+    /* Stage 3 · courtyard/corridor craft overlays — driven on the same
+       phases as the plates they dress (garland + lanterns with the
+       courtyard, motes + second shaft with the corridor). */
+    garland = $('#s2-garland'), lanterns = $('#s2-lanterns'),
+    motes = $('#s2-motes'), shaft2 = $('#s2-shaft2');
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -1192,12 +1217,20 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
         corr.style.transform = `translateX(${lerp(-3.5, 3.5, corrPan).toFixed(2)}%) scale(${lerp(1.08, 1, corrPan).toFixed(4)})`;
       }
       if (shaft) shaft.style.opacity = (clamp01(1 - Math.abs(p - 0.91) / 0.03) * 0.9).toFixed(3);
+      /* Stage 3 · the second shaft crosses the first at 60% strength, and
+         the dust motes drift only while the corridor is the plate. */
+      if (shaft2) shaft2.style.opacity = (clamp01(1 - Math.abs(p - 0.91) / 0.03) * 0.55).toFixed(3);
+      if (motes) motes.style.opacity = phCorr.toFixed(3);
       /* .95–1.0: courtyard — crossfade in at 1.06→1.0, ivory flash on arrival */
       const phCourt = clamp01((p - 0.95) / 0.05);
       if (court) {
         court.style.opacity = phCourt.toFixed(3);
         court.style.transform = `scale(${lerp(1.06, 1, phCourt).toFixed(4)})`;
       }
+      /* Stage 3 · the garland and the lantern glows arrive with the
+         courtyard — the celebration is dressed by the time the guest does. */
+      if (garland) garland.style.opacity = phCourt.toFixed(3);
+      if (lanterns) lanterns.style.opacity = phCourt.toFixed(3);
       if (flash) flash.style.opacity = (p < 0.95 ? 0 : clamp01(1 - (p - 0.95) / 0.035) * 0.85).toFixed(3);
       /* titles: script names over the gate, gone by .62 (a breath of pure
          pass-through darkness), caps names rise over the named arch
@@ -1768,7 +1801,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      set on :root invalidates the whole document's style every frame and
      doubled the scroll p95 (16.8 → 33.3 ms in the A/B); scoped writes on
      the leaf headings cost nothing measurable. */
-  const family = $$('.venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names');
+  /* Stage 3: the extended foil family (caps headings, programme numerals,
+     person/member names, scratch + wishes headings, date line) joins the
+     tilt-reactive light — same leaf-element vars, same cheap ticker. */
+  const family = $$('.venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names, .event-no, .person-name, .member-name, .scratch-title, .wishes-h, .date-line');
   const hero = $$('#title-2 .name-caps');
   let target = 0, cur = 0, lastX = null, lastX2 = null;
   addEventListener('pointermove', (e) => {
@@ -2010,7 +2046,7 @@ watchReveals(document);
      drawn on a client-side canvas. No server, no tracking. */
   const keepBtn = $('#keepsake-btn');
   if (keepBtn) keepBtn.addEventListener('click', () => {
-    sfxTick(740);
+    sfxChime3(); // Stage 3: the keepsake gets the three-note arc, not a tick
     try {
       const img = new Image();
       img.onload = () => {
