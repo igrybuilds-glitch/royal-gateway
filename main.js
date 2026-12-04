@@ -1355,6 +1355,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
        phases as the plates they dress (garland + lanterns with the
        courtyard, motes + second shaft with the corridor). */
     garland = $('#s2-garland'), lanterns = $('#s2-lanterns'),
+    skydress = $('#s2-skydress'), roadwarm = $('#s2-roadwarm'),
     motes = $('#s2-motes'), shaft2 = $('#s2-shaft2'),
     /* Stage 9 · the sign + corridor lights (see style.css) */
     archlight = $('#s2-archlight'), corrlight = $('#s2-corridorlight'),
@@ -1412,6 +1413,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
         road.style.transform = `translateX(${lerp(-3, 3, roadProg).toFixed(2)}%) scale(${lerp(1.1, 1, phRoadIn).toFixed(4)})`;
       }
       if (roadlabel) roadlabel.style.opacity = phRoad.toFixed(3);
+      if (roadwarm) roadwarm.style.opacity = phRoad.toFixed(3);
       if (baraat) {
         baraat.style.opacity = phRoad.toFixed(3);
         baraat.style.transform = `translateX(${lerp(-6, 6, roadProg).toFixed(2)}%)`;
@@ -1485,6 +1487,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          courtyard — the celebration is dressed by the time the guest does. */
       if (garland) garland.style.opacity = phCourt.toFixed(3);
       if (lanterns) lanterns.style.opacity = phCourt.toFixed(3);
+      if (skydress) skydress.style.opacity = phCourt.toFixed(3);
       if (flash) flash.style.opacity = (p < 0.95 ? 0 : clamp01(1 - (p - 0.95) / 0.035) * 0.85).toFixed(3);
       /* titles: script names over the gate, gone by .62 (a breath of pure
          pass-through darkness), caps names rise over the named arch
@@ -1615,7 +1618,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      range plus a stronger lattice, so the foil reads as foil in a still. */
   grad.addColorStop(0, '#F2600C'); grad.addColorStop(.5, '#D84A08'); grad.addColorStop(1, '#A81F0D');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(233,199,102,.45)'; ctx.lineWidth = 1;   // faint lattice underlay
+  ctx.strokeStyle = 'rgba(233,199,102,.65)'; ctx.lineWidth = 1.5;   // faint lattice underlay
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
   /* Stage 11 · a metallic sheen band across the foil — the flat orange
@@ -1634,6 +1637,16 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   core.addColorStop(0.5, 'rgba(255,244,210,.5)');
   core.addColorStop(1, 'rgba(255,240,200,0)');
   ctx.fillStyle = core; ctx.fillRect(-22, -H, 44, H * 2);
+  ctx.restore();
+  /* Stage 13 · T9: a second, cooler sheen band crossing the first, so the
+     foil reads as hammered metal instead of one flat stripe. */
+  ctx.save();
+  ctx.translate(W / 2, H / 2); ctx.rotate(0.4);
+  const sheen2 = ctx.createLinearGradient(-100, 0, 100, 0);
+  sheen2.addColorStop(0, 'rgba(255,235,180,0)');
+  sheen2.addColorStop(0.5, 'rgba(255,235,180,.3)');
+  sheen2.addColorStop(1, 'rgba(255,235,180,0)');
+  ctx.fillStyle = sheen2; ctx.fillRect(-100, -H, 200, H * 2);
   ctx.restore();
   /* Pass 7: the pill text is a variable, not a literal — the language
      toggle redraws it (wider when the Hindi line needs it). */
@@ -1656,7 +1669,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     if (interacted) return;
     const pc = document.createElement('canvas'); pc.width = pc.height = 90;
     pc.getContext('2d').drawImage(jimg, 0, 0, 90, 90);
-    ctx.save(); ctx.globalAlpha = 0.32; ctx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.globalAlpha = 0.45; ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = ctx.createPattern(pc, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.restore(); drawPill();
   };
@@ -2524,7 +2537,7 @@ watchReveals(document);
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
-  ['cal-btn-1', 'cal-btn-2'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', ics); });
+  ['cal-btn-1', 'cal-btn-2'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => { sfxTick(740); ics(); }); });
   const replay = $('#replay-btn');
   if (replay) replay.addEventListener('click', () => { sfxTick(880); scrollTo(0, 0); setTimeout(() => location.reload(), 60); });
   /* Map facade (Pass 6, gap-list upgrade 10): the venue map is a painted
@@ -2573,6 +2586,12 @@ watchReveals(document);
     });
     if (hostBtns.children.length) hostRow.hidden = false;
   }
+  /* Stage 13 · T13: the external links were silent — Get Directions, the
+     closing RSVP links and the family host buttons get a tick too. */
+  const db = document.getElementById('directions-btn');
+  if (db) db.addEventListener('click', () => sfxTick(740));
+  $$('.closing-rsvp a').forEach((a) => a.addEventListener('click', () => sfxTick(740)));
+  $$('.host-btn').forEach((a) => a.addEventListener('click', () => sfxTick(740)));
   /* Keepsake card (Pass 6, gap-list differentiator 6): the finale is the
      screen guests screenshot — this hands them the designed version to
      take home: palace art, the couple's names, the date and the hashtag,
