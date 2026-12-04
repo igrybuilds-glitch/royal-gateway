@@ -257,7 +257,7 @@ body.playing .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.2
   .foil, .venue-name, .banner-name, .rsvp-script, .closing-hash, .closing-names { animation: none !important; }
   .diya-flame, .diya-bowl, .lantern { animation: none !important; }
   .w { opacity: 1; transform: none; transition: none; }
-  .hero-zoom, .gateway, .doorway-glow { transition: none; }
+  .hero-zoom, .lg-colour, .lg-stage, .lg-ribbon, .lg-arch-line, .doorway-glow { transition: none; }
 }
 
 /* Gold-foil shimmer for gold display text: an animated gradient clipped to the
@@ -365,25 +365,120 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   border: 1px solid rgba(233,199,102,.55); outline: 1px solid rgba(233,199,102,.28); outline-offset: 4px; }
 .hero-zoom { position: absolute; inset: 0; transition: transform 2.6s var(--ease-expo); transform-origin: 50% 61%; will-change: transform; }
 .hero-zoom.zooming { transform: scale(2.6); }
-.gateway { position: absolute; inset: 0; transition: transform 2.6s var(--ease-expo);
-  /* A2: gateway wall WITHOUT doors — the doorway is a warm cream-gold glow;
-     the door leaves (A3) sit on top and swing open to reveal it.
-     AVIF first (image-set), WebP fallback — same art, ~45% fewer bytes. */
-  background: url("assets/gateway-wall-nodoor.webp") center / cover no-repeat #0e3a34;
-  background-image: image-set(url("assets/gateway-wall-nodoor.avif") type("image/avif"), url("assets/gateway-wall-nodoor.webp") type("image/webp")); }
-/* dolly-through: the wall itself pushes in slower than the camera layer, and the
-   leaves swing wider and drift outward — layered speeds read as travelling
-   THROUGH the arch instead of watching doors swing on a flat card */
-.hero.open .gateway { transform: scale(1.24); }
-.leaf { position: absolute; top: 24%; height: 68%; width: 16%; z-index: 2;
-  /* A3: door leaves, split from the generated studded door pair */
-  background-size: cover; background-position: center top; background-repeat: no-repeat;
-  border-radius: 999px 999px 4px 4px; box-shadow: 0 6px 24px rgba(0,0,0,.45);
-  transition: transform 1.6s ease-in-out, opacity 1.6s ease-in-out; }
-.leaf--left { left: 34%; transform-origin: left center; background-image: url("assets/door-left.webp"); }
-.leaf--right { right: 34%; transform-origin: right center; background-image: url("assets/door-right.webp"); }
-.hero.open .leaf--left { transform: perspective(1200px) rotateY(-106deg) translateX(-14%); opacity: .9; }
-.hero.open .leaf--right { transform: perspective(1200px) rotateY(106deg) translateX(14%); opacity: .9; }
+.hero-zoom { position: absolute; inset: 0; transition: transform 2.6s var(--ease-expo); transform-origin: 50% 61%; will-change: transform; }
+.hero-zoom.zooming { transform: scale(2.6); }
+/* ---------- Stage 1 · Lohagarh gate stage ----------
+   The real Lohagarh Fort & Resort, Kukas, as a stacked plate:
+   aerial → approach → pencil line → conversion → full-colour gate.
+   Beat classes lg-b0..lg-b4 land on #s1 (JS sequencer); only
+   transform / opacity / clip-path animate. The gate frames are
+   landscape 1080×720, shown cover with the arch mouth (50% × 62%)
+   as the focal point — the same origin the dolly and the S2 zoom use. */
+.lg-stage { position: absolute; inset: 0; overflow: hidden; background: var(--ivory);
+  transition: transform 2s cubic-bezier(.65,0,.25,1); }
+.lg-layer { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat;
+  opacity: 0; will-change: transform, opacity, clip-path; }
+.lg-aerial { background: url("assets/lohagarh-aerial.webp") 50% 50% / cover no-repeat #e8d9b0;
+  background-image: image-set(url("assets/lohagarh-aerial.avif") type("image/avif"), url("assets/lohagarh-aerial.webp") type("image/webp"));
+  transform: scale(1.15); transition: opacity .6s ease, transform 2.4s cubic-bezier(.22,.61,.21,1); }
+.lg-approach { background: url("assets/lohagarh-approach.webp") 50% 50% / cover no-repeat #e8d9b0;
+  background-image: image-set(url("assets/lohagarh-approach.avif") type("image/avif"), url("assets/lohagarh-approach.webp") type("image/webp"));
+  transform: translateY(12px) scale(1.06); transition: opacity .5s ease, transform 1.6s ease; }
+.lg-line { background: url("assets/lohagarh-line.webp") 50% 62% / cover no-repeat #f7f0de;
+  background-image: image-set(url("assets/lohagarh-line.avif") type("image/avif"), url("assets/lohagarh-line.webp") type("image/webp"));
+  clip-path: inset(0 100% 0 0); transition: clip-path 1.6s ease-in-out, opacity .3s ease; }
+.lg-convert { background: url("assets/lohagarh-convert.webp") 50% 62% / cover no-repeat #f7f0de;
+  background-image: image-set(url("assets/lohagarh-convert.avif") type("image/avif"), url("assets/lohagarh-convert.webp") type("image/webp"));
+  clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65,0,.25,1), opacity .3s ease; }
+.lg-colour { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
+  background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp"));
+  filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s ease .9s, filter 1.2s ease .9s; }
+/* Beat 0 — establishing: the aerial drifts down over the resort */
+#s1.lg-b0 .lg-aerial { opacity: 1; transform: scale(1.02); }
+/* Beat 1 — approach: crossfade to the forecourt walk */
+#s1.lg-b1 .lg-aerial { opacity: 0; }
+#s1.lg-b1 .lg-approach { opacity: 1; transform: translateY(0) scale(1); }
+/* Beat 2 — the sketch draws itself: diagonal clip sweep + the scalloped
+   arch strokes itself in graphite, then fades as Beat 3 begins */
+#s1.lg-b2 .lg-approach { opacity: 0; }
+#s1.lg-b2 .lg-line { opacity: 1; clip-path: inset(0 0 0 0); }
+.lg-arch-line { position: absolute; left: 50%; top: 57%; width: min(46vmin, 340px); height: auto;
+  transform: translate(-50%, -50%); z-index: 2; pointer-events: none; opacity: 0; }
+.lg-arch-line path { fill: none; stroke: #4a4640; stroke-width: 2.5; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; }
+#s1.lg-b2 .lg-arch-line { opacity: 1; transition: opacity .3s ease; }
+#s1.lg-b2 .lg-arch-line path { animation: lg-arch-draw .9s ease .5s forwards; }
+@keyframes lg-arch-draw { to { stroke-dashoffset: 0; } }
+#s1.lg-b3 .lg-arch-line, #s1.lg-b4 .lg-arch-line { opacity: 0; transition: opacity .4s ease; }
+/* Beat 3 — conversion: the sweep brings the half-alive frame, then the
+   full-colour gate lands, the stage gains depth, one gold shimmer passes */
+/* Stage-1 fix: the pencil line must NOT fade at Beat 3 — it stays visible
+   AHEAD of the conversion sweep (colour | line reads as a transformation
+   front); fading it left blank ivory where the sweep had not reached. */
+#s1.lg-b3 .lg-convert { opacity: 1; clip-path: inset(0 0 0 0); }
+#s1.lg-b3 .lg-colour, #s1.lg-b4 .lg-colour { opacity: 1; filter: saturate(1); }
+#s1.lg-b3 .lg-stage, #s1.lg-b4 .lg-stage { transform: scale(1.045); }
+.lg-warm { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(60,20,0,.32) 100%);
+  transition: opacity 1.2s ease .9s; }
+#s1.lg-b3 .lg-warm, #s1.lg-b4 .lg-warm { opacity: 1; }
+.lg-shimmer { position: absolute; inset: -20% -30%; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent 42%, rgba(255,240,200,.16) 50%, transparent 58%); }
+#s1.lg-b3 .lg-shimmer { animation: lg-shimmer .9s ease 1.1s 1 both; }
+@keyframes lg-shimmer {
+  0% { opacity: 0; transform: translateX(-120%) skewX(-12deg); }
+  15% { opacity: 1; } 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(120%) skewX(-12deg); } }
+/* Beat 4 — the ribbon, dressed on the alive gate; it unties on Tap to Open */
+.lg-ribbon { position: absolute; left: 0; right: 0; top: 50%; height: 90px; z-index: 3;
+  pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+#s1.lg-b4 .lg-ribbon { opacity: 1; }
+.lg-band { position: absolute; top: 10px; width: 50%; height: 22px;
+  background: linear-gradient(180deg, #8a2a22 0%, #6e1b1b 45%, #571310 100%);
+  border-top: 2px solid var(--gold-2); border-bottom: 2px solid var(--gold-2);
+  box-shadow: 0 4px 14px rgba(20,5,0,.45);
+  transition: transform .7s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
+.lg-band--l { left: 0; transform-origin: 0 50%; }
+.lg-band--r { right: 0; transform-origin: 100% 50%; }
+.lg-bow { position: absolute; left: 50%; top: -10px; width: 124px; height: 99px;
+  transform: translateX(-50%); overflow: visible; }
+.bow-loop path { fill: #7c1d12; stroke: var(--gold-2); stroke-width: 2; }
+.bow-tail { fill: #6e1b1b; stroke: var(--gold-2); stroke-width: 1.5; }
+.bow-knot { fill: #571310; stroke: var(--gold-2); stroke-width: 2; }
+.bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s ease; }
+.lg-swag { position: absolute; left: 12%; right: 12%; top: 38px; height: 22px;
+  background-image: radial-gradient(circle 5px at 8px 11px, #f59b23 96%, transparent),
+    radial-gradient(circle 4px at 26px 6px, #e08b1f 96%, transparent),
+    radial-gradient(circle 5px at 44px 12px, #f7b733 96%, transparent),
+    radial-gradient(circle 4px at 62px 7px, #e08b1f 96%, transparent);
+  background-size: 72px 22px; background-repeat: repeat-x; opacity: .95;
+  transition: opacity .7s ease .1s; }
+/* the untie: bow loops spring open, the knot vanishes, the two band halves
+   part and drop with a silk swing (staggered 60 ms), the swag fades */
+#s1.ribbon-open .bow-loop--l { transform: rotate(-42deg) scale(.55); opacity: 0; }
+#s1.ribbon-open .bow-loop--r { transform: rotate(42deg) scale(.55); opacity: 0; }
+#s1.ribbon-open .bow-tail { transform: translateY(10px) scale(.7); opacity: 0; }
+#s1.ribbon-open .bow-knot { transform: scale(0); opacity: 0; }
+#s1.ribbon-open .lg-band--l { transform: translateX(-34%) translateY(26px) rotate(-7deg); opacity: 0; }
+#s1.ribbon-open .lg-band--r { transform: translateX(34%) translateY(26px) rotate(7deg); opacity: 0; transition-delay: 60ms; }
+#s1.ribbon-open .lg-swag { opacity: 0; }
+/* the painted diya rows on the steps flare once as the ribbon parts */
+.lg-diyaflare { position: absolute; left: 50%; top: 62%; width: 72%; height: 26%; z-index: 2;
+  transform: translate(-50%, -50%); pointer-events: none; opacity: 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,190,80,.55), transparent 70%);
+  transition: opacity .2s ease; }
+#s1.ribbon-open .lg-diyaflare { opacity: .9; }
+/* a guest tapping open early jumps straight to the alive gate — no
+   half-drawn sketch mid-dolly: the beat transitions freeze, the ribbon's
+   own untie animation still plays, and the colour layer keeps ONLY its
+   2.6 s dolly transform (its opacity/filter snap to the alive state) */
+#s1.lg-instant .lg-aerial, #s1.lg-instant .lg-approach, #s1.lg-instant .lg-line,
+#s1.lg-instant .lg-convert, #s1.lg-instant .lg-stage, #s1.lg-instant .lg-ribbon,
+#s1.lg-instant .lg-arch-line, #s1.lg-instant .lg-warm { transition: none !important; animation: none !important; }
+#s1.lg-instant .lg-colour { transition: transform 2.6s var(--ease-expo) !important; }
+/* dolly-through: the colour layer pushes in slower than the camera layer,
+   so the camera travels THROUGH the arch instead of scaling a poster */
+.hero.open .lg-colour { transform: scale(1.24); }
 .hero-ui { position: absolute; left: 0; right: 0; bottom: 11%; z-index: 3; text-align: center; transition: opacity .3s ease; }
 .hero.open .hero-ui { opacity: 0; pointer-events: none; }
 .open-btn { width: 84px; height: 84px; border-radius: 50%; border: 2px solid #fff3; cursor: pointer; position: relative;
@@ -391,8 +486,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .open-btn::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--gold-1); animation: pulse-ring 1.6s ease-out infinite; }
 @keyframes pulse-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.25); opacity: 0; } }
 .hand-icon { width: 36px; height: 36px; }
-.tap-label { margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #fdf6dd; }
-.wedding-of { margin-top: 26px; font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 4px; color: #fdf6dd; }
+.tap-label { margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #fdf6dd; text-shadow: 0 1px 12px rgba(43, 16, 0, .5), 0 0 3px rgba(43, 16, 0, .35); }
+.wedding-of { margin-top: 26px; font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 4px; color: #fdf6dd; text-shadow: 0 1px 12px rgba(43, 16, 0, .5), 0 0 3px rgba(43, 16, 0, .35); }
 .hero-names { font-family: "Great Vibes", cursive; font-size: 44px; color: #fff8e6; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
 .cream-wipe { position: absolute; inset: 0; background: var(--ivory); opacity: 0; pointer-events: none; transition: opacity .5s ease; z-index: 5; }
 .hero.wipe .cream-wipe { opacity: 1; }
@@ -405,10 +500,40 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .sunrise-bg { position: absolute; inset: 0; background:
   radial-gradient(circle 34vmin at 50% 68%, rgba(255,214,130,.95) 0%, rgba(255,183,102,.45) 45%, transparent 70%),
   linear-gradient(180deg, #f9efdb 0%, #f7d9ae 42%, #f0a868 78%, #e08b4e 100%); }
-.palace-bg { position: absolute; inset: -4%; opacity: 0; will-change: transform, opacity;
-  /* A4: palace at sunset panorama (lake reflection, zoom origin 50% 62% per JS) */
-  background: url("assets/palace-sunset.webp") center / cover no-repeat #e08b4e;
-  background-image: image-set(url("assets/palace-sunset.avif") type("image/avif"), url("assets/palace-sunset.webp") type("image/webp")); }
+/* Stage 1 · the Lohagarh chain: gate → named arch → corridor → courtyard.
+   All four are opaque plates (cover, arch mouth 50% / 62%); the gate is
+   behind the preloader gate, the other three + the couple portrait are
+   lazy-loaded by JS during the S1 beats and get their backgrounds set
+   inline once in cache. JS writes transform/opacity every frame on the
+   shared ticker — no CSS transitions here, or the scrub would lag. */
+.s2-layer { position: absolute; inset: -4%; background-size: cover; background-repeat: no-repeat;
+  opacity: 0; will-change: transform, opacity; }
+.s2-gate { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
+  background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp")); }
+.s2-arch { background-position: 50% 50%; background-color: #e8d9b0; }
+.s2-corridor { background-position: 50% 50%; background-color: #e8d9b0; }
+.s2-courtyard { background-position: 50% 62%; background-color: #e8d9b0; }
+/* the arch interior darkens as the camera passes through the doorway */
+.s2-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(38% 30% at 50% 62%, transparent 52%, rgba(0,0,0,.88) 100%); }
+/* one warm light-shaft sweep across the corridor's jaali shadows, mid-beat */
+.s2-shaft { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,220,150,.30) 50%, transparent 60%); }
+/* the arrival: a 40 ms ivory flash as the courtyard lands */
+.s2-flash { position: absolute; inset: 0; z-index: 3; background: var(--ivory); opacity: 0; pointer-events: none; }
+/* the hand-painted couple, in a gold arch frame, rising below the caps
+   names as the named arch arrives — the couple standing in the gateway */
+.s2-couple { position: absolute; left: 50%; top: 47%; width: min(320px, 56vw); aspect-ratio: 720 / 904;
+  margin: 0; z-index: 2; opacity: 0; transform: translateX(-50%) translateY(14px);
+  border-radius: 999px 999px 10px 10px; border: 3px solid var(--gold-2);
+  outline: 1px solid rgba(233,199,102,.6); outline-offset: 4px;
+  box-shadow: 0 18px 44px rgba(20,8,0,.5), inset 0 0 0 1px rgba(255,250,230,.4);
+  background-size: cover; background-position: 50% 28%; background-color: #3a2412; will-change: transform, opacity; }
+.title-block { will-change: transform, opacity; }
+/* soft dark halo behind the caps names over the bright named arch */
+.s2-namehalo { position: absolute; left: 0; right: 0; top: 12%; height: 38%; z-index: 2;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(46% 62% at 50% 50%, rgba(58,18,0,.5), rgba(58,18,0,.22) 55%, transparent 78%); }
 .title-block { position: absolute; left: 0; right: 0; top: 18%; text-align: center; z-index: 3; }
 .title-state { position: absolute; left: 0; right: 0; top: 0; }
 .title-state--2 { opacity: 0; }
@@ -684,7 +809,6 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   .event-row .banner-wrap, .event-row--flip .banner-wrap { width: 100%; justify-content: center; padding: 0 0 0 48px; }
   .event-row .date-side, .event-row--flip .date-side { width: 100%; text-align: center; padding: 0; order: -1; }
   .wishes-grid { grid-template-columns: 1fr; }
-  .leaf { width: 23%; top: 27%; height: 65%; } .leaf--left { left: 27%; } .leaf--right { right: 27%; }
   .date-panel { inset: 22px 26px; }
   .date-line { font-size: 23px; }
   .carousel { height: 470px; }
@@ -717,9 +841,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset .3s ease; }
 
 /* ---------- Hero life: Ken Burns + breathing button glow ---------- */
-.gateway { animation: ken-burns 26s ease-in-out infinite alternate; will-change: scale; }
+.lg-colour { animation: ken-burns 26s ease-in-out infinite alternate; will-change: scale; }
 @keyframes ken-burns { from { scale: 1; } to { scale: 1.045; } }
-.open-btn { animation: pulse-ring 1.6s ease-out infinite, btn-breathe 3.2s ease-in-out infinite; }
+/* Stage-1 fix: pulse-ring animates opacity to 0 — it belongs ONLY on the
+   ::after ring; on the button itself it made the guest's one CTA blink
+   invisible every 1.6s (caught in beat screenshots). */
+.open-btn { animation: btn-breathe 3.2s ease-in-out infinite; }
 @keyframes btn-breathe {
   0%, 100% { box-shadow: 0 6px 18px rgba(94,20,16,.35), 0 0 0 0 rgba(233,199,102,0); }
   50% { box-shadow: 0 6px 18px rgba(94,20,16,.35), 0 0 26px 5px rgba(233,199,102,.45); } }
@@ -785,16 +912,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   filter: drop-shadow(0 2px 12px rgba(60,10,5,.45)); }
 @keyframes foil-drift { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 
-/* ---------- Layered palace parallax + dusk ---------- */
-.palace-band { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: url("assets/palace-sunset.webp") center/cover no-repeat; will-change: transform;
-  background-image: image-set(url("assets/palace-sunset.avif") type("image/avif"), url("assets/palace-sunset.webp") type("image/webp")); }
-.palace-band--sky { -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 97%);
-  mask-image: linear-gradient(180deg, #000 76%, transparent 97%); }
-.palace-band--fg { -webkit-mask-image: linear-gradient(180deg, transparent 72%, #000 93%);
-  mask-image: linear-gradient(180deg, transparent 72%, #000 93%); }
-.palace-dusk { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, rgba(24,20,66,.5), rgba(46,20,60,.18) 55%, rgba(16,10,40,.34)); }
+/* ---------- Layered palace parallax + dusk ----------
+   RETIRED Stage 1: the S2 chain is the Lohagarh gate → named arch →
+   corridor → courtyard (.s2-layer above); the sunset-palace bands are
+   gone with the generic art. palace-sunset.webp itself STAYS in assets
+   — the keepsake canvas paints it (main.js), so it stays preloaded. */
 
 /* ---------- Glass: countdown tiles ---------- */
 .tile--orange::before { background: linear-gradient(160deg, rgba(208,80,20,.88), rgba(178,54,10,.78));
@@ -847,7 +969,6 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .door-card__window.doors-open::after, .member-frame.doors-open::after { opacity: .7; }
 
 /* ---------- Doors & portraits: cinematic eases ---------- */
-.leaf { transition: transform 1.7s cubic-bezier(.65,0,.25,1.08); }
 .jaali-door { transition: transform 1.35s cubic-bezier(.22,1,.36,1); }
 .door-card__window .jaali-door, .member-frame .jaali-door { transition-duration: 1.45s; }
 .door-card__window img.portrait, .member-frame img.portrait { transition: transform 1.9s var(--ease-expo) .15s; }
@@ -1074,7 +1195,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 
 /* ---------- Reduced motion: Pass-4 additions ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .gateway, .open-btn, .side-mandala-in, .banner.unrolled, .banner-pendant,
+  .lg-colour, .open-btn, .side-mandala-in, .banner.unrolled, .banner-pendant,
   .finale .desert-footer, .star-layer, .desert-caravan, .desert-caravan-bob, .desert-dust i, .desert-shimmer, #s2.ink-light #title-2 .name-caps { animation: none !important; }
   .peacock-fan i { animation: none !important; transform: rotate(var(--fr, 0deg)) scale(1); opacity: .5; }
   .henna path, .henna circle { stroke-dashoffset: 0; animation: none !important; }
@@ -1090,13 +1211,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .diya.holding .diya-glow { opacity: calc(var(--hold, 0) * .85); transition: none; }
 .diya.lighting .diya-flame { transform: translateX(-50%) scale(1); transition: transform .65s var(--ease-expo); }
 .diya.lighting .diya-glow { opacity: 1; transition: opacity .65s ease; }
-/* the world answers the rite: the gateway warms as the lamps catch.
-   Pass 6 fix: this shorthand originally REPLACED the gateway's 2.6s transform
-   transition (Pass 5 oversight) — the dolly push-in snapped instead of easing.
-   Both properties are now listed, so the wall eases in AND warms. */
-.gateway { transition: transform 2.6s var(--ease-expo), filter 1.1s ease; }
-#s1.one-lit .gateway { filter: brightness(1.045) saturate(1.04); }
-#s1.both-lit .gateway { filter: brightness(1.08) saturate(1.07); }
+/* the world answers the rite: the Lohagarh gate warms as the lamps catch.
+   Pass 6 fix (carried over from the old gateway wall): the wall's 2.6s
+   transform transition once got replaced by a filter shorthand and the
+   dolly snapped — both properties are listed in the base .lg-colour rule,
+   so the gate eases in AND warms. (The base rule's .9 s filter delay also
+   paces this warming: flame first, gate bloom a beat later.) */
+#s1.one-lit .lg-colour { filter: brightness(1.045) saturate(1.04); }
+#s1.both-lit .lg-colour { filter: brightness(1.08) saturate(1.07); }
 /* no two hanging things swing alike: per-banner pendulum periods + phases */
 .banner--ev1 .banner-pendant { animation-duration: 3.4s; animation-delay: -.6s; }
 .banner--ev2 .banner-pendant { animation-duration: 4.3s; animation-delay: -1.8s; }
@@ -1119,7 +1241,7 @@ body.eco .side-mandala-in { animation: none; }
 body.eco .desert-caravan, body.eco .desert-caravan-bob, body.eco .desert-dust i, body.eco .desert-shimmer { animation: none; }
 body.eco .banner.unrolled { animation: unroll-p4 1.15s var(--ease-expo) both; }
 body.eco .tile::after { animation: none; }
-body.eco .gateway { animation: none; }
+body.eco .lg-colour { animation: none; }
 
 /* ================================================================
    PASS 6 — tear-off calendar, map facade, elders' row, keepsake
@@ -1186,9 +1308,14 @@ body.eco .gateway { animation: none; }
    motion — all now snap to final states. (JS side: the petal canvas
    draws one still frame when REDUCED instead of looping.) */
 @media (prefers-reduced-motion: reduce) {
-  .gateway, .tile::after, .chevron, .caret, .open-btn, .open-btn::after,
+  .lg-colour, .tile::after, .chevron, .caret, .open-btn, .open-btn::after,
   .diya:not(.lit) .diya-bowl, .scratch-zone.attn,
   .scratch-zone:not(.touched) .reveal-tag { animation: none !important; }
+  /* Stage 1: the ribbon untie is a fade only — no silk swing, no drop */
+  .lg-band, .lg-bow, .bow-loop, .bow-tail, .bow-knot, .lg-swag { transition: opacity .3s ease !important; }
+  #s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r, #s1.ribbon-open .bow-loop--l,
+  #s1.ribbon-open .bow-loop--r, #s1.ribbon-open .bow-tail { transform: none; }
+  .lg-arch-line path { animation: none !important; }
   .banner.unrolled { animation: none !important; transform: none; opacity: 1; }
   .rv { opacity: 1; transform: none; transition: none; }
   .venue-card.rv, .wishes-card.rv, .divider.rv { transform: none; }

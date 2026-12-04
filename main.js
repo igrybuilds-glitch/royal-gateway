@@ -194,14 +194,14 @@ function onTick(fn) { TICKERS.push(fn); }
      rule: everything is in before the guest arrives). AVIF where the browser
      supports it (~45% lighter), WebP otherwise; the format is sniffed with a
      1-pixel test image so the preloader fetches exactly what the page will. */
-  const AVIF_NAMES = ['gateway-wall-nodoor', 'palace-sunset', 'desert-footer', 'groom', 'bride',
+  const AVIF_NAMES = ['lohagarh-aerial', 'lohagarh-approach', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'desert-footer', 'groom', 'bride',
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-${i + 1}`)];
-  const WEBP_NAMES = ['door-left', 'door-right', 'mandala-side', 'mandala-teal', 'jaali', 'lotus', 'seal', 'car-top',
+  const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'jaali', 'lotus', 'seal', 'car-top',
     'brother', 'sister', 'banner-cloth', 'banner-hardware', 'gallery-frame', 'gallery-frame-bronze', 'map-fallback',
     'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
     ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
-  let done = 0, finished = false;
+  let done = 0, finished = false, lazyKick = () => {}; // lazyKick is assigned once the AVIF sniff resolves (below)
   const bump = () => {
     done++;
     const p = Math.min(1, done / total);
@@ -214,9 +214,11 @@ function onTick(fn) { TICKERS.push(fn); }
     if (bar) bar.style.transform = 'scaleX(1)';
     if (pct) pct.textContent = '100%';
     if (ring) ring.style.strokeDashoffset = '0';
+    lazyKick(); // Stage 1: the S2 chain starts loading now — it rides in during the S1 beats, not behind the gate
     setTimeout(() => {
       wrap.classList.add('done');
       document.body.classList.remove('is-loading');
+      startLohagarhBeats(); // the entry ceremony begins as the panels part
       setTimeout(() => wrap.remove(), 1500); // the two panels part like gates (1.05s + .22s delay)
     }, 250);
   };
@@ -234,7 +236,7 @@ function onTick(fn) { TICKERS.push(fn); }
   });
   avifOK.then((ok) => {
     const fmt = (n) => `assets/${n}.${ok && AVIF_NAMES.includes(n) ? 'avif' : 'webp'}`;
-    const phaseA = ['gateway-wall-nodoor', 'door-left', 'door-right', 'palace-sunset'].map(fmt);
+    const phaseA = ['lohagarh-aerial', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset'].map(fmt);
     const phaseB = [...AVIF_NAMES, ...WEBP_NAMES].filter((n) => !phaseA.includes(fmt(n))).map(fmt);
     const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     const musicReady = new Promise((res) => {
@@ -250,6 +252,19 @@ function onTick(fn) { TICKERS.push(fn); }
     // requested first, the music last — but everything races in parallel over
     // HTTP/2 instead of waiting in a queue; the gate still waits for ALL of it.
     const all = [...phaseA.map(loadOne), ...phaseB.map(loadOne), fontsReady.then(bump, bump), musicReady];
+    /* Stage 1 · lazy: the S2 chain (named arch, corridor, courtyard) + the
+       hand-painted couple portrait load during the S1 beats, NOT behind the
+       preloader gate — by the time the guest scrolls to S2 they are in
+       cache, and the gate never waits for them. Each layer gets its
+       background the moment its file lands (the S2 scrub reads them). */
+    lazyKick = () => {
+      const LAZY_LAYERS = { 'lohagarh-arch': '#s2-arch', 'lohagarh-corridor': '#s2-corridor', 'lohagarh-courtyard': '#s2-courtyard', 'couple-lohagarh': '#s2-couple' };
+      Object.entries(LAZY_LAYERS).forEach(([n, sel]) => {
+        const im = new Image();
+        im.onload = () => { const el = document.querySelector(sel); if (el) el.style.backgroundImage = `url("${fmt(n)}")`; };
+        im.src = fmt(n);
+      });
+    };
     Promise.all(all).then(finish);
     setTimeout(finish, 15000); // failsafe: a stuck asset must never trap a guest
   });
@@ -526,12 +541,108 @@ function bellChime(base) {
     });
   } catch (e) {}
 }
+
+/* ---------------- Stage 1 · interaction sound layer ----------------
+   A sound effect for EVERY user interaction — all synthesised, all routed
+   through the Pass-15 stem bus (stemOut()), so a guest's mute silences
+   them instantly, in-flight voices included. Peaks stay ≤ 0.05: these
+   sit UNDER the music, never over it. Nothing here needs an audio file
+   or a network fetch — ₹0, zero weight. Voices are deliberately plain
+   and warm (brass, silk, paper, wood) — never cheap or cartoonish.
+   Probe hook window.__rgSfx logs every voice fired (name + ms), so the
+   layer is behaviourally verifiable headlessly. */
+const RG_SFX = window.__rgSfx = [];
+function sfxLog(name) { RG_SFX.push({ name, t: Math.round(performance.now()) }); if (RG_SFX.length > 200) RG_SFX.shift(); }
+/* Live only once the audio graph is running (a user gesture has woken it)
+   and the guest has not muted — scheduled on a suspended context would
+   play late and mistimed, so beats that fire before any gesture stay silent. */
+function sfxLive() { return !!(actx && actx.state === 'running' && musicLevel > 0); }
+function sfxTone(freq, peak, dur, type) {
+  if (!sfxLive()) return false;
+  try {
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(stemOut());
+    o.start(t); o.stop(t + dur + 0.05);
+    return true;
+  } catch (e) { return false; }
+}
+function sfxNoise(dur, peak, fType, f0, f1) {
+  if (!sfxLive()) return false;
+  try {
+    const t = actx.currentTime;
+    const buf = actx.createBuffer(1, Math.floor(actx.sampleRate * dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const fl = actx.createBiquadFilter(); fl.type = fType; fl.Q.value = 1;
+    fl.frequency.setValueAtTime(f0, t);
+    if (f1 && f1 !== f0) fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + dur * 0.25);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    src.connect(fl); fl.connect(g); g.connect(stemOut());
+    src.start(t); src.stop(t + dur + 0.05);
+    return true;
+  } catch (e) { return false; }
+}
+/* gold tick — every button, toggle and stepper step (pitch varies by role) */
+function sfxTick(freq) { if (sfxTone(freq || 880, 0.028, 0.14, 'sine')) sfxLog('tick'); }
+/* paper swish — gallery slides changing (swipe, arrows, thumbs, keys) */
+function sfxSwish() { if (sfxNoise(0.35, 0.022, 'bandpass', 900, 300)) sfxLog('swish'); }
+/* dry rustle — scratch strokes, throttled so a fast drag is a soft
+   patter, not a machine-gun */
+let lastRustle = 0;
+function sfxRustle() {
+  const now = performance.now();
+  if (now - lastRustle < 120) return;
+  lastRustle = now;
+  if (sfxNoise(0.08, 0.016, 'highpass', 1800, 1800)) sfxLog('rustle');
+}
+/* door slide — the jaali doors parting (S3 card, S6 windows, S7 frames),
+   throttled so several doors arriving together make one soft sound */
+let lastSlide = 0;
+function sfxSlide() {
+  const now = performance.now();
+  if (now - lastSlide < 700) return;
+  lastSlide = now;
+  if (sfxNoise(0.5, 0.022, 'bandpass', 240, 520)) sfxLog('slide');
+}
+/* silk + bell — the ribbon untying on Tap to Open */
+function sfxSilk() {
+  const ok = sfxNoise(0.6, 0.02, 'bandpass', 1400, 500);
+  bellChime(1568);
+  if (ok) sfxLog('silk');
+}
+/* pencil sketch — one soft graphite tick as Beat 2 begins (only audible
+   if the guest has already woken the audio graph with a diya press) */
+function sfxPencil() { if (sfxNoise(0.22, 0.012, 'highpass', 2600, 2600)) sfxLog('pencil'); }
+/* colour bloom — a warm two-note swell as the sketch comes alive (Beat 3) */
+function sfxBloom() {
+  const a = sfxTone(523.25, 0.026, 0.9, 'sine');
+  setTimeout(() => { if (sfxLive()) sfxTone(659.25, 0.024, 0.9, 'sine'); }, 90);
+  if (a) sfxLog('bloom');
+}
+/* two-note success chime — the RSVP landing */
+function sfxChime2() {
+  bellChime(1046);
+  setTimeout(() => { if (sfxLive()) bellChime(1318); }, 140);
+  sfxLog('chime2');
+}
 const muteBtn = $('#mute-toggle');
 function applyMuteUI() { muteBtn.classList.toggle('muted', musicLevel === 0); muteBtn.setAttribute('aria-pressed', musicLevel === 0 ? 'true' : 'false'); }
 muteBtn.addEventListener('click', function () {
   musicLevel = musicLevel === 0 ? 1 : 0;
   try { localStorage.setItem('rg-muted', musicLevel === 0 ? '1' : '0'); } catch (e) {}
   applyMuteUI();
+  /* Stage 1: unmuting answers with one soft tick; muting itself stays
+     silent — the silence IS the feedback. */
+  if (musicLevel === 1) sfxTick(660);
   /* Pass 15: the mute bus follows instantly — in-flight stem voices die
      in ~50 ms (setTargetAtTime, no click); before this the stems rang on
      after muting because they bypassed the music gain. */
@@ -799,9 +910,46 @@ $$('.diya').forEach((d) => {
   d.addEventListener('pointerleave', release);
   d.addEventListener('pointercancel', release);
   d.addEventListener('click', (e) => { if (e.detail === 0) lightDiya(d, false); }); // keyboard only — pointer clicks are handled above
-});function openGateway() {
+});/* ---------------- Stage 1 · Lohagarh entry beats (S1) ----------------
+   The ceremony, timed from the moment the preloader parts: Beat 0
+   aerial (2.6 s) → Beat 1 approach (1.6 s) → Beat 2 the sketch draws
+   itself (1.6 s + 0.3 s hold) → Beat 3 sketch → 3D colour (2.0 s) →
+   Beat 4 the alive gate, ribbon dressed, diya ritual live. A guest who
+   taps open early skips straight to the alive gate (lgSkipToAlive).
+   Reduced motion: no ceremony at all — the alive gate, ribbon dressed. */
+const lgTimers = [];
+function lgLater(fn, ms) { lgTimers.push(setTimeout(fn, ms)); }
+function lgSetBeat(n) {
+  const hero = $('#s1');
+  if (!hero) return;
+  for (let i = 0; i <= 4; i++) hero.classList.toggle('lg-b' + i, i <= n);
+}
+function lgSkipToAlive() {
+  lgTimers.forEach(clearTimeout); lgTimers.length = 0;
+  const hero = $('#s1');
+  if (!hero) return;
+  hero.classList.add('lg-instant');
+  lgSetBeat(4);
+}
+function startLohagarhBeats() {
+  if (!$('#s1')) return;
+  if (REDUCED) { lgSetBeat(4); return; }
+  lgSetBeat(0);
+  lgLater(() => lgSetBeat(1), 2600);                       // Beat 1 — approach
+  lgLater(() => { lgSetBeat(2); sfxPencil(); }, 4200);     // Beat 2 — the sketch draws
+  lgLater(() => { lgSetBeat(3); sfxBloom(); }, 6100);      // Beat 3 — sketch → 3D colour
+  lgLater(() => lgSetBeat(4), 8100);                       // Beat 4 — alive gate + ribbon
+}
+function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
+  /* Stage 1: a guest tapping open early jumps straight to the alive gate
+     (lg-instant freezes the beat transitions so no half-drawn sketch is
+     ever caught mid-dolly); the ribbon unties with its silk sound, and
+     the dolly runs exactly as before. */
+  lgSkipToAlive();
+  hero.classList.add('ribbon-open');
+  sfxSilk();
   /* Pass 10: a keyboard guest's focus sits on the open button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (below, beside the 'written' cue). */
@@ -829,6 +977,7 @@ $$('.diya').forEach((d) => {
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;
+  sfxTick(880);
   if (ritualDone) { openGateway(); return; }
   // guide, don't block: cascade the ritual, then open
   openBtn.classList.add('shake');
@@ -845,6 +994,7 @@ openBtn.addEventListener('click', () => {
 const skipLink = $('#skip-link');
 if (skipLink) skipLink.addEventListener('click', (e) => {
   e.preventDefault();
+  sfxTick(880);
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
@@ -855,10 +1005,19 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   }
 });
 
-/* ---------------- S2: scroll-driven sunrise → palace → zoom ---------------- */
+/* ---------------- S2: scroll-driven Lohagarh journey ----------------
+   The 260 vh pin and the lerp are unchanged from the palace build; only
+   the art chain changes — the alive gate zooms to 2.6× at the arch mouth
+   (50% / 62%), the arch interior darkens as the camera passes through,
+   the named arch (LOHAGARH) arrives with the caps names and the
+   hand-painted couple in their gold arch frame, the corridor pans, and
+   the courtyard lands with an ivory flash. The sunrise gradient stays
+   underneath as the underlay (it shows through during the crossfades). */
 (function sunrise() {
-  const sec = $('#s2'), palace = $('#palace-bg'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block');
-  const sky = $('#palace-sky'), fg = $('#palace-fg'), pdusk = $('#palace-dusk');
+  const sec = $('#s2'), gate = $('#s2-gate'), vig = $('#s2-vignette'),
+    arch = $('#s2-arch'), corr = $('#s2-corridor'), shaft = $('#s2-shaft'),
+    court = $('#s2-courtyard'), flash = $('#s2-flash'), couple = $('#s2-couple'),
+    halo = $('#s2-namehalo'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block');
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -872,39 +1031,75 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     if (inView || Math.abs(target - current) > 0.0005) {
       current = lerp(current, target, 0.12);
       const p = current;
-    // 0–40%: palace fades in, scale 1.15→1
-    const ph1 = clamp01(p / 0.4);
-    // 40–100%: palace zoom 1→2.6, origin 50% 62%
-    const ph3 = clamp01((p - 0.4) / 0.6);
-    const scale = p < 0.4 ? lerp(1.15, 1, ph1) : lerp(1, 2.6, ph3);
-    palace.style.opacity = ph1.toFixed(3);
-    palace.style.transform = `scale(${scale.toFixed(4)})`;
-    palace.style.transformOrigin = '50% 62%';
-    // Pass 4: the panorama is three masked bands of the same art scrubbed at
-    // different rates — sky drifts least, the foreground terrace rushes most —
-    // so the zoom travels THROUGH the scene instead of scaling a poster.
-    // Feathered masks hide the seams where the bands part company.
-    if (sky) { sky.style.opacity = ph1.toFixed(3); sky.style.transform = `scale(${lerp(1.06, 1.2, ph3).toFixed(4)})`; sky.style.transformOrigin = '50% 30%'; }
-    if (fg) { fg.style.opacity = ph1.toFixed(3); fg.style.transform = `scale(${lerp(1, 3.3, ph3).toFixed(4)})`; fg.style.transformOrigin = '50% 88%'; }
-    if (pdusk) pdusk.style.opacity = (ph3 * 0.55).toFixed(3); // the sky deepens toward dusk as the zoom completes
-    // 40–70%: title State1 → State2; title gone by 80%
-    const cross = clamp01((p - 0.4) / 0.3);
-    const gone = 1 - clamp01((p - 0.7) / 0.1);
-    t1.style.opacity = (1 - cross).toFixed(3);
-    t2.style.opacity = (cross * gone).toFixed(3);
-    t1.style.transform = `scale(${lerp(1, 0.92, cross)})`;
-    t2.style.transform = `scale(${lerp(1.06, 1, cross)})`;
-      block.style.opacity = gone.toFixed(3);
-    // ink follows the light: deep maroon in the sunrise, crossfading to ivory
-    // as the darkening palace facade closes around the caps state — the title
-    // stays legible at every point of the journey (a brightness table, driven
-    // by the same scroll progress as everything else in this scene)
-    const cf = clamp01((p - 0.45) / 0.35);
-    if (Math.abs(cf - lastCf) > 0.004) {
-      lastCf = cf;
-      block.style.setProperty('--ink', `rgb(${Math.round(lerp(110, 247, cf))},${Math.round(lerp(27, 240, cf))},${Math.round(lerp(27, 222, cf))})`);
-      sec.classList.toggle('ink-light', cf > 0.5); // past halfway the names turn to foil (CSS shimmer)
-    }
+      /* 0–.2: the alive gate fades in, scale 1.15→1 (fast — the pale
+         watercolour must not ghost over the sunrise gradient) */
+      const phGate = clamp01(p / 0.2);
+      /* .35–.75: dolly through the gate — zoom 1→2.6 at the arch mouth,
+         brightness 1→1.06 in the first half (approaching the light), then
+         the arch interior darkens in the last 20% (passing through) */
+      const phZoom = clamp01((p - 0.35) / 0.4);
+      const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.6, phZoom);
+      const bright = phZoom < 0.5 ? lerp(1, 1.06, phZoom * 2) : 1.06;
+      /* .75–.83: crossfade to the named arch at 1.25, settling to 1.0 */
+      const phArch = clamp01((p - 0.75) / 0.08);
+      const archSettle = clamp01((p - 0.75) / 0.15);
+      gate.style.opacity = (phGate * (1 - phArch)).toFixed(3);
+      gate.style.transform = `scale(${zScale.toFixed(4)})`;
+      gate.style.transformOrigin = '50% 62%';
+      gate.style.filter = `brightness(${bright.toFixed(3)})`;
+      if (vig) vig.style.opacity = (clamp01((phZoom - 0.8) / 0.2) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
+      if (arch) {
+        arch.style.opacity = phArch.toFixed(3);
+        arch.style.transform = `scale(${lerp(1.25, 1, archSettle).toFixed(4)})`;
+        arch.style.transformOrigin = '50% 62%';
+      }
+      /* .86–.93: corridor — slow lateral pan + settle; one warm light-shaft
+         sweep across the jaali shadows, peaking mid-beat */
+      const phCorr = clamp01((p - 0.86) / 0.07);
+      const corrPan = clamp01((p - 0.86) / 0.11);
+      if (corr) {
+        corr.style.opacity = phCorr.toFixed(3);
+        corr.style.transform = `translateX(${lerp(-3.5, 3.5, corrPan).toFixed(2)}%) scale(${lerp(1.08, 1, corrPan).toFixed(4)})`;
+      }
+      if (shaft) shaft.style.opacity = (clamp01(1 - Math.abs(p - 0.91) / 0.03) * 0.9).toFixed(3);
+      /* .95–1.0: courtyard — crossfade in at 1.06→1.0, ivory flash on arrival */
+      const phCourt = clamp01((p - 0.95) / 0.05);
+      if (court) {
+        court.style.opacity = phCourt.toFixed(3);
+        court.style.transform = `scale(${lerp(1.06, 1, phCourt).toFixed(4)})`;
+      }
+      if (flash) flash.style.opacity = (p < 0.95 ? 0 : clamp01(1 - (p - 0.95) / 0.035) * 0.85).toFixed(3);
+      /* titles: script names over the gate, gone by .62 (a breath of pure
+         pass-through darkness), caps names rise over the named arch
+         .72–.78, hold, and leave with the courtyard.
+         The block drifts down toward the glowing opening as the arch
+         arrives; the halo keeps the gold foil legible on the bright arch. */
+      const t1o = 1 - clamp01((p - 0.47) / 0.15);
+      const t2o = clamp01((p - 0.72) / 0.06) * (1 - clamp01((p - 0.93) / 0.07));
+      t1.style.opacity = t1o.toFixed(3);
+      t2.style.opacity = t2o.toFixed(3);
+      t1.style.transform = `scale(${lerp(1, 0.92, 1 - t1o).toFixed(3)})`;
+      t2.style.transform = `scale(${lerp(1.06, 1, clamp01((p - 0.78) / 0.07)).toFixed(3)})`;
+      block.style.opacity = Math.max(t1o, t2o).toFixed(3);
+      block.style.transform = `translateY(${lerp(0, 9, clamp01((p - 0.75) / 0.15)).toFixed(1)}vh)`;
+      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.93) / 0.07))).toFixed(3);
+      /* the hand-painted couple rises in their gold arch frame below the
+         caps names, and leaves with them as the courtyard arrives */
+      const cpl = clamp01((p - 0.80) / 0.08) * (1 - clamp01((p - 0.93) / 0.07));
+      if (couple) {
+        couple.style.opacity = cpl.toFixed(3);
+        couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.80) / 0.08)).toFixed(1)}px)`;
+      }
+      /* ink follows the light: deep maroon over the bright gate, crossfading
+         to ivory as the named arch arrives — the title stays legible at
+         every point of the journey (same brightness table as before, driven
+         by the same scroll progress as everything else in this scene) */
+      const cf = clamp01((p - 0.5) / 0.3);
+      if (Math.abs(cf - lastCf) > 0.004) {
+        lastCf = cf;
+        block.style.setProperty('--ink', `rgb(${Math.round(lerp(110, 247, cf))},${Math.round(lerp(27, 240, cf))},${Math.round(lerp(27, 222, cf))})`);
+        sec.classList.toggle('ink-light', cf > 0.5); // past halfway the names turn to foil (CSS shimmer)
+      }
     }
     requestAnimationFrame(frame);
   })();
@@ -913,14 +1108,14 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
 /* ---------------- door-part observer (S3 50%, S6/S7 35%) ---------------- */
 function doorObserver(threshold) {
   return new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('doors-open'); });
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('doors-open'); sfxSlide(); } });
   }, { threshold });
 }
 const doorIO50 = doorObserver(0.5), doorIO35 = doorObserver(0.35);
 doorIO50.observe($('#date-card'));
 $$('#s6 .door-card__window').forEach((w) => {
   doorIO35.observe(w);
-  w.addEventListener('click', () => w.classList.toggle('doors-open')); // spec: click toggle as harmless addition
+  w.addEventListener('click', () => { w.classList.toggle('doors-open'); sfxSlide(); }); // spec: click toggle as harmless addition
 });
 
 /* ---------------- typewriter (S4 body, S5 sub) ---------------- */
@@ -1089,6 +1284,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   function stroke(e) {
     const p = pos(e);
     spawnSand(p.x, p.y); // sample + shed grains BEFORE the foil is erased here
+    sfxRustle(); // Stage 1: dry paper rustle under the finger, throttled ~120 ms
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
@@ -1111,6 +1307,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   }
   function complete() {
     if (done) return; done = true;
+    sfxBloom(); // Stage 1: a warm two-note swell under the reveal
     /* Pass 10: a keyboard guest's focus sits on the canvas (or the Reveal
        button) — both leave the DOM below. Land focus on the revealed date. */
     const f = document.activeElement;
@@ -1321,14 +1518,14 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     /* Pass 14 — click-to-focus: on desktop a guest clicking a side photo
        expects it to come forward; before this the side slides had
        pointer-events auto but no handler at all. */
-    d.addEventListener('click', () => { go(i); restart(); });
+    d.addEventListener('click', () => { go(i, true); restart(); });
     host.appendChild(d); return d;
   });
   CONFIG.galleryCaptions.forEach((cap, i) => {
     const b = document.createElement('button');
     b.className = 'thumb'; b.type = 'button'; b.setAttribute('aria-label', cap);
     b.style.backgroundImage = `url('assets/gallery-thumb-${i + 1}.webp')`; // 96px thumbs — never the full photo
-    b.addEventListener('click', () => { go(i); restart(); });
+    b.addEventListener('click', () => { go(i, true); restart(); });
     thumbs.appendChild(b);
   });
   const thumbEls = $$('.thumb', thumbs);
@@ -1374,10 +1571,13 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     thumbEls.forEach((t, i) => t.classList.toggle('is-active', i === active));
     ribbon.textContent = CONFIG.galleryCaptions[active];
   }
-  function go(i) {
+  function go(i, byUser) {
     const dir = i > active ? 1 : -1;
     active = (i + N) % N; layout();
     swing[active].v += dir * 2.4; // the arriving frame swings in, then settles
+    /* Stage 1: a guest-driven slide change gets a paper swish; the 3.5 s
+       autoplay advance stays silent (it is not a user interaction). */
+    if (byUser) sfxSwish();
   }
   /* Pass 14 — restart() is a no-op while keyboard focus sits inside the
      carousel: the keydown handler calls restart() after every arrow step,
@@ -1385,18 +1585,18 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      guest mid-browse (caught by verify-p14: the slide advanced 4.2 s
      after focus). focusout re-arms it via the handler below. */
   function restart(force) { if (!force && host.contains(document.activeElement)) return; clearInterval(timer); timer = setInterval(() => go(active + 1), 3500); }
-  $('#gal-prev').addEventListener('click', () => { go(active - 1); restart(); });
-  $('#gal-next').addEventListener('click', () => { go(active + 1); restart(); });
+  $('#gal-prev').addEventListener('click', () => { go(active - 1, true); restart(); });
+  $('#gal-next').addEventListener('click', () => { go(active + 1, true); restart(); });
   /* Pass 14 — keyboard gallery: arrows step, Home/End jump. The carousel
      host is tabindex 0 (index.html) so this is the keyboard path the
      Pass-10 audit left open — thumbs were buttons, the carousel itself was
      click-only. preventDefault on the arrows so the page does not scroll
      under the guest while they browse. */
   host.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); restart(); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); restart(); }
-    else if (e.key === 'Home') { e.preventDefault(); go(0); restart(); }
-    else if (e.key === 'End') { e.preventDefault(); go(N - 1); restart(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1, true); restart(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1, true); restart(); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0, true); restart(); }
+    else if (e.key === 'End') { e.preventDefault(); go(N - 1, true); restart(); }
   });
   /* Pass 14 — autoplay pauses while the carousel holds keyboard focus
      (same courtesy as the pointer hover-pause above): a slide must not
@@ -1482,16 +1682,18 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
   $$('.attend-btn').forEach((b) => b.addEventListener('click', () => {
     $$('.attend-btn').forEach((x) => x.classList.remove('is-active'));
     b.classList.add('is-active'); attend = b.dataset.attend;
+    sfxTick(660);
   }));
   const count = $('#guest-count');
-  $('#guest-minus').addEventListener('click', () => { guests = Math.max(1, guests - 1); count.textContent = guests; });
-  $('#guest-plus').addEventListener('click', () => { guests = Math.min(10, guests + 1); count.textContent = guests; });
+  $('#guest-minus').addEventListener('click', () => { guests = Math.max(1, guests - 1); count.textContent = guests; sfxTick(520); });
+  $('#guest-plus').addEventListener('click', () => { guests = Math.min(10, guests + 1); count.textContent = guests; sfxTick(520); });
   $('#rsvp-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('#f-name').value.trim();
     const err = $('#f-error');
-    if (!name) { err.hidden = false; $('#f-name').focus(); return; }
+    if (!name) { err.hidden = false; $('#f-name').focus(); sfxTick(220); return; }
     err.hidden = true;
+    sfxChime2(); // Stage 1: the two-note royal chime marks the RSVP landing
     $('#rsvp-success').hidden = false;
     /* Pass 10: move focus to the success line so the confirmation is
        announced (keyboard + screen-reader guests), not just shown. */
@@ -1543,6 +1745,7 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
     } catch (e) { /* the pass is a keepsake, never a blocker */ }
   }
   $('#write-wish').addEventListener('click', () => {
+    sfxTick(740);
     $('#f-wish').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => $('#f-wish').focus({ preventScroll: true }), 600);
   });
@@ -1621,6 +1824,7 @@ watchReveals(document);
    guest wants to show it to. Magnetic hover is pointer-fine only. */
 (function utilities() {
   function ics() {
+    sfxTick(740);
     const dt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Royal Gateway//Invite//EN', 'BEGIN:VEVENT',
       `UID:${Date.now()}@royal-gateway`, `DTSTAMP:${dt(Date.now())}`,
@@ -1636,12 +1840,13 @@ watchReveals(document);
   }
   ['cal-btn-1', 'cal-btn-2'].forEach((id) => { const b = document.getElementById(id); if (b) b.addEventListener('click', ics); });
   const replay = $('#replay-btn');
-  if (replay) replay.addEventListener('click', () => { scrollTo(0, 0); setTimeout(() => location.reload(), 60); });
+  if (replay) replay.addEventListener('click', () => { sfxTick(880); scrollTo(0, 0); setTimeout(() => location.reload(), 60); });
   /* Map facade (Pass 6, gap-list upgrade 10): the venue map is a painted
      panel until a guest asks for the live map — no third-party iframe is
      fetched on arrival, and the fallback art is the face everyone sees. */
   const mapBox = $('#venue-map'), mapBtn = $('#map-open');
   if (mapBox && mapBtn) mapBtn.addEventListener('click', () => {
+    sfxTick(740);
     const fr = mapBox.querySelector('iframe');
     if (fr && !fr.src) fr.src = fr.dataset.src;
     mapBox.classList.add('live');
@@ -1674,6 +1879,7 @@ watchReveals(document);
      drawn on a client-side canvas. No server, no tracking. */
   const keepBtn = $('#keepsake-btn');
   if (keepBtn) keepBtn.addEventListener('click', () => {
+    sfxTick(740);
     try {
       const img = new Image();
       img.onload = () => {
@@ -2006,6 +2212,6 @@ function applyLang(lang) {
     if (q.get('lang') === 'hi' || q.get('lang') === 'en') stored = q.get('lang');
   } catch (e) {}
   const btn = $('#lang-toggle');
-  if (btn) btn.addEventListener('click', () => applyLang(LANG === 'en' ? 'hi' : 'en'));
+  if (btn) btn.addEventListener('click', () => { sfxTick(740); applyLang(LANG === 'en' ? 'hi' : 'en'); });
   applyLang(stored);
 })();

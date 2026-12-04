@@ -15,9 +15,8 @@
      stylesheet, so first paint never waits on a font CDN. -->
 <link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/gateway-wall-nodoor.avif" as="image" type="image/avif" fetchpriority="high">
-<link rel="preload" href="assets/door-left.webp" as="image" fetchpriority="high">
-<link rel="preload" href="assets/door-right.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/lohagarh-aerial.avif" as="image" type="image/avif" fetchpriority="high">
+<link rel="preload" href="assets/lohagarh-colour.avif" as="image" type="image/avif" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked is-loading">
@@ -81,11 +80,42 @@
 <!-- ================= S1 · HERO GATEWAY + DOORS ================= -->
 <section id="s1" class="hero">
   <div class="hero-zoom" id="hero-zoom">
-    <!-- Layer 1: gateway wall WITHOUT doors, doorway = warm cream glow (A2: gateway-wall-nodoor) -->
-    <div class="gateway gateway--open"></div>
-    <!-- Layers 2–3: door leaves (A3: door-left / door-right) -->
-    <div class="leaf leaf--left"></div>
-    <div class="leaf leaf--right"></div>
+    <!-- Stage 1 · Lohagarh gate stage (replaces the generic peacock gateway):
+         the real Lohagarh Fort & Resort, Kukas — stacked key frames, one
+         stage, beats driven by JS classes lg-b0..lg-b4 on #s1 (see main.js).
+         Layer order (bottom → top): aerial → approach → pencil line →
+         conversion → full-colour gate → arch outline → warm shadow →
+         gold shimmer → ribbon (live SVG, unties on Tap to Open) →
+         diya-row flare → UI. Only transform/opacity/clip-path animate. -->
+    <div class="lg-stage" id="lg-stage">
+      <div class="lg-layer lg-aerial" aria-hidden="true"></div>
+      <div class="lg-layer lg-approach" aria-hidden="true"></div>
+      <div class="lg-layer lg-line" aria-hidden="true"></div>
+      <div class="lg-layer lg-convert" aria-hidden="true"></div>
+      <div class="lg-layer lg-colour" aria-hidden="true"></div>
+      <!-- the property's signature scalloped arch, stroked in graphite
+           during Beat 2 as the sketch draws itself, then fades -->
+      <svg class="lg-arch-line" viewBox="0 0 200 260" aria-hidden="true">
+        <path pathLength="100" d="M30 252 V132 Q30 92 55 80 Q62 54 85 54 Q100 32 115 54 Q138 54 145 80 Q170 92 170 132 V252"/>
+      </svg>
+      <div class="lg-warm" aria-hidden="true"></div>
+      <div class="lg-shimmer" aria-hidden="true"></div>
+      <!-- live ribbon: maroon band + gold edges, grand bow on the arch
+           axis, marigold swag beneath — it unties on Tap to Open -->
+      <div class="lg-ribbon" id="lg-ribbon" aria-hidden="true">
+        <div class="lg-band lg-band--l"></div>
+        <div class="lg-band lg-band--r"></div>
+        <svg class="lg-bow" viewBox="0 0 120 96" aria-hidden="true">
+          <g class="bow-loop bow-loop--l"><path d="M60 48 C30 8 6 20 14 46 C20 64 44 56 60 48 Z"/></g>
+          <g class="bow-loop bow-loop--r"><path d="M60 48 C90 8 114 20 106 46 C100 64 76 56 60 48 Z"/></g>
+          <path class="bow-tail bow-tail--l" d="M56 52 L44 90 L56 80 L60 90 Z"/>
+          <path class="bow-tail bow-tail--r" d="M64 52 L76 90 L64 80 L60 90 Z"/>
+          <circle class="bow-knot" cx="60" cy="48" r="9"/>
+        </svg>
+        <div class="lg-swag"></div>
+      </div>
+      <div class="lg-diyaflare" aria-hidden="true"></div>
+    </div>
     <div class="hero-ui" id="hero-ui">
       <div class="guest-plate" id="guest-plate" hidden>
         <span class="plate-label">AN INVITATION FOR</span>
@@ -117,12 +147,23 @@
 <section id="s2" class="sunrise">
   <div class="sunrise-stage">
     <div class="sunrise-bg"></div>
-    <!-- A4: palace-sunset panorama — three masked bands of the same art,
-         scrubbed at different rates for true parallax depth -->
-    <div class="palace-bg" id="palace-bg"></div>
-    <div class="palace-band palace-band--sky" id="palace-sky" aria-hidden="true"></div>
-    <div class="palace-band palace-band--fg" id="palace-fg" aria-hidden="true"></div>
-    <div class="palace-dusk" id="palace-dusk" aria-hidden="true"></div>
+    <!-- Stage 1 · the Lohagarh chain (replaces the generic sunset palace):
+         the alive gate zooms to 2.6× at the arch mouth (50% / 62%) →
+         named arch (LOHAGARH) → corridor pan → courtyard arrival.
+         The hand-painted couple portrait rises in a gold arch frame below
+         the caps names. All layers are scrubbed by the S2 ticker in main.js;
+         arch/corridor/courtyard/couple are lazy-loaded during the S1 beats. -->
+    <div class="s2-layer s2-gate" id="s2-gate"></div>
+    <div class="s2-vignette" id="s2-vignette" aria-hidden="true"></div>
+    <div class="s2-layer s2-arch" id="s2-arch"></div>
+    <div class="s2-layer s2-corridor" id="s2-corridor"></div>
+    <div class="s2-shaft" id="s2-shaft" aria-hidden="true"></div>
+    <div class="s2-layer s2-courtyard" id="s2-courtyard"></div>
+    <div class="s2-flash" id="s2-flash" aria-hidden="true"></div>
+    <figure class="s2-couple" id="s2-couple" aria-hidden="true"></figure>
+    <!-- soft dark halo behind the caps names while they sit over the
+         bright named arch — the gold foil stays legible on the glow -->
+    <div class="s2-namehalo" id="s2-namehalo" aria-hidden="true"></div>
     <div class="title-block" id="title-block" tabindex="-1">
       <div class="title-state title-state--1" id="title-1">
         <p class="shubh">Shubh Vivah</p>
