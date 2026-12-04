@@ -54,7 +54,7 @@ html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
   --ivory: #F7F0DE; --cream: #FFFDF6;
   --maroon: #6E1B1B; --banner-red: #7C1D12; --tile-maroon: #5E1410;
   --blue-base: #0A2A6B; --blue-mid: #1450B4; --blue-hi: #3E8FE8;
-  --gold-1: #E9C766; --gold-2: #C9962E; --gold-text: #A87F24; --script: #8A6D3B;
+  --gold-1: #E9C766; --gold-2: #C9962E; --gold-text: #A87F24; --gold-deep: #A87F24; --script: #8A6D3B;
   --orange: #F07D18; --blue: #1D6FD1; --pink: #D6336C; --green: #1E9E57;
   --venue-1: #651815; --venue-2: #7A2015;
   --ease-reveal: cubic-bezier(.16,1,.3,1); --ease-door: cubic-bezier(.7,0,.2,1); --ease-expo: cubic-bezier(.16,1,.3,1);
@@ -630,8 +630,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .attend-title { font-size: 12.5px; font-weight: 500; letter-spacing: .5px; }
 .attend-sub { font-size: 10px; opacity: .85; }
 .stepper { color: var(--cream); }
-.stepper-text { flex: 1; font-size: 15px; }
-.stepper-ctrl { display: flex; align-items: center; gap: 12px; }
+.stepper-text { flex: 1; font-size: 14px; white-space: nowrap; } /* Pass 17: "Including you" wrapped to two lines at 390px (field 288px, ctrl ~128px) — nowrap + 14px fits with room; Hindi "आप सहित" is shorter */
+.stepper-ctrl { display: flex; align-items: center; gap: 10px; }
 .stepper-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: none; background: #a52a1e; color: var(--cream); font-size: 19px; cursor: pointer; }
 #guest-count { font-size: 17px; min-width: 16px; text-align: center; }
 #f-wish { width: 100%; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; color: var(--cream); font: inherit; font-size: 16px; padding: 12px 14px; outline: none; resize: vertical; }
@@ -802,9 +802,15 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,0,30,.25), 0 12px 26px rgba(94,20,16,.22); }
 .muhurat-line { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; color: var(--gold-deep); }
 
-/* ---------- Glass: date panel + event pill ---------- */
-.date-panel { position: relative; z-index: 1; background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%),
-  linear-gradient(180deg, #fffdf6, #fdf3da); }
+/* ---------- Glass: event-date pill (one of the two glass accents) ----------
+   Pass 17: the .date-panel glass rule that used to sit here is DELETED.
+   It overrode the S3 date card's maroon panel (line ~429) with a near-white
+   gradient AND flipped it to position:relative — while .date-line stayed
+   cream, so the wedding date rendered white-on-white and "WEDNESDAY, 2"
+   was completely invisible at rest (caught by the Pass-17 fresh-eyes
+   sweep; the panel is maroon again, cream text on maroon, as the
+   template-verified v2 state). Glass stays exactly where the Pass-4
+   research ruling put it: countdown tiles + this event-date pill. */
 .date-side.event-date { display: inline-block; justify-self: center; padding: 6px 14px; border-radius: 999px;
   background: rgba(255,253,246,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(201,150,46,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
