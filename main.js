@@ -142,10 +142,12 @@ function fitFont(g, text, px, maxW, stack, style) {
   }
 }
 /* the venue's display name: title-cased English in the demo, the Hindi
-   name as-is in Hindi mode (Devanagari has no case to title). */
+   name as-is in Hindi mode (Devanagari has no case to title). Stage 5:
+   per-word title case — the old first-letter-only form painted the entry
+   pass and keepsake as "Shubh vivah banquet hall". */
 function venueTitleCase() {
   return LANG === 'hi' ? T('venueName')
-    : CONFIG.venueName.charAt(0) + CONFIG.venueName.slice(1).toLowerCase();
+    : CONFIG.venueName.toLowerCase().split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
 
 /* ---------------- ONE motion system (Pass 4) ----------------
@@ -2117,6 +2119,20 @@ watchReveals(document);
     const fr = mapBox.querySelector('iframe');
     if (fr && !fr.src) fr.src = fr.dataset.src;
     mapBox.classList.add('live');
+    /* Stage 5: if the live map never loads (offline / maps blocked), the
+       iframe paints a broken-image grey box over the painted panel.
+       After 8s, check resource timing — a live map transfers bytes for
+       its document; a failed one transfers none — and fall back to the
+       painted facade (the guest can tap again; Get Directions still
+       works). Re-checks per tap: a later success adds a fresh entry. */
+    if (fr) {
+      const attempt = fr.dataset.src;
+      setTimeout(() => {
+        if (!mapBox.classList.contains('live')) return;
+        const ok = performance.getEntriesByName(attempt).some((e) => (e.transferSize || 0) > 0);
+        if (!ok) { fr.removeAttribute('src'); mapBox.classList.remove('live'); }
+      }, 8000);
+    }
   });
   /* Elders' call row (Pass 6): rendered ONLY when CONFIG.hosts carries real
      numbers the client supplied — with an empty list this stays hidden and
