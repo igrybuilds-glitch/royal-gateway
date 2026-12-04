@@ -58,6 +58,14 @@ html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
   --orange: #F07D18; --blue: #1D6FD1; --pink: #D6336C; --green: #1E9E57;
   --venue-1: #651815; --venue-2: #7A2015;
   --ease-reveal: cubic-bezier(.16,1,.3,1); --ease-door: cubic-bezier(.7,0,.2,1); --ease-expo: cubic-bezier(.16,1,.3,1);
+  /* Stage 2 · one motion system: every entry/hero easing is one of these
+     named tokens — no bare `ease` / `ease-in-out` / inline curves in the
+     hero or reveal paths. --ease-royal is the house curve (same as expo);
+     --ease-soft a gentle ease-out; --ease-settle the unroll/settle curve;
+     --ease-spring the bow's overshoot. Per-object durations still vary —
+     the system unifies the FEEL, not the clock. */
+  --ease-royal: cubic-bezier(.16,1,.3,1); --ease-soft: cubic-bezier(.22,.61,.21,1);
+  --ease-settle: cubic-bezier(.65,0,.25,1); --ease-spring: cubic-bezier(.34,1.56,.64,1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 /* Pass 13 · mobile-first: no pull-to-refresh yank during the pinned S2
@@ -375,24 +383,35 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    landscape 1080×720, shown cover with the arch mouth (50% × 62%)
    as the focal point — the same origin the dolly and the S2 zoom use. */
 .lg-stage { position: absolute; inset: 0; overflow: hidden; background: var(--ivory);
-  transition: transform 2s cubic-bezier(.65,0,.25,1); }
-.lg-layer { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat;
+  transition: transform 2s var(--ease-settle); }
+.lg-layer { position: absolute; inset: -3%; background-size: cover; background-repeat: no-repeat;
   opacity: 0; will-change: transform, opacity, clip-path; }
+/* Stage 2 · layered pointer parallax: the `translate` property composes
+   with the beat `transform`s (no transition on it — JS lerps the
+   --lg-px/--lg-py vars on the shared ticker). Far layers drift least
+   and against the pointer, near layers most and with it — the gate gains
+   real depth. The -3% inset is the bleed so no edge ever shows. */
+.lg-aerial { translate: calc(var(--lg-px, 0) * -4px) calc(var(--lg-py, 0) * -3px); }
+.lg-approach { translate: calc(var(--lg-px, 0) * -6px) calc(var(--lg-py, 0) * -4px); }
+.lg-line, .lg-convert { translate: calc(var(--lg-px, 0) * 4px) calc(var(--lg-py, 0) * 3px); }
+.lg-colour { translate: calc(var(--lg-px, 0) * 10px) calc(var(--lg-py, 0) * 7px); }
+.lg-ribbon, .lg-diyaflare { translate: calc(var(--lg-px, 0) * 12px) calc(var(--lg-py, 0) * 8px); }
+.lg-arch-line { translate: calc(var(--lg-px, 0) * 6px) calc(var(--lg-py, 0) * 4px); }
 .lg-aerial { background: url("assets/lohagarh-aerial.webp") 50% 50% / cover no-repeat #e8d9b0;
   background-image: image-set(url("assets/lohagarh-aerial.avif") type("image/avif"), url("assets/lohagarh-aerial.webp") type("image/webp"));
-  transform: scale(1.15); transition: opacity .6s ease, transform 2.4s cubic-bezier(.22,.61,.21,1); }
+  transform: scale(1.15); transition: opacity .6s var(--ease-soft), transform 2.4s var(--ease-soft); }
 .lg-approach { background: url("assets/lohagarh-approach.webp") 50% 50% / cover no-repeat #e8d9b0;
   background-image: image-set(url("assets/lohagarh-approach.avif") type("image/avif"), url("assets/lohagarh-approach.webp") type("image/webp"));
-  transform: translateY(12px) scale(1.06); transition: opacity .5s ease, transform 1.6s ease; }
+  transform: translateY(12px) scale(1.06); transition: opacity .5s var(--ease-soft), transform 1.6s var(--ease-soft); }
 .lg-line { background: url("assets/lohagarh-line.webp") 50% 62% / cover no-repeat #f7f0de;
   background-image: image-set(url("assets/lohagarh-line.avif") type("image/avif"), url("assets/lohagarh-line.webp") type("image/webp"));
-  clip-path: inset(0 100% 0 0); transition: clip-path 1.6s ease-in-out, opacity .3s ease; }
+  clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease-settle), opacity .3s var(--ease-soft); }
 .lg-convert { background: url("assets/lohagarh-convert.webp") 50% 62% / cover no-repeat #f7f0de;
   background-image: image-set(url("assets/lohagarh-convert.avif") type("image/avif"), url("assets/lohagarh-convert.webp") type("image/webp"));
-  clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.65,0,.25,1), opacity .3s ease; }
+  clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease-settle), opacity .3s var(--ease-soft); }
 .lg-colour { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
   background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp"));
-  filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s ease .9s, filter 1.2s ease .9s; }
+  filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s var(--ease-soft) .9s, filter 1.2s var(--ease-soft) .9s; }
 /* Beat 0 — establishing: the aerial drifts down over the resort */
 #s1.lg-b0 .lg-aerial { opacity: 1; transform: scale(1.02); }
 /* Beat 1 — approach: crossfade to the forecourt walk */
@@ -406,10 +425,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   transform: translate(-50%, -50%); z-index: 2; pointer-events: none; opacity: 0; }
 .lg-arch-line path { fill: none; stroke: #4a4640; stroke-width: 2.5; stroke-linecap: round;
   stroke-dasharray: 100; stroke-dashoffset: 100; }
-#s1.lg-b2 .lg-arch-line { opacity: 1; transition: opacity .3s ease; }
-#s1.lg-b2 .lg-arch-line path { animation: lg-arch-draw .9s ease .5s forwards; }
+#s1.lg-b2 .lg-arch-line { opacity: 1; transition: opacity .3s var(--ease-soft); }
+#s1.lg-b2 .lg-arch-line path { animation: lg-arch-draw .9s var(--ease-soft) .5s forwards; }
 @keyframes lg-arch-draw { to { stroke-dashoffset: 0; } }
-#s1.lg-b3 .lg-arch-line, #s1.lg-b4 .lg-arch-line { opacity: 0; transition: opacity .4s ease; }
+#s1.lg-b3 .lg-arch-line, #s1.lg-b4 .lg-arch-line { opacity: 0; transition: opacity .4s var(--ease-soft); }
 /* Beat 3 — conversion: the sweep brings the half-alive frame, then the
    full-colour gate lands, the stage gains depth, one gold shimmer passes */
 /* Stage-1 fix: the pencil line must NOT fade at Beat 3 — it stays visible
@@ -418,26 +437,31 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.lg-b3 .lg-convert { opacity: 1; clip-path: inset(0 0 0 0); }
 #s1.lg-b3 .lg-colour, #s1.lg-b4 .lg-colour { opacity: 1; filter: saturate(1); }
 #s1.lg-b3 .lg-stage, #s1.lg-b4 .lg-stage { transform: scale(1.045); }
-.lg-warm { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(60,20,0,.32) 100%);
-  transition: opacity 1.2s ease .9s; }
-#s1.lg-b3 .lg-warm, #s1.lg-b4 .lg-warm { opacity: 1; }
+/* Stage 2 · the warm wash + the golden-hour glow are driven by JS vars on
+   the shared ticker (beat-gated, breathing on slow sines) — no CSS
+   transition, so the light moves on the same clock as everything else. */
+.lg-warm { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--lg-warm, 0);
+  background: linear-gradient(180deg, transparent 52%, rgba(60,20,0,.32) 100%); }
+.lg-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: var(--lg-glow, 0);
+  background: radial-gradient(42% 34% at 50% 62%, rgba(255,196,90,.5), rgba(255,170,60,.14) 55%, transparent 75%); }
 .lg-shimmer { position: absolute; inset: -20% -30%; z-index: 2; pointer-events: none; opacity: 0;
   background: linear-gradient(100deg, transparent 42%, rgba(255,240,200,.16) 50%, transparent 58%); }
-#s1.lg-b3 .lg-shimmer { animation: lg-shimmer .9s ease 1.1s 1 both; }
+#s1.lg-b3 .lg-shimmer { animation: lg-shimmer .9s var(--ease-soft) 1.1s 1 both; }
 @keyframes lg-shimmer {
   0% { opacity: 0; transform: translateX(-120%) skewX(-12deg); }
   15% { opacity: 1; } 85% { opacity: 1; }
   100% { opacity: 0; transform: translateX(120%) skewX(-12deg); } }
 /* Beat 4 — the ribbon, dressed on the alive gate; it unties on Tap to Open */
 .lg-ribbon { position: absolute; left: 0; right: 0; top: 50%; height: 90px; z-index: 3;
-  pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+  pointer-events: none; opacity: 0; transition: opacity .6s var(--ease-soft); }
 #s1.lg-b4 .lg-ribbon { opacity: 1; }
 .lg-band { position: absolute; top: 10px; width: 50%; height: 22px;
   background: linear-gradient(180deg, #8a2a22 0%, #6e1b1b 45%, #571310 100%);
   border-top: 2px solid var(--gold-2); border-bottom: 2px solid var(--gold-2);
   box-shadow: 0 4px 14px rgba(20,5,0,.45);
-  transition: transform .7s cubic-bezier(.65,0,.25,1), opacity .7s ease; }
+  transition: transform .7s var(--ease-settle), opacity .7s var(--ease-soft); }
 .lg-band--l { left: 0; transform-origin: 0 50%; }
 .lg-band--r { right: 0; transform-origin: 100% 50%; }
 .lg-bow { position: absolute; left: 50%; top: -10px; width: 124px; height: 99px;
@@ -445,14 +469,14 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .bow-loop path { fill: #7c1d12; stroke: var(--gold-2); stroke-width: 2; }
 .bow-tail { fill: #6e1b1b; stroke: var(--gold-2); stroke-width: 1.5; }
 .bow-knot { fill: #571310; stroke: var(--gold-2); stroke-width: 2; }
-.bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s ease; }
+.bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
 .lg-swag { position: absolute; left: 12%; right: 12%; top: 38px; height: 22px;
   background-image: radial-gradient(circle 5px at 8px 11px, #f59b23 96%, transparent),
     radial-gradient(circle 4px at 26px 6px, #e08b1f 96%, transparent),
     radial-gradient(circle 5px at 44px 12px, #f7b733 96%, transparent),
     radial-gradient(circle 4px at 62px 7px, #e08b1f 96%, transparent);
   background-size: 72px 22px; background-repeat: repeat-x; opacity: .95;
-  transition: opacity .7s ease .1s; }
+  transition: opacity .7s var(--ease-soft) .1s; }
 /* the untie: bow loops spring open, the knot vanishes, the two band halves
    part and drop with a silk swing (staggered 60 ms), the swag fades */
 #s1.ribbon-open .bow-loop--l { transform: rotate(-42deg) scale(.55); opacity: 0; }
@@ -462,12 +486,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.ribbon-open .lg-band--l { transform: translateX(-34%) translateY(26px) rotate(-7deg); opacity: 0; }
 #s1.ribbon-open .lg-band--r { transform: translateX(34%) translateY(26px) rotate(7deg); opacity: 0; transition-delay: 60ms; }
 #s1.ribbon-open .lg-swag { opacity: 0; }
-/* the painted diya rows on the steps flare once as the ribbon parts */
+/* the painted diya rows on the steps flare once as the ribbon parts —
+   Stage 2: the flare is var-driven on the shared ticker (slow pulse once
+   the ribbon is open) instead of a flat .9, so the lamps breathe. */
 .lg-diyaflare { position: absolute; left: 50%; top: 62%; width: 72%; height: 26%; z-index: 2;
   transform: translate(-50%, -50%); pointer-events: none; opacity: 0;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(255,190,80,.55), transparent 70%);
-  transition: opacity .2s ease; }
-#s1.ribbon-open .lg-diyaflare { opacity: .9; }
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,190,80,.55), transparent 70%); }
+#s1.ribbon-open .lg-diyaflare { opacity: var(--lg-flare, .9); }
 /* a guest tapping open early jumps straight to the alive gate — no
    half-drawn sketch mid-dolly: the beat transitions freeze, the ribbon's
    own untie animation still plays, and the colour layer keeps ONLY its
@@ -476,6 +501,11 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.lg-instant .lg-convert, #s1.lg-instant .lg-stage, #s1.lg-instant .lg-ribbon,
 #s1.lg-instant .lg-arch-line, #s1.lg-instant .lg-warm { transition: none !important; animation: none !important; }
 #s1.lg-instant .lg-colour { transition: transform 2.6s var(--ease-expo) !important; }
+/* Stage 2 · the JS-driven cinematic dolly (see main.js startDolly): while
+   it runs, the CSS transitions on the two dolly layers are off, or every
+   per-frame inline write would lag 2.6 s behind the ticker. Placed after
+   the lg-instant rule so it wins at equal specificity. */
+#s1.dolly-js .hero-zoom, #s1.dolly-js .lg-colour { transition: none !important; }
 /* dolly-through: the colour layer pushes in slower than the camera layer,
    so the camera travels THROUGH the arch instead of scaling a poster */
 .hero.open .lg-colour { transform: scale(1.24); }
@@ -497,7 +527,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .sunrise-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
   /* Pass 13: 100vh alone jumps when the mobile URL bar collapses/expands
      mid-scrub; dvh tracks the real viewport (hero already had it). */
-.sunrise-bg { position: absolute; inset: 0; background:
+/* Stage 2 · the sunrise sky drifts up slowly as the gate zooms in (JS,
+   on the shared ticker) — the -3% inset is the bleed so no edge shows. */
+.sunrise-bg { position: absolute; inset: -3%; will-change: transform; background:
   radial-gradient(circle 34vmin at 50% 68%, rgba(255,214,130,.95) 0%, rgba(255,183,102,.45) 45%, transparent 70%),
   linear-gradient(180deg, #f9efdb 0%, #f7d9ae 42%, #f0a868 78%, #e08b4e 100%); }
 /* Stage 1 · the Lohagarh chain: gate → named arch → corridor → courtyard.
@@ -1116,6 +1148,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 
 /* ---------- Finale: stars + drifting desert ---------- */
 .finale .desert-footer { z-index: 1; width: 104%; margin-left: -2%;
+  /* Stage 2 · finale parallax: the whole desert scene (plate + caravan,
+     which stay registered) drifts ±10 px against the static closing text
+     as the guest scrolls through — the `translate` property composes with
+     the drift animation, it does not fight it. */
+  translate: calc(var(--fin-px, 0) * 10px) 0;
   animation: desert-drift 46s ease-in-out infinite alternate; will-change: transform; }
 @keyframes desert-drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
 .finale .closing-section { z-index: 3; }

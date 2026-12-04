@@ -100,6 +100,10 @@ const $ = (s, c) => (c || document).querySelector(s);
 const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+/* Stage 2 · smootherstep — slow start, fast middle, gentle settle: the
+   camera-move curve. A scrubbed zoom mapped through it reads like a dolly
+   instead of a linear slide. */
+const smooth01 = (t) => { t = clamp01(t); return t * t * (3 - 2 * t); };
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -178,6 +182,89 @@ function onTick(fn) { TICKERS.push(fn); }
     requestAnimationFrame(frame);
   })(performance.now());
 })();
+
+/* ---------------- Stage 2 · S1 layered pointer parallax + breathing light ----------------
+   On the shared ticker, so the gate's depth and light move on the same
+   clock as everything else. Pointer targets lerp toward the guest's hand
+   (idle: a slow autonomous drift, so touch guests feel the depth too);
+   the warm wash and the arch-mouth glow breathe on slow sines once the
+   gate is alive (beat ≥ 3). Writes only on change; off entirely under
+   reduced motion (lgSetBeat sets static values there). NOT frozen in eco
+   mode (Round 2): these are a few change-guarded CSS-var writes, ~free
+   next to the petal canvas and baraat trail that eco still sheds — and
+   eco engages on any slow device, which would otherwise leave the gate
+   dead and static, the exact cheap feel Stage 2 exists to remove. */
+let lgBeat = 0, lgPxT = 0, lgPyT = 0, lgPx = 0, lgPy = 0, lgWarm = 0, lgFlare = 0,
+  lgPxW = 0, lgPyW = 0, lgWarmW = -1, lgGlowW = -1, lgFlareW = -1, lgLastPtr = 0;
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+  if (!document.querySelector('#s1') || opened) return;
+  lgPxT = (e.clientX / innerWidth) * 2 - 1;
+  lgPyT = (e.clientY / innerHeight) * 2 - 1;
+  lgLastPtr = performance.now();
+}, { passive: true });
+onTick((now) => {
+  const hero = document.querySelector('#s1');
+  if (!hero || opened || REDUCED) return;
+  if (now - lgLastPtr > 5000) { // idle: slow autonomous drift
+    lgPxT = Math.sin(now / 7000) * 0.4;
+    lgPyT = Math.sin(now / 9000 + 1) * 0.3;
+  }
+  lgPx = lerp(lgPx, lgPxT, 0.05); lgPy = lerp(lgPy, lgPyT, 0.05);
+  if (Math.abs(lgPx - lgPxW) > 0.002) { hero.style.setProperty('--lg-px', lgPx.toFixed(3)); lgPxW = lgPx; }
+  if (Math.abs(lgPy - lgPyW) > 0.002) { hero.style.setProperty('--lg-py', lgPy.toFixed(3)); lgPyW = lgPy; }
+  lgWarm = lerp(lgWarm, lgBeat >= 3 ? 1 : 0, 0.03);
+  const br = 0.5 + 0.5 * Math.sin(now / 1000 * (Math.PI * 2 / 7));
+  const warmV = lgWarm * (0.88 + 0.12 * br);
+  if (Math.abs(warmV - lgWarmW) > 0.003) { hero.style.setProperty('--lg-warm', warmV.toFixed(3)); lgWarmW = warmV; }
+  const glowV = lgWarm * (0.5 + 0.18 * Math.sin(now / 1000 * (Math.PI * 2 / 5.3) + 1.2));
+  if (Math.abs(glowV - lgGlowW) > 0.003) { hero.style.setProperty('--lg-glow', glowV.toFixed(3)); lgGlowW = glowV; }
+  lgFlare = lerp(lgFlare, hero.classList.contains('ribbon-open') ? 0.8 : 0, 0.05);
+  if (Math.abs(lgFlare - lgFlareW) > 0.003) { hero.style.setProperty('--lg-flare', lgFlare.toFixed(3)); lgFlareW = lgFlare; }
+});
+/* Stage 2 · finale parallax: the whole desert scene (plate + caravan,
+   which stay registered to each other) drifts ±10 px against the static
+   closing text as the guest scrolls through the finale. One
+   change-guarded var write per frame — NOT eco-gated (Round 2, same
+   reason as the gate parallax above: the headline motion must survive
+   the performance floor on a slow device). */
+const finaleEl = document.querySelector('.finale');
+let finPxW = 0;
+onTick(() => {
+  if (!finaleEl || REDUCED || RG.progress < 0.75) return;
+  const r = finaleEl.getBoundingClientRect();
+  if (r.top >= innerHeight || r.bottom <= 0) return;
+  const p = clamp01((innerHeight - r.top) / (innerHeight + r.height));
+  const v = lerp(-1, 1, p);
+  if (Math.abs(v - finPxW) > 0.01) { finaleEl.style.setProperty('--fin-px', v.toFixed(3)); finPxW = v; }
+});
+/* Stage 2 · the cinematic dolly: one eased 3.4 s camera move on the shared
+   ticker — hero-zoom 1→2.6 on a smootherstep (slow settle, fast middle,
+   gentle stop), the colour layer lagging 12% behind so the camera travels
+   THROUGH the arch instead of scaling a poster. A soft air glide sounds
+   at q≈0.45 and a golden swell at q≈0.85; both route through the mute
+   bus like every other voice. Reduced motion: the end state, instantly. */
+let dolly = null;
+function startDolly() {
+  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
+  if (!hz || !lc) return;
+  if (REDUCED) { hz.style.transform = 'scale(2.6)'; lc.style.transform = 'scale(1.24)'; return; }
+  hz.style.transform = 'scale(1)'; lc.style.transform = 'scale(1)';
+  dolly = { t0: performance.now(), glide: false, swell: false };
+}
+onTick((now) => {
+  if (!dolly) return;
+  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
+  if (!hz || !lc) { dolly = null; return; }
+  const q = clamp01((now - dolly.t0) / 3400);
+  const e = smooth01(q);
+  const eLag = smooth01(clamp01((q - 0.12) / 0.88));
+  hz.style.transform = `scale(${(1 + 1.6 * e).toFixed(4)})`;
+  lc.style.transform = `scale(${(1 + 0.24 * eLag).toFixed(4)})`;
+  if (q >= 0.45 && !dolly.glide) { dolly.glide = true; sfxGlide(); }
+  if (q >= 0.85 && !dolly.swell) { dolly.swell = true; sfxSwell(); }
+  if (q >= 1) dolly = null;
+});
 
 /* ---------------- preloader: EVERYTHING cached before the gateway is shown ----------------
    The hero used to paint while its art was still downloading ("the first thing
@@ -564,7 +651,10 @@ function sfxTone(freq, peak, dur, type) {
     const o = actx.createOscillator(), g = actx.createGain();
     o.type = type || 'sine'; o.frequency.value = freq;
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.01);
+    /* Stage 2 · smoother shaping: the attack is 20 ms now (the 10 ms
+       attack could click on phone speakers), and the tail decays
+       exponentially to silence — no abrupt starts, no hard stops. */
+    g.gain.linearRampToValueAtTime(peak, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(stemOut());
     o.start(t); o.stop(t + dur + 0.05);
@@ -595,14 +685,17 @@ function sfxNoise(dur, peak, fType, f0, f1) {
 function sfxTick(freq) { if (sfxTone(freq || 880, 0.028, 0.14, 'sine')) sfxLog('tick'); }
 /* paper swish — gallery slides changing (swipe, arrows, thumbs, keys) */
 function sfxSwish() { if (sfxNoise(0.35, 0.022, 'bandpass', 900, 300)) sfxLog('swish'); }
-/* dry rustle — scratch strokes, throttled so a fast drag is a soft
-   patter, not a machine-gun */
+/* dry rustle — scratch strokes. Stage 2: the rustle follows the hand —
+   a fast drag patters louder and quicker, a slow one whispers (velocity
+   0..1 from the stroke handler); the throttle adapts with it, so a fast
+   drag is a soft patter, not a machine-gun. */
 let lastRustle = 0;
-function sfxRustle() {
+function sfxRustle(vel) {
   const now = performance.now();
-  if (now - lastRustle < 120) return;
+  const v = clamp01(vel || 0);
+  if (now - lastRustle < lerp(120, 55, v)) return;
   lastRustle = now;
-  if (sfxNoise(0.08, 0.016, 'highpass', 1800, 1800)) sfxLog('rustle');
+  if (sfxNoise(0.08, 0.008 + 0.02 * v, 'highpass', 1800, 1800)) sfxLog('rustle');
 }
 /* door slide — the jaali doors parting (S3 card, S6 windows, S7 frames),
    throttled so several doors arriving together make one soft sound */
@@ -627,6 +720,18 @@ function sfxBloom() {
   const a = sfxTone(523.25, 0.026, 0.9, 'sine');
   setTimeout(() => { if (sfxLive()) sfxTone(659.25, 0.024, 0.9, 'sine'); }, 90);
   if (a) sfxLog('bloom');
+}
+/* the dolly's air — a long soft swell as the camera glides through the
+   arch (Stage 2, fired at q≈0.45 of the JS dolly); the attack is slow
+   on purpose: no click, just air arriving */
+function sfxGlide() {
+  if (sfxNoise(2.2, 0.018, 'bandpass', 300, 1200)) sfxLog('glide');
+}
+/* golden swell — a low two-note bloom as the dolly settles (q≈0.85) */
+function sfxSwell() {
+  const a = sfxTone(392, 0.02, 1.4, 'sine');
+  setTimeout(() => { if (sfxLive()) sfxTone(523.25, 0.018, 1.4, 'sine'); }, 250);
+  if (a) sfxLog('swell');
 }
 /* two-note success chime — the RSVP landing */
 function sfxChime2() {
@@ -922,6 +1027,12 @@ function lgLater(fn, ms) { lgTimers.push(setTimeout(fn, ms)); }
 function lgSetBeat(n) {
   const hero = $('#s1');
   if (!hero) return;
+  lgBeat = n; // Stage 2: the breathing light reads the beat from here
+  if (REDUCED) { // reduced motion: static warm light, no breathing, no parallax
+    hero.style.setProperty('--lg-warm', '1');
+    hero.style.setProperty('--lg-glow', '0.6');
+    hero.style.setProperty('--lg-flare', '0.9');
+  }
   for (let i = 0; i <= 4; i++) hero.classList.toggle('lg-b' + i, i <= n);
 }
 function lgSkipToAlive() {
@@ -948,6 +1059,11 @@ function openGateway() {
      ever caught mid-dolly); the ribbon unties with its silk sound, and
      the dolly runs exactly as before. */
   lgSkipToAlive();
+  /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
+     smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
+     the CSS transitions on the two dolly layers are already off and the
+     stylesheet's 1.24 scale can never snap in ahead of the ticker. */
+  hero.classList.add('dolly-js');
   hero.classList.add('ribbon-open');
   sfxSilk();
   /* Pass 10: a keyboard guest's focus sits on the open button or a diya —
@@ -955,10 +1071,11 @@ function openGateway() {
      once the hero is gone (below, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
   hero.classList.add('open');
-  $('#hero-zoom').classList.add('zooming');
+  startDolly();
   startMusic();
-  setTimeout(() => { hero.classList.add('wipe'); whoosh(); }, 1950); // light bloom + the doorway breath, final stretch
-  setTimeout(() => {                                            // dolly completes ≈2.6s
+  setTimeout(() => { whoosh(); }, 2500); // the pass-through breath, timed to the arch crossing (q≈0.74)
+  setTimeout(() => { hero.classList.add('wipe'); }, 2900); // cream bloom as the dolly settles
+  setTimeout(() => {                                            // dolly completes ≈3.4s
     // veil-dissolve handoff: an ivory veil covers the seam, the hero is
     // removed beneath it, and the veil lifts to reveal the sunrise scene
     const veil = $('#veil');
@@ -973,7 +1090,9 @@ function openGateway() {
       veil.style.opacity = '0';
       setTimeout(() => veil.remove(), 1300);
     }));
-  }, 2600);
+  }, 3500); // Stage 2 Round 2: the JS dolly runs 3.4 s — the old 2.6 s removal
+  // (matched to the retired CSS dolly) killed it before q≈0.85, so the
+  // swell never fired and the hero was already gone at the 3.3 s end-sample
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;
@@ -998,7 +1117,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 3050);
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 3950); // Stage 2: the dolly now runs 3.4 s
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
@@ -1017,7 +1136,8 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const sec = $('#s2'), gate = $('#s2-gate'), vig = $('#s2-vignette'),
     arch = $('#s2-arch'), corr = $('#s2-corridor'), shaft = $('#s2-shaft'),
     court = $('#s2-courtyard'), flash = $('#s2-flash'), couple = $('#s2-couple'),
-    halo = $('#s2-namehalo'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block');
+    halo = $('#s2-namehalo'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block'),
+    bg = document.getElementById('sunrise-bg');
   let target = 0, current = 0;
   function measure() {
     const r = sec.getBoundingClientRect();
@@ -1036,18 +1156,28 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phGate = clamp01(p / 0.2);
       /* .35–.75: dolly through the gate — zoom 1→2.6 at the arch mouth,
          brightness 1→1.06 in the first half (approaching the light), then
-         the arch interior darkens in the last 20% (passing through) */
+         the arch interior darkens in the last 20% (passing through).
+         Stage 2: every phase is eased (smootherstep) — the camera starts
+         slow, accelerates through the arch, settles; the gate sways
+         ±0.8% laterally against the sunrise sky, which drifts up slowly
+         behind it, so the zoom reads as travelling through depth, not
+         scaling a poster. */
       const phZoom = clamp01((p - 0.35) / 0.4);
-      const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.6, phZoom);
+      const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.6, smooth01(phZoom));
       const bright = phZoom < 0.5 ? lerp(1, 1.06, phZoom * 2) : 1.06;
       /* .75–.83: crossfade to the named arch at 1.25, settling to 1.0 */
       const phArch = clamp01((p - 0.75) / 0.08);
-      const archSettle = clamp01((p - 0.75) / 0.15);
+      const archSettle = smooth01(clamp01((p - 0.75) / 0.15));
       gate.style.opacity = (phGate * (1 - phArch)).toFixed(3);
-      gate.style.transform = `scale(${zScale.toFixed(4)})`;
+      gate.style.transform = `translateX(${(Math.sin(p * Math.PI) * 0.8).toFixed(2)}%) scale(${zScale.toFixed(4)})`;
       gate.style.transformOrigin = '50% 62%';
       gate.style.filter = `brightness(${bright.toFixed(3)})`;
-      if (vig) vig.style.opacity = (clamp01((phZoom - 0.8) / 0.2) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
+      if (bg) bg.style.transform = `translateY(${lerp(0, -2.5, p).toFixed(2)}%)`;
+      /* Round 2: the vignette used to start at phZoom 0.8, so at p=.70 it
+         had only reached 0.27 — the arch mouth read flat instead of
+         glowing. It now starts at 0.7 (p≈0.63) and reaches 0.53 by p=.70,
+         full 0.85 by the pass-through, same eased shape. */
+      if (vig) vig.style.opacity = (smooth01(clamp01((phZoom - 0.7) / 0.3)) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
       if (arch) {
         arch.style.opacity = phArch.toFixed(3);
         arch.style.transform = `scale(${lerp(1.25, 1, archSettle).toFixed(4)})`;
@@ -1056,7 +1186,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       /* .86–.93: corridor — slow lateral pan + settle; one warm light-shaft
          sweep across the jaali shadows, peaking mid-beat */
       const phCorr = clamp01((p - 0.86) / 0.07);
-      const corrPan = clamp01((p - 0.86) / 0.11);
+      const corrPan = smooth01(clamp01((p - 0.86) / 0.11));
       if (corr) {
         corr.style.opacity = phCorr.toFixed(3);
         corr.style.transform = `translateX(${lerp(-3.5, 3.5, corrPan).toFixed(2)}%) scale(${lerp(1.08, 1, corrPan).toFixed(4)})`;
@@ -1284,7 +1414,8 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   function stroke(e) {
     const p = pos(e);
     spawnSand(p.x, p.y); // sample + shed grains BEFORE the foil is erased here
-    sfxRustle(); // Stage 1: dry paper rustle under the finger, throttled ~120 ms
+    const dv = last ? Math.hypot(p.x - last.x, p.y - last.y) : 0;
+    sfxRustle(Math.min(1, dv / 60)); // Stage 2: the rustle follows the hand's speed
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath();
