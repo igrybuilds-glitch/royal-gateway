@@ -410,7 +410,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .side-mandala--right { right: 0; transform: translate(46%, -50%) scaleX(-1); } /* Stage 15 · T7 */
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
-.side-mandala-full { opacity: 0; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); will-change: opacity; } /* Stage 14 - T2: same warmth as the pale base — the saturated state is gold-peacock now, never blue */
+.side-mandala-full { opacity: 0; filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0); will-change: opacity; } /* Stage 14 - T2: same warmth as the pale base — the saturated state is gold-peacock now, never blue; Stage 38: this rule was missed by the S37 filter deepening (it still carried the .9/2.8/-15 values while every sibling rule had moved on) — the saturated outer layer now matches the base. */
 #mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 9; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; } /* Stage 33 · F3: was z-index 60 — it sat on the right diya's centre (elementFromPoint at the diya's centre returned mute-toggle) and swallowed the ritual's taps, so the right lamp could never be lit by hand; the seal-cascade masked it because lightDiya() bypasses hit-testing. At 9 the sealed gate (.hero, z 10) owns the corner and both diyas are pressable; after the gate is removed the mute still floats above every section (max z 5) and every fixed layer above it (grade 24, body::after 29, body::before 30, petals 40, progress-mandala 55) is pointer-events:none. The mute hides under the opaque gate while sealed — nothing to mute yet — and appears when the gate opens. Lang-toggle stays 60. */
 #mute-toggle.muted { opacity: .45; }
 /* Stage 9 · muted reads at a glance: a gold slash across the button
@@ -1399,7 +1399,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .btn-maroon { width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 999px; cursor: pointer; background: var(--maroon); color: var(--gold-1); font-family: "Jost", sans-serif; font-size: 13px; letter-spacing: 2px; }
 
 /* ---------- S13 closing ---------- */
-.closing-section { position: relative; z-index: 2; padding: 60px 20px 190px; text-align: center; overflow-x: clip; } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12); Stage 17 · T10: top trimmed 90→60 — the wishes→closing seam was a dead beat of plain cream */
+.closing-section { position: relative; z-index: 2; padding: 60px 20px 190px; text-align: center; overflow-x: clip; background: radial-gradient(120% 26% at 50% 0%, rgba(232,145,45,.12), rgba(232,145,45,0) 70%); } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12); Stage 17 · T10: top trimmed 90→60 — the wishes→closing seam was a dead beat of plain cream; Stage 38 · G1: the closing's top band was the one place the painted world thinned out (~150px of empty pale ground above the thread on mobile). A rose-gold wash rises from the toran toward the script — the courtyard's golden-hour sky, echoed in the finale — so the last thing a guest sees is dressed, not empty. */
 @media (max-width: 720px) { .closing-section { padding-bottom: 120px; } } /* Stage 35 · F2: at the mobile true bottom the fixed lang toggle [332,14,376,58] covered 25×26.6px of the closing countdown's SECONDS number (tile top y=-44 — the dome sat flush with the viewport top). 70px less bottom room moves the dome down 70px at max scroll (tile top +26, number top +65, 7px clear of the toggle). Desktop is untouched (its countdown is centred, far from the toggle); the finale panorama keeps 120px of breathing room. */
 /* Stage 17 · T10: the wishes card lives inside the RSVP section — trim its bottom too, so the seam closes from both sides. */
 .rsvp-section { padding-bottom: 56px; }
@@ -1507,8 +1507,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: url("assets/mandala-side.webp") center/contain no-repeat; opacity: .18;
   animation: spin-in 110s linear infinite; will-change: rotate; }
 html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"); }
-.side-mandala-in--left { left: -9.4vw; transform: translateY(-50%); }
-.side-mandala-in--right { right: -9.4vw; transform: translateY(-50%) scaleX(-1); animation-direction: reverse; }
+.side-mandala-in--left { left: -9.4vw; margin-top: -15vw; } /* Stage 38 · F3 completion: the inner discs orbited too — their `transform: translateY(-50%)` was rotated by the `spin-in` keyframes' `rotate`, so each inner centre traced a 58px (mobile) / 158px (desktop) circle and the inner drifted against the static outer (F3-NESTING centreDx 82). A margin centres the disc in layout, where no rotation can move it; the spin now turns in place about the 50.6%/49.4% origin. */
+.side-mandala-in--right { right: -9.4vw; transform: scaleX(-1); margin-top: -15vw; animation-direction: reverse; } /* Stage 38 · F3 completion: same margin centring; the scaleX(-1) mirror is kept (it is a scale, not a translate, so the spin cannot orbit it). */
 .side-mandala-in.side-mandala-full { filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0); opacity: 0; } /* Stage 37 · F3: same deeper warmth as the base layer */
 /* uneven steps, not a metronome: a hand-turned wheel hurries and lingers */
 /* Stage 10 · the giant grey discs at desktop: cap the mandalas' size
@@ -1532,7 +1532,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   .side-mandala--left { transform: translate(0, -50%); } .side-mandala--right { transform: translate(0, -50%) scaleX(-1); } /* Stage 24 · T2: the OUTER layer kept the Stage 15 translate(-46%, -50%) on desktop — its discs sat ~46% off-screen and read as sliced medallions on every section (pixel-proven on S4). Stage 18's left:0 fix covered the INNER layer only. Fully inside now, same judgement as Stage 18. The spin animation uses the rotate property, so this transform override does not fight it. */
   .side-mandala-in--left { left: 0; } .side-mandala-in--right { right: 0; } /* Stage 18 · T8: at -9.4vw the side mandalas were ~40% off-screen on desktop, reading as an accident — fully inside now, framing the column */
   .venue-map { align-self: center; } /* Stage 18 · T2 R2: align-items: stretch gave the map a definite cross size, so aspect-ratio was ignored and cover cropped the art — centred, the aspect rules */
-  .side-mandala-in { width: 22vw; height: 22vw; opacity: .16; } /* Stage 37 · F3: .11 read grey on desktop; .16 with the deeper filter reads gold */
+  .side-mandala-in { width: 22vw; height: 22vw; opacity: .16; margin-top: -11vw; } /* Stage 37 · F3: .11 read grey on desktop; .16 with the deeper filter reads gold; Stage 38 · F3 completion: margin-top follows the 22vw height (see the -15vw base note above) so the desktop disc stays centred without a translate for the spin to orbit. */
   .tap-label { top: calc(50% + 132px); }
 }
 @keyframes spin-in { 0% { rotate: 0deg; } 23% { rotate: -88deg; } 51% { rotate: -176deg; }
@@ -1663,10 +1663,10 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   /* Stage 6 · AVIF where supported (WebP line above stays the fallback). */
   background-image: linear-gradient(rgba(255,253,247,.94), rgba(255,243,214,.92)), image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp"));
   border: 1px solid rgba(201,150,46,.4); box-shadow: 0 1px 2px rgba(94,20,16,.07), 0 18px 40px rgba(94,20,16,.16), inset 0 1px 0 rgba(255,255,255,.9); }
-.venue-card { background: var(--grain-09), linear-gradient(168deg, rgba(122,28,22,.97), rgba(94,20,16,.96) 55%, rgba(70,14,12,.98));
+.venue-card { background: var(--grain-09), radial-gradient(130% 55% at 50% 0%, rgba(255,196,130,.17), rgba(255,196,130,0) 62%), linear-gradient(168deg, rgba(122,28,22,.97), rgba(94,20,16,.96) 55%, rgba(70,14,12,.98)); /* Stage 38 · F2: the card was the flattest large surface left — a smooth ramp + grain only. A radial top-light (the S37 tile treatment, card-scale) lacquers it like the countdown plaques; light centred, RSVP's sits off-centre so the two cards are not twins. */
   border: 1px solid rgba(255,220,150,.4);
   box-shadow: inset 0 1px 0 rgba(255,235,190,.35), inset 0 0 60px rgba(0,0,0,.25), 0 2px 3px rgba(60,10,5,.2), 0 22px 48px rgba(60,10,5,.35); }
-.rsvp-card { background: var(--grain-09), linear-gradient(170deg, rgba(110,24,20,.97), rgba(94,20,16,.96) 60%, rgba(74,15,13,.98));
+.rsvp-card { background: var(--grain-09), radial-gradient(120% 50% at 30% 0%, rgba(255,196,130,.16), rgba(255,196,130,0) 60%), linear-gradient(170deg, rgba(110,24,20,.97), rgba(94,20,16,.96) 60%, rgba(74,15,13,.98)); /* Stage 38 · F2: same lacquer as the venue card, light off-centre (30%) — the two cards are siblings, not twins. Gold text sits on dark maroon throughout, so the wash cannot hurt legibility. */
   border: 1px solid rgba(255,220,150,.35);
   box-shadow: inset 0 1px 0 rgba(255,235,190,.3), inset 0 0 60px rgba(0,0,0,.22), 0 2px 3px rgba(60,10,5,.2), 0 22px 48px rgba(60,10,5,.35); }
 .wishes-card { background: linear-gradient(rgba(255,251,238,.93), rgba(250,238,205,.9)), url("assets/jaali.webp") center / 90px;
@@ -1969,6 +1969,8 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .thread-knot-dot { fill: #c9962e; }
 /* Stage 16 · T11: closing toran */
 .closing-toran { display: block; width: min(560px, 86%); margin: 4px auto 0; opacity: .95; }
+/* Stage 38 · G1: a second, fainter garland strand nesting below the first — layered marigold at a palace entrance, not a copy. Smaller, dimmer, pulled up under the first strand so the two read as one dressed band. */
+.closing-toran--echo { width: min(420px, 68%); margin: -16px auto 0; opacity: .45; }
 
 /* ---------- Reduced motion: Pass-4 additions ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -509,13 +509,12 @@ fontsGate.then(ensureRevealIO);
    so the whole page breathes on one clock. */
 (function mandalas() {
   const fulls = $$('.side-mandala-full');       // full-colour overlays (outer + inner rings)
-  const outerL = $$('.side-mandala--left'), outerR = $$('.side-mandala--right');
   const warm = $('.grade-warm'), dusk = $('.grade-dusk');
   const pm = $('#progress-mandala'), pmFg = $('#pm-fg'), pmImg = $('#pm-img');
   /* Stage 12 · idea 6 Lawazma rail + idea 12 ridge parallax */
   const lawRail = $('#lawazma-rail'), lawEl = $('#lawazma-elephant'),
     ridgeFar = $('#finale-ridge-far'), ridgeMid = $('#finale-ridge-mid');
-  let s4top = 0, s13top = 0, target = 0, current = -1, angle = 0;
+  let s4top = 0, s13top = 0, target = 0, current = -1;
   let lastWarm = -1, lastDusk = -1, lastPm = -1, pmShown = false;
   function measure() {
     /* Stage 11 · offsetTop is relative to the offsetParent, and #s13's
@@ -543,17 +542,23 @@ fontsGate.then(ensureRevealIO);
       const o = (current * cap).toFixed(3);
       fulls.forEach((el) => { el.style.opacity = o; });
     }
-    // continuous rotation, velocity-reactive (right side mirrored → sign flipped).
-    // The speed itself breathes on two slow sine periods — a hand-turned
-    // wheel, never a metronome (research checklist #15).
-    if (!REDUCED) {
-      const boost = 1 + Math.min(3, RG.vel * 0.004);
-      const wobble = 1 + 0.16 * Math.sin(now / 7000) + 0.07 * Math.sin(now / 2300 + 1.7);
-      angle = (angle + dt * 2.4 * boost * wobble) % 360; // ≈ one revolution in 150 s
-      const a = angle.toFixed(2);
-      outerL.forEach((el) => { el.style.rotate = a + 'deg'; });
-      outerR.forEach((el) => { el.style.rotate = (-angle).toFixed(2) + 'deg'; });
-    }
+    /* Stage 38 · F1/F3 — the outer discs' rotation is FROZEN (was: continuous,
+       velocity-reactive, ~150 s/rev). It did not spin the discs in place:
+       the JS `rotate` also rotates the `transform: translate(-46%,-50%)`
+       that positions them, so each disc's centre traced a 164px circle
+       (D4: at rotate 30.54° the left AABB centre is (86.5,382.5), at
+       41.86° it is (118.5,378.5) — both match "element centre + the
+       translate vector rotated by the angle" to <1px). On mobile the two
+       discs Venned at the viewport centre every ~37 s, the overlap lens
+       30% darker than either disc (D3: lum 142 vs 205); on desktop the
+       outer ring drifted against the turning inner ring and read as a
+       misregistered double (D2 crop). Frozen, the outer discs park at
+       their designed edge positions (mobile boxes [−111,131]/[259,501],
+       128px clear at every phase) and become the static halo the turning
+       inner discs nest inside. The inner discs keep turning (CSS
+       `spin-in`), so the ornament stays alive. To restore the outer spin
+       properly, position on a wrapper and rotate an inner element — never
+       rotate an element that carries a positioning translate. */
     // day → dusk grade across the whole journey
     const p = RG.progress;
     const w = Math.sin(clamp01((p - 0.02) / 0.9) * Math.PI) * 0.30;
