@@ -997,7 +997,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: radial-gradient(closest-side, rgba(247,240,222,.92), rgba(247,240,222,.5) 58%, rgba(247,240,222,0) 82%); pointer-events: none; } /* Stage 21 · T3: the old 50%-of-full-width ellipse read as a flat ivory strip across the whole painting — the glow now hugs the names */
 .title-state--2 { opacity: 0; }
 .shubh { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
-.title-state--1 .shubh { text-shadow: 0 1px 14px rgba(247,240,222,.95), 0 0 30px rgba(247,240,222,.85), 0 2px 6px rgba(247,240,222,.9); }
+.title-state--1 .shubh { text-shadow: 0 0 8px rgba(247,240,222,1), 0 1px 14px rgba(247,240,222,.95), 0 0 30px rgba(247,240,222,.85), 0 2px 6px rgba(247,240,222,.9); } /* Stage 24 · T5: the gold script still washed out over the brightest sky at the zoom beat despite the ::before halo + scrim — a tight bright core right at the glyphs. */
 /* Stage 17 · T8: the gold script washed out over the bougainvillea in the zoom beat — the same ivory halo the other gold scripts carry, behind the whole line. */
 .title-block .shubh { position: relative; z-index: 1; }
 .title-block .shubh::before { content: ""; position: absolute; left: 50%; width: min(560px, 88vw); transform: translateX(-50%); top: -14px; bottom: -14px; z-index: -1;
@@ -1015,8 +1015,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    Stage 10 · the halo widens (the mandala still showed through at the
    edges) and covers the festivity date-sides and family subheads too —
    every gold script that crosses the mandala gets one. */
-.invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .closing-venue, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
-.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -32px -72px; z-index: -1;
+.invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .closing-venue, .closing-bless, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
+.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .closing-bless::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -32px -72px; z-index: -1;
   background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.99), rgba(247,240,222,.94) 68%, rgba(247,240,222,0) 92%); pointer-events: none; } /* Stage 14 - R2-2: the mandala is warm gold now, so gold script on gold mandala lost contrast — the halo gets a bigger solid core (was .98 fading by 78%); Stage 17 · T9: deeper still — the mandala showed through the typewriter lines */
 /* Stage 23 · T4: the shared halo's ±32px inset paints near-opaque ivory over the S4 countdown tiles — the script-h halo eats the domes' tops (~20px) and the muhurat-line halo eats their bottoms (~15px), so the 150px plaques render as a ~115px slab (pixel-proven). Same bug class as Stage 22 T4. Scope both halos away from the countdown; the 8px/16px margins keep the 6px stubs clear of the tiles. The other seven halo owners keep the full ±32px. */
 .invite-section .script-h::before { inset: -32px -72px 6px; }
@@ -1398,7 +1398,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    overlapped and washed the next line (the venue went pale on desktop
    under the date's halo). Tight vertical inset here: no halo reaches
    the next element, and the ivory field still sits behind its own glyphs. */
-.closing-section .closing-script::before, .closing-section .closing-hash::before, .closing-section .closing-date::before, .closing-section .closing-venue::before { inset: -6px -64px; }
+.closing-section .closing-script::before, .closing-section .closing-hash::before, .closing-section .closing-date::before, .closing-section .closing-venue::before, .closing-section .closing-bless::before { inset: -6px -64px; } /* Stage 24 · T3: the blessings lines were the only closing lines with no halo — 12px #7a6a58 over the mandala wash read ~2.8:1 on mobile (pixel-proven). They join the tight halo family; the two halos merge into one ivory field behind both lines, and each line's z-index:1 stacking context keeps its own text above the neighbour's halo. */
 .closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #7a6a58; margin-top: 9px; }
 .closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 @media (max-width: 600px) { .closing-rsvp { padding: 0 54px; line-height: 1.9; } } /* Stage 21 · T8: the one-line RSVP ran under the fixed corner buttons and clipped at both ends on 390px — side clearance + wrap */
@@ -1504,6 +1504,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   /* Stage 17 · T7: the desktop closing toran spanned only the centre column — a bigger toran (same proportions, SVG scales) spans the band. (Selector carries .closing-section: the base .closing-toran rule sits later in the file and would otherwise win the cascade.) */
   .closing-section .closing-toran { width: min(980px, 92%); }
   .side-mandala { width: 28vw; max-width: 300px; opacity: .12; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
+  .side-mandala--left { transform: translate(0, -50%); } .side-mandala--right { transform: translate(0, -50%) scaleX(-1); } /* Stage 24 · T2: the OUTER layer kept the Stage 15 translate(-46%, -50%) on desktop — its discs sat ~46% off-screen and read as sliced medallions on every section (pixel-proven on S4). Stage 18's left:0 fix covered the INNER layer only. Fully inside now, same judgement as Stage 18. The spin animation uses the rotate property, so this transform override does not fight it. */
   .side-mandala-in--left { left: 0; } .side-mandala-in--right { right: 0; } /* Stage 18 · T8: at -9.4vw the side mandalas were ~40% off-screen on desktop, reading as an accident — fully inside now, framing the column */
   .venue-map { align-self: center; } /* Stage 18 · T2 R2: align-items: stretch gave the map a definite cross size, so aspect-ratio was ignored and cover cropped the art — centred, the aspect rules */
   .side-mandala-in { width: 22vw; height: 22vw; opacity: .11; }

@@ -1471,7 +1471,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCorr = clamp01((p - 0.88) / 0.06);
       if (arch) {
         arch.style.opacity = (phArch * (1 - phCorr)).toFixed(3);
-        arch.style.transform = `scale(${lerp(1.04, 1, archSettle).toFixed(4)})`; /* Stage 22 · T3: 1.12 → 1.04 — the carved name band clears the viewport top at the arch beat */
+        arch.style.transform = `translateY(${(32 * archSettle).toFixed(1)}px) scale(${lerp(1.04, 1, archSettle).toFixed(4)})`; /* Stage 22 · T3: 1.12 → 1.04 — the carved name band clears the viewport top at the arch beat. Stage 24 · T4: it still did not — dark plaque pixels touch y=2 at the settled desktop beat (pixel-proven). R1: 14px only bought ~1px of clearance (the arch plate's top sits at y≈-39 with the plaque ~40px inside the plate, so the band just kisses the edge). 32px clears the band by ~12px at the visible beat (p 0.86–0.88, arch opacity ≈1); by full settle the arch is already fading into the corridor, so the extra travel is invisible. */
         arch.style.transformOrigin = '50% 62%';
       }
       if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
@@ -1501,7 +1501,8 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       if (court) {
         court.style.opacity = phCourt.toFixed(3);
         const courtSettle = innerWidth <= 720 ? 1.50 : 1.36; /* Stage 23 · T3: mobile courtyard is ~51% empty sky at settle (desktop ~36–42% and balanced) — push the plate up on phones only; desktop stays 1.36 */
-        court.style.transform = `scale(${lerp(courtSettle + 0.04, courtSettle, phCourt).toFixed(4)})`; /* Stage 20 · T3 R2: 1.32 still left ~40% empty sky — 1.36 pulls the courtyard further up; the fort roof is checked not to crop */
+        const courtLift = innerWidth <= 720 ? -90 : 0; /* Stage 24 · T1: the 1.50 settle is confirmed in the live transform, but the SETTLED frame is still ~51% empty sky (pixel-proven on the 8 s-settled shot — Stage 23's ~39% was a mid-lerp frame). Scale alone does not move the tree line up, so lift the plate 90px on phones: settled sky ~40%. Plate top/bottom stay off-screen (rect -262..1105), so nothing crops. */
+        court.style.transform = `translateY(${courtLift}px) scale(${lerp(courtSettle + 0.04, courtSettle, phCourt).toFixed(4)})`; /* Stage 20 · T3 R2: 1.32 still left ~40% empty sky — 1.36 pulls the courtyard further up; the fort roof is checked not to crop */
       }
       /* Stage 12 · idea 10 — checkered tile-flip: the checkerboard lays
          itself down as the courtyard arrives, flipping away tile by tile. */
