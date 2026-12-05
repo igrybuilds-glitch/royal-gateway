@@ -1446,8 +1446,9 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       if (p < 0.45) roadDhol = false;
       /* .78–.86: crossfade to the named arch at 1.12, settling to 1.0 */
       const phArch = clamp01((p - 0.78) / 0.08);
-      /* Stage 10 · the arch settles from 1.12, not 1.25 — the carved band
-         at the plate's top clears the viewport instead of cropping. */
+      /* Stage 22 · T3: the arch settles from 1.04, not 1.12 — at 1.12 the
+         plate's top sat 61px above the viewport at the arch beat and the
+         carved LOHAGARH band was sliced in half on desktop. */
       const archSettle = smooth01(clamp01((p - 0.78) / 0.15));
       gate.style.opacity = (phGate * (1 - phRoadIn)).toFixed(3);
       gate.style.transform = `translateX(${(Math.sin(p * Math.PI) * 0.8).toFixed(2)}%) scale(${zScale.toFixed(4)})`;
@@ -1470,7 +1471,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCorr = clamp01((p - 0.88) / 0.06);
       if (arch) {
         arch.style.opacity = (phArch * (1 - phCorr)).toFixed(3);
-        arch.style.transform = `scale(${lerp(1.12, 1, archSettle).toFixed(4)})`;
+        arch.style.transform = `scale(${lerp(1.04, 1, archSettle).toFixed(4)})`; /* Stage 22 · T3: 1.12 → 1.04 — the carved name band clears the viewport top at the arch beat */
         arch.style.transformOrigin = '50% 62%';
       }
       if (archlight) archlight.style.opacity = (phArch * (1 - phCorr) * 0.9).toFixed(3);
@@ -1535,10 +1536,14 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.86) / 0.04))).toFixed(3); /* Stage 21 · T5: halo exits with the names */
       /* the hand-painted couple rises in their gold arch frame below the
          caps names, and leaves with them as the courtyard arrives */
-      const cpl = clamp01((p - 0.84) / 0.06) * (1 - clamp01((p - 0.90) / 0.05));
+      /* Stage 22 · T1: the old window (rise .84-.90, exit .90-.95) left the
+         couple at 0.71 over the corridor at p=.92 — same bug class as Stage 21
+         T5 (names ghost). The couple now rises with the names (.80-.85),
+         peaks at the arch arrival, and is gone by .90 like the names. */
+      const cpl = clamp01((p - 0.80) / 0.05) * (1 - clamp01((p - 0.86) / 0.04));
       if (couple) {
         couple.style.opacity = cpl.toFixed(3);
-        couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.84) / 0.06)).toFixed(1)}px)`;
+        couple.style.transform = `translateX(-50%) translateY(${lerp(14, 0, clamp01((p - 0.80) / 0.05)).toFixed(1)}px)`;
       }
       /* ink follows the light: deep maroon over the bright gate, crossfading
          to ivory as the named arch arrives — the title stays legible at
