@@ -946,7 +946,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: radial-gradient(closest-side, rgba(247,240,222,.5), rgba(247,240,222,.22) 55%, transparent 75%); }
 
 .s2-corridor { background-position: 50% 50%; background-color: #e8d9b0; }
-.s2-courtyard { background-position: 50% 92%; background-color: #e8d9b0; } /* Stage 12 R4 · S2-2: still ~45% sky after the first reframe — push to the plate's foot */
+.s2-courtyard { background-position: 50% 97%; /* Stage 20 · T3: 92% still left the top half sky */ background-color: #e8d9b0; } /* Stage 12 R4 · S2-2: still ~45% sky after the first reframe — push to the plate's foot */
 /* Stage 9 · S2 sign + corridor lights: a warm lift over the carved
    LOHAGARH sign band and a golden glow behind the caps names while the
    corridor is the plate — the dark-on-dark muddle of the crossfade is
@@ -1193,12 +1193,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    of the event behind the date, so the column reads as designed, not void.
    ::after (not ::before — that is the halo) at z-index -1, below the text. */
 @media (min-width: 861px) {
-  .event-row .date-side::after { content: ""; position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; background-position: center; background-size: 210px; opacity: .22; } /* Stage 16 · R3-2: was .13 — invisible in s16-05 */
+  .event-row .date-side::after { content: ""; position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; background-position: center; background-size: 260px; opacity: .3; } /* Stage 20 · T8: the 210px/.22 icon left the desktop plaque a wide empty band */ /* Stage 16 · R3-2: was .13 — invisible in s16-05 */
   .event-row:nth-child(1) .date-side::after { background-image: url("assets/icon-butterfly.webp"); }
   .event-row:nth-child(2) .date-side::after { background-image: url("assets/icon-lotus.webp"); }
   .event-row:nth-child(3) .date-side::after { background-image: url("assets/icon-rings.webp"); }
 }
 .event-date { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
+@media (min-width: 861px) { .event-row .event-date { font-size: 48px; } } /* Stage 20 · T8 R2: the 40px date left the desktop plaque a wide empty band */
 /* Pass 9 — the ceremony programme, numbered 01–05 (beat-the-references
    differentiator 7: restraint as a feature — a letterspaced caps index
    above the script date, so the five days read as a numbered programme). */
@@ -1312,7 +1313,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    (blob radius) and a 2° tilt, so the wax reads as pressed by a hand. */
 .seal { width: 92px; height: 92px; margin: 0 auto 10px; border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
   transform: rotate(-2deg); display: flex; align-items: center; justify-content: center;
-  font-family: "Great Vibes", cursive; font-size: 34px; letter-spacing: .02em; color: #2a0808; /* Stage 12 · S11-1: the M&A monogram was a hairline at mobile scale */
+  font-family: "Cinzel", serif; font-size: 28px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; color: #2a0808; /* Stage 20 · T7 R2: Great Vibes put the ampersand low and the monogram read stacked — Cinzel matches the wax seal's own M&A */ /* Stage 12 · S11-1: the M&A monogram was a hairline at mobile scale */
   /* Stage 10 · the medallion was a faded stamp: saturate the art and ring
      it in gold so it reads as a seal, not a watermark */
   filter: saturate(1.3) contrast(1.1);
@@ -1323,7 +1324,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
      without touching the art. */
   text-shadow: 0 0 6px rgba(255,220,150,.95), 0 0 14px rgba(255,220,150,.8), 0 1px 2px rgba(255,220,150,.9); /* Stage 12 · S11-1: gold halo, not ivory — engraved wax, not a watermark */
   /* A21: gold beaded badge seal art; the monogram sits on its plain centre disc */
-  background: url("assets/seal.webp") center / cover no-repeat; }
+  background: radial-gradient(circle at 50% 46%, rgba(247,233,200,.97) 0 36%, rgba(247,233,200,0) 68%), url("assets/seal.webp") center / cover no-repeat; } /* Stage 20 · T7: plain ground behind the monogram — the beaded rings muddied the letters */
 .rsvp-script { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 40px; color: var(--gold-1); }
 .rsvp-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #f0d48a; margin-top: 4px; }
 #rsvp-form { text-align: left; }
@@ -1491,7 +1492,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   /* Stage 18 · T4: the shared -72px halo reached past the date column and covered the Sangeet banner's right frame on desktop. */
   .event-row .date-side::before { inset: -32px -24px; }
   /* Stage 18 · T5: the top-down car read as a gold ingot at 124px in the gaps between rows — bigger at desktop; it passes behind the rows (z-index 1 vs 2) and clears the date text. */
-  .car { width: 148px; }
+  .car { width: 168px; } /* Stage 20 · T8: 148px read as a toy on the 140px road at desktop */
   /* Stage 17 · T7: the desktop closing toran spanned only the centre column — a bigger toran (same proportions, SVG scales) spans the band. (Selector carries .closing-section: the base .closing-toran rule sits later in the file and would otherwise win the cascade.) */
   .closing-section .closing-toran { width: min(980px, 92%); }
   .side-mandala { width: 28vw; max-width: 300px; opacity: .12; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
@@ -1678,7 +1679,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
    the motes + mirror diamonds keep their own positioning. */
 .banner-cloth::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .banner-cloth > :not(.motes):not(.mirror-burst) { position: relative; z-index: 1; }
-.banner--ev1 .banner-cloth::before { background: radial-gradient(ellipse 120% 100% at 50% 0%, rgba(214,224,255,.9), rgba(178,192,235,.5) 45%, rgba(120,140,205,0) 80%), linear-gradient(180deg, rgba(140,160,220,.55), rgba(90,110,190,.5) 55%, rgba(40,55,130,.55)), radial-gradient(ellipse 60% 40% at 18% 30%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%), radial-gradient(ellipse 50% 35% at 82% 62%, rgba(20,30,90,.28), rgba(20,30,90,0) 60%), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(20,30,90,.6), rgba(20,30,90,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.2)); } /* Stage 12 R2 · G2: full-cloth cool tint + silver-white top (the blue-silver read pink over red) */ /* Stage 11 · Sangeet = Sheesh Mahal mirror-silver, not amber */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */
+.banner--ev1 .banner-cloth::before { background: radial-gradient(ellipse 120% 100% at 50% 0%, rgba(214,224,255,.9), rgba(178,192,235,.5) 45%, rgba(120,140,205,0) 80%), linear-gradient(180deg, rgba(140,160,220,.55), rgba(90,110,190,.5) 55%, rgba(40,55,130,.55)), radial-gradient(ellipse 60% 40% at 18% 30%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%), radial-gradient(ellipse 50% 35% at 82% 62%, rgba(20,30,90,.28), rgba(20,30,90,0) 60%), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(20,30,90,.6), rgba(20,30,90,0) 60%), linear-gradient(115deg, transparent 32%, rgba(255,255,255,.22) 44%, transparent 56%), linear-gradient(65deg, transparent 52%, rgba(0,0,0,.24) 66%, transparent 80%) /* Stage 20 · T5 R2: the folds were invisible at 1x — stronger sheen/shadow */, linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.2)); } /* Stage 20 · T5: silk fold bands — the smooth wash read as a flat slab */ /* Stage 12 R2 · G2: full-cloth cool tint + silver-white top (the blue-silver read pink over red) */ /* Stage 11 · Sangeet = Sheesh Mahal mirror-silver, not amber */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */
 .banner--ev2 .banner-cloth::before { background: radial-gradient(ellipse 115% 85% at 50% 0%, rgba(255,176,32,.88), rgba(255,176,32,0) 70%), linear-gradient(180deg, rgba(255,176,32,.32), rgba(120,60,10,.22)), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(120,60,10,.55), rgba(120,60,10,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.18)); } /* Stage 12 R2 · G2: full-cloth marigold tint */ /* Stage 11 · Haldi = marigold dawn, not green */
 .banner--ev3 .banner-cloth::before { background: radial-gradient(ellipse 115% 85% at 50% 0%, rgba(255,116,32,.88), rgba(255,116,32,0) 70%), linear-gradient(180deg, rgba(255,116,32,.32), rgba(20,120,120,.22)), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(20,120,120,.5), rgba(20,120,120,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.18)); } /* Stage 12 R2 · G2: full-cloth agni tint */ /* Stage 11 · Wedding = agni orange over Jal Mandap water */
 .banner--ev4 .banner-cloth::before { background: radial-gradient(ellipse 115% 75% at 50% 112%, rgba(255,116,32,.55), rgba(255,116,32,0) 62%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
@@ -1688,7 +1689,8 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
    then twinkling slowly. The tiles frame the text, never cover it. */
 .mirror-burst { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .mirror-burst i { position: absolute; width: 18px; height: 18px; opacity: 0;
-  background: linear-gradient(135deg, #ffffff, #dfe8f5 35%, #c9a227 60%, #8a6d1f);
+  background: linear-gradient(135deg, #fffbe8, #e8eef7 35%, #b8860b 60%, #7a5c10); /* Stage 20 · T5: the pale silver read as flat white tile — warm gold mirror */
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); /* Stage 20 · T5: bevel — box-shadow cannot follow the diamond clip-path */
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   transform: rotateY(90deg) scale(.6); }
 .banner.unrolled .mirror-burst i { animation: mirror-flip .6s cubic-bezier(.2,.9,.3,1.2) forwards, mirror-twinkle 3.2s ease-in-out 1.4s infinite alternate; animation-delay: var(--d, 0s), 1.4s; }
@@ -1740,7 +1742,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   background: radial-gradient(circle at 35% 30%, #f6c453, #d48806 70%); }
 .salute-burst i.sal-rose { background: radial-gradient(circle at 35% 30%, #f2a0b8, #c2456e 70%); }
-.banner-mood { font-family: "Great Vibes", cursive; font-size: 21px; line-height: 1.2; color: #ffe9b8;
+.banner-mood { font-family: "Great Vibes", cursive; font-size: 21px; line-height: 1.55; /* Stage 20 · T6: 1.2 let the descenders touch the next line */ color: #ffe9b8;
   margin-top: 3px; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .banner.unrolled { animation: unroll-p4 1.15s var(--ease-expo) both, banner-sway 6s ease-in-out 1.9s infinite alternate; }
 @keyframes unroll-p4 { 0% { transform: scaleY(.12); opacity: 0; } 55% { opacity: 1; }
@@ -2220,7 +2222,7 @@ body.eco .wish-note.wish-landed { animation: none; box-shadow: 0 2px 8px rgba(11
    through the corridor; a second, steeper light shaft crosses the first.
    Opacity is written every frame by the S2 ticker (main.js) on the same
    phases as the plates — CSS only animates the flicker and the drift. */
-.s2-garland, .s2-lanterns, .s2-motes, .s2-shaft2 { position: absolute; inset: 0; z-index: 2;
+.s2-garland, .s2-lanterns, .s2-motes, .s2-shaft2, .s2-corrlanterns { position: absolute; inset: 0; z-index: 2; /* Stage 20 · T2 */
   pointer-events: none; opacity: 0; }
 .s2-garland { top: 0; bottom: auto; height: 20%;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q100 62 200 14 Q300 62 400 10' fill='none' stroke='%23b57f22' stroke-width='2'/%3E%3Cg fill='%23f07d18'%3E%3Ccircle cx='25' cy='21' r='4.5'/%3E%3Ccircle cx='75' cy='35' r='4.5'/%3E%3Ccircle cx='125' cy='36' r='4.5'/%3E%3Ccircle cx='175' cy='24' r='4.5'/%3E%3Ccircle cx='225' cy='24' r='4.5'/%3E%3Ccircle cx='275' cy='36' r='4.5'/%3E%3Ccircle cx='325' cy='35' r='4.5'/%3E%3Ccircle cx='375' cy='21' r='4.5'/%3E%3C/g%3E%3Cg fill='%23e9c766'%3E%3Ccircle cx='50' cy='30' r='4'/%3E%3Ccircle cx='100' cy='37' r='4'/%3E%3Ccircle cx='150' cy='32' r='4'/%3E%3Ccircle cx='200' cy='21' r='4'/%3E%3Ccircle cx='250' cy='32' r='4'/%3E%3Ccircle cx='300' cy='37' r='4'/%3E%3Ccircle cx='350' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
@@ -2230,6 +2232,10 @@ body.eco .wish-note.wish-landed { animation: none; box-shadow: 0 2px 8px rgba(11
     radial-gradient(circle 24px at 82% 66%, rgba(255,190,90,.55), transparent 70%);
   animation: lantern-flicker 3.1s ease-in-out infinite alternate; }
 @keyframes lantern-flicker { from { filter: brightness(.85); } to { filter: brightness(1.12); } }
+/* Stage 20 · T2: hanging brass lanterns + marigold swag for the corridor beat — the bare hallway was the weakest phase of the journey. */
+.s2-corrlanterns { top: 4%; bottom: auto; height: 34%;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20120%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2010%20Q100%2034%20200%2012%20Q300%2034%20400%2010%27%20fill%3D%27none%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%272%27%2F%3E%3Cg%20fill%3D%27%23f07d18%27%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2720%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%2728%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%27240%27%20cy%3D%2728%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%27340%27%20cy%3D%2720%27%20r%3D%274%27%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M80%2016%20L80%2038%27%2F%3E%3Cpath%20d%3D%27M200%2018%20L200%2044%27%2F%3E%3Cpath%20d%3D%27M320%2016%20L320%2038%27%2F%3E%3C%2Fg%3E%3Cg%3E%3Crect%20x%3D%2768%27%20y%3D%2738%27%20width%3D%2724%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23e9a13b%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M68%2048%20L92%2048%20M68%2058%20L92%2058%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2753%27%20r%3D%275%27%20fill%3D%27%23fff3c2%27%2F%3E%3Crect%20x%3D%27188%27%20y%3D%2744%27%20width%3D%2724%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23e9a13b%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M188%2054%20L212%2054%20M188%2064%20L212%2064%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2759%27%20r%3D%275%27%20fill%3D%27%23fff3c2%27%2F%3E%3Crect%20x%3D%27308%27%20y%3D%2738%27%20width%3D%2724%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23e9a13b%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M308%2048%20L332%2048%20M308%2058%20L332%2058%27%20stroke%3D%27%23b8860b%27%20stroke-width%3D%271%27%2F%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%2753%27%20r%3D%275%27%20fill%3D%27%23fff3c2%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23f2a541%27%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2774%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%2780%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%2774%27%20r%3D%272.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 100% 100% no-repeat;
+  animation: lantern-flicker 3.1s ease-in-out infinite alternate; }
 .s2-motes {
   background-image: radial-gradient(circle 2px at 20% 30%, rgba(255,240,200,.9), transparent 60%),
     radial-gradient(circle 1.5px at 35% 55%, rgba(255,240,200,.8), transparent 60%),
@@ -2247,7 +2253,7 @@ body.eco .wish-note.wish-landed { animation: none; box-shadow: 0 2px 8px rgba(11
 /* ---------- 6. Reduced motion + eco for the new motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .event-no, .person-name, .member-name, .scratch-title, .wishes-h, .date-line,
-  .silk-sheen, .lg-flaglight, .s2-lanterns, .s2-motes { animation: none !important; }
+  .silk-sheen, .lg-flaglight, .s2-lanterns, .s2-motes, .s2-corrlanterns { animation: none !important; } /* Stage 20 · T2 */
   .lg-stone, .lg-jaali { transition: opacity .3s ease !important; }
 }
 body.eco .s2-lanterns { animation: none; }

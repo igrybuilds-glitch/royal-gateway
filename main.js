@@ -539,7 +539,7 @@ fontsGate.then(ensureRevealIO);
     const next = current < 0 ? target : lerp(current, target, 0.09);
     if (Math.abs(next - current) > 0.0015 || current < 0) {
       current = next;
-      const cap = window.matchMedia('(min-width: 900px)').matches ? 0.42 : 0.8; /* Stage 19 · T6/T7: the 0.8 ceiling still paints 300-424px discs as heavy dark coins at desktop — half-strength there, unchanged on mobile where the discs are small */
+      const cap = window.matchMedia('(min-width: 900px)').matches ? 0.42 : 0.38; /* Stage 20 · T9 R2: 0.55 still read heavy at the wishes→finale seam (pixel probe: dense gold-brown at cap) — the motif stays, paler */
       const o = (current * cap).toFixed(3);
       fulls.forEach((el) => { el.style.opacity = o; });
     }
@@ -1340,7 +1340,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
 
 /* ---------------- S2: scroll-driven Lohagarh journey ----------------
    The 260 vh pin and the lerp are unchanged from the palace build; only
-   the art chain changes — the alive gate zooms to 2.6× at the arch mouth
+   the art chain changes — the alive gate zooms to 2.45× at the arch mouth
    (50% / 62%), the arch interior darkens as the camera passes through,
    the named arch (LOHAGARH) arrives with the caps names and the
    hand-painted couple in their gold arch frame, the corridor pans, and
@@ -1365,7 +1365,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     road = $('#s2-road'), roadlabel = $('#s2-roadlabel'), baraat = $('#s2-baraat'),
     /* Stage 12 · idea 8 flag + idea 10 checker */
     flag = $('#s2-flag'), checker = $('#s2-checker'),
-    corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim');
+    corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim'), corrlan = $('#s2-corrlanterns');
   let roadDhol = false;
   let target = 0, current = 0;
   function measure() {
@@ -1389,7 +1389,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       /* 0–.2: the alive gate fades in, scale 1.15→1 (fast — the pale
          watercolour must not ghost over the sunrise gradient) */
       const phGate = clamp01(p / 0.2);
-      /* .35–.75: dolly through the gate — zoom 1→2.6 at the arch mouth,
+      /* .35–.75: dolly through the gate — zoom 1→2.45 at the arch mouth,
          brightness 1→1.06 in the first half (approaching the light), then
          the arch interior darkens in the last 20% (passing through).
          Stage 2: every phase is eased (smootherstep) — the camera starts
@@ -1398,7 +1398,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          behind it, so the zoom reads as travelling through depth, not
          scaling a poster. */
       const phZoom = clamp01((p - 0.30) / 0.30);
-      const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.6, smooth01(phZoom));
+      const zScale = phZoom < 0.0005 ? lerp(1.15, 1, phGate) : lerp(1, 2.45, smooth01(phZoom)); /* Stage 20 · T1: 2.6x softened the painted LOHAGARH plaque into a grey smear */
       const bright = phZoom < 0.5 ? lerp(1, 1.06, phZoom * 2) : 1.06;
       /* Stage 11 · .58–.80: the Shahi Road beat — the camera leaves the
          gate and rides the tree-lined road from Mukhya Dwar to Kumher
@@ -1455,6 +1455,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          as the corridor arrives. */
       if (flag) flag.style.opacity = (phArch * (1 - phCorr) * 0.95).toFixed(3);
       if (corrlight) corrlight.style.opacity = (phCorr * 0.8).toFixed(3);
+      if (corrlan) corrlan.style.opacity = (phCorr * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3); /* Stage 20 · T2: hanging lanterns dress the bare corridor, out with the courtyard */
       /* .88–.94: corridor — slow lateral pan + settle; one warm light-shaft
          sweep across the jaali shadows, peaking mid-beat */
       const corrPan = smooth01(clamp01((p - 0.88) / 0.10));
@@ -1475,7 +1476,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCourt = clamp01((p - 0.95) / 0.05);
       if (court) {
         court.style.opacity = phCourt.toFixed(3);
-        court.style.transform = `scale(${lerp(1.28, 1.24, phCourt).toFixed(4)})`; /* Stage 12 R4 · S2-2: hold a 24% zoom — the sky still owned ~45% after the 16% zoom */
+        court.style.transform = `scale(${lerp(1.40, 1.36, phCourt).toFixed(4)})`; /* Stage 20 · T3 R2: 1.32 still left ~40% empty sky — 1.36 pulls the courtyard further up; the fort roof is checked not to crop */
       }
       /* Stage 12 · idea 10 — checkered tile-flip: the checkerboard lays
          itself down as the courtyard arrives, flipping away tile by tile. */
@@ -1496,7 +1497,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          .72–.78, hold, and leave with the courtyard.
          The block drifts down toward the glowing opening as the arch
          arrives; the halo keeps the gold foil legible on the bright arch. */
-      const t1o = 1 - clamp01((p - 0.47) / 0.15);
+      const t1o = 1 - clamp01((p - 0.47) / 0.15); /* Stage 20 · T1 R2: the 0.40 fade ghosted the names mid-zoom (64% over the gate) — back to 0.47; the plaque softness is a 1-frame transient, crisp at the arch beat */
       /* Stage 10 · the couple, the caps names and the halo all left by
          p=.93 — while the corridor was already at 1.0 and the courtyard
          at 0.6, a triple exposure. They leave by .93 now, before the
@@ -1686,11 +1687,11 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(180,130,30,.85)'; ctx.lineWidth = 7; /* Stage 19 · T3 R3: the pale rim vanished against the pale fill — a mid-gold rim defines the motif against the foil */ /* Stage 19 · T3: rim 10->7 so the deeper fill, not the rim, carries the motif */ /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
+  ctx.strokeStyle = 'rgba(180,130,30,.85)'; ctx.lineWidth = 4; /* Stage 20 · T11: the 7px rim was the wireframe read — the fill carries the motif now */ /* Stage 19 · T3 R3: the pale rim vanished against the pale fill — a mid-gold rim defines the motif against the foil */ /* Stage 19 · T3: rim 10->7 so the deeper fill, not the rim, carries the motif */ /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(110,35,5,.45)'; ctx.lineWidth = 2; /* Stage 19 · T3 R2: the 3px/.6 engraving was the wireframe — thinner + softer so the fill carries the motif */ /* Stage 18 · T3: the 5px/.85 engraving dominated the faint fill — thinner + softer so the gold shows */
+  ctx.strokeStyle = 'rgba(110,35,5,.3)'; ctx.lineWidth = 1.5; /* Stage 20 · T11: engraving softened so the pale-gold fill reads as a solid medallion at 1x */ /* Stage 19 · T3 R2: the 3px/.6 engraving was the wireframe — thinner + softer so the fill carries the motif */ /* Stage 18 · T3: the 5px/.85 engraving dominated the faint fill — thinner + softer so the gold shows */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
