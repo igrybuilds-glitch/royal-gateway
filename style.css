@@ -1027,6 +1027,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Stage 23 · T4: the shared halo's ±32px inset paints near-opaque ivory over the S4 countdown tiles — the script-h halo eats the domes' tops (~20px) and the muhurat-line halo eats their bottoms (~15px), so the 150px plaques render as a ~115px slab (pixel-proven). Same bug class as Stage 22 T4. Scope both halos away from the countdown; the 8px/16px margins keep the 6px stubs clear of the tiles. The other seven halo owners keep the full ±32px. */
 .invite-section .script-h::before { inset: -32px -72px 6px; }
 .muhurat-line::before { inset: 6px -72px -32px; }
+/* Stage 30 · T1: the halo's near-opaque ivory (radial-gradient 88%/92% never reaches transparent inside its own box) ended in hard vertical edges against the mandala lace on desktop — pixel-proven: flat 232–237 luminance x≈325–1130 with a hard step to lace noise (~195) within 10 px at both ends. A horizontal mask fades the outer 28 px to transparent; the text ends sit 72 px inside the box edge, so the fade never touches the halo behind any glyph. Kept as a separate rule so the Stage 23 · T4 one-line inset above stays byte-exact for the S23-T4 static check. Scoped here only — the script-h halo's edges fall on plain ivory (row y=405 scans flat, no step) and the other owners show no such edge. */
+.muhurat-line::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }
 /* ---------- S3 date card ---------- */
 .date-card { position: relative; width: min(560px, 92vw); height: 250px; margin: 0 auto; background: var(--cream);
   border: 3px solid var(--orange); outline: 1px solid var(--gold-2); outline-offset: -9px; border-radius: 8px; overflow: hidden;
