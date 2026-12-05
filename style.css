@@ -478,15 +478,27 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   /* a hairline top and bottom per section — each section is a defined
      painted panel now, not a stretch of floating ivory */
   box-shadow: inset 0 1px 0 rgba(201,150,46,.28), inset 0 -1px 0 rgba(201,150,46,.20); }
-#s3 { --wash-a: rgba(201,150,46,.27); --wash-b: rgba(110,27,27,.16); }
-#s4 { --wash-a: rgba(240,168,104,.28); --wash-b: rgba(233,199,102,.19); }
-#s5 { --wash-a: rgba(166,58,75,.22); --wash-b: rgba(201,150,46,.19); }
-#s6 { --wash-a: rgba(110,27,27,.20); --wash-b: rgba(233,199,102,.21); }
-#s7 { --wash-a: rgba(232,160,168,.24); --wash-b: rgba(122,139,90,.18); }
-#s8 { --wash-a: rgba(20,80,180,.16); --wash-b: rgba(201,150,46,.21); }
-#s9 { --wash-a: rgba(240,180,90,.24); --wash-b: rgba(110,27,27,.16); }
-#s10 { --wash-a: rgba(122,139,90,.21); --wash-b: rgba(201,150,46,.19); }
-#s11 { --wash-a: rgba(110,27,27,.20); --wash-b: rgba(232,160,168,.19); }
+#s3 { --wash-a: rgba(201,150,46,.27); --wash-b: rgba(110,27,27,.16); padding: 72px 14px 56px; }
+#s4 { --wash-a: rgba(240,168,104,.28); --wash-b: rgba(233,199,102,.19); padding: 48px 14px 72px; }
+#s5 { --wash-a: rgba(166,58,75,.22); --wash-b: rgba(201,150,46,.19); padding: 64px 14px 80px; }
+#s6 { --wash-a: rgba(110,27,27,.20); --wash-b: rgba(233,199,102,.21); padding: 80px 14px 64px; }
+#s7 { --wash-a: rgba(232,160,168,.24); --wash-b: rgba(122,139,90,.18); padding: 56px 14px 72px; }
+#s8 { --wash-a: rgba(20,80,180,.16); --wash-b: rgba(201,150,46,.21); padding: 72px 14px 64px; }
+#s9 { --wash-a: rgba(240,180,90,.24); --wash-b: rgba(110,27,27,.16); padding: 64px 14px 88px; }
+#s10 { --wash-a: rgba(122,139,90,.21); --wash-b: rgba(201,150,46,.19); padding: 56px 14px 64px; }
+#s11 { --wash-a: rgba(110,27,27,.20); --wash-b: rgba(232,160,168,.19); padding: 72px 14px 56px; }
+/* Stage 39 · F4: the de-slopify tell, measured — every middle section
+   carried the same 64px/64px mobile padding (90px desktop). Each chapter
+   now breathes at its own rate (±8–16px); s11 keeps the 56px bottom
+   (the Stage 17 wishes→closing seam trim). ID selectors outrank the
+   .section rules, so placement here is safe. */
+@media (min-width: 721px) {
+  #s3 { padding: 98px 20px 82px; } #s4 { padding: 48px 20px 98px; } /* s4 top stays 48 — the Stage 17 trim (line 1535) wins this cascade on desktop, kept deliberately */
+  #s5 { padding: 90px 20px 106px; } #s6 { padding: 106px 20px 90px; }
+  #s7 { padding: 82px 20px 98px; } #s8 { padding: 98px 20px 90px; }
+  #s9 { padding: 90px 20px 114px; } #s10 { padding: 82px 20px 90px; }
+  #s11 { padding: 98px 20px 56px; }
+}
 /* ---------- Stage 8 · rose sprig divider ----------
    A hand-drawn sprig (one stem, two leaves, three small roses) between
    the big movements. Irregular by rule: each sprig is tilted a little
@@ -1046,11 +1058,17 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   box-shadow: 0 3px 8px rgba(110,27,27,.10), 0 20px 46px rgba(110,27,27,.18); }
 .date-card .lotus { position: absolute; top: 8px; z-index: 4; }
 .lotus--tl { left: 12px; } .lotus--tr { right: 12px; }
-.date-panel { position: absolute; inset: 26px 60px; background: var(--maroon); border-radius: 120px 120px 8px 8px;
+.date-panel { position: absolute; inset: 26px 60px; background: var(--grain-09), radial-gradient(120% 60% at 50% 0%, rgba(255,196,130,.18), rgba(255,196,130,0) 65%), linear-gradient(170deg, #7d1d16, #6e1b1b 55%, #57100c); border-radius: 120px 120px 8px 8px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-top: 22px;
   /* Stage 10 · the arch dome was dead maroon above the date — a gold
      lotus crowns the panel now, so the dome is an ornament, not empty */
-  box-shadow: inset 0 0 0 1px rgba(233,199,102,.4), inset 0 0 40px rgba(0,0,0,.28); }
+  /* Stage 39 · F2: the panel was the last big flat maroon surface —
+     a solid fill (computed backgroundImage: none, rgb(110,27,27)) with
+     only a darkening inset shadow. The S38 venue/RSVP lacquer at arch
+     scale: radial top-light + vertical maroon ramp + grain. The inset
+     shadow is trimmed 40px→24px so it frames the light instead of
+     swallowing it; gold text sits on dark maroon throughout. */
+  box-shadow: inset 0 0 0 1px rgba(233,199,102,.4), inset 0 0 24px rgba(0,0,0,.28); }
 .date-panel::before { content: ""; position: absolute; top: 12px; left: 50%; width: 64px; height: 30px; margin-left: -32px;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='30'><g fill='none' stroke='%23e9c766' stroke-width='1.8'><path d='M32 28 C 22 20 22 10 32 2 C 42 10 42 20 32 28 Z'/><path d='M32 28 C 16 22 12 12 20 4'/><path d='M32 28 C 48 22 52 12 44 4'/><circle cx='32' cy='22' r='2' fill='%23e9c766' stroke='none'/></g></svg>") center / contain no-repeat; opacity: .9; }
 .date-mono { font-family: "Great Vibes", cursive; font-size: 32px; line-height: 1; color: var(--gold-1); margin: 0; }
@@ -1683,9 +1701,19 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
    warmer paper tint, so the wall stops reading as identical cards */
 .wish-note::before { content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f8b4b4, #e05252 45%, #8a2a3a 80%, #5e1420); border: 1px solid rgba(201,150,46,.85); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-.wishes-grid .wish-note:nth-child(3n) { background: var(--grain-06), linear-gradient(160deg, #fdf8ea, #f9ecd2); }
-.wishes-grid .wish-note:nth-child(odd) { transform: rotate(-.6deg); }
-.wishes-grid .wish-note:nth-child(even) { transform: rotate(.5deg); }
+.wishes-grid .wish-note:nth-child(3n) { background: var(--grain-06), linear-gradient(160deg, #f9eecb, #f3dfae); }
+/* Stage 39 · F1: the hand-pinning existed but was too timid to read at
+   1× (±.6° tilts, all pins dead-centre, tints within ~2%). Each note now
+   keeps its own angle, its own pin place and its own paper — cream /
+   pale rose / pale gold — so the wall reads as notes pinned by hand,
+   not cards from a component library. The note-rock animation still
+   swings the `rotate` property ±.6° around each note's own transform
+   tilt, so no two notes ever move together. */
+.wishes-grid .wish-note:nth-child(1) { transform: rotate(-1.4deg); }
+.wishes-grid .wish-note:nth-child(2) { transform: rotate(1.1deg); background: linear-gradient(160deg, #fbefe4, #f6e3d2); }
+.wishes-grid .wish-note:nth-child(3) { transform: rotate(-.7deg); }
+.wishes-grid .wish-note:nth-child(1)::before { left: 42%; }
+.wishes-grid .wish-note:nth-child(2)::before { left: 58%; }
 .wish-note.fresh { transform: rotate(-.4deg) scale(1.02); }
 .f-field, #f-wish { background: linear-gradient(180deg, rgba(255,240,200,.18), rgba(255,240,200,.06));
   border: 1px solid rgba(233,199,102,.55);
@@ -1970,7 +1998,12 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 /* Stage 16 · T11: closing toran */
 .closing-toran { display: block; width: min(560px, 86%); margin: 4px auto 0; opacity: .95; }
 /* Stage 38 · G1: a second, fainter garland strand nesting below the first — layered marigold at a palace entrance, not a copy. Smaller, dimmer, pulled up under the first strand so the two read as one dressed band. */
-.closing-toran--echo { width: min(420px, 68%); margin: -16px auto 0; opacity: .45; }
+.closing-toran--echo { width: min(420px, 68%); margin: 2px auto 0; opacity: .45; }
+/* Stage 39 · G1: the echo strand sat at margin-top -16px, almost exactly
+   ON the main toran (rects 6px apart) — present in the DOM, invisible
+   as a second strand. Flowing 18px lower, it now reads as a second,
+   shorter marigold strand beneath the first; the medallion below stays
+   clear (echo bottom ~y105, medallion top ~y110+). */
 
 /* ---------- Reduced motion: Pass-4 additions ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -425,7 +425,8 @@ fontsGate.then(ensureRevealIO);
   for (let i = 0; i < 9; i++) dots.push({
     x: Math.random(), y: Math.random(), r: 7 + Math.random() * 6, a: .45 + Math.random() * .3,
     fall: 11 + Math.random() * 8, sway: 12 + Math.random() * 22, ph: Math.random() * Math.PI * 2,
-    spin: (Math.random() - 0.5) * 1.6, flut: 2 + Math.random() * 2.5
+    spin: (Math.random() - 0.5) * 1.6, flut: 2 + Math.random() * 2.5,
+    hj: (Math.random() - 0.5) * 16 // Stage 39 · F3: per-petal hue jitter, so the nine petals are never one flat hue
   });
   const STOPS = [[0, [232, 121, 168]], [0.5, [237, 169, 60]], [0.8, [232, 121, 168]], [1, [217, 164, 65]]];
   function mood(p) {
@@ -479,7 +480,15 @@ fontsGate.then(ensureRevealIO);
       if (s4R && x > s4R.left - 10 && x < s4R.right + 10 && y > s4R.top - 10 && y < s4R.bottom + 10) return;
       if (closeNamesR && x > closeNamesR.left - 10 && x < closeNamesR.right + 10 && y > closeNamesR.top - 10 && y < closeNamesR.bottom + 10) return;
       if (closeHashR && x > closeHashR.left - 10 && x < closeHashR.right + 10 && y > closeHashR.top - 10 && y < closeHashR.bottom + 10) return;
-      ctx.fillStyle = `rgba(${mc[0]},${mc[1]},${mc[2]},${d.a.toFixed(2)})`;
+      /* Stage 39 · F3: the petals were flat single-colour ovals — one mood
+         hue shared by all nine, one flat fill, no vein. Each petal now
+         carries its own hue jitter and a darker centre vein, so they read
+         as petals, not sprinkles. The vein is drawn inside the same
+         flutter transform, so it tips with the petal. */
+      const pr = Math.max(0, Math.min(255, Math.round(mc[0] + d.hj)));
+      const pg = Math.max(0, Math.min(255, Math.round(mc[1] + d.hj * 0.5)));
+      const pb = Math.max(0, Math.min(255, Math.round(mc[2] - d.hj)));
+      ctx.fillStyle = `rgba(${pr},${pg},${pb},${d.a.toFixed(2)})`;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(d.ph + t * d.spin);
@@ -489,6 +498,9 @@ fontsGate.then(ensureRevealIO);
       ctx.bezierCurveTo(d.r * 0.92, -d.r * 0.4, d.r * 0.7, d.r * 0.62, 0, d.r);
       ctx.bezierCurveTo(-d.r * 0.7, d.r * 0.62, -d.r * 0.92, -d.r * 0.4, 0, -d.r);
       ctx.fill();
+      ctx.strokeStyle = `rgba(${Math.round(pr * 0.5)},${Math.round(pg * 0.45)},${Math.round(pb * 0.5)},${(d.a * 0.55).toFixed(2)})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, -d.r * 0.72); ctx.quadraticCurveTo(d.r * 0.08, 0, 0, d.r * 0.8); ctx.stroke();
       ctx.restore();
     });
     /* Pass 9 — reduced-motion guests get one still frame of petals, not a
