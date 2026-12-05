@@ -249,8 +249,14 @@ body.playing #mute-toggle::before { display: none; }
 @keyframes digit-flip { 0% { transform: rotateX(0); } 45% { transform: rotateX(-74deg); opacity: .3; } 100% { transform: rotateX(0); opacity: 1; } }
 /* Stage 12 · G7: the seconds tile flipped every second — mid-flip ~45% of
    the time, and the foreshortened digit read as clipped. Seconds fade now. */
-.tile-num.flip-sec { animation: digit-fade .3s var(--ease-expo); }
-@keyframes digit-fade { 0% { opacity: .25; transform: translateY(3px); } 100% { opacity: 1; transform: none; } }
+/* Stage 29 · T1: the fade's floor was 0.25 — 100 ms sampling over 3.2 s
+   proved the seconds digit drops to opacity 0.25 at every tick and recovers
+   over 0.3 s, so a random still catches it mid-fade ~30% of the time and
+   the seconds tile reads as dim/dead while its three siblings stay bright
+   (t29-20 "49", probe-elephant-mob-bottom "21"). Floor 0.65 + 0.22 s keeps
+   the tick pulse but the digit never reads as dead. */
+.tile-num.flip-sec { animation: digit-fade .22s var(--ease-expo); }
+@keyframes digit-fade { 0% { opacity: .65; transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
 
 /* ---------- festivity banner motes ---------- */
 .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
