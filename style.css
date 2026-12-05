@@ -872,7 +872,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .s2-plaque-chip span { font-family: "Cinzel", serif; font-weight: 700; color: #3d2f16; letter-spacing: .12em; /* Stage 21 · R2: .18em + height-sized font spilled LOHAGARH past the tablet */ text-shadow: 0 1px 0 rgba(255,245,220,.5); white-space: nowrap; }
 .s2-gate { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
   background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp")); }
-.s2-arch { background-position: 50% 34%; background-color: #e8d9b0;
+.s2-arch { background-position: 50% 25%; background-color: #e8d9b0; /* Stage 26 · T1: 34% cropped the image's top ~330 rendered px and the carved LOHAGARH letters (which start at image-y ≈155, above the old crop boundary ≈228) were sliced at the viewport top at the settled desktop arch beat. 25% moves the crop boundary to image-y ≈175, so the apices clear. The plate rect (+5) was never the letters' position — Stages 22–25 measured the wrong thing. Mobile keeps its own 50% 6% override below. */
   /* Stage 10 · the carved LOHAGARH sign read as a dark smear: the plate
      sits a touch higher in frame (the carved band clears the viewport
      top) and a hair brighter, so the letters lift off the dark wood. */
