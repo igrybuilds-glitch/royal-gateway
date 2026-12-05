@@ -882,36 +882,44 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   font-family: "Jost", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .34em; color: #f7f0de;
   text-shadow: 0 1px 3px rgba(43,16,0,.7), 0 0 14px rgba(43,16,0,.55); }
 .s2-roadlabel em { font-style: normal; color: #e9c766; margin: 0 .6em; }
+/* Stage 17 · T11: a hairline + centre bead under the label, so it sits on the road instead of floating unanchored in the sky. */
+.s2-roadlabel::after { content: ""; display: block; width: 120px; height: 7px; margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, #e9c766 20%, #e9c766 80%, transparent), radial-gradient(circle 3.5px at 50% 50%, #e9c766 98%, transparent);
+  background-size: 100% 1px, 100% 7px; background-position: center; background-repeat: no-repeat; }
 @media (max-width: 720px) { .s2-roadlabel { font-size: 10.5px; letter-spacing: .2em; } }
 .s2-baraat { position: absolute; left: 0; right: 0; bottom: 16%; height: 84px; z-index: 3; pointer-events: none; opacity: 0; }
 .s2-baraat i { position: absolute; bottom: 0; display: block; }
 .s2-baraat i svg { display: block; width: 100%; height: 100%; fill: #3a1c0a; stroke: rgba(233,199,102,.9); stroke-width: 1.2; opacity: .98; } /* Stage 13 R2 · 2.5u rim ate the 7u legs — the silhouettes read as gold sticks */
+/* Stage 17 · T1: v6 painted-miniature rasters — the img fills its <i> exactly
+   (the <i> heights below are the rasters' natural aspects); contain + bottom
+   is the safety net against a rounding hair. */
+.s2-baraat i img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 /* Stage 15 · T2: the baraat is dressed, not flat — painted gradient fills, gold
    blanket/howdah, tusk + eye. The path classes beat the inherited flat fill
-   from the svg rule above (direct rules win over inheritance). */
+   from the svg rule above (direct rules win over inheritance).
+   Stage 17 · T1: the S2 figures are v6 rasters now — only .bd survives, for
+   the Lawazma rail elephant; the figure classes (.gd/.mr/.iv/.ey/.sk/.motif/
+   .ink/.goldline) are deleted with the SVGs, not left as dead CSS. */
 .baraat-svg .bd { fill: url(#baraatBody); stroke: rgba(233,199,102,.9); stroke-width: 1.2; }
-.baraat-svg .gd { fill: url(#baraatGold); stroke: #6b4a12; stroke-width: .8; }
-.baraat-svg .mr { fill: #7c1d12; stroke: #e9c766; stroke-width: .8; }
-.baraat-svg .iv { fill: #f7f0de; }
-.baraat-svg .ey { fill: #e9c766; stroke: none; }
 /* Stage 16 · T2: baraat v5 miniature — one paint-edge filter on every
-   baraat svg (S2 figures + Lawazma rail), plus the motif classes. */
+   baraat svg (Lawazma rail now; the S2 figures are v6 rasters). */
 .baraat-svg { filter: url(#paintEdge); }
-.baraat-svg .sk { fill: #d9a06b; stroke: #7a4a22; stroke-width: .8; }
-.baraat-svg .motif { fill: #f2d67c; stroke: #6b4a12; stroke-width: .5; }
-.baraat-svg .ink { fill: none; stroke: #2e1606; stroke-width: 1; opacity: .7; stroke-linecap: round; }
-.baraat-svg .goldline { fill: none; stroke: #f2d67c; stroke-width: .9; opacity: .9; stroke-linecap: round; }
-.s2-baraat i::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -6px; height: 8px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.45), rgba(40,10,0,0) 70%); }
+.s2-baraat i::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -6px; height: 10px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.55), rgba(40,10,0,0) 70%); }
 .s2-baraat i { filter: drop-shadow(0 0 10px rgba(255,220,150,.35)); }
-.br-elephant { left: 12%; width: 140px; /* Stage 15 · T2: tighter formation */ height: 98px; /* Stage 12 · S2-1: the elephant was too small to resolve */ animation: walk-bob 1.3s ease-in-out infinite alternate; }
-.br-horse { left: 42%; width: 122px; /* Stage 15 · T2 */ height: 86px; /* Stage 12 · S2-1: the horse was too small to resolve */ animation: walk-bob 1.1s ease-in-out infinite alternate; animation-delay: -.4s; }
-.br-dhol { left: 64%; width: 52px; /* Stage 15 · T2 */ height: 73px; animation: walk-bob 1.2s ease-in-out infinite alternate; animation-delay: -.7s; }
+.br-elephant { left: 12%; width: 140px; /* Stage 15 · T2: tighter formation */ height: 140px; /* Stage 17 · T1: v6 raster natural height (1:1) */ }
+.br-horse { left: 42%; width: 122px; /* Stage 15 · T2 */ height: 163px; /* Stage 17 · T1: v6 raster natural height (675:900) */ }
+.br-dhol { left: 64%; width: 52px; /* Stage 15 · T2 */ height: 130px; /* Stage 17 · T1: v6 raster natural height (280:700) */ }
+/* Stage 17 · T1: the bob lives on the svg/img, not the <i> — the ::after ground
+   shadow stays planted on the road instead of bouncing ±4px with the figure. */
+.br-elephant svg, .br-elephant img { animation: walk-bob 1.3s ease-in-out infinite alternate; }
+.br-horse svg, .br-horse img { animation: walk-bob 1.1s ease-in-out infinite alternate; animation-delay: -.4s; }
+.br-dhol svg, .br-dhol img { animation: walk-bob 1.2s ease-in-out infinite alternate; animation-delay: -.7s; }
 /* Stage 14 - T1: on desktop the baraat was three stickers spread across the
    whole road (6/44/78%). A tight centre formation reads as one procession. */
 @media (min-width: 900px) {
-  .br-elephant { left: 34%; width: 168px; height: 118px; bottom: 0; } /* Stage 16 · R3-1: perspective formation — a receding procession line, not a flat row spread across the road (td-02) */
-  .br-horse { left: 47%; width: 132px; height: 92px; bottom: 14px; }
-  .br-dhol { left: 57%; width: 56px; height: 80px; bottom: 26px; }
+  .br-elephant { left: 34%; width: 168px; height: 168px; bottom: 0; } /* Stage 16 · R3-1: perspective formation — a receding procession line, not a flat row spread across the road (td-02); Stage 17 · T1: v6 raster natural height (1:1) */
+  .br-horse { left: 47%; width: 132px; height: 176px; bottom: 14px; } /* Stage 17 · T1: v6 raster natural height (675:900) */
+  .br-dhol { left: 57%; width: 56px; height: 140px; bottom: 26px; } /* Stage 17 · T1: v6 raster natural height (280:700) */
 }
 @keyframes walk-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
 .s2-corrwarm { position: absolute; inset: -4%; z-index: 2; pointer-events: none; opacity: 0;
@@ -923,8 +931,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
     radial-gradient(22% 14% at 78% 12%, rgba(255,214,130,.9), rgba(255,190,90,.35) 55%, transparent 75%),
     radial-gradient(30% 8% at 30% 18%, rgba(255,250,235,.5), transparent 70%),
     radial-gradient(24% 7% at 62% 27%, rgba(255,250,235,.4), transparent 70%),
-    radial-gradient(38% 9% at 22% 40%, rgba(255,250,235,.45), transparent 70%),
-    radial-gradient(34% 8% at 74% 54%, rgba(255,250,235,.4), transparent 70%), /* Stage 14 - T16: two more cloud bands lower down — the top 40% of the courtyard was still flat empty wash */
+    radial-gradient(38% 9% at 22% 40%, rgba(255,250,235,.55), transparent 70%),
+    radial-gradient(34% 8% at 74% 54%, rgba(255,250,235,.5), transparent 70%), /* Stage 14 - T16: two more cloud bands lower down — the top 40% of the courtyard was still flat empty wash */
+    radial-gradient(40% 8% at 50% 68%, rgba(255,250,235,.42), transparent 70%), /* Stage 17 · T5: one more band lower still — the sky's lower half was an unmodulated yellow field */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'><g fill='none' stroke='%233a2410' stroke-width='2.2' stroke-linecap='round'><path d='M28 34 q7 -7 14 0 q7 -7 14 0'/><path d='M180 22 q6 -6 12 0 q6 -6 12 0'/><path d='M300 40 q5 -5 10 0 q5 -5 10 0'/><path d='M120 52 q5 -5 10 0 q5 -5 10 0'/><path d='M340 18 q4 -4 8 0 q4 -4 8 0'/></g></svg>") 50% 10% / 72% auto no-repeat; }
 /* Stage 13 · T14: the road plate's murky top band gets a golden-hour wash,
    driven with phRoad. */
@@ -983,6 +992,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .title-state--2 { opacity: 0; }
 .shubh { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
 .title-state--1 .shubh { text-shadow: 0 1px 14px rgba(247,240,222,.95), 0 0 30px rgba(247,240,222,.85), 0 2px 6px rgba(247,240,222,.9); }
+/* Stage 17 · T8: the gold script washed out over the bougainvillea in the zoom beat — the same ivory halo the other gold scripts carry, behind the whole line. */
+.title-block .shubh { position: relative; z-index: 1; }
+.title-block .shubh::before { content: ""; position: absolute; inset: -14px -48px; z-index: -1;
+  background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.95), rgba(247,240,222,.75) 60%, rgba(247,240,222,0) 88%); pointer-events: none; }
 .shubh--small { font-size: 30px; }
 .name-tc { font-family: "Playfair Display", serif; font-size: 64px; line-height: 1.05; color: var(--ink, #6E1B1B); }
 .name-amp { font-family: "Playfair Display", serif; font-size: 30px; color: var(--ink, #6E1B1B); }
@@ -997,8 +1010,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    edges) and covers the festivity date-sides and family subheads too —
    every gold script that crosses the mandala gets one. */
 .invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .closing-venue, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
-.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -28px -64px; z-index: -1;
-  background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.97), rgba(247,240,222,.88) 62%, rgba(247,240,222,0) 88%); pointer-events: none; } /* Stage 14 - R2-2: the mandala is warm gold now, so gold script on gold mandala lost contrast — the halo gets a bigger solid core (was .98 fading by 78%) */
+.invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -32px -72px; z-index: -1;
+  background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.99), rgba(247,240,222,.94) 68%, rgba(247,240,222,0) 92%); pointer-events: none; } /* Stage 14 - R2-2: the mandala is warm gold now, so gold script on gold mandala lost contrast — the halo gets a bigger solid core (was .98 fading by 78%); Stage 17 · T9: deeper still — the mandala showed through the typewriter lines */
 /* ---------- S3 date card ---------- */
 .date-card { position: relative; width: min(560px, 92vw); height: 250px; margin: 0 auto; background: var(--cream);
   border: 3px solid var(--orange); outline: 1px solid var(--gold-2); outline-offset: -9px; border-radius: 8px; overflow: hidden;
@@ -1352,7 +1365,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .btn-maroon { width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 999px; cursor: pointer; background: var(--maroon); color: var(--gold-1); font-family: "Jost", sans-serif; font-size: 13px; letter-spacing: 2px; }
 
 /* ---------- S13 closing ---------- */
-.closing-section { position: relative; z-index: 2; padding: 90px 20px 190px; text-align: center; overflow-x: clip; } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12) */
+.closing-section { position: relative; z-index: 2; padding: 60px 20px 190px; text-align: center; overflow-x: clip; } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12); Stage 17 · T10: top trimmed 90→60 — the wishes→closing seam was a dead beat of plain cream */
+/* Stage 17 · T10: the wishes card lives inside the RSVP section — trim its bottom too, so the seam closes from both sides. */
+.rsvp-section { padding-bottom: 56px; }
 .closing-script { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
 .closing-names { font-family: "Cinzel", serif; font-size: clamp(32px, 7vw, 54px); color: var(--maroon); margin-top: 8px; position: relative; z-index: 2; } /* Stage 14 - R4-1: the closing-script's halo (28px past its element, later-painting sibling context) covered the foil names -- foil text is the element background, so a neighbour halo paints over it. z-index 2 lifts the names above every z-index:1 halo in the closing; nothing else overlaps this band. */
 .closing-date { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 10px; position: relative; z-index: 2; } /* Stage 14 - R4-1: same family as the names -- the venue's halo washed the date's bottom, and #7a6a58 was too light at 11px over the mandala. Deep gold + z-index 2. */
@@ -1459,7 +1474,16 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 /* Stage 10 · the giant grey discs at desktop: cap the mandalas' size
    and pale opacity so they ornament the frame instead of owning it */
 @media (min-width: 900px) {
-  .invite-section { padding-top: 48px; } /* Stage 15 · T10: the S4 top band was ~25% empty cream on desktop */
+  #s4 { padding-top: 48px; } /* Stage 15 · T10: the S4 top band was ~25% empty cream on desktop; Stage 17 · T4: the padding now lives on the full-width section (the .invite-section class moved to the inner wrapper) */
+  /* Stage 17 · T6: the desktop timeline road was a pale empty column — deeper stone, visible slab lines, less centre washout, so the strip reads as a road. */
+  .timeline-road { background:
+    linear-gradient(90deg, var(--gold-2) 0, var(--gold-2) 2px, transparent 2px, transparent calc(100% - 2px), var(--gold-2) calc(100% - 2px), var(--gold-2) 100%),
+    repeating-linear-gradient(180deg, rgba(120,90,40,.13) 0 1px, transparent 1px 52px),
+    linear-gradient(90deg, transparent, rgba(255,250,235,.22) 50%, transparent),
+    linear-gradient(180deg, #e6d5a8, #dcc99a 50%, #e6d5a8);
+    box-shadow: inset 0 0 30px rgba(120,90,40,.26), -8px 0 18px rgba(120,90,40,.10), 8px 0 18px rgba(120,90,40,.10); }
+  /* Stage 17 · T7: the desktop closing toran spanned only the centre column — a bigger toran (same proportions, SVG scales) spans the band. (Selector carries .closing-section: the base .closing-toran rule sits later in the file and would otherwise win the cascade.) */
+  .closing-section .closing-toran { width: min(980px, 92%); }
   .side-mandala { width: 28vw; max-width: 300px; opacity: .12; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
   .side-mandala-in { width: 22vw; height: 22vw; opacity: .11; }
   .tap-label { top: calc(50% + 132px); }

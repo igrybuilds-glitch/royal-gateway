@@ -1623,22 +1623,41 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   let _seed = 20261205;
   const _rnd = () => (_seed = (_seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const _tones = ['#e9c766', '#c9962e', '#f2d67c', '#d4a437', '#b8860b'];
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 64; i++) {
     const _cx = _rnd() * W, _cy = _rnd() * H, _rx = 14 + _rnd() * 46, _ry = 10 + _rnd() * 30;
     ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(_rnd() * Math.PI);
-    ctx.fillStyle = _tones[i % _tones.length]; ctx.globalAlpha = .10 + _rnd() * .18;
+    ctx.fillStyle = _tones[i % _tones.length]; ctx.globalAlpha = .12 + _rnd() * .20;
+    ctx.beginPath(); ctx.ellipse(0, 0, _rx, _ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  /* Stage 17 · T2: a second blotch pass biased to the edges — the first pass left the corners as unbroken lattice. */
+  for (let i = 0; i < 34; i++) {
+    let _cx, _cy;
+    if (_rnd() < .5) { _cx = _rnd() < .5 ? _rnd() * W * .16 : W - _rnd() * W * .16; _cy = _rnd() * H; }
+    else { _cy = _rnd() < .5 ? _rnd() * H * .2 : H - _rnd() * H * .2; _cx = _rnd() * W; }
+    const _rx = 10 + _rnd() * 30, _ry = 8 + _rnd() * 22;
+    ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(_rnd() * Math.PI);
+    ctx.fillStyle = _tones[i % _tones.length]; ctx.globalAlpha = .12 + _rnd() * .18;
     ctx.beginPath(); ctx.ellipse(0, 0, _rx, _ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = 'rgba(233,199,102,.35)'; ctx.lineWidth = 1.25;   // Stage 16 · T3: lattice softened — it was the wallpaper read
-  for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
-  for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(233,199,102,.26)'; ctx.lineWidth = 1.25;   // Stage 16 · T3: lattice softened — it was the wallpaper read; Stage 17 · R3: .35→.26 — the grid still dominated the leaf
+  /* Stage 17 · T2: hand-laid leaf is never graph paper — jittered spacing, a few dropped lines, so the lattice reads as laid leaf, not wallpaper. */
+  for (let x = -H; x < W;) { const _step = 12 + _rnd() * 14; if (_rnd() > 0.25) { const _sk = (_rnd() - .5) * 36; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H + _sk, H); ctx.stroke(); } x += _step; }
+  for (let x = 0; x < W + H;) { const _step = 12 + _rnd() * 14; if (_rnd() > 0.25) { const _sk = (_rnd() - .5) * 36; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H + _sk, H); ctx.stroke(); } x += _step; }
   /* Stage 14 - T12: a faint painted lotus watermark in the foil's centre, so
      the 520x240 field has a focal motif instead of empty copper. Drawn under
      the sheens, above the lattice; the pill band at the bottom stays clear. */
   ctx.save();
   ctx.translate(W / 2, H / 2 - 10);
-  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 9; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x */
+  /* Stage 17 · T2: the lotus was a thin wireframe — a soft glow behind it plus a gold fill inside the petals, so the motif has presence, not just outline. */
+  const _glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 130);
+  _glow.addColorStop(0, 'rgba(255,220,150,.16)'); _glow.addColorStop(1, 'rgba(255,220,150,0)');
+  ctx.fillStyle = _glow; ctx.fillRect(-140, -100, 280, 200);
+  ctx.fillStyle = 'rgba(233,199,102,.13)';
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 10; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
