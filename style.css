@@ -275,9 +275,9 @@ body.playing #mute-toggle::before { display: none; }
 .scratch-zone:not(.touched) .reveal-tag { animation: tag-pulse 2.2s ease-in-out infinite; }
 @keyframes tag-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 
-/* lantern names get a soft dark-gold pill so they stay readable over busy art */
-.lantern-name { background: rgba(43,24,2,.30); padding: 1px 7px 2px; border-radius: 99px; color: #ffe9b0;
-  text-shadow: 0 1px 4px rgba(43,24,2,.6); }
+/* Stage 31 · T1: the rising wish-names read as ghost smudges over the finale's pale sky — the 30% pill vanished into a ~150-luminance sky (pixel-proven: no darker band behind the names at full-frame scale). Deepen the chip so each name reads as a deliberate little label under its lantern. Padding/radius/colour unchanged — no layout shift. */
+.lantern-name { background: rgba(43,24,2,.62); padding: 1px 7px 2px; border-radius: 99px; color: #ffe9b0;
+  text-shadow: 0 1px 6px rgba(43,24,2,.85), 0 0 2px rgba(43,24,2,.5); box-shadow: 0 1px 8px rgba(43,24,2,.45); }
 
 @media (prefers-reduced-motion: reduce) {
   .pre-mandala { animation: none; }
