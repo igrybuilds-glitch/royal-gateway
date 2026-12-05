@@ -93,7 +93,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
   transition: opacity .7s ease, visibility .7s; }
 #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
 .pre-mandala { width: 92px; height: 92px; animation: pre-spin 16s linear infinite; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02) drop-shadow(0 6px 14px rgba(110,27,27,.25)); } /* Stage 14 - T2: the loader medallion was the same cold blue */
-@keyframes pre-spin { to { transform: rotate(360deg); } }
+@keyframes pre-spin { 0% { transform: rotate(0deg); } 23% { transform: rotate(88deg); } 51% { transform: rotate(176deg); } 76% { transform: rotate(268deg); } 100% { transform: rotate(360deg); } } /* Stage 36 · F3: uneven steps, not a metronome — the same hurry-and-linger pacing as spin-in (Stage 10's hand-turned wheel), so the loader medallion turns like a thali in a palm instead of a bearing in a machine */
 .pre-mono { font-family: "Great Vibes", cursive; font-size: 46px; color: var(--maroon); line-height: 1; margin-top: 4px; }
 .pre-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--script); }
 .pre-bar { width: 190px; height: 2px; margin-top: 16px; background: rgba(169,127,36,.25); border-radius: 2px; overflow: hidden; }
@@ -1687,7 +1687,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   background-size: 260% 100%; animation: tile-sheen 5.5s ease-in-out infinite alternate; }
 @keyframes tile-sheen { from { background-position: 110% 0; } to { background-position: -10% 0; } }
 /* reveal variety: not every card arrives the same way (anti-uniformity) */
-.venue-card.rv { transform: translateY(26px) scale(.965); }
+.venue-card.rv { transform: translateX(-38px); } /* Stage 36 · Garvitisha axis: the venue card was the last big painted block still arriving with a digital scale-pop (translateY + scale .965); in the Garvitisha manner it now glides in from the left on the same -38px side-arrival as the rest of the journey — the gallery carousel before it arrives from the right, so the rhythm alternates */
 .venue-card.rv.in { transform: none; }
 .wishes-card.rv { transform: translateY(26px) rotate(-.4deg); }
 .wishes-card.rv.in { transform: none; }
@@ -2408,3 +2408,45 @@ body.eco .wishes-grid .wish-note:not(.fresh) { animation: none; }
 .finale-night.in .finale-trace circle { animation: fairy-in .45s ease calc(var(--i) * 85ms) forwards, fairy-twinkle 2.8s ease-in-out calc(var(--i) * 85ms + 1.2s) infinite alternate; }
 @keyframes fairy-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fairy-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* ================= Stage 36 · the handmade pass =================
+   Owner's order (6 Dec, 00:17 IST): the handmade feel is the scored
+   axis — hunt whatever still reads template/AI and favour irregular,
+   hand-painted detail over clean vector regularity. Three fixes from
+   the Stage 36 teardown (stages/handcoded-stage-36/TEARDOWN.md). */
+
+/* F3b · the side mandalas turn on a hand-held axle, not a machined
+   one: a 0.6% eccentric transform-origin makes the 110s spin-in wheel
+   breathe ~2px at its rim instead of rotating true. The spin already
+   hurries and lingers (Stage 10); now it also wobbles, almost
+   imperceptibly — the way a real thali does in a palm. */
+.side-mandala-in { transform-origin: 50.6% 49.4%; }
+
+/* F2 · hand-laid dividers: the eight identical line-diamond-line
+   dividers all sat at exactly 0deg — a plotter's rhythm. Each section
+   now carries its own slight tilt (--drot, no two alike, in the
+   research report's -1.5/+0.7/-0.3 family, gentler because these are
+   full-width rule lines), composed into the existing scaleX reveal so
+   the blur focus-pull is untouched. */
+#s4 { --drot: -.5deg; } #s6 { --drot: .4deg; } #s7 { --drot: -.65deg; }
+#s8 { --drot: .3deg; } #s9 { --drot: -.4deg; } #s10 { --drot: .55deg; }
+.divider.rv { transform: scaleX(.25) rotate(var(--drot, 0deg)); }
+.divider.rv.in { transform: scaleX(1) rotate(var(--drot, 0deg)); }
+#s10 .divider--gold { transform: rotate(.35deg); }
+#s11 .divider--gold { transform: rotate(-.5deg); }
+@media (prefers-reduced-motion: reduce) {
+  .divider.rv, .divider.rv.in, #s10 .divider--gold, #s11 .divider--gold { transform: none; }
+}
+
+/* F1 · the muhurat stamp was placed for the wide card: on mobile its
+   104px disc at top:36%/right:1% ran 8px past the revealed card's
+   right edge (clipped flat by the card's overflow), sat on the Add to
+   Calendar pill's right end (59.7x46px), and covered the tails of the
+   "7:00 PM onwards" and "join us in celebration" lines (probe-s36d2).
+   On mobile it now sits smaller in the card's one empty pocket — the
+   bottom-right, below every text line, grazing only the pill's empty
+   gold cap the way a real stamp grazes paper. Desktop untouched. */
+@media (max-width: 720px) {
+  .muhurat-stamp { width: 74px; height: 74px; top: auto; bottom: 5%; right: 2%; }
+  .muhurat-stamp span { font-size: 14px; }
+}
