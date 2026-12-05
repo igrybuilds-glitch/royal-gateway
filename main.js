@@ -48,9 +48,9 @@ const CONFIG = {
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
-    { quote: 'So happy for you both! Wishing you a lifetime of love and laughter', by: 'A family friend' },
-    { quote: "Can't wait to dance at your sangeet!", by: 'A well-wisher' },
-    { quote: 'May your life together be as beautiful as your love story', by: 'A well-wisher' }
+    { quote: 'So happy for you both! Wishing you a lifetime of love and laughter', by: 'Parth Goyal & Family' }, /* Stage 16 · T9: named family voices, not anonymous filler */
+    { quote: "Can't wait to dance at your sangeet!", by: 'Arora Family' },
+    { quote: 'May your life together be as beautiful as your love story', by: 'Rajput Family' }
   ],
   /* Elders' call row (Pass 6 — Garv&Isha's one genuinely better idea):
      REAL client-supplied numbers only. Stage 10: the client's RSVP
@@ -1618,7 +1618,19 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      range plus a stronger lattice, so the foil reads as foil in a still. */
   grad.addColorStop(0, '#F2600C'); grad.addColorStop(.5, '#D84A08'); grad.addColorStop(1, '#A81F0D');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(233,199,102,.65)'; ctx.lineWidth = 1.5;   // faint lattice underlay
+  /* Stage 16 · T3: hammered gold-leaf blotches under the lattice, so the foil
+     reads as leaf, not wallpaper. Deterministic LCG — the same foil every load. */
+  let _seed = 20261205;
+  const _rnd = () => (_seed = (_seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const _tones = ['#e9c766', '#c9962e', '#f2d67c', '#d4a437', '#b8860b'];
+  for (let i = 0; i < 42; i++) {
+    const _cx = _rnd() * W, _cy = _rnd() * H, _rx = 14 + _rnd() * 46, _ry = 10 + _rnd() * 30;
+    ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(_rnd() * Math.PI);
+    ctx.fillStyle = _tones[i % _tones.length]; ctx.globalAlpha = .10 + _rnd() * .18;
+    ctx.beginPath(); ctx.ellipse(0, 0, _rx, _ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(233,199,102,.35)'; ctx.lineWidth = 1.25;   // Stage 16 · T3: lattice softened — it was the wallpaper read
   for (let x = -H; x < W; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
   for (let x = 0; x < W + H; x += 18) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
   /* Stage 14 - T12: a faint painted lotus watermark in the foil's centre, so
@@ -1626,7 +1638,11 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      the sheens, above the lattice; the pill band at the bottom stays clear. */
   ctx.save();
   ctx.translate(W / 2, H / 2 - 10);
-  ctx.strokeStyle = 'rgba(110,35,5,.45)'; ctx.lineWidth = 4; /* Stage 14 - R3 (T12b): the light-gold .20 lotus was invisible on the light copper — a dark engraved line at .34, slightly larger, reads as an embossed motif */
+  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 9; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(110,35,5,.85)'; ctx.lineWidth = 5;
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
@@ -1679,7 +1695,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     if (interacted) return;
     const pc = document.createElement('canvas'); pc.width = pc.height = 90;
     pc.getContext('2d').drawImage(jimg, 0, 0, 90, 90);
-    ctx.save(); ctx.globalAlpha = 0.45; ctx.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.globalAlpha = 0.28; ctx.globalCompositeOperation = 'source-over'; /* Stage 16 · T3: jaali overlay softened — at .45 it fed the wallpaper read */
     ctx.fillStyle = ctx.createPattern(pc, 'repeat'); ctx.fillRect(0, 0, W, H);
     ctx.restore(); drawPill();
   };
@@ -2846,7 +2862,7 @@ function applyLangStrings() {
     const bm = row.querySelector('.banner-mood');
     if (bm) bm.textContent = LANG === 'hi' ? eh.mood : ev.mood;
     const bnote = row.querySelector('.banner-note');
-    if (bnote) bnote.textContent = LANG === 'hi' ? (eh.note || '') : (ev.note || '');
+    if (bnote) bnote.innerHTML = LANG === 'hi' ? (eh.note || '') : (ev.note || ''); /* Stage 16 · T5: textContent escaped the <br> in CONFIG — the note rendered literally as "Mandap<br>on the" (read as "by" in script). CONFIG strings are ours; innerHTML is safe here. */
     const bev = row.querySelector('.banner-event');
     if (bev) bev.textContent = LANG === 'hi' ? `${S('eventWord')} ${HI_DIGITS[i]}` : `${S('eventWord')} ${ev.n}`;
     const lines = row.querySelectorAll('.banner-line');
