@@ -539,7 +539,7 @@ fontsGate.then(ensureRevealIO);
     const next = current < 0 ? target : lerp(current, target, 0.09);
     if (Math.abs(next - current) > 0.0015 || current < 0) {
       current = next;
-      const cap = window.matchMedia('(min-width: 900px)').matches ? 0.42 : 0.38; /* Stage 20 · T9 R2: 0.55 still read heavy at the wishes→finale seam (pixel probe: dense gold-brown at cap) — the motif stays, paler */
+      const cap = window.matchMedia('(min-width: 900px)').matches ? 0.30 : 0.28; /* Stage 23 · T2: 0.42 still read as heavy dark medallions on desktop S4/S6/S8/S11 (full layer 0.413 at S4) — the motif stays saturated through the middle, paler gold lace now */
       const o = (current * cap).toFixed(3);
       fulls.forEach((el) => { el.style.opacity = o; });
     }
@@ -1500,7 +1500,8 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       const phCourt = clamp01((p - 0.95) / 0.05);
       if (court) {
         court.style.opacity = phCourt.toFixed(3);
-        court.style.transform = `scale(${lerp(1.40, 1.36, phCourt).toFixed(4)})`; /* Stage 20 · T3 R2: 1.32 still left ~40% empty sky — 1.36 pulls the courtyard further up; the fort roof is checked not to crop */
+        const courtSettle = innerWidth <= 720 ? 1.50 : 1.36; /* Stage 23 · T3: mobile courtyard is ~51% empty sky at settle (desktop ~36–42% and balanced) — push the plate up on phones only; desktop stays 1.36 */
+        court.style.transform = `scale(${lerp(courtSettle + 0.04, courtSettle, phCourt).toFixed(4)})`; /* Stage 20 · T3 R2: 1.32 still left ~40% empty sky — 1.36 pulls the courtyard further up; the fort roof is checked not to crop */
       }
       /* Stage 12 · idea 10 — checkered tile-flip: the checkerboard lays
          itself down as the courtyard arrives, flipping away tile by tile. */

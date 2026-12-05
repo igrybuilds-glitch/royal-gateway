@@ -1018,6 +1018,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .invite-body, .invite-section .script-h, .closing-script, .closing-hash, .closing-date, .closing-venue, .date-side, .family-subhead span, .muhurat-line { position: relative; z-index: 1; }
 .invite-body::before, .invite-section .script-h::before, .closing-script::before, .closing-hash::before, .closing-date::before, .closing-venue::before, .date-side::before, .family-subhead span::before, .muhurat-line::before { content: ""; position: absolute; inset: -32px -72px; z-index: -1;
   background: radial-gradient(88% 92% at 50% 50%, rgba(247,240,222,.99), rgba(247,240,222,.94) 68%, rgba(247,240,222,0) 92%); pointer-events: none; } /* Stage 14 - R2-2: the mandala is warm gold now, so gold script on gold mandala lost contrast — the halo gets a bigger solid core (was .98 fading by 78%); Stage 17 · T9: deeper still — the mandala showed through the typewriter lines */
+/* Stage 23 · T4: the shared halo's ±32px inset paints near-opaque ivory over the S4 countdown tiles — the script-h halo eats the domes' tops (~20px) and the muhurat-line halo eats their bottoms (~15px), so the 150px plaques render as a ~115px slab (pixel-proven). Same bug class as Stage 22 T4. Scope both halos away from the countdown; the 8px/16px margins keep the 6px stubs clear of the tiles. The other seven halo owners keep the full ±32px. */
+.invite-section .script-h::before { inset: -32px -72px 6px; }
+.muhurat-line::before { inset: 6px -72px -32px; }
 /* ---------- S3 date card ---------- */
 .date-card { position: relative; width: min(560px, 92vw); height: 250px; margin: 0 auto; background: var(--cream);
   border: 3px solid var(--orange); outline: 1px solid var(--gold-2); outline-offset: -9px; border-radius: 8px; overflow: hidden;
@@ -1399,7 +1402,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #7a6a58; margin-top: 9px; }
 .closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 @media (max-width: 600px) { .closing-rsvp { padding: 0 54px; line-height: 1.9; } } /* Stage 21 · T8: the one-line RSVP ran under the fixed corner buttons and clipped at both ends on 390px — side clearance + wrap */
-.closing-rsvp a { color: #8a6420; text-decoration: underline; text-underline-offset: 3px; }
+.closing-rsvp a { color: #8a6420; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; } /* Stage 23 · T1: the phone number wrapped mid-number on mobile ("+91 75971 / 10008") — links never break now; the line still wraps between segments */
 .closing-hash { font-family: "Great Vibes", cursive; font-size: 26px; color: var(--maroon); margin-top: 8px; }
 .aravalli-footer { position: relative; z-index: 2; height: min(42vw, 460px); min-height: 220px;
   /* Stage 11 · Aravalli finale: the painted Lohagarh estate at golden
