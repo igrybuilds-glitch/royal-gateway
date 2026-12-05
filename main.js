@@ -539,7 +539,8 @@ fontsGate.then(ensureRevealIO);
     const next = current < 0 ? target : lerp(current, target, 0.09);
     if (Math.abs(next - current) > 0.0015 || current < 0) {
       current = next;
-      const o = (current * 0.8).toFixed(3); /* Stage 11 · peak 0.95 was loud — the dense teal feathers owned the frame */
+      const cap = window.matchMedia('(min-width: 900px)').matches ? 0.42 : 0.8; /* Stage 19 · T6/T7: the 0.8 ceiling still paints 300-424px discs as heavy dark coins at desktop — half-strength there, unchanged on mobile where the discs are small */
+      const o = (current * cap).toFixed(3);
       fulls.forEach((el) => { el.style.opacity = o; });
     }
     // continuous rotation, velocity-reactive (right side mirrored → sign flipped).
@@ -1679,17 +1680,17 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   ctx.translate(W / 2, H / 2 - 10);
   /* Stage 17 · T2: the lotus was a thin wireframe — a soft glow behind it plus a gold fill inside the petals, so the motif has presence, not just outline. Stage 18 · T3: the block moved AFTER the sheen passes — the sheens veiled it — and the fill went .13 -> .42. */
   const _glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 130);
-  _glow.addColorStop(0, 'rgba(255,220,150,.28)'); /* Stage 18 · T3: glow .16->.28 */ _glow.addColorStop(1, 'rgba(255,220,150,0)');
+  _glow.addColorStop(0, 'rgba(120,70,10,.45)'); /* Stage 19 · T3 R2: the pale glow left the lotus floating on busy copper — a visible amber disc grounds the motif */ /* Stage 18 · T3: glow .16->.28 */ _glow.addColorStop(1, 'rgba(255,220,150,0)');
   ctx.fillStyle = _glow; ctx.fillRect(-140, -100, 280, 200);
-  ctx.fillStyle = 'rgba(166,124,30,.55)'; /* Stage 18 · T3 R2: the .42 pale-gold fill was the same colour as the foil, so it still read as wireframe — a deep antique gold that stands out against the pale metal */
+  ctx.fillStyle = 'rgba(235,205,110,.92)'; /* Stage 19 · T3 R3: pixel probe proved the dark fill renders (centre 150,115,49 vs foil 220,130,62) but reads as a tint at 1x — a pale-gold medallion on the amber ground reads instantly */ /* Stage 19 · T3 R2: .78 was still too close in value to the copper foil — a deeper, darker gold so the petals read as solid shapes at 1x */ /* Stage 19 · T3: .55 still read as wireframe at 1x — .78 so the fill dominates the pale foil */ /* Stage 18 · T3 R2: the .42 pale-gold fill was the same colour as the foil, so it still read as wireframe — a deep antique gold that stands out against the pale metal */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 10; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
+  ctx.strokeStyle = 'rgba(180,130,30,.85)'; ctx.lineWidth = 7; /* Stage 19 · T3 R3: the pale rim vanished against the pale fill — a mid-gold rim defines the motif against the foil */ /* Stage 19 · T3: rim 10->7 so the deeper fill, not the rim, carries the motif */ /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(110,35,5,.6)'; ctx.lineWidth = 3; /* Stage 18 · T3: the 5px/.85 engraving dominated the faint fill — thinner + softer so the gold shows */
+  ctx.strokeStyle = 'rgba(110,35,5,.45)'; ctx.lineWidth = 2; /* Stage 19 · T3 R2: the 3px/.6 engraving was the wireframe — thinner + softer so the fill carries the motif */ /* Stage 18 · T3: the 5px/.85 engraving dominated the faint fill — thinner + softer so the gold shows */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();

@@ -353,7 +353,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Idea 8 — the arch's flag unfurls with the names: the yellow-blue Lohagarh
    flag waves once with M&A in gold, then settles as the corridor arrives.
    Opacity is driven by the S2 ticker (phArch). */
-.s2-flag { position: absolute; top: 21%; left: 82%; /* Stage 18 · T1: at 62% the cloth + pole sat on the centred shubh script at the arch beat — 82% puts it over the right gate wall, clear of script and carved letters */ /* Stage 15 · T3 R2: Round 2 caught it — even the smaller swallowtail still covered one carved letter. The flag now hangs BELOW the name band, over the carved frieze, so no letter is ever covered. */ /* Stage 14 - T9: at 3.5% the flag was clipped by the viewport top during the zoom phase */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
+.s2-flag { position: absolute; top: 20%; left: 82%; /* Stage 19 · T1: 21% left the cloth 3px above the shubh script at the arch beat — 20% lifts it ~22px clear of the script + its halo */ /* Stage 18 · T1: at 62% the cloth + pole sat on the centred shubh script at the arch beat — 82% puts it over the right gate wall, clear of script and carved letters */ /* Stage 15 · T3 R2: Round 2 caught it — even the smaller swallowtail still covered one carved letter. The flag now hangs BELOW the name band, over the carved frieze, so no letter is ever covered. */ /* Stage 14 - T9: at 3.5% the flag was clipped by the viewport top during the zoom phase */ transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; text-align: center; }
 .s2-flag-pole { display: block; width: 3px; height: 58px; margin: 0 auto; background: linear-gradient(180deg, var(--gold-1), #6b4a12); }
 .s2-flag-cloth { display: block; margin-top: -58px; margin-left: 4px; padding: 6px 10px; background: linear-gradient(90deg, #f2b705 0 50%, #1450b4 50% 100%); color: #fff3c2; font-family: "Cinzel", serif; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-shadow: 0 1px 2px rgba(0,0,0,.55); transform-origin: left center; animation: flag-wave 2.6s ease-in-out infinite; box-shadow: 0 2px 8px rgba(0,0,0,.35);
   /* Stage 15 · T3: the flat rectangle read as a sticker pasted over the carved
@@ -1107,10 +1107,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .couple-row { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
 .door-card { width: 340px; }
 .door-card__band { height: 74px; border-radius: 14px 14px 0 0; display: flex; align-items: flex-start; justify-content: space-between; padding: 10px 12px; position: relative; }
-.door-card--groom .door-card__band { background-color: var(--orange); } /* Stage 12 · E3: background-color, not the shorthand — the shorthand reset the jaali image */
+.door-card--groom .door-card__band { background-color: #b34a12; } /* Stage 19 · T4: var(--orange) #F07D18 is a loud flat slab — a deeper terracotta that reads as woven silk */ /* Stage 12 · E3: background-color, not the shorthand — the shorthand reset the jaali image */
 /* Stage 11 · the orange band was a flat empty slab — a faint jaali
    lattice (same tile as the scratch foil) gives it a woven texture. */
-.door-card__band { background-image: repeating-linear-gradient(45deg, rgba(60,15,0,.45) 0 3px, transparent 3px 13px), repeating-linear-gradient(-45deg, rgba(60,15,0,.45) 0 3px, transparent 3px 13px), /* Stage 16 · T8: weave was invisible at 1x — darker, thicker, tighter */ image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp")); background-size: auto, auto, 68px; background-blend-mode: overlay; box-shadow: inset 0 -16px 24px rgba(60,8,0,.38), inset 0 10px 18px rgba(255,220,150,.28), inset 0 0 0 2px rgba(233,199,102,.42); } /* Stage 14 - T7: the jaali tile is light-on-light and invisible at 54px — a dark diamond weave under it + a bigger tile, so the band reads as woven silk, not a flat slab */
+.door-card__band { background-image: repeating-linear-gradient(45deg, rgba(60,15,0,.22) 0 3px, transparent 3px 13px), repeating-linear-gradient(-45deg, rgba(60,15,0,.22) 0 3px, transparent 3px 13px), /* Stage 16 · T8: weave was invisible at 1x — darker, thicker, tighter */ image-set(url("assets/jaali.avif") type("image/avif"), url("assets/jaali.webp") type("image/webp")); background-size: auto, auto, 68px; background-blend-mode: overlay; box-shadow: inset 0 -16px 24px rgba(60,8,0,.38), inset 0 10px 18px rgba(255,220,150,.28), inset 0 0 0 2px rgba(233,199,102,.42); } /* Stage 14 - T7: the jaali tile is light-on-light and invisible at 54px — a dark diamond weave under it + a bigger tile, so the band reads as woven silk, not a flat slab */
 .door-card--bride .door-card__band { background-color: var(--blue); } /* Stage 12 · E3: same shorthand bug — the bride's band had no jaali at all */
 /* Stage 10 · the arch windows hold a painted motif now, not a wireframe:
    a gold lotus on a warm wash behind a solid gold hairline arch */
@@ -1187,6 +1187,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .event-row .date-side { text-align: left; padding-left: 4.5%; }
 .event-row--flip .date-side { text-align: right; padding-left: 0; padding-right: 4.5%; }
 @media (min-width: 861px) { .event-row .date-side { padding-left: 164px; } .event-row--flip .date-side { padding-right: 76px; padding-left: 0; } } /* Stage 13 R2 · measured: car spans 699-827, date-side box starts 677 — 76px left the text under the car */
+/* Stage 19 · T8: the date-side panel was a pale hard-edged rectangle floating on cream — a soft gold-tinted plaque with a hairline, so it reads deliberate, not empty */
+@media (min-width: 861px) { .event-row .date-side { background: radial-gradient(ellipse at center, rgba(233,199,102,.2), rgba(233,199,102,.05) 75%); border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(201,150,46,.4), inset 0 0 30px rgba(233,199,102,.14); } }
 /* Stage 16 · T7: dress the date-side column on desktop — a large faint icon
    of the event behind the date, so the column reads as designed, not void.
    ::after (not ::before — that is the halo) at z-index -1, below the text. */
@@ -1297,7 +1299,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .venue-map::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(80% 90% at 50% 40%, rgba(255,220,150,.20), transparent 70%); }
 .venue-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.map-fallback { position: absolute; inset: 0; background: url("assets/map-fallback.webp") center / cover no-repeat #dce8dd;
+.map-fallback { position: absolute; inset: 0; background: url("assets/map-fallback.webp") center / 96% auto no-repeat #dce8dd; /* Stage 19 · T5: cover put the "TO AMER FORT" arrow on the frame edge — 96% insets the whole painting so every edge label sits inside */
   /* Stage 6 · AVIF where supported (WebP line above stays the fallback). */
   background-image: image-set(url("assets/map-fallback.avif") type("image/avif"), url("assets/map-fallback.webp") type("image/webp")); }
 
@@ -1481,10 +1483,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   /* Stage 17 · T6: the desktop timeline road was a pale empty column — deeper stone, visible slab lines, less centre washout, so the strip reads as a road. */
   .timeline-road { background:
     linear-gradient(90deg, var(--gold-2) 0, var(--gold-2) 2px, transparent 2px, transparent calc(100% - 2px), var(--gold-2) calc(100% - 2px), var(--gold-2) 100%),
-    repeating-linear-gradient(180deg, rgba(120,90,40,.13) 0 1px, transparent 1px 52px),
-    linear-gradient(90deg, transparent, rgba(255,250,235,.10) 50%, transparent), /* Stage 18 · T5: the centre light washed the stone out — .22 -> .10 */
-    linear-gradient(180deg, #e0cd96, #d6bd84 50%, #e0cd96); /* Stage 18 · T5: base stone a touch deeper */
-    box-shadow: inset 0 0 30px rgba(120,90,40,.26), -8px 0 18px rgba(120,90,40,.10), 8px 0 18px rgba(120,90,40,.10); }
+    repeating-linear-gradient(180deg, rgba(120,90,40,.22) 0 1px, transparent 1px 52px),
+    linear-gradient(90deg, transparent, rgba(255,250,235,.05) 50%, transparent), /* Stage 19 · T8: centre wash .10 -> .05, joints .13 -> .22 — the road was still a pale empty column */
+    linear-gradient(90deg, transparent 28%, rgba(120,90,40,.16) 50%, transparent 72%), /* Stage 19 · T8 R2: the deeper stone swallowed the gold car — a soft centre shadow band so the car reads */
+    linear-gradient(180deg, #d9b96f, #c9a95e 50%, #d9b96f); /* Stage 19 · T8: base stone deeper */
+    box-shadow: inset 0 0 30px rgba(120,90,40,.38), -8px 0 18px rgba(120,90,40,.14), 8px 0 18px rgba(120,90,40,.14); }
   /* Stage 18 · T4: the shared -72px halo reached past the date column and covered the Sangeet banner's right frame on desktop. */
   .event-row .date-side::before { inset: -32px -24px; }
   /* Stage 18 · T5: the top-down car read as a gold ingot at 124px in the gaps between rows — bigger at desktop; it passes behind the rows (z-index 1 vs 2) and clears the date text. */
@@ -1675,7 +1678,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
    the motes + mirror diamonds keep their own positioning. */
 .banner-cloth::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .banner-cloth > :not(.motes):not(.mirror-burst) { position: relative; z-index: 1; }
-.banner--ev1 .banner-cloth::before { background: radial-gradient(ellipse 120% 100% at 50% 0%, rgba(232,238,255,.95), rgba(210,220,250,.55) 45%, rgba(190,200,240,0) 80%), linear-gradient(180deg, rgba(190,205,240,.5), rgba(130,150,210,.42) 55%, rgba(90,110,180,.34)), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(30,40,100,.5), rgba(30,40,100,0) 60%), linear-gradient(180deg, rgba(255,255,255,.2), transparent 30%, rgba(0,0,0,.16)); } /* Stage 12 R2 · G2: full-cloth cool tint + silver-white top (the blue-silver read pink over red) */ /* Stage 11 · Sangeet = Sheesh Mahal mirror-silver, not amber */
+.banner--ev1 .banner-cloth::before { background: radial-gradient(ellipse 120% 100% at 50% 0%, rgba(214,224,255,.9), rgba(178,192,235,.5) 45%, rgba(120,140,205,0) 80%), linear-gradient(180deg, rgba(140,160,220,.55), rgba(90,110,190,.5) 55%, rgba(40,55,130,.55)), radial-gradient(ellipse 60% 40% at 18% 30%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%), radial-gradient(ellipse 50% 35% at 82% 62%, rgba(20,30,90,.28), rgba(20,30,90,0) 60%), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(20,30,90,.6), rgba(20,30,90,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.2)); } /* Stage 12 R2 · G2: full-cloth cool tint + silver-white top (the blue-silver read pink over red) */ /* Stage 11 · Sangeet = Sheesh Mahal mirror-silver, not amber */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */ /* Stage 19 · T2: the cool wash was a flat pale lavender — a deeper night-indigo with mottled light/shadow blotches, so the cloth reads painted, not gradient */
 .banner--ev2 .banner-cloth::before { background: radial-gradient(ellipse 115% 85% at 50% 0%, rgba(255,176,32,.88), rgba(255,176,32,0) 70%), linear-gradient(180deg, rgba(255,176,32,.32), rgba(120,60,10,.22)), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(120,60,10,.55), rgba(120,60,10,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.18)); } /* Stage 12 R2 · G2: full-cloth marigold tint */ /* Stage 11 · Haldi = marigold dawn, not green */
 .banner--ev3 .banner-cloth::before { background: radial-gradient(ellipse 115% 85% at 50% 0%, rgba(255,116,32,.88), rgba(255,116,32,0) 70%), linear-gradient(180deg, rgba(255,116,32,.32), rgba(20,120,120,.22)), radial-gradient(ellipse 120% 90% at 50% 115%, rgba(20,120,120,.5), rgba(20,120,120,0) 60%), linear-gradient(180deg, rgba(255,255,255,.18), transparent 30%, rgba(0,0,0,.18)); } /* Stage 12 R2 · G2: full-cloth agni tint */ /* Stage 11 · Wedding = agni orange over Jal Mandap water */
 .banner--ev4 .banner-cloth::before { background: radial-gradient(ellipse 115% 75% at 50% 112%, rgba(255,116,32,.55), rgba(255,116,32,0) 62%), linear-gradient(180deg, rgba(255,255,255,.14), transparent 30%, rgba(0,0,0,.18)); }
@@ -1690,6 +1693,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   transform: rotateY(90deg) scale(.6); }
 .banner.unrolled .mirror-burst i { animation: mirror-flip .6s cubic-bezier(.2,.9,.3,1.2) forwards, mirror-twinkle 3.2s ease-in-out 1.4s infinite alternate; animation-delay: var(--d, 0s), 1.4s; }
 @keyframes mirror-flip { to { opacity: .92; transform: rotateY(0) scale(1); } }
+/* Stage 19 · T2: the 18 diamonds were identical 18px clones in a regular column — varied sizes + a few warm-gold ones, so the burst reads as scattered mirror inlay, not a sticker strip */
+.mirror-burst i:nth-child(3n) { width: 24px; height: 24px; }
+.mirror-burst i:nth-child(4n) { width: 13px; height: 13px; background: linear-gradient(135deg, #fff8dc, #e9c766 45%, #b8860b); }
+.mirror-burst i:nth-child(5n) { width: 21px; height: 21px; }
+/* Stage 19 · T2: the 18 diamonds were identical 18px clones in a regular column — varied sizes + a few warm-gold ones, so the burst reads as scattered mirror inlay, not a sticker strip */
+.mirror-burst i:nth-child(3n) { width: 24px; height: 24px; }
+.mirror-burst i:nth-child(4n) { width: 13px; height: 13px; background: linear-gradient(135deg, #fff8dc, #e9c766 45%, #b8860b); }
+.mirror-burst i:nth-child(5n) { width: 21px; height: 21px; }
 @keyframes mirror-twinkle { from { opacity: .5; } to { opacity: .95; } }
 /* Stage 11 · Jal Mandap (Wedding only): the white domed pavilion on the
    water hangs below the cloth, with a wooden bridge whose planks arrive
@@ -1997,6 +2008,15 @@ body.eco .lg-colour { animation: none; }
   transition: transform .3s var(--ease-expo), box-shadow .3s ease, opacity .4s ease; }
 .map-open:hover { transform: translateX(-50%) translateY(-2px); }
 .map-open:active { transform: translateX(-50%) scale(.97); }
+/* Stage 19 · T5: the VIEW LIVE MAP pill overlaid the cartography's bottom labels — the pill now lives below the painting in a column wrapper, so the whole map is visible */
+.venue-map-col { flex: 1; display: flex; flex-direction: column; min-width: 0; justify-content: center; }
+.venue-map-col .venue-map { align-self: stretch; width: 100%; flex: none; } /* Stage 19 · T5 R2: the base flex:1 gave the map a 0% flex-basis inside the column wrapper, overriding aspect-ratio (desktop box measured 1.000, not 1.502) — flex:none restores the aspect */
+.map-open--below { position: static; transform: none; margin: 12px auto 0; display: block; }
+.map-open--below:hover { transform: translateY(-2px); }
+.map-open--below:active { transform: scale(.97); }
+.venue-map.live + .map-open--below { opacity: 0; pointer-events: none; }
+/* Stage 19 · T6/T7: the side mandala's hard circular edge read as a dark coin at desktop — the edge now dissolves into the wash */
+.side-mandala-full { -webkit-mask-image: radial-gradient(circle, #000 72%, transparent 97%); mask-image: radial-gradient(circle, #000 72%, transparent 97%); }
 .venue-map.live .map-open { opacity: 0; pointer-events: none; }
 
 /* elders' call row — only rendered when CONFIG.hosts carries real numbers */
