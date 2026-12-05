@@ -411,7 +411,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Full-colour layer stacked on the pale base; JS lerps ONLY its opacity (rAF),
    so scrolling never repaints a filter on these large fixed layers. */
 .side-mandala-full { opacity: 0; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); will-change: opacity; } /* Stage 14 - T2: same warmth as the pale base — the saturated state is gold-peacock now, never blue */
-#mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 60; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; }
+#mute-toggle { position: fixed; right: 16px; bottom: 16px; right: max(16px, env(safe-area-inset-right, 16px)); bottom: max(16px, env(safe-area-inset-bottom, 16px)); z-index: 9; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-2); background: var(--maroon); color: var(--gold-1); font-size: 15px; cursor: pointer; opacity: .85; } /* Stage 33 · F3: was z-index 60 — it sat on the right diya's centre (elementFromPoint at the diya's centre returned mute-toggle) and swallowed the ritual's taps, so the right lamp could never be lit by hand; the seal-cascade masked it because lightDiya() bypasses hit-testing. At 9 the sealed gate (.hero, z 10) owns the corner and both diyas are pressable; after the gate is removed the mute still floats above every section (max z 5) and every fixed layer above it (grade 24, body::after 29, body::before 30, petals 40, progress-mandala 55) is pointer-events:none. The mute hides under the opaque gate while sealed — nothing to mute yet — and appears when the gate opens. Lang-toggle stays 60. */
 #mute-toggle.muted { opacity: .45; }
 /* Stage 9 · muted reads at a glance: a gold slash across the button
    (the old line-through struck nothing — the content is bars, not text) */
@@ -953,7 +953,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: linear-gradient(180deg, rgba(255,206,120,.36), rgba(255,190,100,.16) 42%, transparent 68%); }
 .s2-titlescrim { position: absolute; left: 50%; top: 50%; width: min(680px, 92vw); height: 46vh; z-index: 2; pointer-events: none; opacity: 0;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(247,240,222,.5), rgba(247,240,222,.22) 55%, transparent 75%); }
+  background: radial-gradient(closest-side, rgba(247,240,222,.72), rgba(247,240,222,.38) 55%, transparent 75%); } /* Stage 33 · F1: the zoom-beat script still washed out over the bougainvillea (cr 1.01 mob / 1.19 desk, probe-s33z) — the Stage 11 scrim was the designed lever and it peaked at 0.55 × .5 ≈ 0.28 effective ivory. Core .5 → .72, mid .22 → .38; peak raised in the ticker. */
 
 .s2-corridor { background-position: 50% 50%; background-color: #e8d9b0; }
 .s2-courtyard { background-position: 50% 97%; /* Stage 20 · T3: 92% still left the top half sky */ background-color: #e8d9b0; } /* Stage 12 R4 · S2-2: still ~45% sky after the first reframe — push to the plate's foot */
@@ -1003,11 +1003,11 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: radial-gradient(closest-side, rgba(247,240,222,.92), rgba(247,240,222,.5) 58%, rgba(247,240,222,0) 82%); pointer-events: none; } /* Stage 21 · T3: the old 50%-of-full-width ellipse read as a flat ivory strip across the whole painting — the glow now hugs the names */
 .title-state--2 { opacity: 0; }
 .shubh { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
-.title-state--1 .shubh { text-shadow: 0 0 8px rgba(247,240,222,1), 0 1px 14px rgba(247,240,222,.95), 0 0 30px rgba(247,240,222,.85), 0 2px 6px rgba(247,240,222,.9); } /* Stage 24 · T5: the gold script still washed out over the brightest sky at the zoom beat despite the ::before halo + scrim — a tight bright core right at the glyphs. */
+.title-state--1 .shubh { text-shadow: 0 0 8px rgba(247,240,222,1), 0 1px 14px rgba(247,240,222,.95), 0 0 30px rgba(247,240,222,.85), 0 0 52px rgba(247,240,222,.7), 0 2px 6px rgba(247,240,222,.9); -webkit-text-stroke: 6px rgba(247,240,222,.92); paint-order: stroke; } /* Stage 24 · T5: the gold script still washed out over the brightest sky at the zoom beat despite the ::before halo + scrim — a tight bright core right at the glyphs. Stage 33 · F1 R3: no background wash can fix this — the flower band spans lum 33–227, so no single colour and no panel short of an opaque box reaches cr 3.0, and the scrim sits 25px below the line (probe-s33g). The fix is on the glyphs: a 6px ivory stroke (paint-order:stroke, ~3px outward) draws a light outline round every letter, so the dark gold reads against the dark flowers and the pale sky alike — the illuminated-manuscript treatment. The 52px shadow layer stays as the soft outer glow. */
 /* Stage 17 · T8: the gold script washed out over the bougainvillea in the zoom beat — the same ivory halo the other gold scripts carry, behind the whole line. */
 .title-block .shubh { position: relative; z-index: 1; }
 .title-block .shubh::before { content: ""; position: absolute; left: 50%; width: min(560px, 88vw); transform: translateX(-50%); top: -14px; bottom: -14px; z-index: -1;
-  background: radial-gradient(closest-side, rgba(247,240,222,.95), rgba(247,240,222,.7) 60%, rgba(247,240,222,0) 88%); pointer-events: none; } /* Stage 21 · T3: same strip fix for the shubh line's halo */
+  background: radial-gradient(closest-side, rgba(247,240,222,.95), rgba(247,240,222,.7) 60%, rgba(247,240,222,0) 88%); pointer-events: none; } /* Stage 21 · T3: same strip fix for the shubh line's halo. Stage 33 · F1 R2 REVERTED: the wash rebuilt as a soft-edged ivory panel read as a white box slapped on the painting, lifted the zoom script only to cr 1.48, and HURT the arch beat (2.59 → 1.46 — it pulled the dark plate toward the text's own luminance). The radial halo is restored; the fix moved to the glyphs themselves (R3 text-stroke). */
 .shubh--small { font-size: 30px; }
 .name-tc { font-family: "Playfair Display", serif; font-size: 64px; line-height: 1.05; color: var(--ink, #6E1B1B); }
 .name-amp { font-family: "Playfair Display", serif; font-size: 30px; color: var(--ink, #6E1B1B); }

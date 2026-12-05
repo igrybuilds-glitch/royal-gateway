@@ -1135,6 +1135,10 @@ function lightDiya(btn, silent) {
   const hero = $('#s1');
   if (hero) hero.classList.add(diyasLit >= 2 ? 'both-lit' : 'one-lit');
   if (!silent) bellChime(btn.id === 'diya-left' ? 1318 : 1568);
+  /* Stage 33 · F2: bellChime() never logs, so the diya ritual — the first
+     interaction — was the only sound with no __rgSfx trace. Log here, not
+     inside bellChime (its other call sites already log chime2/chime3/slam). */
+  if (!silent) sfxLog('bell');
   // Pass 13 · the lamp's catch, felt in the hand: one soft 12 ms buzz on
   // phones (feature-detected; silent everywhere else, incl. desktop).
   if (navigator.vibrate) navigator.vibrate(12);
@@ -1462,7 +1466,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       if (vig) vig.style.opacity = (smooth01(clamp01((phZoom - 0.7) / 0.3)) * 0.85 * (1 - clamp01((p - 0.95) / 0.05))).toFixed(3);
       /* Stage 11 · the title scrim (E4): a soft ivory glow behind the
          names during the zoom, so the flagpole never bisects them. */
-      if (titlescrim) titlescrim.style.opacity = ((1 - clamp01((p - 0.47) / 0.15)) * 0.55).toFixed(3);
+      if (titlescrim) titlescrim.style.opacity = ((1 - clamp01((p - 0.47) / 0.15)) * 0.85).toFixed(3); /* Stage 33 · F1: peak 0.55 → 0.85 — the zoom-beat script washed out over the bougainvillea (cr 1.01/1.19, probe-s33z); the scrim is the designed lever and was peaking at ~0.28 effective ivory. Fade shape unchanged (gone by p=0.62, road beat untouched). */
       /* Stage 9 · the corridor phase, computed early: the arch must fade
          OUT as the corridor arrives, or the two different "LOHAGARH"
          signs (bright watercolour over dark carved wood) overlap at
