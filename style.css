@@ -1408,10 +1408,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    under the date's halo). Tight vertical inset here: no halo reaches
    the next element, and the ivory field still sits behind its own glyphs. */
 .closing-section .closing-script::before, .closing-section .closing-hash::before, .closing-section .closing-date::before, .closing-section .closing-venue::before, .closing-section .closing-bless::before { inset: -6px -64px; } /* Stage 24 · T3: the blessings lines were the only closing lines with no halo — 12px #7a6a58 over the mandala wash read ~2.8:1 on mobile (pixel-proven). They join the tight halo family; the two halos merge into one ivory field behind both lines, and each line's z-index:1 stacking context keeps its own text above the neighbour's halo. */
-.closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #7a6a58; margin-top: 9px; }
+.closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #5a3a26; margin-top: 9px; } /* Stage 32 · F1: 12px #7a6a58 over the mandala wash measured cr 2.9-3.1 both widths (halo on) — the client's required verbatim lines were the weakest text in the build. Deepened to the invite-body brown #5a3a26; target cr ≥ 4.5, re-measured. */
 .closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 @media (max-width: 600px) { .closing-rsvp { padding: 0 54px; line-height: 1.9; } } /* Stage 21 · T8: the one-line RSVP ran under the fixed corner buttons and clipped at both ends on 390px — side clearance + wrap */
-.closing-rsvp a { color: #8a6420; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; } /* Stage 23 · T1: the phone number wrapped mid-number on mobile ("+91 75971 / 10008") — links never break now; the line still wraps between segments */
+.closing-rsvp a { color: #5a3a26; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; } /* Stage 23 · T1: the phone number wrapped mid-number on mobile ("+91 75971 / 10008") — links never break now; the line still wraps between segments. Stage 32 · F2: 12.5px #8a6420 measured cr 3.06-3.25 both widths. Deepened to the invite-body brown #5a3a26 (re-measured 5.48-6.03, no halo — a halo on this element inflates its scrollWidth 350→414 and trips the S21-T8 no-clip guard, so the colour alone carries the fix). */
 .closing-hash { font-family: "Great Vibes", cursive; font-size: 26px; color: var(--maroon); margin-top: 8px; }
 .aravalli-footer { position: relative; z-index: 2; height: min(42vw, 460px); min-height: 220px;
   /* Stage 11 · Aravalli finale: the painted Lohagarh estate at golden
@@ -1866,7 +1866,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   translate: calc(var(--fin-px, 0) * 10px) 0;
   animation: desert-drift 46s ease-in-out infinite alternate; will-change: transform; }
 @keyframes desert-drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
-.finale .closing-section { z-index: 3; }
+.finale .closing-section { z-index: 5; } /* Stage 32 · F3: was 3, below the lantern layer (4) — rising lanterns floated over the closing text and covered the final "N" of SAVE THIS INVITATION (t32-21). The section now sits above the lanterns: they pass behind the closing content (buttons stay clean) while remaining visible in the gaps and over the Aravalli footer. */
 .finale #lantern-layer { z-index: 4; }
 .star-layer { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity 2.4s ease; pointer-events: none;
   background-image:
