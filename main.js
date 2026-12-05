@@ -1365,7 +1365,30 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
     road = $('#s2-road'), roadlabel = $('#s2-roadlabel'), baraat = $('#s2-baraat'),
     /* Stage 12 · idea 8 flag + idea 10 checker */
     flag = $('#s2-flag'), checker = $('#s2-checker'),
-    corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim'), corrlan = $('#s2-corrlanterns');
+    corrrwarm = $('#s2-corrwarm'), titlescrim = $('#s2-titlescrim'), corrlan = $('#s2-corrlanterns'),
+    plaque = $('#s2-plaque-chip');
+  /* Stage 21 · T2: the raster LOHAGARH plaque smears at 2.45x — a crisp
+     vector tablet sits over it. Positioned from the cover math
+     (plate 1080x726, position 50% 62%, plaque box measured from the
+     plate crop: x .475–.540, y .580–.618), so it stays glued to the
+     raster plaque at every viewport and zoom — it is a child of the
+     transformed gate layer, so the dolly scales it for free. */
+  function positionPlaque() {
+    if (!plaque || !gate) return;
+    const vw = gate.offsetWidth, vh = gate.offsetHeight;
+    const sc = Math.max(vw / 1080, vh / 726), iw = 1080 * sc, ih = 726 * sc;
+    const ox = 0.5 * (vw - iw), oy = 0.62 * (vh - ih);
+    const L = ox + 0.4685 * iw, T = oy + 0.580 * ih, W = 0.078 * iw, H = 0.038 * ih;
+    plaque.style.left = L.toFixed(1) + 'px'; plaque.style.top = T.toFixed(1) + 'px';
+    plaque.style.width = W.toFixed(1) + 'px'; plaque.style.height = H.toFixed(1) + 'px';
+    const _span = plaque.firstElementChild;
+    let _fs = Math.max(9, H * 0.42);
+    _span.style.fontSize = _fs.toFixed(1) + 'px';
+    if (_span.scrollWidth > W - 6) { _fs = Math.max(8, _fs * (W - 6) / _span.scrollWidth); _span.style.fontSize = _fs.toFixed(1) + 'px'; } /* Stage 21 · R2: R1 sized the font from height only and LOHAGARH spilled past the tablet — shrink to fit the width */
+  }
+  addEventListener('resize', positionPlaque); addEventListener('load', positionPlaque);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionPlaque); /* Stage 21 · R2: re-measure once Cinzel loads, or the shrink-to-fit measures a fallback font */
+  positionPlaque();
   let roadDhol = false;
   let target = 0, current = 0;
   function measure() {
@@ -1502,14 +1525,14 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
          p=.93 — while the corridor was already at 1.0 and the courtyard
          at 0.6, a triple exposure. They leave by .93 now, before the
          courtyard arrives at .95. */
-      const t2o = clamp01((p - 0.80) / 0.06) * (1 - clamp01((p - 0.90) / 0.05));
+      const t2o = clamp01((p - 0.80) / 0.06) * (1 - clamp01((p - 0.86) / 0.04)); /* Stage 21 · T5: the old exit (ends .95) left the caps names at ~50% over the corridor — they now leave by .90, as the corridor arrives */
       t1.style.opacity = t1o.toFixed(3);
       t2.style.opacity = t2o.toFixed(3);
       t1.style.transform = `scale(${lerp(1, 0.92, 1 - t1o).toFixed(3)})`;
       t2.style.transform = `scale(${lerp(1.06, 1, clamp01((p - 0.82) / 0.07)).toFixed(3)})`;
       block.style.opacity = Math.max(t1o, t2o).toFixed(3);
       block.style.transform = `translateY(${lerp(0, 9, clamp01((p - 0.78) / 0.15)).toFixed(1)}vh)`;
-      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.90) / 0.05))).toFixed(3);
+      if (halo) halo.style.opacity = (phArch * 0.85 * (1 - clamp01((p - 0.86) / 0.04))).toFixed(3); /* Stage 21 · T5: halo exits with the names */
       /* the hand-painted couple rises in their gold arch frame below the
          caps names, and leaves with them as the courtyard arrives */
       const cpl = clamp01((p - 0.84) / 0.06) * (1 - clamp01((p - 0.90) / 0.05));
@@ -1683,10 +1706,12 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   const _glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 130);
   _glow.addColorStop(0, 'rgba(120,70,10,.45)'); /* Stage 19 · T3 R2: the pale glow left the lotus floating on busy copper — a visible amber disc grounds the motif */ /* Stage 18 · T3: glow .16->.28 */ _glow.addColorStop(1, 'rgba(255,220,150,0)');
   ctx.fillStyle = _glow; ctx.fillRect(-140, -100, 280, 200);
-  ctx.fillStyle = 'rgba(235,205,110,.92)'; /* Stage 19 · T3 R3: pixel probe proved the dark fill renders (centre 150,115,49 vs foil 220,130,62) but reads as a tint at 1x — a pale-gold medallion on the amber ground reads instantly */ /* Stage 19 · T3 R2: .78 was still too close in value to the copper foil — a deeper, darker gold so the petals read as solid shapes at 1x */ /* Stage 19 · T3: .55 still read as wireframe at 1x — .78 so the fill dominates the pale foil */ /* Stage 18 · T3 R2: the .42 pale-gold fill was the same colour as the foil, so it still read as wireframe — a deep antique gold that stands out against the pale metal */
-  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
+  /* Stage 21 · T7: one pale fill over the copper foil still read as line-art at mobile 1x — two tones now: a pale disc under deep-gold petals, so the motif has value structure at any scale */
+  ctx.fillStyle = 'rgba(242,217,138,.95)';
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(198,142,44,.96)';
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.fill(); } /* Stage 21 · R2 ROOT FIX: the fill call carried 8 args (an extra 0 pushed endAngle to 0, 2PI into counterclockwise) — an empty arc, so the petals NEVER painted in any stage; the rim/engraving strokes were always correct 7-arg calls, which is why only outlines ever showed */
   ctx.strokeStyle = 'rgba(180,130,30,.85)'; ctx.lineWidth = 4; /* Stage 20 · T11: the 7px rim was the wireframe read — the fill carries the motif now */ /* Stage 19 · T3 R3: the pale rim vanished against the pale fill — a mid-gold rim defines the motif against the foil */ /* Stage 19 · T3: rim 10->7 so the deeper fill, not the rim, carries the motif */ /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
   ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
