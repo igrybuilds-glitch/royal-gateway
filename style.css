@@ -951,9 +951,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    driven with phRoad. */
 .s2-roadwarm { position: absolute; inset: -4%; z-index: 2; pointer-events: none; opacity: 0;
   background: linear-gradient(180deg, rgba(255,206,120,.36), rgba(255,190,100,.16) 42%, transparent 68%); }
-.s2-titlescrim { position: absolute; left: 50%; top: 50%; width: min(680px, 92vw); height: 46vh; z-index: 2; pointer-events: none; opacity: 0;
+.s2-titlescrim { position: absolute; left: 50%; top: 39%; width: min(680px, 92vw); height: 64vh; z-index: 2; pointer-events: none; opacity: 0;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(247,240,222,.72), rgba(247,240,222,.38) 55%, transparent 75%); } /* Stage 33 · F1: the zoom-beat script still washed out over the bougainvillea (cr 1.01 mob / 1.19 desk, probe-s33z) — the Stage 11 scrim was the designed lever and it peaked at 0.55 × .5 ≈ 0.28 effective ivory. Core .5 → .72, mid .22 → .38; peak raised in the ticker. */
+  background: radial-gradient(ellipse 50% 55%, rgba(247,240,222,.72), rgba(247,240,222,.38) 45%, transparent 62%); } /* Stage 34 · F1: the scrim sat 25-31px BELOW the zoom script line at every beat (probe-s34g: script centre 1.24-1.37x the gradient's ending radius away — zero ivory at the script line, ever). closest-side capped the vertical radius at half the box WIDTH (179px mob), so moving the box alone could never reach the script. The box moves up (top 50% -> 39%) and grows (46vh -> 64vh) so the script sits inside the glow, and the gradient becomes an explicit taller ellipse (50% x 55%) whose transparent boundary (422x394px) fits inside the 680x576px box on all sides — no hard edge. The script gains ~0.2 effective ivory at p=0.50 and Manuj's dressing improves; the arch beat is untouched (scrim opacity 0 by p=0.62). */
 
 .s2-corridor { background-position: 50% 50%; background-color: #e8d9b0; }
 .s2-courtyard { background-position: 50% 97%; /* Stage 20 · T3: 92% still left the top half sky */ background-color: #e8d9b0; } /* Stage 12 R4 · S2-2: still ~45% sky after the first reframe — push to the plate's foot */
@@ -1440,6 +1440,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   .s2-flag { top: 4%; left: 70%; } /* Stage 27 · T1 (mobile): the plaque spans the full width on phones, so no "move right" can clear the H (only ~38px of wall; the cloth is 57px wide) and moving down would land on the script. The flag now hangs above the plaque (cloth y≈34–64, letters start ≈94 settled), over the carved frieze, at x 245–301 — clear of the Hindi toggle (≥325). */
 .car::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -10px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(40,10,0,.4), rgba(40,10,0,0) 70%); }
   .event-row .banner-wrap, .event-row--flip .banner-wrap { width: 100%; justify-content: center; padding: 0 0 0 48px; }
+  .banner-name { font-size: clamp(16px, 4.6vw, 22px); } /* Stage 34 · F2: "WEDDING CEREMONY" at 5.9vw (23px, 264px wide) ran to x≈350 on a 390px phone — 20px into the fixed mute button's x-band, and the settled deep stop showed "WEDDING CEREMON" with the Y hidden behind the mute (probe-s34r R1). The name is centred in its cloth, and the cloth is pushed right by the wrap's 48px car-lane padding (Stage 27's 3-4px car clearance — untouchable), so the width is the only clean lever: at 4.6vw the name is ~206px wide at 390px (right edge ≈322 vs the mute's left edge 334, 12px clear; ~5px clear at 360px). Desktop untouched (28px clamp). */
+  #mute-toggle { width: 40px; height: 40px; } /* Stage 34 · F2 (companion): 44px -> 40px on phones — buys 4px of clearance for the banner-name fix and widens the flag/mute gap (16px -> 20px); still a comfortable round target, and the diya centres are far from this corner. */
   .event-row .date-side, .event-row--flip .date-side { width: 100%; text-align: center; padding: 0; order: -1; }
   .wishes-grid { grid-template-columns: 1fr; }
   .date-panel { inset: 22px 26px; }
