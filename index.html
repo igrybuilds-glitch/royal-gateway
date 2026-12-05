@@ -448,11 +448,17 @@
       <canvas id="scratch-particles" width="520" height="240" aria-hidden="true"></canvas>
       <canvas id="scratch-canvas" width="520" height="240" tabindex="0" role="button" aria-label="Scratch card. Press Enter to reveal the date."></canvas>
       <div class="scratch-sheen" id="scratch-sheen" aria-hidden="true"></div>
-      <div class="muhurat-stamp" id="muhurat-stamp" aria-hidden="true"><span>शुभ मुहूर्त</span></div>
       <div class="petal-burst" id="petal-burst" aria-hidden="true"></div>
       <button class="reveal-tag" id="reveal-tag" type="button">Reveal</button>
       <div class="scratch-progress" aria-hidden="true"><i></i></div>
     </div>
+    <!-- Stage 37 · F1: the seal no longer lives inside the overflow-hidden
+         zone (its bottom-right pocket put it ON the Add to Calendar pill's
+         label on mobile — the 2x crop caught it covering the "r" of
+         "Calendar"). It now straddles the zone's bottom-right corner from
+         the card, half on the white card and half on the cream card, clear
+         of the pill. JS only adds .slam, so the move is choreography-free. -->
+    <div class="muhurat-stamp" id="muhurat-stamp" aria-hidden="true"><span>शुभ मुहूर्त</span></div>
   </div>
 </section>
 

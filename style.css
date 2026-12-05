@@ -404,7 +404,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
      peacock asset) — the "dirty smudge" the teardown caught in every
      section. Sepia warms it to pale gold; the full layer gets the same
      warmth so the saturated state is gold-peacock, never grey. */
-  opacity: .30; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); /* Stage 14 - T2: probe winner D — the old sepia(.82) left the peacock blue-grey; D is a rich warm gold at every opacity */
+  opacity: .34; filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0); /* Stage 37 · F3: deeper warmth to match the inner layer — the outer ring is blue-grey feather in the asset and needed the extra push */
 }
 .side-mandala--left { left: 0; transform: translate(-46%, -50%); } /* Stage 15 · T7 */
 .side-mandala--right { right: 0; transform: translate(46%, -50%) scaleX(-1); } /* Stage 15 · T7 */
@@ -938,13 +938,20 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    birds over the plate, driven by the S2 ticker with phCourt. */
 .s2-skydress { position: absolute; inset: -4%; z-index: 2; pointer-events: none; opacity: 0;
   background:
-    radial-gradient(22% 14% at 78% 12%, rgba(255,214,130,.9), rgba(255,190,90,.35) 55%, transparent 75%),
-    radial-gradient(30% 8% at 30% 18%, rgba(255,250,235,.5), transparent 70%),
-    radial-gradient(24% 7% at 62% 27%, rgba(255,250,235,.4), transparent 70%),
-    radial-gradient(38% 9% at 22% 40%, rgba(255,250,235,.55), transparent 70%),
-    radial-gradient(34% 8% at 74% 54%, rgba(255,250,235,.5), transparent 70%), /* Stage 14 - T16: two more cloud bands lower down — the top 40% of the courtyard was still flat empty wash */
-    radial-gradient(40% 8% at 50% 68%, rgba(255,250,235,.42), transparent 70%), /* Stage 17 · T5: one more band lower still — the sky's lower half was an unmodulated yellow field */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'><g fill='none' stroke='%233a2410' stroke-width='2.4' stroke-linecap='round'><path d='M28 34 q7 -8 14 0 q7 -8 14 0'/><path d='M180 22 q6 -7 12 0 q6 -7 12 0'/><path d='M300 40 q5 -6 10 0 q5 -6 10 0'/><path d='M120 52 q5 -6 10 0 q5 -6 10 0'/><path d='M340 18 q4 -5 8 0 q4 -5 8 0'/></g><g fill='%233a2410'><ellipse cx='42' cy='34' rx='2.8' ry='1.7'/><ellipse cx='192' cy='22' rx='2.4' ry='1.5'/><ellipse cx='310' cy='40' rx='2.2' ry='1.4'/><ellipse cx='130' cy='52' rx='2.2' ry='1.4'/><ellipse cx='348' cy='18' rx='2' ry='1.3'/></g> /* Stage 18 · T6: the bare double-arcs read as scratches — each gull now has a body dot at the joint */</svg>") 50% 10% / 72% auto no-repeat; }
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'><g fill='none' stroke='%233a2410' stroke-width='2.4' stroke-linecap='round'><path d='M28 34 q7 -8 14 0 q7 -8 14 0'/><path d='M180 22 q6 -7 12 0 q6 -7 12 0'/><path d='M300 40 q5 -6 10 0 q5 -6 10 0'/><path d='M120 52 q5 -6 10 0 q5 -6 10 0'/><path d='M340 18 q4 -5 8 0 q4 -5 8 0'/></g><g fill='none' stroke='%233a2410' stroke-width='2.0' stroke-linecap='round'><path d='M60 64 q6 -7 12 0 q6 -7 12 0'/><path d='M360 62 q5 -6 10 0 q5 -6 10 0'/></g><g fill='none' stroke='%233a2410' stroke-width='2.8' stroke-linecap='round'><path d='M240 62 q7 -8 14 0 q7 -8 14 0'/></g><g fill='%233a2410'><ellipse cx='42' cy='34' rx='2.8' ry='1.7'/><ellipse cx='192' cy='22' rx='2.4' ry='1.5'/><ellipse cx='310' cy='40' rx='2.2' ry='1.4'/><ellipse cx='130' cy='52' rx='2.2' ry='1.4'/><ellipse cx='348' cy='18' rx='2' ry='1.3'/><ellipse cx='72' cy='64' rx='2.4' ry='1.5'/><ellipse cx='254' cy='62' rx='2.8' ry='1.7'/><ellipse cx='370' cy='62' rx='2.2' ry='1.4'/></g> /* Stage 18 · T6: the bare double-arcs read as scratches — each gull now has a body dot at the joint */</svg>") 50% 8% / 72% auto no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'><g fill='none' stroke='%233a2410' stroke-width='2.2' stroke-linecap='round'><path d='M80 30 q6 -7 12 0 q6 -7 12 0'/><path d='M200 48 q7 -8 14 0 q7 -8 14 0'/><path d='M320 26 q5 -6 10 0 q5 -6 10 0'/></g><g fill='%233a2410'><ellipse cx='92' cy='30' rx='2.4' ry='1.5'/><ellipse cx='214' cy='48' rx='2.6' ry='1.6'/><ellipse cx='330' cy='26' rx='2.2' ry='1.4'/></g></svg>") 50% 24% / 55% auto no-repeat,
+    radial-gradient(22% 14% at 78% 12%, rgba(255,214,130,.95), rgba(255,190,90,.35) 55%, transparent 75%),
+    /* Stage 37 · F2: the courtyard sky was ~45% flat wash (1.4% dressed pixels, pixel-proven). The old bands sat at 40-68% of the dress — below the horizon, in the foliage — and the two in the sky were white-on-gold at .4-.55 alpha, invisible. All five bands now live in the sky band (10-40%), stronger (.75-.85), each with a warm amber shadow underlay so the cloud has a body (pigment pooling), at asymmetric widths/positions; a second lower flock joins the first. The bird layers sit FIRST in the stack so the dark gulls read over the cloud whites. */
+    radial-gradient(34% 12% at 26% 13%, rgba(255,250,235,.92), transparent 70%),
+    radial-gradient(30% 10% at 28% 17%, rgba(186,132,62,.55), transparent 70%),
+    radial-gradient(26% 10% at 66% 20%, rgba(255,250,235,.9), transparent 70%),
+    radial-gradient(22% 9% at 68% 24%, rgba(186,132,62,.55), transparent 70%),
+    radial-gradient(40% 12% at 18% 29%, rgba(255,250,235,.92), transparent 70%),
+    radial-gradient(36% 10% at 20% 33%, rgba(186,132,62,.55), transparent 70%),
+    radial-gradient(30% 11% at 78% 33%, rgba(255,250,235,.9), transparent 70%),
+    radial-gradient(26% 9% at 80% 37%, rgba(186,132,62,.55), transparent 70%),
+    radial-gradient(44% 10% at 52% 40%, rgba(255,250,235,.78), transparent 70%),
+    radial-gradient(60% 10% at 50% 43%, rgba(232,170,150,.32), transparent 70%); } /* Stage 37 · F2 R2: round 1 was still too faint — white-on-gold at .75-.8 reads as nothing. Clouds up to .9+ with deeper amber shadows (.55) and taller bands, plus a soft rose wash hugging the horizon for watercolour pigment variation. */
 .s2-garden { position: absolute; inset: -4%; z-index: 2; pointer-events: none; opacity: 0;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 120'><g fill='%235a6b3f' opacity='.8'><ellipse cx='200' cy='98' rx='60' ry='14'/><ellipse cx='650' cy='102' rx='70' ry='15'/><ellipse cx='1050' cy='98' rx='55' ry='13'/><ellipse cx='1400' cy='100' rx='65' ry='14'/></g><g fill='%2344522f' opacity='.8'><ellipse cx='220' cy='94' rx='34' ry='9'/><ellipse cx='670' cy='98' rx='40' ry='10'/><ellipse cx='1070' cy='94' rx='30' ry='8'/><ellipse cx='1420' cy='96' rx='36' ry='9'/></g><g><circle cx='30' cy='114' r='6' fill='%23e07840'/><circle cx='75' cy='114' r='6' fill='%23e9c766'/><circle cx='120' cy='114' r='6' fill='%23c2456e'/><circle cx='165' cy='114' r='6' fill='%23e07840'/><circle cx='210' cy='114' r='6' fill='%23e9c766'/><circle cx='255' cy='114' r='6' fill='%23c2456e'/><circle cx='300' cy='114' r='6' fill='%23e07840'/><circle cx='345' cy='114' r='6' fill='%23e9c766'/><circle cx='390' cy='114' r='6' fill='%23c2456e'/><circle cx='435' cy='114' r='6' fill='%23e07840'/><circle cx='480' cy='114' r='6' fill='%23e9c766'/><circle cx='525' cy='114' r='6' fill='%23c2456e'/><circle cx='570' cy='114' r='6' fill='%23e07840'/><circle cx='615' cy='114' r='6' fill='%23e9c766'/><circle cx='660' cy='114' r='6' fill='%23c2456e'/><circle cx='705' cy='114' r='6' fill='%23e07840'/><circle cx='750' cy='114' r='6' fill='%23e9c766'/><circle cx='795' cy='114' r='6' fill='%23c2456e'/><circle cx='840' cy='114' r='6' fill='%23e07840'/><circle cx='885' cy='114' r='6' fill='%23e9c766'/><circle cx='930' cy='114' r='6' fill='%23c2456e'/><circle cx='975' cy='114' r='6' fill='%23e07840'/><circle cx='1020' cy='114' r='6' fill='%23e9c766'/><circle cx='1065' cy='114' r='6' fill='%23c2456e'/><circle cx='1110' cy='114' r='6' fill='%23e07840'/><circle cx='1155' cy='114' r='6' fill='%23e9c766'/><circle cx='1200' cy='114' r='6' fill='%23c2456e'/><circle cx='1245' cy='114' r='6' fill='%23e07840'/><circle cx='1290' cy='114' r='6' fill='%23e9c766'/><circle cx='1335' cy='114' r='6' fill='%23c2456e'/><circle cx='1380' cy='114' r='6' fill='%23e07840'/><circle cx='1425' cy='114' r='6' fill='%23e9c766'/><circle cx='1470' cy='114' r='6' fill='%23c2456e'/><circle cx='1515' cy='114' r='6' fill='%23e07840'/><circle cx='1560' cy='114' r='6' fill='%23e9c766'/></g><g><circle cx='52' cy='102' r='4.5' fill='%23e9c766'/><circle cx='97' cy='102' r='4.5' fill='%23e07840'/><circle cx='142' cy='102' r='4.5' fill='%23c2456e'/><circle cx='187' cy='102' r='4.5' fill='%23e9c766'/><circle cx='232' cy='102' r='4.5' fill='%23e07840'/><circle cx='277' cy='102' r='4.5' fill='%23c2456e'/><circle cx='322' cy='102' r='4.5' fill='%23e9c766'/><circle cx='367' cy='102' r='4.5' fill='%23e07840'/><circle cx='412' cy='102' r='4.5' fill='%23c2456e'/><circle cx='457' cy='102' r='4.5' fill='%23e9c766'/><circle cx='502' cy='102' r='4.5' fill='%23e07840'/><circle cx='547' cy='102' r='4.5' fill='%23c2456e'/><circle cx='592' cy='102' r='4.5' fill='%23e9c766'/><circle cx='637' cy='102' r='4.5' fill='%23e07840'/><circle cx='682' cy='102' r='4.5' fill='%23c2456e'/><circle cx='727' cy='102' r='4.5' fill='%23e9c766'/><circle cx='772' cy='102' r='4.5' fill='%23e07840'/><circle cx='817' cy='102' r='4.5' fill='%23c2456e'/><circle cx='862' cy='102' r='4.5' fill='%23e9c766'/><circle cx='907' cy='102' r='4.5' fill='%23e07840'/><circle cx='952' cy='102' r='4.5' fill='%23c2456e'/><circle cx='997' cy='102' r='4.5' fill='%23e9c766'/><circle cx='1042' cy='102' r='4.5' fill='%23e07840'/><circle cx='1087' cy='102' r='4.5' fill='%23c2456e'/><circle cx='1132' cy='102' r='4.5' fill='%23e9c766'/><circle cx='1177' cy='102' r='4.5' fill='%23e07840'/><circle cx='1222' cy='102' r='4.5' fill='%23c2456e'/><circle cx='1267' cy='102' r='4.5' fill='%23e9c766'/><circle cx='1312' cy='102' r='4.5' fill='%23e07840'/><circle cx='1357' cy='102' r='4.5' fill='%23c2456e'/><circle cx='1402' cy='102' r='4.5' fill='%23e9c766'/><circle cx='1447' cy='102' r='4.5' fill='%23e07840'/><circle cx='1492' cy='102' r='4.5' fill='%23c2456e'/><circle cx='1537' cy='102' r='4.5' fill='%23e9c766'/></g><g fill='%23c2456e' opacity='.7'><ellipse cx='400' cy='60' rx='5' ry='3'/><ellipse cx='800' cy='45' rx='5' ry='3'/><ellipse cx='1150' cy='70' rx='5' ry='3'/><ellipse cx='1500' cy='55' rx='5' ry='3'/></g></svg>") 50% 100% / auto 210px no-repeat; } /* Stage 18 · T6 R2: the first garden (800x200 stretched to 100%x46%) became 2x-tall lollipop ovals — rebuilt as beds + low shrubs only, drawn at natural aspect (auto 210px, centred) so nothing stretches */
 /* Stage 13 · T14: the road plate's murky top band gets a golden-hour wash,
@@ -1075,19 +1082,20 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   box-shadow: inset 0 0 0 1px rgba(233,199,102,.75), inset 0 2px 0 rgba(255,255,255,.22), inset 0 -3px 0 rgba(0,0,0,.16), 0 10px 22px rgba(94,20,16,.28); }
 /* Stage 9 · a glass sheen across the tile tops — the countdown tiles
    read as jewelled arches now, not flat plastic slabs */
-.tile::after { content: ""; position: absolute; left: 10%; right: 10%; top: 8px; height: 32%; border-radius: 40px 40px 0 0;
+.tile::after { content: ""; position: absolute; left: 8%; right: 14%; top: 8px; height: 32%; border-radius: 40px 40px 0 0; /* Stage 37 · F4: the sheen was perfectly centred (10%/10%) — a hand-polished plaque catches the light off-centre */
   background: linear-gradient(180deg, rgba(255,255,255,.30), transparent); pointer-events: none; }
 /* Stage 10 · enamel, not candy: deeper jewel tones so the plaques read
    as Meenakari, not plastic */
 .tile--orange { background: linear-gradient(180deg, #c98a2e, #9e440c 55%, #7a330a); } .tile--blue { background: linear-gradient(180deg, #2a63c8, #123a7d 55%, #0c2a5e); } /* Stage 14 - T3: the hot-magenta MINUTES tile clashed with the royal palette — minutes is deep maroon now, seconds deep indigo, so the four plaques read as one royal set */
 .tile--maroon { background: linear-gradient(180deg, #8a2a20, #5e150c 55%, #47100a); } .tile--indigo { background: linear-gradient(180deg, #3a2a7a, #241757 55%, #1a1042); }
-.tile::before { content: ""; position: absolute; inset: 7px; border-radius: 46px 46px 7px 7px; background: var(--tile-maroon); }
+.tile::before { content: ""; position: absolute; inset: 7px; border-radius: 46px 46px 7px 7px; }
+/* Stage 37 · F4: the shared solid #5E1410 ::before painted over the per-tile jewel gradients — all four tiles had IDENTICAL flat maroon interiors and only a 7px coloured rim. Each tile now gets its own painted wash: a soft radial top-light at a different position + a vertical gradient in its own jewel tone at a different angle, so the four plaques read as hand-lacquered Meenakari, not app chips. Grounds stay dark — the gold numerals keep their contrast. */
 .tile-finial { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .tile-num { position: relative; display: block; margin-top: 34px; font-family: "Cinzel", serif; font-size: 40px; color: #f6e3ac; }
 .tile-label { position: relative; display: block; margin-top: 16px; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f3e6c8; }
 
 /* ---------- S5 scratch ---------- */
-.scratch-card { width: min(620px, 94vw); margin: 0 auto; background: var(--cream); border-radius: 18px; border: 1px solid rgba(201,150,46,.45);
+.scratch-card { width: min(620px, 94vw); margin: 0 auto; background: var(--cream); border-radius: 18px; border: 1px solid rgba(201,150,46,.45); position: relative; /* Stage 37 · F1: the muhurat stamp's containing block now — it straddles the zone corner from the card */
   box-shadow: 0 2px 6px rgba(110,27,27,.08), 0 18px 50px rgba(110,27,27,.16), 0 42px 90px rgba(110,27,27,.10), inset 0 0 0 5px rgba(233,199,102,.12); padding: 34px 26px 40px; }
 .scratch-title { font-family: "Cinzel", serif; font-size: 26px; color: var(--maroon); }
 .scratch-sub { font-family: "Jost", sans-serif; font-size: 13px; color: #888; margin: 8px 0 20px; min-height: 1.2em; }
@@ -1494,13 +1502,14 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   /* Stage 14 - T2: this rule carried TWO filter declarations and the second,
      weaker one (sepia .68) won — a duplicate-declaration bug, same family as
      Stage 13's wax-dot duplicate. One filter now: probe winner D. */
-  filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02);
-  background: url("assets/mandala-side.webp") center/contain no-repeat; opacity: .13;
+  /* Stage 37 · F3: at opacity .13 the sepia-warm gold washed out to grey on the cream ground — the discs read as watermark stains, not gold ornaments. Deeper warmth (saturate 3.6, hue -22deg) + a modest presence lift (.13 -> .18); sizes untouched (Stage 15's cap stands). */
+  filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0);
+  background: url("assets/mandala-side.webp") center/contain no-repeat; opacity: .18;
   animation: spin-in 110s linear infinite; will-change: rotate; }
 html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"); }
 .side-mandala-in--left { left: -9.4vw; transform: translateY(-50%); }
 .side-mandala-in--right { right: -9.4vw; transform: translateY(-50%) scaleX(-1); animation-direction: reverse; }
-.side-mandala-in.side-mandala-full { filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); opacity: 0; } /* Stage 14 - T2: probe winner D */
+.side-mandala-in.side-mandala-full { filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0); opacity: 0; } /* Stage 37 · F3: same deeper warmth as the base layer */
 /* uneven steps, not a metronome: a hand-turned wheel hurries and lingers */
 /* Stage 10 · the giant grey discs at desktop: cap the mandalas' size
    and pale opacity so they ornament the frame instead of owning it */
@@ -1519,11 +1528,11 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
   .car { width: 168px; } /* Stage 20 · T8: 148px read as a toy on the 140px road at desktop */
   /* Stage 17 · T7: the desktop closing toran spanned only the centre column — a bigger toran (same proportions, SVG scales) spans the band. (Selector carries .closing-section: the base .closing-toran rule sits later in the file and would otherwise win the cascade.) */
   .closing-section .closing-toran { width: min(980px, 92%); }
-  .side-mandala { width: 28vw; max-width: 300px; opacity: .12; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02); } /* Stage 14 - T2: the desktop override weakened the warmth to sepia(.35) — the grey discs on desktop came from here */
+  .side-mandala { width: 28vw; max-width: 300px; opacity: .17; /* Stage 15 · T7: 380px discs owned the frame at desktop */ filter: sepia(.95) saturate(3.6) hue-rotate(-22deg) brightness(1.0); } /* Stage 37 · F3: the grey discs on desktop were the washed-out warmth at .12 opacity — deeper filter + .17 presence, sizes untouched */
   .side-mandala--left { transform: translate(0, -50%); } .side-mandala--right { transform: translate(0, -50%) scaleX(-1); } /* Stage 24 · T2: the OUTER layer kept the Stage 15 translate(-46%, -50%) on desktop — its discs sat ~46% off-screen and read as sliced medallions on every section (pixel-proven on S4). Stage 18's left:0 fix covered the INNER layer only. Fully inside now, same judgement as Stage 18. The spin animation uses the rotate property, so this transform override does not fight it. */
   .side-mandala-in--left { left: 0; } .side-mandala-in--right { right: 0; } /* Stage 18 · T8: at -9.4vw the side mandalas were ~40% off-screen on desktop, reading as an accident — fully inside now, framing the column */
   .venue-map { align-self: center; } /* Stage 18 · T2 R2: align-items: stretch gave the map a definite cross size, so aspect-ratio was ignored and cover cropped the art — centred, the aspect rules */
-  .side-mandala-in { width: 22vw; height: 22vw; opacity: .11; }
+  .side-mandala-in { width: 22vw; height: 22vw; opacity: .16; } /* Stage 37 · F3: .11 read grey on desktop; .16 with the deeper filter reads gold */
   .tap-label { top: calc(50% + 132px); }
 }
 @keyframes spin-in { 0% { rotate: 0deg; } 23% { rotate: -88deg; } 51% { rotate: -176deg; }
@@ -1584,18 +1593,23 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
    — the keepsake canvas paints it (main.js), so it stays preloaded. */
 
 /* ---------- Glass: countdown tiles ---------- */
-.tile--orange::before { background: linear-gradient(160deg, rgba(208,80,20,.88), rgba(178,54,10,.78));
+/* Stage 37 · F4: the tiles read as flat uniform chips — the shared solid #5E1410 ::before (and these glass rules' identical 160deg two-stop gradients) hid any painted variation. Each tile now carries its own painted wash: a soft radial top-light at a different position + a vertical gradient in its own jewel tone at a different angle, so the four plaques read as hand-lacquered Meenakari, not app chips. Grounds stay dark — the gold numerals keep their contrast. (The first cut put these washes at lines ~1092-1095, where this later glass section overrode them; they live here now.) */
+.tile--orange::before { background: radial-gradient(90% 62% at 32% 0%, rgba(255,196,110,.5), transparent 70%), linear-gradient(178deg, rgba(208,80,20,.88), rgba(178,54,10,.78));
   backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
   border: 1px solid rgba(255,240,200,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,10,0,.25), 0 12px 26px rgba(94,20,16,.22); }
-.tile--blue::before { background: linear-gradient(160deg, rgba(37,86,214,.88), rgba(23,58,168,.78));
+.tile--blue::before { background: radial-gradient(90% 62% at 64% 0%, rgba(150,190,255,.45), transparent 70%), linear-gradient(182deg, rgba(37,86,214,.88), rgba(23,58,168,.78));
   backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
   border: 1px solid rgba(220,238,255,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(0,10,50,.28), 0 12px 26px rgba(94,20,16,.22); }
-.tile--indigo::before { background: linear-gradient(160deg, rgba(58,42,122,.88), rgba(36,23,87,.78));
+.tile--indigo::before { background: radial-gradient(90% 62% at 56% 0%, rgba(180,160,255,.45), transparent 70%), linear-gradient(185deg, rgba(58,42,122,.88), rgba(36,23,87,.78));
   backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
   border: 1px solid rgba(220,225,255,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(10,5,50,.28), 0 12px 26px rgba(94,20,16,.22); } /* Stage 14 - R6: the pink tile is gone (T3) so its glass rule was dead -- replaced by the indigo seconds tile's own colour-matched glass, which had been falling back to the maroon base */
+.tile--maroon::before { background: radial-gradient(90% 62% at 46% 0%, rgba(255,150,130,.42), transparent 70%), linear-gradient(175deg, rgba(147,64,46,.88), rgba(94,21,12,.78));
+  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  border: 1px solid rgba(255,240,200,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,10,0,.25), 0 12px 26px rgba(94,20,16,.22); } /* Stage 37 · F4: maroon had no glass rule, so it fell back to the flat solid #5E1410 base — the only truly flat tile. Now it matches its siblings, with its own wash. */
 .muhurat-line { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; color: var(--gold-deep); white-space: normal; max-width: 94%; margin-left: auto; margin-right: auto; line-height: 1.8; }
 @media (max-width: 720px) { .muhurat-line { font-size: 10px; letter-spacing: .14em; } }
 /* Stage 14 - T3: 4 tiles in ~350px needs an 8px gap on phones */
@@ -1785,7 +1799,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 #baraat-trail { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 /* ---------- Muhurat stamp (scratch ceremony) ---------- */
-.muhurat-stamp { position: absolute; top: 36%; right: 1%; z-index: 6; width: 104px; height: 104px;
+/* Stage 37 · F1: the seal moved out of the overflow-hidden .scratch-zone
+   into .scratch-card (see index.html). Desktop is re-anchored with explicit
+   px values to reproduce the proven-clean Stage 36 desktop rect
+   [860,283,986,409] (zone [460,240,980,480] on a 1440px viewport, card top
+   123px): box top 294-123=171px, box right 1030-975=55px. Round 2: the first
+   cut used card top ~99px and landed 25px low ([859,308,985,434]); 170px
+   puts the settled rect on the S36 target. Verify by probe. */
+.muhurat-stamp { position: absolute; top: 170px; right: 55px; z-index: 6; width: 104px; height: 104px;
   border-radius: 50%; border: 3px double #a41623; color: #a41623; display: grid; place-items: center;
   text-align: center; background: rgba(255,248,230,.22); opacity: 0; pointer-events: none;
   transform: rotate(-14deg) scale(2.4); }
@@ -2438,15 +2459,14 @@ body.eco .wishes-grid .wish-note:not(.fresh) { animation: none; }
   .divider.rv, .divider.rv.in, #s10 .divider--gold, #s11 .divider--gold { transform: none; }
 }
 
-/* F1 · the muhurat stamp was placed for the wide card: on mobile its
-   104px disc at top:36%/right:1% ran 8px past the revealed card's
-   right edge (clipped flat by the card's overflow), sat on the Add to
-   Calendar pill's right end (59.7x46px), and covered the tails of the
-   "7:00 PM onwards" and "join us in celebration" lines (probe-s36d2).
-   On mobile it now sits smaller in the card's one empty pocket — the
-   bottom-right, below every text line, grazing only the pill's empty
-   gold cap the way a real stamp grazes paper. Desktop untouched. */
+/* Stage 37 · F1 R2: on mobile the seal straddles the zone's bottom-right
+   corner from the card — stamp centre ON the corner (64px, bottom:8px,
+   right:-8px: card bottom = zone bottom + 40px padding, card right = zone
+   right + ~24px, so the 64px disc sits half on the white card and half on
+   the cream card, ~25px clear of the pill). The old bottom-right pocket
+   inside the zone put the disc ON the pill's label ("Calendar" lost its
+   "r", probe-stamp-pill-2x.png). Desktop untouched (px-anchored above). */
 @media (max-width: 720px) {
-  .muhurat-stamp { width: 74px; height: 74px; top: auto; bottom: 5%; right: 2%; }
-  .muhurat-stamp span { font-size: 14px; }
+  .muhurat-stamp { width: 64px; height: 64px; top: auto; bottom: 8px; right: -8px; }
+  .muhurat-stamp span { font-size: 13px; }
 }
