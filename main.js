@@ -1355,7 +1355,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
        phases as the plates they dress (garland + lanterns with the
        courtyard, motes + second shaft with the corridor). */
     garland = $('#s2-garland'), lanterns = $('#s2-lanterns'),
-    skydress = $('#s2-skydress'), roadwarm = $('#s2-roadwarm'),
+    skydress = $('#s2-skydress'), garden = $('#s2-garden'), roadwarm = $('#s2-roadwarm'),
     motes = $('#s2-motes'), shaft2 = $('#s2-shaft2'),
     /* Stage 9 · the sign + corridor lights (see style.css) */
     archlight = $('#s2-archlight'), corrlight = $('#s2-corridorlight'),
@@ -1488,6 +1488,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
       if (garland) garland.style.opacity = phCourt.toFixed(3);
       if (lanterns) lanterns.style.opacity = phCourt.toFixed(3);
       if (skydress) skydress.style.opacity = phCourt.toFixed(3);
+      if (garden) garden.style.opacity = phCourt.toFixed(3); /* Stage 18 · T6: garden arrives with the courtyard */
       if (flash) flash.style.opacity = (p < 0.95 ? 0 : clamp01(1 - (p - 0.95) / 0.035) * 0.85).toFixed(3);
       /* titles: script names over the gate, gone by .62 (a breath of pure
          pass-through darkness), caps names rise over the named arch
@@ -1644,28 +1645,6 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   /* Stage 17 · T2: hand-laid leaf is never graph paper — jittered spacing, a few dropped lines, so the lattice reads as laid leaf, not wallpaper. */
   for (let x = -H; x < W;) { const _step = 12 + _rnd() * 14; if (_rnd() > 0.25) { const _sk = (_rnd() - .5) * 36; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H + _sk, H); ctx.stroke(); } x += _step; }
   for (let x = 0; x < W + H;) { const _step = 12 + _rnd() * 14; if (_rnd() > 0.25) { const _sk = (_rnd() - .5) * 36; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H + _sk, H); ctx.stroke(); } x += _step; }
-  /* Stage 14 - T12: a faint painted lotus watermark in the foil's centre, so
-     the 520x240 field has a focal motif instead of empty copper. Drawn under
-     the sheens, above the lattice; the pill band at the bottom stays clear. */
-  ctx.save();
-  ctx.translate(W / 2, H / 2 - 10);
-  /* Stage 17 · T2: the lotus was a thin wireframe — a soft glow behind it plus a gold fill inside the petals, so the motif has presence, not just outline. */
-  const _glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 130);
-  _glow.addColorStop(0, 'rgba(255,220,150,.16)'); _glow.addColorStop(1, 'rgba(255,220,150,0)');
-  ctx.fillStyle = _glow; ctx.fillRect(-140, -100, 280, 200);
-  ctx.fillStyle = 'rgba(233,199,102,.13)';
-  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
-  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 10; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
-  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
-  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(110,35,5,.85)'; ctx.lineWidth = 5;
-  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
-  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.restore();
   /* Stage 11 · a metallic sheen band across the foil — the flat orange
      slope reads as foil in a still, not a solid fill. */
   ctx.save();
@@ -1692,6 +1671,28 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   sheen2.addColorStop(0.5, 'rgba(255,235,180,.3)');
   sheen2.addColorStop(1, 'rgba(255,235,180,0)');
   ctx.fillStyle = sheen2; ctx.fillRect(-100, -H, 200, H * 2);
+  ctx.restore();
+  /* Stage 14 - T12: a faint painted lotus watermark in the foil's centre, so
+     the 520x240 field has a focal motif instead of empty copper. Drawn under
+     the sheens, above the lattice; the pill band at the bottom stays clear. */
+  ctx.save();
+  ctx.translate(W / 2, H / 2 - 10);
+  /* Stage 17 · T2: the lotus was a thin wireframe — a soft glow behind it plus a gold fill inside the petals, so the motif has presence, not just outline. Stage 18 · T3: the block moved AFTER the sheen passes — the sheens veiled it — and the fill went .13 -> .42. */
+  const _glow = ctx.createRadialGradient(0, 0, 10, 0, 0, 130);
+  _glow.addColorStop(0, 'rgba(255,220,150,.28)'); /* Stage 18 · T3: glow .16->.28 */ _glow.addColorStop(1, 'rgba(255,220,150,0)');
+  ctx.fillStyle = _glow; ctx.fillRect(-140, -100, 280, 200);
+  ctx.fillStyle = 'rgba(166,124,30,.55)'; /* Stage 18 · T3 R2: the .42 pale-gold fill was the same colour as the foil, so it still read as wireframe — a deep antique gold that stands out against the pale metal */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(233,199,102,.5)'; ctx.lineWidth = 10; /* Stage 16 · T3: gold rim first, then the dark engraving — an embossed motif that reads at 1x; Stage 17 · T2: rim 9→10 */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(110,35,5,.6)'; ctx.lineWidth = 3; /* Stage 18 · T3: the 5px/.85 engraving dominated the faint fill — thinner + softer so the gold shows */
+  for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(i * 32, 0, 20, 64, i * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 100, 80, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, 0, 78, 60, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
   /* Pass 7: the pill text is a variable, not a literal — the language
      toggle redraws it (wider when the Hindi line needs it). */
