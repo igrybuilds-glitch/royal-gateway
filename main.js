@@ -366,7 +366,7 @@ onTick((now) => {
     /* Flow integration (6 Dec): the sketch + colour frames named above
        are now the generated Flow pair, wired explicitly here. */
     const GATE = ['assets/flow-sketch.webp'];
-    const WARM = ['assets/flow-hero.webp', ...AVIF_NAMES.map(fmt), ...WEBP_NAMES.map(fmt)].filter((s) => !GATE.includes(s));
+    const WARM = ['assets/flow-hero.webp', (ok ? 'assets/photos/photo-gate.avif' : 'assets/photos/photo-gate.jpg'), ...AVIF_NAMES.map(fmt), ...WEBP_NAMES.map(fmt)].filter((s) => !GATE.includes(s));
     warmKick = () => { WARM.forEach((s) => { const i = new Image(); i.src = s; }); };
     const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     const musicReady = new Promise((res) => {
@@ -1289,15 +1289,11 @@ function lgSetCover() {
   if (!hero) return;
   lgSetBeat(2); // the sketch, drawn — the arch line strokes itself once
   hero.classList.add('lg-cover');
-  /* Item 1 (owner, 6 Dec ~14:17 IST) · ONE ribbon only: when the Flow
-     ribbon film is the opening (not reduced-motion), the cover shows
-     the FILM's own tied bow (its poster frame) as the one and only
-     ribbon, and the built-in code ribbon is hidden from first paint.
-     The seal sits on the film bow's knot; one tap plays that same
-     film — the ribbon the guest saw is the ribbon that unties. The
-     code ribbon exists only in the fallback path (film unavailable),
-     where the film layer is removed instead (see legacyCeremony). */
-  if (document.querySelector('#flow-ribbon') && !REDUCED) hero.classList.add('film-cover');
+  /* Item 1 · final sequence (owner, 6 Dec ~14:19 IST): the cover's
+     one ribbon is the built-in hand-crafted ribbon, dressed on the
+     pencil-sketch gate (whose two halves are the doors). One tap on
+     the seal — which sits on the ribbon's knot — starts everything:
+     see codeCeremony. No film is involved anywhere in the entry. */
   if (ritualDone) tapLabel.textContent = S('tapSeal');
 }
 function lgSkipToAlive() {
@@ -1311,22 +1307,13 @@ function startLohagarhBeats() {
   if (!$('#s1')) return;
   lgSetCover(); // the cover is the first thing the guest sees — nothing plays before it
 }
-/* Flow integration (6 Dec): the ribbon film is warmed behind the cover —
-   idle-time, never in the load gate — so it can play the instant the seal
-   is tapped. The couple clip is NOT warmed; it loads when its section
-   nears (IntersectionObserver below). */
-const flowRibbonVideo = $('#flow-ribbon');
-function warmRibbonFilm() {
-  if (flowRibbonVideo && !flowRibbonVideo.getAttribute('src')) {
-    flowRibbonVideo.src = flowRibbonVideo.dataset.src;
-    flowRibbonVideo.load();
-  }
-}
-if ('requestIdleCallback' in window) requestIdleCallback(warmRibbonFilm, { timeout: 3000 });
-else setTimeout(warmRibbonFilm, 1500);
+/* Item 1 · final sequence: no film is warmed or loaded for the entry
+   any more — the ceremony is hand-crafted in code. The couple clip is
+   NOT warmed either; it loads when its section nears
+   (IntersectionObserver below). */
 
-/* The dolly + handoff, shared by both ceremony paths (extracted verbatim
-   from the restored build's openGateway). */
+/* The dolly + handoff (extracted verbatim from the restored build's
+   openGateway). */
 function beginDolly(hero, hadFocus) {
   /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
      smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
@@ -1358,87 +1345,48 @@ function beginDolly(hero, hadFocus) {
   // swell never fired and the hero was already gone at the 3.3 s end-sample
 }
 
-/* The restored build's ceremony, unchanged: the built-in silk ribbon
-   unties over the sketch (2.3 s), the sketch converts, the fort wakes,
-   the dolly. This remains the path for reduced-motion and eco guests,
-   and the fallback if the film cannot play. */
-function legacyCeremony(hero, hadFocus) {
-  /* Item 1 · fallback path only: the film layer leaves the frame
-     entirely, so the guest still sees exactly ONE ribbon — the
-     built-in one, untying here. */
-  hero.classList.add('no-film');
-  hero.classList.remove('film-cover');
+/* Item 1 · THE ceremony (owner's final sequence, 6 Dec ~14:19 IST),
+   hand-crafted in code per his route order. One tap has already
+   landed (openGateway); from here everything is automatic, one
+   motion at a time, beats strictly sequential:
+     1 · the ONE ribbon unties SLOWLY over the sketch (the untie
+         keyframes were lengthened: knot 2.4 s, tails 2.7 s, loops
+         and bands 3.4 s — the bands glide fully off the edges);
+     2 · the pencil-sketch gate stands revealed for a breath;
+     3 · the sketch gate OPENS — the two sketch halves part at the
+         centre seam (1.9 s, .gates-open), still pure sketch, with
+         the pencil-treated real photograph waiting in the gap;
+     4 · the dolly starts AND the conversion lands with it: while
+         the guest is carried through the arch, the pencil treatment
+         of the real Lohagarh photograph fades (2.2 s) into the full
+         colour photograph — the real resort, recognisable;
+     5 · Beat 4 lands mid-entry: the warm alive light ignites.
+   Only transform / opacity animate anywhere in the sequence. */
+function codeCeremony(hero, hadFocus) {
   hero.classList.add('ribbon-open');
   sfxSilk();
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
-  setTimeout(() => { lgSetBeat(3); sfxBloom(); }, 2350); // the sketch converts — colour blooms in, the stage pushes in (waits for the 2.3 s ditto ribbon untie to clear the frame)
-  setTimeout(() => { lgSetBeat(4); }, 4050);             // the alive gate — warm light and the diya flare ignite
-  setTimeout(() => { beginDolly(hero, hadFocus); }, 4850); // re-choreography: the dolly starts only once the fort is alive (ribbon pass: +1.1 s for the ditto untie)
-}
-
-/* Flow integration (6 Dec): the film ceremony. The generated ribbon film
-   covers the stage and plays the maroon bow untying on ivory silk; as it
-   ends it dissolves out while the sketch converts into the colour fort
-   beneath it — one beat at a time, the same order as the legacy path.
-   The built-in ribbon still settles underneath (unseen), so the stage
-   state after the film is identical to the legacy path's. A hard safety
-   timer guarantees the guest is never trapped inside the film. */
-function filmCeremony(hero, hadFocus) {
-  sfxDrone();
-  /* Item 1 · the film IS the ribbon — the same tied bow the guest saw
-     on the cover (its poster frame) now unties in place. The built-in
-     code ribbon is never dressed in this path (film-ribbon-done keeps
-     it hidden even when Beat 4 lands), so the guest counts exactly
-     one ribbon from cover to conversion. The clip was re-cut from the
-     full Flow original (2.3–5.9 s) and slowed to 0.75× — ≈4.8 s: the
-     knot loosens, the loops relax, the bands sweep off to the left
-     and right edges and settle at the sides, and only as they leave
-     does the sketch begin to fill with colour. */
-  hero.classList.add('film-ribbon-done');
-  let progressed = false;
-  const progress = () => {
-    if (progressed) return; progressed = true;
-    hero.classList.add('film-out');
-    lgSetBeat(3); sfxBloom(); sfxSilk();
-    setTimeout(() => { lgSetBeat(4); }, 1600);               // the alive gate — warm light and the diya flare ignite
-    setTimeout(() => { beginDolly(hero, hadFocus); }, 2400); // the dolly starts once the fort is alive
-    setTimeout(() => { flowRibbonVideo.pause(); hero.classList.remove('film-on'); }, 1400);
-  };
-  hero.classList.add('film-on');
-  flowRibbonVideo.currentTime = 0;
-  const p = flowRibbonVideo.play();
-  if (p && p.catch) p.catch(() => setTimeout(progress, 700)); // cannot play → hand over to the conversion promptly
-  flowRibbonVideo.addEventListener('ended', progress, { once: true });
-  setTimeout(progress, 9500); // safety: the slowed film is ≈4.8 s; never hold the guest past ~9.5 s
+  setTimeout(() => { hero.classList.add('gates-open'); }, 3600); // the sketch doors part (untie fully clear first)
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDolly(hero, hadFocus); }, 5700); // entering: the sketch converts into the real fort during the dolly
+  setTimeout(() => { lgSetBeat(4); }, 6900); // the alive gate — warm light and the diya flare ignite, mid-entry
 }
 
 function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
-  /* Item 1 (owner, 6 Dec ~14:17 IST) · NO separate seal-crack beat and
-     NO second ribbon: the tap lands on the seal that sits on the one
-     ribbon's knot, and that same ribbon unties — slowly — in the very
-     next frame. The old sequence (seal cracks as its own 550 ms beat,
-     then a film ribbon fading in over the code ribbon) read as TWO
-     ribbons and is removed from the normal path entirely. */
+  /* Item 1 (owner, 6 Dec ~14:17–14:19 IST) · ONE tap on the ribbon
+     starts EVERYTHING automatically: no seal-crack beat, no second
+     ribbon, no film, no further guest steps. The hand-crafted code
+     ceremony runs the owner's exact order — ribbon unties slowly →
+     sketch gate → sketch doors part → sketch converts into the real
+     Lohagarh photograph while entering → the invitation begins. */
   hero.classList.add('lg-opening'); // re-choreography: the cover UI holds through the whole ceremony
-  /* The ceremony runs AFTER the tap, in the owner's order — the one
-     ribbon unties over the sketch, the sketch converts into the
-     living fort (colour, depth, igniting light), and only then does
-     the dolly carry the guest through the gate. Sequenced beats, one
-     at a time; nothing piles up.
-     Flow integration: when the generated ribbon film is warmed and
-     the guest's device is not in eco / reduced-motion, the film plays
-     the ribbon beat; otherwise the built-in ribbon does, unchanged. */
   hero.classList.remove('lg-cover');
   /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (in beginDolly, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
-  const useFilm = flowRibbonVideo && !REDUCED && !document.body.classList.contains('eco')
-    && flowRibbonVideo.readyState >= 3 && !flowRibbonVideo.error;
-  if (useFilm) filmCeremony(hero, hadFocus);
-  else legacyCeremony(hero, hadFocus);
+  codeCeremony(hero, hadFocus);
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;
@@ -1463,7 +1411,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 10900); // Item 1: slowed ribbon film ≈4.8 s + alive-gate beat 2.4 s + 3.4 s dolly + removal — focus lands after the hero is gone
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9400); // Item 1 final sequence: slow untie 3.6 s + sketch doors 2.1 s + 3.4 s dolly + removal — focus lands after the hero is gone
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);

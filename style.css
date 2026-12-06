@@ -2744,24 +2744,58 @@ body::before { opacity: .028; }
   var(--grain-06),
   linear-gradient(180deg, rgba(252,248,236,.97), rgba(244,233,205,.97)); }
 
-/* ===== Item 1 · ONE ribbon (owner, 6 Dec ~14:17 IST) =====
-   The double-ribbon defect: the cover dressed the built-in code
-   ribbon, the seal cracked as its own beat, and THEN the Flow film
-   faded in with a second, different bow. Now, when the film is the
-   opening (the .film-cover state set in lgSetCover), the cover's one
-   ribbon is the film's own tied bow — the video's poster frame,
-   shown in place over the sketch — and the code ribbon is hidden
-   from first paint. The seal (inside .hero-ui) rides above the
-   poster so the tap lands on the knot itself; the moment the film
-   starts playing, the cover UI fades away and the same ribbon
-   unties. In the fallback path (.no-film, set by legacyCeremony)
-   the film layer is removed outright and the code ribbon unties
-   alone — still exactly one ribbon. film-ribbon-done guarantees
-   the code ribbon can never surface on the alive gate afterwards
-   (Beat 4's base rule would otherwise dress it). */
-#s1.film-cover.lg-cover .lg-ribbon-film { opacity: 1; }
-#s1.film-cover.lg-cover .lg-ribbon { opacity: 0; }
-#s1.film-cover.lg-cover .hero-ui { z-index: 9; }
-#s1.film-on .hero-ui { opacity: 0; }
-#s1.no-film .lg-ribbon-film { display: none; }
-#s1.film-ribbon-done .lg-ribbon { opacity: 0 !important; }
+/* ===== Item 1 · FINAL ENTRY SEQUENCE (owner, 6 Dec ~14:19 IST) =====
+   Hand-crafted in code, his exact order: (1) the ONE built-in ribbon
+   unties SLOWLY — the untie keyframes are lengthened below (knot
+   2.4 s, tails 2.7 s, loops + bands 3.4 s, one ease family, bands
+   glide fully off the edges); the seal and tap label fade the
+   moment the untie starts, so nothing sits on the moving knot.
+   (2) The pencil-sketch gate stands revealed. (3) The sketch gate
+   OPENS: .lg-gates holds the sketch image in two aligned halves
+   (each door's ::before is the full-stage sketch, anchored to its
+   own side, so the closed doors are indistinguishable from the
+   sketch itself); on .gates-open they part at the centre seam,
+   transform-only, 1.9 s. (4) WHILE ENTERING, the sketch converts
+   into the REAL Lohagarh: .lg-colour now wears the real gate
+   photograph (photo-gate) and .lg-convert wears the same photograph
+   under a pencil treatment (grayscale + sepia + lifted paper);
+   the convert layer is revealed as the doors part, and at Beat 3 —
+   the moment the dolly starts — it fades out over 2.2 s, so the
+   colour photograph emerges DURING the entry, never before it.
+   The dolly's focal point moves to the real photograph's arch
+   mouth (≈42% × 60%). The ribbon film is retired: its CSS rules
+   above simply never match now (no .lg-ribbon-film in the DOM). */
+#s1.ribbon-open .bow-knot { animation-duration: 2.4s; }
+#s1.ribbon-open .bow-tail--l, #s1.ribbon-open .bow-tail--r { animation-duration: 2.7s; }
+#s1.ribbon-open .bow-loop--l, #s1.ribbon-open .bow-loop--r,
+#s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r { animation-duration: 3.4s; }
+#s1.ribbon-open .lg-swag { animation-duration: 2.6s; }
+#s1.lg-opening.ribbon-open .seal-btn,
+#s1.lg-opening.ribbon-open .tap-label { opacity: 0 !important; pointer-events: none; }
+.lg-gates { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lg-gate { position: absolute; top: 0; bottom: 0; width: 50.6%; overflow: hidden;
+  transition: transform 1.9s cubic-bezier(.3,.65,.25,1); will-change: transform; }
+.lg-gate--l { left: 0; box-shadow: inset -18px 0 24px -18px rgba(40,30,10,.35); }
+.lg-gate--r { right: 0; box-shadow: inset 18px 0 24px -18px rgba(40,30,10,.35); }
+.lg-gate::before { content: ""; position: absolute; top: -3%; bottom: -3%; width: 209.5%;
+  background: url("assets/flow-sketch.webp") 50% 56% / cover no-repeat #f7f0de; }
+.lg-gate--l::before { left: -5.9%; }
+.lg-gate--r::before { right: -5.9%; }
+#s1.gates-open .lg-gate--l { transform: translateX(-103%); }
+#s1.gates-open .lg-gate--r { transform: translateX(103%); }
+.lg-colour { background: url("assets/photos/photo-gate.jpg") 42% 50% / cover no-repeat #e8d9b0;
+  background-image: image-set(url("assets/photos/photo-gate.avif") type("image/avif"), url("assets/photos/photo-gate.jpg") type("image/jpeg")); }
+.lg-convert { background: url("assets/photos/photo-gate.jpg") 42% 50% / cover no-repeat #f7f0de;
+  background-image: image-set(url("assets/photos/photo-gate.avif") type("image/avif"), url("assets/photos/photo-gate.jpg") type("image/jpeg"));
+  filter: grayscale(1) sepia(.28) contrast(1.03) brightness(1.13);
+  clip-path: none; transition: opacity 1.6s var(--ease-soft) .3s; }
+#s1.gates-open .lg-convert { opacity: 1; }
+/* NOTE: .lg-colour (the full-colour photograph) must NOT rise at
+   gates-open — it sits ABOVE .lg-convert in DOM order, so raising
+   it early would bury the pencil layer and the conversion would
+   never be seen. It stays at opacity 0 until Beat 3 (the existing
+   #s1.lg-b3 rule raises it, snapped under the still-opaque pencil
+   layer by the dolly-js transition kill), and the pencil layer's
+   2.2 s fade-out over it IS the conversion, mid-dolly. */
+#s1.lg-b3 .lg-convert { opacity: 0; }
+.hero-zoom { transform-origin: 42% 60%; }
