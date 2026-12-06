@@ -3,401 +3,682 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Manuj &amp; Angel — The Royal Gateway · 25 January 2027 · Lohagarh Fort Resort, Jaipur</title>
-<meta name="description" content="The wedding celebration of Manuj & Angel at Lohagarh Fort Resort, Kukas, Jaipur — 24–25 January 2027. Tap to open the invitation.">
-<meta property="og:title" content="Manuj & Angel — 25 January 2027">
-<meta property="og:description" content="The Wedding Celebration of Lohagarh Fort Resort, Jaipur. A story worth celebrating.">
-<meta property="og:image" content="assets/og-share.jpg">
+<meta name="color-scheme" content="only light">
+<title>The Royal Gateway — Manuj &amp; Angel</title>
+<meta name="description" content="Manuj & Angel solicit your gracious presence & blessings. Lohagarh Fort Resort, Kukas, Jaipur.">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Manuj & Angel — The Royal Gateway">
+<meta property="og:description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta property="og:image" content="https://igrybuilds-glitch.github.io/royal-gateway/assets/og-share.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/GreatVibes.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Cinzel.woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" href="assets/lohagarh-line.avif">
+<!-- Fonts are self-hosted (assets/fonts/, @font-face in style.css) — no external
+     stylesheet, so first paint never waits on a font CDN. -->
+<link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/lohagarh-aerial.avif" as="image" type="image/avif" fetchpriority="high">
+<link rel="preload" href="assets/lohagarh-colour.avif" as="image" type="image/avif" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="locked">
+<body class="locked is-loading">
+<!-- Pass 10 · Skip link (elders-first / keyboard): jumps straight into the
+     invitation — opens the gateway if it is still closed, then lands focus
+     on the S2 names. Visible only while focused. -->
+<a class="skip-link" id="skip-link" href="#s2">Skip to the invitation</a>
 
-<canvas id="petals" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="chrome" id="chrome" aria-hidden="true">
-  <button class="chrome-btn lang-btn" id="langBtn" type="button" aria-label="Switch language">हिन्दी</button>
-  <button class="chrome-btn sound-btn" id="soundBtn" type="button" aria-label="Mute sound">
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="sound-off" aria-hidden="true">✕</span>
-  </button>
+<!-- Preloader: the gateway is revealed ONLY when every asset is in cache,
+     so nothing ever pops in after the guest arrives. -->
+<div id="preloader" role="status" aria-label="Loading the invitation">
+  <div class="pre-panel pre-panel--l" aria-hidden="true"></div>
+  <div class="pre-panel pre-panel--r" aria-hidden="true"></div>
+  <div class="pre-inner">
+    <div class="pre-ringwrap">
+      <img class="pre-mandala" src="assets/mandala-teal.webp" alt="" width="92" height="92">
+      <svg class="pre-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="pre-ring-bg" cx="60" cy="60" r="54"></circle><circle class="pre-ring-fg" id="load-ring" cx="60" cy="60" r="54"></circle></svg>
+    </div>
+    <p class="pre-mono">M &amp; A</p>
+    <p class="pre-names">MANUJ &amp; ANGEL</p>
+    <div class="pre-bar"><span id="load-fill"></span></div>
+    <p class="pre-pct" id="load-pct">0%</p>
+    <p class="pre-note">PREPARING YOUR INVITATION</p>
+  </div>
 </div>
 
-<main id="top">
+<!-- Fixed layer 1: falling petals -->
+<canvas id="petals" aria-hidden="true"></canvas>
 
-  <section class="hero" id="hero">
-    <div class="hero-inner">
-      <div class="hero-card">
-        <div class="stage" id="stage">
-          <picture class="frame f-line">
-            <source srcset="assets/lohagarh-line.avif" type="image/avif">
-            <img src="assets/lohagarh-line.webp" alt="Lohagarh Fort Resort gate — pencil sketch" fetchpriority="high">
-          </picture>
-          <picture class="frame f-convert">
-            <source srcset="assets/lohagarh-convert.avif" type="image/avif">
-            <img src="assets/lohagarh-convert.webp" alt="" aria-hidden="true">
-          </picture>
-          <picture class="frame f-colour">
-            <source srcset="assets/lohagarh-colour.avif" type="image/avif">
-            <img src="assets/lohagarh-colour.webp" alt="" aria-hidden="true">
-          </picture>
-          <picture class="frame f-court">
-            <source srcset="assets/lohagarh-court.avif" type="image/avif">
-            <img src="assets/lohagarh-court.webp" alt="" aria-hidden="true">
-          </picture>
-          <div class="door-glow" aria-hidden="true"></div>
-          <div class="lights" id="lights" aria-hidden="true"></div>
-        </div>
+<!-- Fixed layer 2: side mandala medallions (one asset, mirrored; pale/full by scroll zone).
+     Base layer is statically desaturated; the --full layer crossfades by opacity only. -->
+<div class="side-mandala side-mandala--left" aria-hidden="true"></div>
+<div class="side-mandala side-mandala--right" aria-hidden="true"></div>
+<div class="side-mandala side-mandala-full side-mandala--left" aria-hidden="true"></div>
+<div class="side-mandala side-mandala-full side-mandala--right" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-in--left" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-in--right" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-full side-mandala-in--left" aria-hidden="true"></div>
+<div class="side-mandala-in side-mandala-full side-mandala-in--right" aria-hidden="true"></div>
 
-        <div class="monogram" aria-hidden="true">M <span>&amp;</span> A</div>
+<!-- Day→night grade: one cinematic light over the whole journey (JS-driven) -->
+<div id="grade" aria-hidden="true"><div class="grade-warm"></div><div class="grade-dusk"></div></div>
 
-        <div class="ribbon" id="ribbon" aria-hidden="true">
-          <svg viewBox="0 0 600 140" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8E2323"/>
-                <stop offset=".5" stop-color="#6E1B1B"/>
-                <stop offset="1" stop-color="#571414"/>
-              </linearGradient>
-            </defs>
-            <path class="band band-l" d="M300,70 C210,58 110,60 0,50 L0,84 C110,94 210,92 300,82 Z" fill="url(#silk)"/>
-            <path class="band band-r" d="M300,70 C390,58 490,60 600,50 L600,84 C490,94 390,92 300,82 Z" fill="url(#silk)"/>
-            <g class="bow">
-              <path class="tail tail-l" d="M292,84 C282,104 276,120 278,138 L296,132 C296,116 298,100 300,88 Z" fill="url(#silk)"/>
-              <path class="tail tail-r" d="M308,84 C318,104 324,120 322,138 L304,132 C304,116 302,100 300,88 Z" fill="url(#silk)"/>
-              <path class="loop loop-l" d="M298,74 C262,44 226,48 224,66 C222,84 262,90 298,82 Z" fill="url(#silk)"/>
-              <path class="loop loop-r" d="M302,74 C338,44 374,48 376,66 C378,84 338,90 302,82 Z" fill="url(#silk)"/>
-              <circle class="knot" cx="300" cy="74" r="11" fill="#571414"/>
+<!-- Stage 12 · idea 6 — Shahi Lawazma rail: the procession travels the
+     screen's right edge with the journey (JS-driven on RG.progress) and
+     plants its flag at the RSVP. -->
+<!-- Stage 15 · T2: shared painted fills — warm body gradient + gold, referenced
+     by the .bd class. Stage 17 · T1: the S2 figures are v6 painted-miniature
+     rasters now; the defs survive for the Lawazma rail elephant only. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="baraatBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b3a16"/><stop offset=".55" stop-color="#4a2410"/><stop offset="1" stop-color="#2e1606"/></linearGradient>
+<linearGradient id="baraatGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d67c"/><stop offset=".55" stop-color="#c9962e"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+<!-- Stage 16 · T2: paint-edge filter — a 2.2u turbulence displacement, so the
+     Lawazma rail elephant gets hand-painted wobbly edges instead of perfect
+     vector lines. (The S2 figures are v6 rasters since Stage 17.) -->
+<radialGradient id="roseLight" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#f9a3b1"/><stop offset=".55" stop-color="#c65a6b"/><stop offset="1" stop-color="#7a1a28"/></radialGradient> <!-- Stage 20 · T4: brighter highlight + deeper shadow — the flat read at desktop came from a low-contrast gradient -->
+<radialGradient id="roseDark" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#d96a76"/><stop offset=".55" stop-color="#a02e44"/><stop offset="1" stop-color="#6e1420"/></radialGradient>
+<radialGradient id="roseLight2" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#f9a3b1"/><stop offset=".55" stop-color="#b04a5c"/><stop offset="1" stop-color="#7a1a28"/></radialGradient>
+<radialGradient id="roseDark2" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#e0707f"/><stop offset=".55" stop-color="#8a2436"/><stop offset="1" stop-color="#4e0d16"/></radialGradient> <!-- Stage 20 · T4: a deeper crimson pair — every 3rd rose takes it, so the entry no longer reads as 21 clones -->
+<filter id="paintEdge" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+</filter>
+</defs></svg>
+<div id="lawazma-rail" aria-hidden="true"><i class="lawazma-line"></i><span id="lawazma-elephant"><svg class="baraat-svg" viewBox="0 0 120 84" aria-hidden="true"><path class="bd" d="M8 52 C6 36 18 22 36 19 C48 16 62 16 74 21 C84 25 96 30 100 38 C103 44 102 52 98 56 C94 60 88 60 84 56 L80 48 C76 42 66 40 56 42 L46 46 C40 52 34 58 28 60 C20 62 10 60 8 52 Z M98 36 C108 40 112 50 108 60 C105 66 99 68 96 63 C94 58 97 52 98 46 C99 41 96 37 94 36 Z M80 22 C88 17 98 20 98 29 C98 37 90 40 84 35 C81 31 79 26 80 22 Z M44 17 L72 17 L72 26 L44 26 Z M48 17 L70 17 L68 9 L50 9 Z M99 47 C103 49 105 53 103 57 C101 53 100 49 99 47 Z M9 44 C5 48 5 56 8 61 C9 56 10 49 11 45 Z M12 60 L24 60 L23 82 L11 82 Z M32 62 L44 62 L43 82 L31 82 Z M78 60 L90 60 L91 82 L79 82 Z M96 58 L108 58 L109 82 L97 82 Z"/></svg></span><span class="lawazma-flag" id="lawazma-flag"></span></div>
+
+<!-- Scroll-progress mandala: the guest's place in the journey, kept royal -->
+<div id="progress-mandala" aria-hidden="true">
+  <svg class="pm-ring" viewBox="0 0 48 48"><circle class="pm-bg" cx="24" cy="24" r="20"></circle><circle class="pm-fg" id="pm-fg" cx="24" cy="24" r="20"></circle></svg>
+  <img id="pm-img" src="assets/mandala-teal.webp" alt="">
+</div>
+
+<!-- Music (A22) + mute toggle: four equaliser bars, animated while playing -->
+<audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
+<button id="mute-toggle" type="button" aria-label="Toggle music" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+
+<!-- Bilingual toggle (Pass 7): EN/हिंदी on the gate — fixed top-right so it
+     survives the hero being removed on opening. Shows the language to switch to. -->
+<button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Hindi">हिंदी</button>
+
+<!-- Veil for the S1 → S2 dissolve handoff -->
+<div id="veil" aria-hidden="true"></div>
+
+<!-- ================= S1 · HERO GATEWAY + DOORS ================= -->
+<section id="s1" class="hero">
+  <div class="hero-zoom" id="hero-zoom">
+    <!-- Stage 1 · Lohagarh gate stage (replaces the generic peacock gateway):
+         the real Lohagarh Fort & Resort, Kukas — stacked key frames, one
+         stage, beats driven by JS classes lg-b0..lg-b4 on #s1 (see main.js).
+         Layer order (bottom → top): aerial → approach → pencil line →
+         conversion → full-colour gate → arch outline → warm shadow →
+         gold shimmer → ribbon (live SVG, unties on Tap to Open) →
+         diya-row flare → UI. Only transform/opacity/clip-path animate. -->
+    <div class="lg-stage" id="lg-stage">
+      <div class="lg-layer lg-aerial" aria-hidden="true"></div>
+      <div class="lg-layer lg-approach" aria-hidden="true"></div>
+      <div class="lg-layer lg-line" aria-hidden="true"></div>
+      <div class="lg-layer lg-convert" aria-hidden="true"></div>
+      <div class="lg-layer lg-colour" aria-hidden="true"></div>
+      <!-- Stage 3 · gate craft overlays (CSS only, no new assets): stone
+           grain over the colour gate, a carved jaali lattice in the arch
+           mouth, and a light sweep where the flag catches the sun — all
+           beat-gated to the alive gate (lg-b3/lg-b4). -->
+      <div class="lg-stone" aria-hidden="true"></div>
+      <div class="lg-jaali" aria-hidden="true"></div>
+      <div class="lg-flaglight" aria-hidden="true"></div>
+      <!-- the property's signature scalloped arch, stroked in graphite
+           during Beat 2 as the sketch draws itself, then fades -->
+      <svg class="lg-arch-line" viewBox="0 0 200 260" aria-hidden="true">
+        <path pathLength="100" d="M30 252 V132 Q30 92 55 80 Q62 54 85 54 Q100 32 115 54 Q138 54 145 80 Q170 92 170 132 V252"/>
+      </svg>
+      <div class="lg-warm" aria-hidden="true"></div>
+      <div class="lg-glow" aria-hidden="true"></div>
+      <div class="lg-shimmer" aria-hidden="true"></div>
+      <!-- live ribbon: maroon band + gold edges, grand bow on the arch
+           axis, marigold swag beneath — it unties on Tap to Open -->
+      <div class="lg-ribbon" id="lg-ribbon" aria-hidden="true">
+        <div class="lg-band lg-band--l"></div>
+        <div class="lg-band lg-band--r"></div>
+        <svg class="lg-bow" viewBox="0 0 120 96" aria-hidden="true">
+          <defs>
+            <linearGradient id="bow-silk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c25a3a"/><stop offset="30%" stop-color="#a83a2c"/><stop offset="55%" stop-color="#7c1d12"/><stop offset="72%" stop-color="#d4694a"/><stop offset="100%" stop-color="#571310"/>
+            </linearGradient>
+          </defs>
+          <g class="bow-loop bow-loop--l"><path d="M60 48 C28 4 2 14 10 44 C16 66 42 58 60 48 Z"/><path class="bow-sheen" d="M20 30 C32 16 48 14 56 22" fill="none" stroke="#f0a06a" stroke-width="4" stroke-linecap="round" opacity=".9"/><path class="bow-sheen" d="M24 44 C34 34 46 32 54 38" fill="none" stroke="#e08a5a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>
+          <g class="bow-loop bow-loop--r"><path d="M60 48 C92 4 118 14 110 44 C104 66 78 58 60 48 Z"/><path class="bow-sheen" d="M100 30 C88 16 72 14 64 22" fill="none" stroke="#f0a06a" stroke-width="4" stroke-linecap="round" opacity=".9"/><path class="bow-sheen" d="M96 44 C86 34 74 32 66 38" fill="none" stroke="#e08a5a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>
+          <path class="bow-tail bow-tail--l" d="M56 52 L40 94 L56 82 L60 94 Z"/>
+          <path class="bow-tail bow-tail--r" d="M64 52 L80 94 L64 82 L60 94 Z"/>
+          <circle class="bow-knot" cx="60" cy="48" r="9"/>
+          <circle cx="57" cy="45" r="2.5" fill="#d97a52" opacity=".8"/>
+        </svg>
+        <div class="lg-swag"></div>
+      </div>
+      <div class="lg-diyaflare" aria-hidden="true"></div>
+      <!-- Stage 8 · the sealed gates (Garvitisha × Lohagarh): two scalloped
+           doors in deep maroon with hand-embroidered rose vines (hand-drawn
+           SVG, never repeating, never symmetric), arriving from the SIDES
+           once the gate is painted (Beat 5) and parting again on the seal
+           tap. The doors are the cover; the painted gate is the reward
+           behind them. The bow and seal sit on the doors' meeting point. -->
+      <div class="lg-doors" id="lg-doors" aria-hidden="true">
+        <div class="lg-door lg-door--l">
+          <svg id="vine-l" class="vine vine--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stitch" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stem vine-stem--s" d="M96 300 C 60 272 44 240 52 208"/>
+              <path class="vine-stem vine-stem--s" d="M98 196 C 132 168 148 138 140 104"/>
+              <path class="vine-stem vine-stem--s" d="M100 92 C 76 66 66 40 74 16"/>
+            
+              <path class="vine-stem vine-stem--s" d="M66 330 C 84 318 96 306 100 292"/></g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M66 330 q 20 -10 30 -26 q -20 -2 -30 26 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M96 300 L 62 270"/><path d="M98 196 L 134 168"/><path d="M100 92 L 70 62"/><path d="M104 418 L 138 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(100,140) rotate(24) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,248) rotate(-18) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(112,52) rotate(40) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
             </g>
           </svg>
+          <svg class="vine vine--l vine--outer vine--outer--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0,36)">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stitch" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stem vine-stem--s" d="M96 300 C 60 272 44 240 52 208"/>
+              <path class="vine-stem vine-stem--s" d="M98 196 C 132 168 148 138 140 104"/>
+              <path class="vine-stem vine-stem--s" d="M100 92 C 76 66 66 40 74 16"/>
+            
+              <path class="vine-stem vine-stem--s" d="M66 330 C 84 318 96 306 100 292"/></g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M66 330 q 20 -10 30 -26 q -20 -2 -30 26 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M96 300 L 62 270"/><path d="M98 196 L 134 168"/><path d="M100 92 L 70 62"/><path d="M104 418 L 138 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(100,140) rotate(24) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,248) rotate(-18) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(112,52) rotate(40) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+            </g>
+          </g></svg>
+          <svg class="vine vine--l vine--outer2 vine--outer2--l" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(-30,70) scale(1.12)">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stitch" d="M104 418 C 62 330 152 268 96 188 C 58 132 128 84 100 8"/>
+              <path class="vine-stem vine-stem--s" d="M96 300 C 60 272 44 240 52 208"/>
+              <path class="vine-stem vine-stem--s" d="M98 196 C 132 168 148 138 140 104"/>
+              <path class="vine-stem vine-stem--s" d="M100 92 C 76 66 66 40 74 16"/>
+            
+              <path class="vine-stem vine-stem--s" d="M66 330 C 84 318 96 306 100 292"/></g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M96 300 q -26 -6 -34 -30 q 26 -4 34 30 Z"/><path d="M66 330 q 20 -10 30 -26 q -20 -2 -30 26 Z"/><path d="M98 196 q 28 -4 36 -28 q -26 -6 -36 28 Z"/><path d="M100 92 q -24 -8 -30 -30 q 24 -2 30 30 Z"/><path d="M104 418 q 26 -8 34 -32 q -26 -2 -34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M96 300 L 62 270"/><path d="M98 196 L 134 168"/><path d="M100 92 L 70 62"/><path d="M104 418 L 138 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(100,140) rotate(24) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,248) rotate(-18) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(112,52) rotate(40) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+            </g>
+          </g></svg>
         </div>
-
-        <button class="seal" id="seal" type="button" aria-label="Tap to open the invitation">
-          <span class="seal-half seal-l" aria-hidden="true"></span>
-          <span class="seal-half seal-r" aria-hidden="true"></span>
-          <span class="seal-face" aria-hidden="true">M <i>&amp;</i> A</span>
-        </button>
-      </div>
-
-      <p class="for-line" id="forLine" hidden></p>
-      <h1 class="cover-names">Manuj <span>&amp;</span> Angel</h1>
-      <p class="tap-label" id="tapLabel" data-i18n="tap">Tap to Open</p>
-      <p class="cover-venue">Lohagarh Fort Resort · Jaipur — 25 January 2027</p>
-
-      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-        <span data-i18n="scroll">Scroll</span>
-        <svg viewBox="0 0 24 24"><path d="M4 8 L12 16 L20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="section names" id="names">
-    <p class="overline rv" data-i18n="celebrationOf">The Wedding Celebration of</p>
-    <h2 class="venue-line rv">Lohagarh Fort Resort, Jaipur</h2>
-    <p class="story-line rv" data-i18n="story">A story worth celebrating</p>
-
-    <div class="names-block">
-      <p class="rv">With the blessings of</p>
-      <p class="parents rv">Mrs. Kamini &amp; Mr. Rohit Rajput</p>
-      <p class="rv">Solicit your gracious presence &amp; Blessings</p>
-      <p class="rv">on the auspicious occasion of the wedding of their daughter</p>
-      <p class="big-name rv">Angel</p>
-      <p class="with-line rv">with</p>
-      <p class="big-name rv">Manuj</p>
-      <p class="rv">Son of</p>
-      <p class="parents rv">Mrs. Hema &amp; Mr. Ramesh Arora</p>
-    </div>
-
-    <figure class="arch-mini rv" data-photo-slot="couple-mini">
-      <picture>
-        <source srcset="assets/couple-together.avif" type="image/avif">
-        <img src="assets/couple-together.webp" alt="Manuj and Angel, painted together at the Lohagarh gate" loading="lazy">
-      </picture>
-    </figure>
-  </section>
-
-  <section class="section date-sec" id="date">
-    <p class="overline rv" data-i18n="saveTheDate">Save the Date</p>
-    <h2 class="heading rv" data-i18n="theDate">The Date</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <div class="scratch-card rv">
-      <div class="scratch-under">
-        <p class="scratch-script" data-i18n="gettingMarried">We&rsquo;re Getting Married!</p>
-        <p class="scratch-dates">24 – 25 January 2027</p>
-        <p class="scratch-place">Lohagarh Fort Resort, Jaipur</p>
-      </div>
-      <canvas id="scratchCanvas" aria-label="Scratch to unveil the dates"></canvas>
-      <p class="scratch-pill" id="scratchPill" data-i18n="scratchPill">Scratch to unveil the dates</p>
-    </div>
-  </section>
-
-  <section class="section events" id="events">
-    <img class="herald-motif rv" src="assets/herald.webp" alt="" aria-hidden="true" loading="lazy">
-    <p class="overline rv" data-i18n="threeDays">Two days of celebration</p>
-    <h2 class="heading rv" data-i18n="celebrations">Our Celebrations</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <article class="event-card rv">
-      <p class="event-poetic">The Starlit Soirée</p>
-      <h3 class="event-name">Sangeet</h3>
-      <p class="event-when">Saturday · 24 January 2027</p>
-      <p class="event-time">6:00 PM onwards</p>
-      <p class="event-place">Lohagarh Fort Resort, Jaipur</p>
-      <button class="btn-gold cal-btn" type="button" data-event="sangeet" data-i18n="addCal">Add to Calendar</button>
-    </article>
-
-    <article class="event-card rv">
-      <p class="event-poetic">The Golden Morning</p>
-      <h3 class="event-name">Haldi</h3>
-      <p class="event-when">Sunday · 25 January 2027</p>
-      <p class="event-time">10:30 AM onwards</p>
-      <p class="event-place">Lohagarh Fort Resort, Jaipur</p>
-      <button class="btn-gold cal-btn" type="button" data-event="haldi" data-i18n="addCal">Add to Calendar</button>
-    </article>
-
-    <article class="event-card rv">
-      <p class="event-poetic">The Royal Pheras</p>
-      <h3 class="event-name">Wedding Ceremony</h3>
-      <p class="event-when">Sunday · 25 January 2027</p>
-      <p class="event-time">7:00 PM onwards</p>
-      <p class="event-place">Lohagarh Fort Resort, Jaipur</p>
-      <button class="btn-gold cal-btn" type="button" data-event="wedding" data-i18n="addCal">Add to Calendar</button>
-    </article>
-  </section>
-
-  <section class="section couple" id="couple">
-    <p class="overline rv" data-i18n="blessingsElders">With the blessings of our elders</p>
-    <h2 class="heading rv" data-i18n="royalCouple">The Royal Couple</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <figure class="couple-frame rv" data-photo-slot="couple-hero">
-      <div class="couple-zoom" id="coupleZoom">
-        <picture>
-          <source srcset="assets/couple-together.avif" type="image/avif">
-          <img src="assets/couple-together.webp" alt="Manuj and Angel together, exchanging garlands at the Lohagarh gate — a painting" loading="lazy">
-        </picture>
-      </div>
-      <img class="bearer-side" src="assets/bearer.webp" alt="" aria-hidden="true" loading="lazy">
-    </figure>
-    <p class="hashtag rv">#ManujWedsAngel</p>
-  </section>
-
-  <section class="section family" id="family">
-    <p class="overline rv" data-i18n="loveBlessings">With love and blessings</p>
-    <h2 class="heading rv" data-i18n="ourFamily">Our Family</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <div class="family-block rv">
-      <p class="family-side" data-i18n="bridesFamily">The Bride&rsquo;s Family</p>
-      <figure class="portrait">
-        <picture>
-          <source srcset="assets/portrait-mother.avif" type="image/avif">
-          <img src="assets/portrait-mother.webp" alt="Painted portrait — the bride&rsquo;s mother" loading="lazy">
-        </picture>
-      </figure>
-      <p class="family-names">Mrs. Kamini &amp; Mr. Rohit Rajput</p>
-    </div>
-
-    <div class="family-block rv">
-      <p class="family-side" data-i18n="groomsFamily">The Groom&rsquo;s Family</p>
-      <figure class="portrait">
-        <picture>
-          <source srcset="assets/portrait-father.avif" type="image/avif">
-          <img src="assets/portrait-father.webp" alt="Painted portrait — the groom&rsquo;s father" loading="lazy">
-        </picture>
-      </figure>
-      <p class="family-names">Mrs. Hema &amp; Mr. Ramesh Arora</p>
-    </div>
-
-    <div class="sister-block rv">
-      <p class="sister-name">Nisha Sharma</p>
-      <p class="sister-label" data-i18n="sister">Sister</p>
-    </div>
-
-    <div class="blessings rv">
-      <p class="blessings-line" data-i18n="awaiting">With love, awaiting your gracious presence</p>
-      <p class="blessings-from">Arora &amp; Rajput Family</p>
-      <p class="blessings-from">All Nears &amp; Dears, Relatives &amp; Friends</p>
-    </div>
-  </section>
-
-  <section class="section gallery" id="gallery">
-    <p class="overline rv" data-i18n="moments">Moments to treasure</p>
-    <h2 class="heading rv" data-i18n="resortAsItIs">The Resort, As It Is</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-    <p class="gallery-note rv" data-i18n="galleryNote">The real Lohagarh Fort Resort, exactly as you will find it.</p>
-
-    <div class="photo-grid">
-      <figure class="photo-frame rv" data-photo-slot="gallery-1">
-        <button class="photo-open" type="button" data-photo="0" aria-label="View larger — The Gate">
-          <picture>
-            <source srcset="assets/photos/photo-gate.avif" type="image/avif">
-            <img src="assets/photos/photo-gate.jpg" alt="Photograph — the real Lohagarh gate and its stone bastions" loading="lazy">
-          </picture>
-        </button>
-        <figcaption data-i18n="capGate">The Gate</figcaption>
-      </figure>
-
-      <figure class="photo-frame rv">
-        <button class="photo-open" type="button" data-photo="1" aria-label="View larger — The Checkered Courtyard">
-          <picture>
-            <source srcset="assets/photos/photo-courtyard.avif" type="image/avif">
-            <img src="assets/photos/photo-courtyard.jpg" alt="Photograph — the checkered courtyard and chhatris of Lohagarh" loading="lazy">
-          </picture>
-        </button>
-        <figcaption data-i18n="capCourtyard">The Checkered Courtyard</figcaption>
-      </figure>
-
-      <figure class="photo-frame rv">
-        <button class="photo-open" type="button" data-photo="2" aria-label="View larger — By the Pool">
-          <picture>
-            <source srcset="assets/photos/photo-pool.avif" type="image/avif">
-            <img src="assets/photos/photo-pool.jpg" alt="Photograph — the pool beneath the old trees at Lohagarh" loading="lazy">
-          </picture>
-        </button>
-        <figcaption data-i18n="capPool">By the Pool</figcaption>
-      </figure>
-
-      <figure class="photo-frame rv">
-        <button class="photo-open" type="button" data-photo="3" aria-label="View larger — In the Lap of the Aravalli">
-          <picture>
-            <source srcset="assets/photos/photo-aerial.avif" type="image/avif">
-            <img src="assets/photos/photo-aerial.jpg" alt="Photograph — Lohagarh Fort Resort in the lap of the Aravalli hills" loading="lazy">
-          </picture>
-        </button>
-        <figcaption data-i18n="capAerial">In the Lap of the Aravalli</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section venue" id="venue">
-    <p class="overline rv" data-i18n="heartsUnite">Where hearts unite</p>
-    <h2 class="heading rv" data-i18n="theVenue">The Venue</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <figure class="venue-painting rv">
-      <picture>
-        <source srcset="assets/lohagarh-aerial.avif" type="image/avif">
-        <img src="assets/lohagarh-aerial.webp" alt="Painting — Lohagarh Fort Resort in the lap of the Aravalli hills" loading="lazy">
-      </picture>
-      <figcaption data-i18n="venuePaint1">The resort in the lap of the Aravalli hills</figcaption>
-    </figure>
-
-    <figure class="venue-painting rv">
-      <picture>
-        <source srcset="assets/lohagarh-courtyard.avif" type="image/avif">
-        <img src="assets/lohagarh-courtyard.webp" alt="Painting — the checkered courtyard where the celebrations unfold" loading="lazy">
-      </picture>
-      <figcaption data-i18n="venuePaint2">The checkered courtyard, where the celebrations unfold</figcaption>
-    </figure>
-
-    <div class="diyas rv" id="diyas">
-      <div class="diya" data-lit="false" role="button" tabindex="0" aria-label="Light a diya for the couple">
-        <svg viewBox="0 0 80 56"><path d="M6 38 Q40 58 74 38 L68 46 Q40 60 12 46 Z" fill="#8A4B1F"/><path d="M6 38 Q40 58 74 38 Q40 48 6 38Z" fill="#C97B2D"/><g class="flame"><path d="M40 6 C45 16 46 22 40 30 C34 22 35 16 40 6Z" fill="#F5A623"/><path d="M40 14 C43 19 43 23 40 27 C37 23 37 19 40 14Z" fill="#FFE9A8"/></g></svg>
-      </div>
-      <div class="diya" data-lit="false" role="button" tabindex="0" aria-label="Light a diya for the couple">
-        <svg viewBox="0 0 80 56"><path d="M6 38 Q40 58 74 38 L68 46 Q40 60 12 46 Z" fill="#8A4B1F"/><path d="M6 38 Q40 58 74 38 Q40 48 6 38Z" fill="#C97B2D"/><g class="flame"><path d="M40 6 C45 16 46 22 40 30 C34 22 35 16 40 6Z" fill="#F5A623"/><path d="M40 14 C43 19 43 23 40 27 C37 23 37 19 40 14Z" fill="#FFE9A8"/></g></svg>
-      </div>
-      <p class="diya-caption" data-i18n="diya">Light a diya for the couple</p>
-    </div>
-
-    <div class="venue-card rv">
-      <p class="venue-script" data-i18n="joinUs">Join us at</p>
-      <h3 class="venue-name">Lohagarh Fort Resort</h3>
-      <p class="venue-addr">NH-8, Kukas, Jaipur, Rajasthan</p>
-      <p class="venue-when">24 – 25 January 2027</p>
-      <a class="btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur" target="_blank" rel="noopener" data-i18n="viewMap">View Venue &amp; Map</a>
-    </div>
-  </section>
-
-  <section class="section rsvp" id="rsvp">
-    <p class="overline rv" data-i18n="willYouJoin">Will you join us?</p>
-    <h2 class="heading rv" data-i18n="rsvpHead">RSVP &amp; Wishes</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <div class="rsvp-card rv">
-      <p class="rsvp-line">We are only a call away — for timings, travel, or anything at all.</p>
-      <p class="rsvp-name">Parth Goyal</p>
-      <p class="rsvp-phone">+91 75971 10008</p>
-      <div class="rsvp-actions">
-        <a class="btn-gold" href="tel:+917597110008" data-i18n="call">Call</a>
-        <a class="btn-outline" href="https://wa.me/917597110008" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-
-    <form class="rsvp-form rv" id="rsvpForm" novalidate>
-      <label class="field">
-        <span data-i18n="yourName">Your name</span>
-        <input type="text" id="fName" autocomplete="name" placeholder="Full name">
-      </label>
-      <div class="field">
-        <span data-i18n="attendQ">Will you attend?</span>
-        <div class="attend-row">
-          <button type="button" class="attend-btn is-on" data-attend="yes" data-i18n="accept">Joyfully Accept</button>
-          <button type="button" class="attend-btn" data-attend="no" data-i18n="decline">Regretfully Decline</button>
+        <div class="lg-door lg-door--r">
+          <svg id="vine-r" class="vine vine--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stitch" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stem vine-stem--s" d="M122 310 C 140 284 154 250 146 216"/>
+              <path class="vine-stem vine-stem--s" d="M102 200 C 68 172 54 142 62 108"/>
+              <path class="vine-stem vine-stem--s" d="M100 96 C 124 70 132 44 124 18"/>
+            </g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M122 310 q 26 -6 34 -30 q -26 -4 -34 30 Z"/><path d="M102 200 q -28 -4 -36 -28 q 26 -6 36 28 Z"/><path d="M100 96 q 24 -8 30 -30 q -24 -2 -30 30 Z"/><path d="M96 418 q -26 -8 -34 -32 q 26 -2 34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M122 310 L 156 280"/><path d="M102 200 L 66 172"/><path d="M100 96 L 130 66"/><path d="M96 418 L 62 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(96,168) rotate(-28) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(110,282) rotate(16) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,66) rotate(-38) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(126,332) rotate(30) scale(.65)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+            </g>
+          </svg>
+          <svg class="vine vine--r vine--outer vine--outer--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(0,36)">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stitch" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stem vine-stem--s" d="M122 310 C 140 284 154 250 146 216"/>
+              <path class="vine-stem vine-stem--s" d="M102 200 C 68 172 54 142 62 108"/>
+              <path class="vine-stem vine-stem--s" d="M100 96 C 124 70 132 44 124 18"/>
+            </g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M122 310 q 26 -6 34 -30 q -26 -4 -34 30 Z"/><path d="M102 200 q -28 -4 -36 -28 q 26 -6 36 28 Z"/><path d="M100 96 q 24 -8 30 -30 q -24 -2 -30 30 Z"/><path d="M96 418 q -26 -8 -34 -32 q 26 -2 34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M122 310 L 156 280"/><path d="M102 200 L 66 172"/><path d="M100 96 L 130 66"/><path d="M96 418 L 62 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(96,168) rotate(-28) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(110,282) rotate(16) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,66) rotate(-38) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(126,332) rotate(30) scale(.65)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+            </g>
+          </g></svg>
+          <svg class="vine vine--r vine--outer2 vine--outer2--r" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(30,70) scale(1.12)">
+            <g fill="none" stroke-linecap="round">
+              <path class="vine-stem" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stitch" d="M98 418 C 146 372 148 330 108 296 C 66 260 62 232 100 196 C 138 160 142 128 104 92 C 74 62 76 34 98 8"/>
+              <path class="vine-stem vine-stem--s" d="M122 310 C 140 284 154 250 146 216"/>
+              <path class="vine-stem vine-stem--s" d="M102 200 C 68 172 54 142 62 108"/>
+              <path class="vine-stem vine-stem--s" d="M100 96 C 124 70 132 44 124 18"/>
+            </g>
+            <g class="vine-leaf" fill="#7a8b5a"><path d="M122 310 q 26 -6 34 -30 q -26 -4 -34 30 Z"/><path d="M102 200 q -28 -4 -36 -28 q 26 -6 36 28 Z"/><path d="M100 96 q 24 -8 30 -30 q -24 -2 -30 30 Z"/><path d="M96 418 q -26 -8 -34 -32 q 26 -2 34 32 Z"/></g>
+            <g class="vine-vein" fill="none" stroke="#a8b078" stroke-width="1" opacity=".85"><path d="M122 310 L 156 280"/><path d="M102 200 L 66 172"/><path d="M100 96 L 130 66"/><path d="M96 418 L 62 386"/></g>
+            <g class="vine-rose">
+              <g transform="translate(96,168) rotate(-28) scale(1.25)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(110,282) rotate(16) scale(1)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(88,66) rotate(-38) scale(.8)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+              <g transform="translate(126,332) rotate(30) scale(.65)"><ellipse cx="0" cy="4" rx="27" ry="25" fill="rgba(94,20,32,.16)"/><path fill="url(#roseLight2)" opacity=".18" transform="rotate(205) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(0) scale(1.0)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(51) scale(1.08)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(97) scale(0.92)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(148) scale(1.12)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(203) scale(0.95)" d="M0 -4 C 7 -9 6 -20 -1 -28 C -5 -30 -9 -24 -8 -16 C -7 -9 -4 -5 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(251) scale(1.05)" d="M0 -4 C 10 -6 12 -15 5 -26 C 1 -29 -5 -26 -7 -19 C -8 -11 -5 -6 0 -4 Z"/><path fill="url(#roseLight2)" stroke="#5e1420" stroke-width=".8" stroke-opacity=".7" transform="rotate(305) scale(0.9)" d="M0 -4 C 9 -7 11 -17 3 -27 C 0 -30 -4 -28 -6 -22 C -8 -15 -6 -7 0 -4 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(28) scale(1.0)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(95) scale(1.1)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(170) scale(0.92)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(238) scale(1.05)" d="M0 -3 C 5 -7 4 -14 -1 -19 C -4 -20 -6 -16 -5 -11 C -4 -6 -2 -4 0 -3 Z"/><path fill="url(#roseDark2)" stroke="#5e1420" stroke-width=".7" stroke-opacity=".6" transform="rotate(305) scale(0.98)" d="M0 -3 C 6 -6 7 -13 2 -19 C 0 -21 -3 -19 -4 -15 C -5 -10 -4 -5 0 -3 Z"/><path d="M0 1 C 6 -1 8 -7 3 -11 C -2 -14 -9 -9 -8 -3 C -7 2 0 5 5 2" fill="none" stroke="#5e1420" stroke-width="1.1" opacity=".55"/><circle r="4.5" cx="2" cy="1" fill="#9a2a38"/><circle r="1.3" cx="-4" cy="-5" fill="#c9962e"/><circle r="1.1" cx="5" cy="-4" fill="#c9962e"/><circle r="1.2" cx="1" cy="6" fill="#c9962e"/></g>
+            </g>
+          </g></svg>
         </div>
       </div>
-      <div class="field">
-        <span data-i18n="guests">Number of guests</span>
-        <div class="stepper">
-          <button type="button" id="gMinus" aria-label="Fewer guests">−</button>
-          <output id="gCount">1</output>
-          <button type="button" id="gPlus" aria-label="More guests">+</button>
-        </div>
+    </div>
+    <div class="hero-ui" id="hero-ui">
+      <div class="guest-plate" id="guest-plate" hidden>
+        <span class="plate-label">AN INVITATION FOR</span>
+        <span class="plate-name" id="guest-name"></span>
       </div>
-      <label class="field">
-        <span data-i18n="blessField">Blessings for the couple</span>
-        <textarea id="fWish" rows="3" placeholder="Write your wishes…"></textarea>
-      </label>
-      <button class="btn-gold wide" type="submit" data-i18n="sendRsvp">Send RSVP</button>
-      <p class="form-note" id="formNote" role="status"></p>
+      <!-- Stage 8 · the tap target is the wax seal itself (Garvitisha:
+           "TAP THE SEAL TO OPEN") — a deep-maroon wax seal, pressed
+           imperfectly, embossed with the hand-drawn M&A monogram. The
+           generic round button with the clip-art hand is gone. -->
+      <button id="open-btn" class="seal-btn is-waiting" type="button" aria-label="Tap the seal to open the invitation">
+        <svg class="seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="seal-wax" cx="42%" cy="38%" r="75%">
+              <stop offset="0%" stop-color="#c04536"/><stop offset="55%" stop-color="#8a2118"/><stop offset="100%" stop-color="#6e1b12"/>
+            </radialGradient>
+            <clipPath id="seal-half-l"><rect x="0" y="0" width="60" height="120"/></clipPath>
+            <clipPath id="seal-half-r"><rect x="60" y="0" width="60" height="120"/></clipPath>
+            <clipPath id="seal-full"><path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z"/></clipPath>
+          </defs>
+          <g class="seal-half seal-half--l" clip-path="url(#seal-half-l)">
+            <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
+            <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f7e3a1" stroke="#4d0f08" stroke-width=".7" paint-order="stroke">M&amp;A</text>
+          </g>
+          <g class="seal-half seal-half--r" clip-path="url(#seal-half-r)">
+            <path d="M60 10 C 82 6 102 22 104 44 C 110 62 100 82 104 96 C 100 112 80 114 60 112 C 40 114 20 112 16 96 C 20 82 10 62 16 44 C 18 22 38 6 60 10 Z" fill="url(#seal-wax)"/>
+            <path d="M60 26 C 74 24 88 34 89 48 C 92 60 86 74 88 84 C 86 96 74 98 60 97 C 46 98 34 96 32 84 C 34 74 28 60 31 48 C 32 34 46 24 60 26 Z" fill="none" stroke="#e9c766" stroke-width="1.6" opacity=".85"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="26" letter-spacing="1" fill="#f7e3a1" stroke="#4d0f08" stroke-width=".7" paint-order="stroke">M&amp;A</text>
+          </g>
+          <ellipse cx="42" cy="30" rx="26" ry="16" fill="#ffffff" opacity=".16" clip-path="url(#seal-full)" transform="rotate(-18 42 30)"/>
+          <path class="seal-crack" d="M58 12 L 64 34 L 56 52 L 66 72 L 58 92 L 63 110" fill="none" stroke="#2a0803" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        </svg>
+      </button>
+      <p class="tap-label" id="tap-label">LIGHT THE DIYAS</p>
+      <div class="hero-plaque">
+        <p class="wedding-of">THE WEDDING CELEBRATION OF</p>
+        <p class="hero-names">Manuj &amp; Angel</p>
+        <p class="hero-venue">LOHAGARH FORT RESORT · JAIPUR</p>
+        <p class="hero-tag">A story worth celebrating</p>
+      </div>
+    </div>
+  </div>
+  <!-- The signature ritual: two brass diyas flank the gateway. The guest lights
+       both (tap each flame) before the gates will open. -->
+  <button class="diya diya--left" id="diya-left" type="button" aria-label="Light the left diya">
+    <span class="diya-glow"></span><span class="diya-flame"></span><span class="diya-bowl"></span>
+  </button>
+  <button class="diya diya--right" id="diya-right" type="button" aria-label="Light the right diya">
+    <span class="diya-glow"></span><span class="diya-flame"></span><span class="diya-bowl"></span>
+  </button>
+  <div class="doorway-glow" id="doorway-glow" aria-hidden="true"></div>
+  <div class="cream-wipe" id="cream-wipe"></div>
+</section>
+
+<main id="page">
+
+<!-- ================= S2 · NAMES OVER SUNRISE → PALACE ZOOM ================= -->
+<section id="s2" class="sunrise">
+  <div class="sunrise-stage">
+    <div class="sunrise-bg" id="sunrise-bg"></div>
+    <!-- Stage 1 · the Lohagarh chain (replaces the generic sunset palace):
+         the alive gate zooms to 2.6× at the arch mouth (50% / 62%) →
+         named arch (LOHAGARH) → corridor pan → courtyard arrival.
+         The hand-painted couple portrait rises in a gold arch frame below
+         the caps names. All layers are scrubbed by the S2 ticker in main.js;
+         arch/corridor/courtyard/couple are lazy-loaded during the S1 beats. -->
+    <div class="s2-layer s2-gate" id="s2-gate"><div class="s2-plaque-chip" id="s2-plaque-chip" aria-hidden="true"><span>LOHAGARH</span></div></div>
+    <div class="s2-vignette" id="s2-vignette" aria-hidden="true"></div>
+    <div class="s2-layer s2-arch" id="s2-arch"></div>
+    <!-- Stage 11 · the Shahi Road beat: the camera leaves the gate and rides
+         the tree-lined road from Mukhya Dwar to Kumher Dwar (300 m of
+         bougainvillea), then arrives at the named arch. The baraat walks
+         the road's edges while the label names the journey. -->
+    <div class="s2-layer s2-road" id="s2-road"></div>
+    <div class="s2-roadwarm" id="s2-roadwarm" aria-hidden="true"></div>
+    <div class="s2-roadlabel" id="s2-roadlabel" aria-hidden="true"><span>Mukhya Dwar</span><em>&mdash; Shahi Road &mdash;</em><span>Kumher Dwar</span></div>
+    <div class="s2-baraat" id="s2-baraat" aria-hidden="true"><i class="br-elephant"><img src="assets/baraat-v6-elephant.webp" alt="" loading="lazy" decoding="async"></i><i class="br-horse"><img src="assets/baraat-v6-horse.webp" alt="" loading="lazy" decoding="async"></i><i class="br-dhol"><img src="assets/baraat-v6-dhol.webp" alt="" loading="lazy" decoding="async"></i></div>
+    <div class="s2-archlight" id="s2-archlight" aria-hidden="true"></div>
+    <!-- Stage 12 · idea 8 — the arch's flag unfurls with the names (M&A in
+         gold on the yellow-blue Lohagarh flag), driven by the S2 ticker. -->
+    <div class="s2-flag" id="s2-flag" aria-hidden="true"><i class="s2-flag-pole"></i><span class="s2-flag-cloth">M&amp;A</span></div>
+    <!-- Stage 12 · idea 10 — checkered tile-flip: a marble checkerboard lays
+         itself down tile by tile as the courtyard arrives (40 tiles, delays
+         by row+col), driven by the S2 ticker. -->
+    <div class="s2-checker" id="s2-checker" aria-hidden="true"><i style="--d:0ms"></i><i style="--d:35ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:35ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:70ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:105ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:350ms"></i><i style="--d:140ms"></i><i style="--d:175ms"></i><i style="--d:210ms"></i><i style="--d:245ms"></i><i style="--d:280ms"></i><i style="--d:315ms"></i><i style="--d:350ms"></i><i style="--d:385ms"></i></div>
+    <div class="s2-layer s2-corridor" id="s2-corridor"></div>
+    <div class="s2-corridorlight" id="s2-corridorlight" aria-hidden="true"></div>
+    <!-- Stage 11 · warm wash over the corridor plate (E5): the pale
+         corridor no longer ghosts over the courtyard as a double exposure. -->
+    <div class="s2-corrwarm" id="s2-corrwarm" aria-hidden="true"></div>
+    <div class="s2-shaft" id="s2-shaft" aria-hidden="true"></div>
+    <div class="s2-layer s2-courtyard" id="s2-courtyard"></div>
+    <div class="s2-skydress" id="s2-skydress" aria-hidden="true"></div>
+    <!-- Stage 18 · T6: the courtyard lawn was a flat empty field with lollipop trees — a painted garden (marigold beds, varied trees, a pale path) over the lawn band, arriving with the courtyard like the skydress. -->
+    <div class="s2-garden" id="s2-garden" aria-hidden="true"></div>
+    <!-- Stage 3 · courtyard/corridor craft overlays (CSS only): marigold
+         garland + hanging lantern glows over the courtyard, drifting dust
+         motes + a second light shaft in the corridor — opacity is driven
+         by the S2 ticker in main.js, same phases as the plates. -->
+    <div class="s2-garland" id="s2-garland" aria-hidden="true"></div>
+    <div class="s2-lanterns" id="s2-lanterns" aria-hidden="true"></div>
+    <div class="s2-motes" id="s2-motes" aria-hidden="true"></div>
+    <div class="s2-shaft2" id="s2-shaft2" aria-hidden="true"></div>
+    <!-- Stage 20 · T2: the corridor beat was a bare hallway — hanging brass lanterns + marigold swag, opacity driven by phCorr like the corridorlight. -->
+    <div class="s2-corrlanterns" id="s2-corrlanterns" aria-hidden="true"></div>
+    <div class="s2-flash" id="s2-flash" aria-hidden="true"></div>
+    <figure class="s2-couple" id="s2-couple" aria-hidden="true"></figure>
+    <!-- soft dark halo behind the caps names while they sit over the
+         bright named arch — the gold foil stays legible on the glow -->
+    <div class="s2-namehalo" id="s2-namehalo" aria-hidden="true"></div>
+    <!-- Stage 11 · soft ivory scrim behind the title block during the zoom
+         (E4): the flagpole no longer bisects "Manuj & Angel". -->
+    <div class="s2-titlescrim" id="s2-titlescrim" aria-hidden="true"></div>
+    <div class="title-block" id="title-block" tabindex="-1">
+      <div class="title-state title-state--1" id="title-1">
+        <p class="shubh">The Wedding Celebration of</p>
+        <p class="name-tc">Manuj</p>
+        <p class="name-amp">&amp;</p>
+        <p class="name-tc">Angel</p>
+      </div>
+      <div class="title-state title-state--2" id="title-2">
+        <p class="shubh shubh--small">The Wedding Celebration of</p>
+        <p class="name-caps">MANUJ</p>
+        <p class="name-amp--caps">&amp;</p>
+        <p class="name-caps">ANGEL</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S3 · DATE CARD ================= -->
+<section id="s3" class="section date-section painted">
+  <div class="date-card rv rv--l" style="--d:0ms" id="date-card">
+    <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.webp" alt=""></span>
+    <div class="date-panel">
+      <p class="date-mono">M &amp; A</p>
+      <p class="date-line">MONDAY, 25</p>
+      <p class="date-line">JANUARY 2027</p>
+      <p class="date-venue">LOHAGARH FORT RESORT</p>
+    </div>
+    <div class="jaali-door jaali-door--left"></div>
+    <div class="jaali-door jaali-door--right"></div>
+  </div>
+  <button class="btn-cal rv rv--r" style="--d:150ms" id="cal-btn-1" type="button">＋ ADD TO CALENDAR</button>
+  <div class="chevron" aria-hidden="true">⌄</div>
+</section>
+
+<!-- ================= S4 · INVITATION TEXT + COUNTDOWN ================= -->
+<section id="s4" class="section painted">
+  <div class="invite-section">
+  <div class="medallion medallion--teal rv rv--l" style="--d:0ms" aria-hidden="true"></div>
+  <h2 class="script-h rv rv--r" style="--d:110ms">With the blessings of</h2>
+  <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
+  <p class="divider divider--lines rv" style="--d:190ms">— ◆ —</p>
+  <h3 class="script-h script-h--small rv" style="--d:280ms">Counting down to Forever</h3>
+  <div class="countdown" id="countdown" role="timer" aria-label="Counting down to the wedding on 25 January 2027">
+    <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
+    <div class="tile tile--blue rv" style="--d:170ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
+    <div class="tile tile--maroon rv" style="--d:90ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
+    <div class="tile tile--indigo rv" style="--d:260ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
+  </div>
+  <p class="muhurat-line rv rv--r" style="--d:330ms">MUHURAT · 7:00 PM · LOHAGARH FORT RESORT</p>
+  </div>
+</section>
+
+<!-- ================= S5 · SCRATCH CARD ================= -->
+<section id="s5" class="section scratch-section painted">
+  <div class="scratch-card rv rv--l">
+    <h2 class="scratch-title">SAVE THE DATE</h2>
+    <p class="scratch-sub"><span id="typewriter-2"></span><span class="caret caret--dark" id="caret-2">|</span></p>
+    <div class="scratch-zone" id="scratch-zone">
+      <div class="scratch-under" tabindex="-1">
+        <p class="su-1">We're Getting Married!</p>
+        <p class="su-2">24 – 25 January 2027</p>
+        <p class="su-3">7:00 PM onwards</p>
+        <p class="su-4">Save the date and join us in celebration</p>
+        <button class="btn-cal btn-cal--dark" id="cal-btn-2" type="button">＋ Add to Calendar</button>
+      </div>
+      <canvas id="scratch-particles" width="520" height="240" aria-hidden="true"></canvas>
+      <canvas id="scratch-canvas" width="520" height="240" tabindex="0" role="button" aria-label="Scratch card. Press Enter to reveal the date."></canvas>
+      <div class="scratch-sheen" id="scratch-sheen" aria-hidden="true"></div>
+      <div class="petal-burst" id="petal-burst" aria-hidden="true"></div>
+      <button class="reveal-tag" id="reveal-tag" type="button">Reveal</button>
+      <div class="scratch-progress" aria-hidden="true"><i></i></div>
+    </div>
+    <!-- Stage 37 · F1: the seal no longer lives inside the overflow-hidden
+         zone (its bottom-right pocket put it ON the Add to Calendar pill's
+         label on mobile — the 2x crop caught it covering the "r" of
+         "Calendar"). It now straddles the zone's bottom-right corner from
+         the card, half on the white card and half on the cream card, clear
+         of the pill. JS only adds .slam, so the move is choreography-free. -->
+    <div class="muhurat-stamp" id="muhurat-stamp" aria-hidden="true"><span>शुभ मुहूर्त</span></div>
+  </div>
+</section>
+
+<!-- ================= S6 · THE ROYAL COUPLE ================= -->
+<section id="s6" class="section couple-section painted">
+  <p class="overline rv" style="--d:0ms">With the blessings of our elders</p>
+  <h2 class="caps-h rv" style="--d:105ms">THE ROYAL COUPLE</h2>
+  <p class="divider divider--lines rv" style="--d:185ms">— ◆ —</p>
+  <div class="couple-row">
+    <figure class="door-card door-card--groom rv rv--l" style="--d:295ms">
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
+      <div class="door-card__window">
+        <!-- A9: groom portrait -->
+        <div class="portrait portrait--groom"></div>
+        <div class="jaali-door jaali-door--left"></div>
+        <div class="jaali-door jaali-door--right"></div>
+      </div>
+      <figcaption>
+        <p class="person-script">The Groom</p>
+        <p class="person-name">MANUJ ARORA</p>
+        <p class="person-parents">Son of Mrs. Hema &amp; Mr. Ramesh Arora</p>
+      </figcaption>
+    </figure>
+    <figure class="door-card door-card--bride rv rv--r" style="--d:390ms">
+      <div class="door-card__band"><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="dotted-arch"></span><span class="lotus"><img class="lotus-img" src="assets/lotus.webp" alt=""></span></div>
+      <div class="door-card__window">
+        <!-- A9: bride portrait -->
+        <div class="portrait portrait--bride"></div>
+        <div class="jaali-door jaali-door--left"></div>
+        <div class="jaali-door jaali-door--right"></div>
+      </div>
+      <figcaption>
+        <p class="person-script">The Bride</p>
+        <p class="person-name">ANGEL RAJPUT</p>
+        <p class="person-parents">Daughter of Mrs. Kamini &amp; Mr. Rohit Rajput</p>
+      </figcaption>
+    </figure>
+  </div>
+<div class="sprig" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
+</section>
+
+<!-- ================= S7 · OUR FAMILY (cards rendered from CONFIG) ================= -->
+<section id="s7" class="section family-section painted">
+  <p class="overline rv" style="--d:0ms">With love and blessings</p>
+  <h2 class="caps-h rv" style="--d:105ms">OUR FAMILY</h2>
+  <p class="divider rv" style="--d:180ms">— ◆ —</p>
+  <div id="family-groups"></div>
+</section>
+
+<!-- ================= S8 · THE ROYAL FESTIVITIES (rows rendered from CONFIG) ================= -->
+<section id="s8" class="section fest-section painted">
+  <p class="overline rv" style="--d:0ms">2 days of celebration</p>
+  <h2 class="caps-h rv" style="--d:115ms">THE ROYAL FESTIVITIES</h2>
+  <p class="divider divider--lines rv" style="--d:205ms">— ◆ —</p>
+  <div class="timeline" id="timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+    <div class="timeline-road" aria-hidden="true"></div>
+    <canvas id="baraat-trail" aria-hidden="true"></canvas>
+    <!-- A20: top-down yellow vintage car with the couple inside (car-top.webp) -->
+    <div class="car" id="car" aria-hidden="true"><img class="car-img" src="assets/car-top.webp" alt=""></div>
+    <div id="event-rows"></div>
+  </div>
+</section>
+
+<!-- ================= S9 · ROYAL GALLERY (slides rendered from CONFIG) ================= -->
+<section id="s9" class="section gallery-section painted">
+  <p class="overline rv" style="--d:0ms">Moments to treasure</p>
+  <h2 class="caps-h rv" style="--d:100ms">ROYAL GALLERY</h2>
+  <p class="divider rv" style="--d:195ms">— ◆ —</p>
+  <div class="carousel rv rv--r" id="carousel" style="--d:310ms" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Royal gallery"></div>
+  <p class="caption-ribbon" id="caption-ribbon" aria-live="polite">The Wedding Mandap</p>
+  <div class="thumb-row">
+    <button class="nav-btn" id="gal-prev" type="button" aria-label="Previous photo">‹</button>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="nav-btn" id="gal-next" type="button" aria-label="Next photo">›</button>
+  </div>
+  <p class="gal-hint" id="gal-hint">Use ← → keys to browse</p>
+  <div class="sprig sprig--r" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
+</section>
+
+<!-- ================= S10 · THE VENUE ================= -->
+<section id="s10" class="section venue-section painted">
+  <p class="overline rv" style="--d:0ms">Where hearts unite</p>
+  <h2 class="caps-h rv" style="--d:130ms">THE VENUE</h2>
+  <p class="divider divider--lines rv" style="--d:215ms">— ◆ —</p>
+  <div class="venue-card rv" style="--d:330ms">
+    <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
+    <div class="venue-left">
+      <p class="venue-script">Join us at</p>
+      <h3 class="venue-name">LOHAGARH FORT RESORT</h3>
+      <p class="divider divider--gold">— ◆ —</p>
+      <div class="venue-row"><span class="venue-icon">◎</span><span><span class="venue-label">ADDRESS</span><span class="venue-value">NH-8, Kukas, Jaipur</span></span></div>
+      <div class="venue-row"><span class="venue-icon">▦</span><span><span class="venue-label">DATE</span><span class="venue-value">Monday, 25 January 2027</span></span></div>
+      <div class="venue-row"><span class="venue-icon">◷</span><span><span class="venue-label">TIME</span><span class="venue-value">7:00 PM</span></span></div>
+      <a class="btn-gold" id="directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur" target="_blank" rel="noopener">➤ GET DIRECTIONS</a>
+    </div>
+    <!-- Stage 19 · T5: the pill overlaid the map's bottom labels — it now sits below the painting -->
+    <div class="venue-map-col">
+    <div class="venue-map" id="venue-map">
+      <div class="map-fallback"></div>
+      <iframe title="Venue map" data-src="https://maps.google.com/maps?q=Lohagarh%20Fort%20Resort%2C%20Kukas%2C%20Jaipur&amp;output=embed"></iframe>
+    </div>
+    <button class="map-open map-open--below" id="map-open" type="button">◎ VIEW LIVE MAP</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S11 · RSVP ================= -->
+<section id="s11" class="section rsvp-section painted">
+  <div class="rsvp-card rv rv--r">
+    <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
+    <div class="peacock-fan" id="peacock-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <!-- Stage 11 · cannon petal salute host: 24 petals pre-spawned here,
+         fired by WAAPI on a Joyfully Accept RSVP (see main.js rsvp()). -->
+    <div class="salute-burst" id="salute-burst" aria-hidden="true"></div>
+    <div class="seal">M &amp; A</div>
+    <h2 class="rsvp-script">Will you join us?</h2>
+    <p class="rsvp-names">MANUJ &amp; ANGEL</p>
+    <p class="divider divider--gold">— ◆ —</p>
+    <form id="rsvp-form" novalidate>
+      <label class="f-label" for="f-name">YOUR NAME</label>
+      <div class="f-field"><span class="f-icon">☺</span><input id="f-name" type="text" placeholder="Full name" autocomplete="name"></div>
+      <p class="f-error" id="f-error" role="alert" hidden>Please tell us your name.</p>
+      <span class="f-label">WILL YOU ATTEND?</span>
+      <div class="attend-row">
+        <button type="button" class="attend-btn is-active" data-attend="accept"><span class="attend-title">♥ JOYFULLY ACCEPT</span><span class="attend-sub">We will be there</span></button>
+        <button type="button" class="attend-btn" data-attend="decline"><span class="attend-title">♡ REGRETFULLY DECLINE</span><span class="attend-sub">With you in spirit</span></button>
+      </div>
+      <span class="f-label">NUMBER OF GUESTS</span>
+      <div class="f-field stepper">
+        <span class="f-icon">👥</span><span class="stepper-text">Including you</span>
+        <span class="stepper-ctrl"><button type="button" id="guest-minus" aria-label="Fewer guests">−</button><span id="guest-count">1</span><button type="button" id="guest-plus" aria-label="More guests">+</button></span>
+      </div>
+      <label class="f-label" for="f-wish">BLESSINGS FOR THE COUPLE</label>
+      <textarea id="f-wish" rows="3" placeholder="Write your wishes…"></textarea>
+      <button class="btn-gold btn-submit" type="submit">➤ SEND RSVP</button>
+      <p class="rsvp-success" id="rsvp-success" tabindex="-1" hidden>Thank you! Your RSVP has been received.</p>
+      <p class="rsvp-wish-note" id="rsvp-wish-note" hidden></p>
+      <div class="entry-pass" id="entry-pass" hidden>
+        <img id="entry-pass-img" alt="Your royal entry pass">
+        <a class="btn-pass" id="entry-pass-link" download="royal-entry-pass.png">↓ SAVE YOUR ENTRY PASS</a>
+      </div>
     </form>
-
-    <div class="wishes rv">
-      <h3 class="wishes-head" data-i18n="wishesWall">Wishes Wall</h3>
-      <ul class="wish-list" id="wishList"></ul>
-      <p class="wish-empty" id="wishEmpty" data-i18n="wishEmpty">Be the first to bless the couple — your words will appear here.</p>
+    <!-- Elders' call row: rendered by main.js ONLY when CONFIG.hosts carries
+         real numbers supplied by the client; empty in the demo by design. -->
+    <div class="host-row" id="host-row" hidden>
+      <p class="host-note">We are only a call away — for timings, travel, or anything at all.</p>
+      <div class="host-btns" id="host-btns"></div>
     </div>
-  </section>
+  </div>
 
-  <section class="section closing" id="closing">
-    <img class="bearer-motif rv" src="assets/bearer.webp" alt="" aria-hidden="true" loading="lazy">
-    <p class="overline rv" data-i18n="countingDown">Counting down to</p>
-    <h2 class="heading big rv">Forever</h2>
-    <div class="divider rv" aria-hidden="true"><i></i>◆<i></i></div>
+<div class="sprig" aria-hidden="true"><svg viewBox="0 0 150 32"><g fill="none" stroke="#c9962e" stroke-width="2" stroke-linecap="round"><path d="M8 18 C 50 8 100 26 142 14"/></g><g fill="#7a8b5a"><path d="M52 14 q -14 -2 -18 -14 q 14 -2 18 14 Z"/><path d="M100 20 q 14 -2 18 -14 q -14 -2 18 14 Z"/></g><g><g transform="translate(28,14)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g><g transform="translate(75,12)"><g fill="#8a2a3a"><circle cx="0" cy="-7" r="2.4"/><circle cx="6.6" cy="-2.2" r="2.4"/><circle cx="4.1" cy="5.7" r="2.4"/><circle cx="-4.1" cy="5.7" r="2.4"/><circle cx="-6.6" cy="-2.2" r="2.4"/></g><circle r="7" fill="#a63a4b"/><circle r="2.4" fill="#c9962e"/></g><g transform="translate(122,16)"><g fill="#8a2a3a"><circle cx="0" cy="-6.5" r="2.2"/><circle cx="6.2" cy="-2" r="2.2"/><circle cx="3.8" cy="5.3" r="2.2"/><circle cx="-3.8" cy="5.3" r="2.2"/><circle cx="-6.2" cy="-2" r="2.2"/></g><circle r="6.5" fill="#a63a4b"/><circle r="2" fill="#c9962e"/></g></g></svg></div>
+  <!-- ================= S12 · WISHES WALL (seeded from CONFIG) ================= -->
+  <div class="wishes-card rv" id="s12"><!-- Stage 30 · harness: no element carried id="s12", so every stage's jumpTo('#s12') was a silent no-op and the t*-19 frames re-shot S11; the wall itself was verified via the H6 frames. One attribute, no visual change. -->
+    <h2 class="wishes-h">WISHES WALL</h2>
+    <div class="wishes-grid" id="wishes-grid"></div>
+    <div class="wish-burst" id="wish-burst" aria-hidden="true"></div>
+    <button class="btn-maroon" id="write-wish" type="button">WRITE A WISH</button>
+  </div>
+</section>
 
-    <div class="countdown rv" id="countdown" role="timer" aria-label="Countdown to the wedding">
-      <div class="tile"><p class="tile-num" id="cdD">00</p><p class="tile-lab" data-i18n="days">Days</p></div>
-      <div class="tile"><p class="tile-num" id="cdH">00</p><p class="tile-lab" data-i18n="hours">Hours</p></div>
-      <div class="tile"><p class="tile-num" id="cdM">00</p><p class="tile-lab" data-i18n="minutes">Minutes</p></div>
-      <div class="tile"><p class="tile-num" id="cdS">00</p><p class="tile-lab" data-i18n="seconds">Seconds</p></div>
+<!-- ================= S13 · CLOSING + DESERT FOOTER ================= -->
+<div class="finale">
+<div class="star-layer" aria-hidden="true"></div>
+<div id="lantern-layer" aria-hidden="true"></div>
+<section id="s13" class="closing-section">
+  <!-- Stage 16 · T11: a marigold toran across the closing's top band, so the
+       finale opens dressed, not on empty cream. Hand-drawn, decorative. -->
+  <svg class="closing-toran" viewBox="0 0 600 44" aria-hidden="true"><path d="M6,8 Q75,24 150,8 Q225,24 300,8 Q375,24 450,8 Q525,24 594,8" fill="none" stroke="#b8860b" stroke-width="2"/> <!-- Stage 20 · T10: sage-green wire read as a vine — gold thread now --><path d="M20,16 Q90,30 160,16 Q230,30 300,16 Q370,30 440,16 Q510,30 580,16" fill="none" stroke="#c9962e" stroke-width="1.5" opacity=".8"/> <!-- Stage 20 · T10: second strand gold too --><g fill="#e8912d"><circle cx="33" cy="18" r="6"/><circle cx="26" cy="23" r="4"/><circle cx="40" cy="23" r="4"/><circle cx="119" cy="18" r="6"/><circle cx="112" cy="23" r="4"/><circle cx="126" cy="23" r="4"/><circle cx="182" cy="18" r="6.5"/><circle cx="175" cy="23" r="4"/><circle cx="189" cy="23" r="4"/><circle cx="270" cy="18" r="6"/><circle cx="263" cy="23" r="4"/><circle cx="277" cy="23" r="4"/><circle cx="332" cy="18" r="6"/><circle cx="325" cy="23" r="4"/><circle cx="339" cy="23" r="4"/><circle cx="419" cy="18" r="5.5"/><circle cx="412" cy="23" r="4"/><circle cx="426" cy="23" r="4"/><circle cx="483" cy="18" r="6"/><circle cx="476" cy="23" r="4"/><circle cx="490" cy="23" r="4"/><circle cx="568" cy="18" r="6"/><circle cx="561" cy="23" r="4"/><circle cx="575" cy="23" r="4"/></g><g fill="#f2a541"><circle cx="33" cy="15" r="3.5"/><circle cx="119" cy="15" r="3.5"/><circle cx="182" cy="15" r="3.5"/><circle cx="270" cy="15" r="3.5"/><circle cx="332" cy="15" r="3.5"/><circle cx="419" cy="15" r="3.5"/><circle cx="483" cy="15" r="3.5"/><circle cx="568" cy="15" r="3.5"/></g><g fill="#c9962e"><circle cx="75" cy="12" r="3"/><circle cx="150" cy="12" r="3"/><circle cx="225" cy="12" r="3"/><circle cx="300" cy="12" r="3"/><circle cx="375" cy="12" r="3"/><circle cx="450" cy="12" r="3"/><circle cx="525" cy="12" r="3"/></g><g fill="#7a8b5a"><path d="M33,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M150,24 q8,10 2,18 q-8,-8 -2,-18 Z"/><path d="M270,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M375,24 q8,10 2,18 q-8,-8 -2,-18 Z"/><path d="M483,24 q-9,10 -2,18 q9,-8 2,-18 Z"/></g><g stroke="#b8860b" stroke-width="2" fill="none"> <!-- Stage 20 · T10: the hanging-bud stems were faint enough to read as stray dots --><path d="M120,30 L120,36"/><path d="M300,30 L300,36"/><path d="M480,30 L480,36"/></g><g fill="#e8912d"><circle cx="120" cy="38" r="2.5"/><circle cx="300" cy="38" r="2.5"/><circle cx="480" cy="38" r="2.5"/></g></svg>
+  <!-- Stage 40 · G1: the echo was the main SVG photocopied — same clusters, same sag. Re-drawn as its own garland: deeper sag in different places, clusters offset ~37px so they fall between the main strand's, varied radii. -->  <svg class="closing-toran closing-toran--echo" viewBox="0 0 600 44" aria-hidden="true"><path d="M6,10 Q75,30 150,10 Q225,30 300,10 Q375,30 450,10 Q525,30 594,10" fill="none" stroke="#b8860b" stroke-width="2"/><path d="M20,18 Q90,34 160,18 Q230,34 300,18 Q370,34 440,18 Q510,34 580,18" fill="none" stroke="#c9962e" stroke-width="1.5" opacity=".8"/><g fill="#e8912d"><circle cx="75" cy="20" r="6"/><circle cx="150" cy="18" r="5.5"/><circle cx="225" cy="21" r="6.5"/><circle cx="300" cy="19" r="6"/><circle cx="375" cy="20" r="5.5"/><circle cx="450" cy="18" r="6.5"/><circle cx="525" cy="21" r="6"/><circle cx="68" cy="25" r="4"/><circle cx="82" cy="25" r="4"/><circle cx="143" cy="23" r="4"/><circle cx="157" cy="23" r="4"/><circle cx="218" cy="26" r="4"/><circle cx="232" cy="26" r="4"/><circle cx="293" cy="24" r="4"/><circle cx="307" cy="24" r="4"/><circle cx="368" cy="25" r="4"/><circle cx="382" cy="25" r="4"/><circle cx="443" cy="23" r="4"/><circle cx="457" cy="23" r="4"/><circle cx="518" cy="26" r="4"/><circle cx="532" cy="26" r="4"/></g><g fill="#f2a541"><circle cx="75" cy="17" r="3.5"/><circle cx="150" cy="15" r="3.5"/><circle cx="225" cy="18" r="3.5"/><circle cx="300" cy="16" r="3.5"/><circle cx="375" cy="17" r="3.5"/><circle cx="450" cy="15" r="3.5"/><circle cx="525" cy="18" r="3.5"/></g><g fill="#c9962e"><circle cx="38" cy="12" r="3"/><circle cx="113" cy="12" r="3"/><circle cx="188" cy="12" r="3"/><circle cx="263" cy="12" r="3"/><circle cx="338" cy="12" r="3"/><circle cx="413" cy="12" r="3"/><circle cx="488" cy="12" r="3"/><circle cx="563" cy="12" r="3"/></g><g fill="#7a8b5a"><path d="M75,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M225,24 q8,10 2,18 q-8,-8 -2,-18 Z"/><path d="M392,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M525,24 q8,10 2,18 q-8,-8 -2,-18 Z"/></g><g stroke="#b8860b" stroke-width="2" fill="none"><path d="M150,30 L150,36"/><path d="M318,30 L318,36"/><path d="M450,30 L450,36"/></g><g fill="#e8912d"><circle cx="150" cy="38" r="2.5"/><circle cx="318" cy="38" r="2.5"/><circle cx="450" cy="38" r="2.5"/></g></svg>
+  <div class="medallion medallion--teal medallion--small rv" aria-hidden="true"></div>
+  <!-- Pass 8 · Do Dhaage: her red thread and his gold thread tie into a
+       gathbandhan knot as the guest scrolls into the closing (research:
+       "Do Dhaage · Two Threads"). Drawn by scroll; reduced-motion guests
+       see the knot already tied. Decorative — no text, no i18n strings. -->
+  <svg class="gold-thread" viewBox="0 0 600 44" aria-hidden="true">
+    <path class="thread thread--gold" d="M8,22 C60,10 110,32 170,20 C230,10 280,30 330,20 C380,12 430,28 490,20" fill="none"/>
+    <path class="thread thread--red" d="M8,34 C70,26 120,40 180,32 C240,24 290,38 340,30 C390,24 440,36 490,30" fill="none"/>
+    <circle class="thread-knot" cx="497" cy="25" r="7" fill="none"/>
+    <circle class="thread-knot-dot" cx="497" cy="25" r="2.5"/>
+  </svg>
+  <p class="closing-script rv rv--l" style="--d:0ms">With love, awaiting your gracious presence</p>
+  <h2 class="closing-names rv" style="--d:120ms">MANUJ &amp; ANGEL</h2>
+  <p class="closing-date rv rv--r" style="--d:220ms">MONDAY, 25 JANUARY 2027</p>
+  <p class="closing-venue rv rv--l" style="--d:300ms">LOHAGARH FORT RESORT · KUKAS, JAIPUR</p>
+  <div class="finale-night rv" style="--d:380ms">
+    <svg class="finale-trace" viewBox="0 0 360 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fairyGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c766"/><stop offset="1" stop-color="#c9962e"/></linearGradient></defs><path class="finale-trace-wire" d="M18,9 Q27,15 36,15 Q45,9 54,9 Q63,15 72,15 Q81,9 90,9 Q99,15 108,15 Q117,9 126,9 Q135,15 144,15 Q153,9 162,9 Q171,15 180,15 Q189,9 198,9 Q207,15 216,15 Q225,9 234,9 Q243,15 252,15 Q261,9 270,9 Q279,15 288,15 Q297,9 306,9 Q315,15 324,15 Q333,9 342,9" fill="none" stroke="url(#fairyGrad)" stroke-width="1.6" style="filter: drop-shadow(0 0 4px rgba(255,220,150,.9))"/><circle cx="18" cy="9" r="2.8" style="--i:0"/><circle cx="36" cy="15" r="2.8" style="--i:1"/><circle cx="54" cy="9" r="2.8" style="--i:2"/><circle cx="72" cy="15" r="2.8" style="--i:3"/><circle cx="90" cy="9" r="2.8" style="--i:4"/><circle cx="108" cy="15" r="2.8" style="--i:5"/><circle cx="126" cy="9" r="2.8" style="--i:6"/><circle cx="144" cy="15" r="2.8" style="--i:7"/><circle cx="162" cy="9" r="2.8" style="--i:8"/><circle cx="180" cy="15" r="2.8" style="--i:9"/><circle cx="198" cy="9" r="2.8" style="--i:10"/><circle cx="216" cy="15" r="2.8" style="--i:11"/><circle cx="234" cy="9" r="2.8" style="--i:12"/><circle cx="252" cy="15" r="2.8" style="--i:13"/><circle cx="270" cy="9" r="2.8" style="--i:14"/><circle cx="288" cy="15" r="2.8" style="--i:15"/><circle cx="306" cy="9" r="2.8" style="--i:16"/><circle cx="324" cy="15" r="2.8" style="--i:17"/><circle cx="342" cy="9" r="2.8" style="--i:18"/></svg>
+    <h3 class="script-h script-h--small">Counting down to Forever</h3>
+    <div class="countdown countdown--finale" id="countdown-finale" role="timer" aria-label="Counting down to the wedding on 25 January 2027">
+    <div class="tile tile--orange rv" style="--d:40ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
+    <div class="tile tile--blue rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
+    <div class="tile tile--maroon rv" style="--d:200ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
+    <div class="tile tile--indigo rv" style="--d:130ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
     </div>
-
-    <p class="closing-names rv">Manuj &amp; Angel</p>
-    <p class="closing-line rv">24 – 25 January 2027 · Lohagarh Fort Resort, Jaipur</p>
-    <p class="closing-tag rv">#ManujWedsAngel</p>
-    <p class="closing-rsvp rv">RSVP · Parth Goyal · <a href="tel:+917597110008">+91 75971 10008</a></p>
-  </section>
+  </div>
+  <p class="closing-hash rv rv--r" style="--d:460ms">#ManujWedsAngel</p>
+  <p class="closing-bless rv" style="--d:520ms">With the blessings of the Arora &amp; Rajput Family</p>
+  <p class="closing-bless rv" style="--d:580ms">Special Request From — All Nears &amp; Dears, Relatives &amp; Friends</p>
+  <p class="closing-rsvp rv rv--l" style="--d:640ms">RSVP — Parth Goyal · <a href="tel:+917597110008">+91 75971 10008</a> · <a href="https://wa.me/917597110008" target="_blank" rel="noopener">WhatsApp</a></p>
+  <button class="replay-btn rv rv--r" id="replay-btn" type="button" style="--d:700ms">↺ RELIVE THE OPENING</button>
+  <button class="replay-btn keepsake-btn rv rv--l" id="keepsake-btn" type="button" style="--d:760ms">↓ SAVE THIS INVITATION</button>
+  <!-- Stage 12 · idea 12 — Aravalli ridge parallax: two silhouettes in the
+       closing's bottom band, drifting at different depths (JS-driven). -->
+  <div class="finale-ridge finale-ridge--far" id="finale-ridge-far" aria-hidden="true"></div>
+  <div class="finale-ridge finale-ridge--mid" id="finale-ridge-mid" aria-hidden="true"></div>
+</section>
+<!-- A19: desert footer illustration (static, no parallax — per spec) -->
+<!-- Pass 8: the caravan is now a REAL separate layer — the riders, camels
+     and guide were cut out of the painted plate (pixel surgery, see
+     .p8-scratch/) and the plate was inpainted clean behind them, so the
+     caravan truly travels the open dune band (huts → windmill) and back,
+     fading in/out at the ends like heat-haze. The dust rides inside the
+     caravan layer so it trails behind the walkers; the bob is a nested
+     element so it composes with the traverse. Full edge-to-edge travel
+     would need the foreground (huts / seated camel / tree) split too —
+     not cleanly possible from the single painted plate. Pure CSS. -->
+<footer class="aravalli-footer" aria-hidden="true"><div class="desert-caravan"><div class="desert-caravan-bob"></div><div class="desert-dust"><i></i><i></i><i></i></div></div><div class="desert-shimmer"></div></footer>
+</div><!-- /.finale -->
 
 </main>
-
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photograph viewer">
-  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photograph">‹</button>
-  <figure class="lb-figure">
-    <img id="lbImg" src="" alt="">
-    <figcaption id="lbCap"></figcaption>
-  </figure>
-  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photograph">›</button>
-</div>
-
-<audio id="music" src="assets/music-loop.mp3" loop preload="none"></audio>
 <script src="main.js"></script>
 </body>
 </html>
