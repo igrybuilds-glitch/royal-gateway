@@ -1289,6 +1289,15 @@ function lgSetCover() {
   if (!hero) return;
   lgSetBeat(2); // the sketch, drawn — the arch line strokes itself once
   hero.classList.add('lg-cover');
+  /* Item 1 (owner, 6 Dec ~14:17 IST) · ONE ribbon only: when the Flow
+     ribbon film is the opening (not reduced-motion), the cover shows
+     the FILM's own tied bow (its poster frame) as the one and only
+     ribbon, and the built-in code ribbon is hidden from first paint.
+     The seal sits on the film bow's knot; one tap plays that same
+     film — the ribbon the guest saw is the ribbon that unties. The
+     code ribbon exists only in the fallback path (film unavailable),
+     where the film layer is removed instead (see legacyCeremony). */
+  if (document.querySelector('#flow-ribbon') && !REDUCED) hero.classList.add('film-cover');
   if (ritualDone) tapLabel.textContent = S('tapSeal');
 }
 function lgSkipToAlive() {
@@ -1354,6 +1363,11 @@ function beginDolly(hero, hadFocus) {
    the dolly. This remains the path for reduced-motion and eco guests,
    and the fallback if the film cannot play. */
 function legacyCeremony(hero, hadFocus) {
+  /* Item 1 · fallback path only: the film layer leaves the frame
+     entirely, so the guest still sees exactly ONE ribbon — the
+     built-in one, untying here. */
+  hero.classList.add('no-film');
+  hero.classList.remove('film-cover');
   hero.classList.add('ribbon-open');
   sfxSilk();
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
@@ -1371,7 +1385,16 @@ function legacyCeremony(hero, hadFocus) {
    timer guarantees the guest is never trapped inside the film. */
 function filmCeremony(hero, hadFocus) {
   sfxDrone();
-  hero.classList.add('ribbon-open'); // settles beneath the opaque film
+  /* Item 1 · the film IS the ribbon — the same tied bow the guest saw
+     on the cover (its poster frame) now unties in place. The built-in
+     code ribbon is never dressed in this path (film-ribbon-done keeps
+     it hidden even when Beat 4 lands), so the guest counts exactly
+     one ribbon from cover to conversion. The clip was re-cut from the
+     full Flow original (2.3–5.9 s) and slowed to 0.75× — ≈4.8 s: the
+     knot loosens, the loops relax, the bands sweep off to the left
+     and right edges and settle at the sides, and only as they leave
+     does the sketch begin to fill with colour. */
+  hero.classList.add('film-ribbon-done');
   let progressed = false;
   const progress = () => {
     if (progressed) return; progressed = true;
@@ -1386,28 +1409,27 @@ function filmCeremony(hero, hadFocus) {
   const p = flowRibbonVideo.play();
   if (p && p.catch) p.catch(() => setTimeout(progress, 700)); // cannot play → hand over to the conversion promptly
   flowRibbonVideo.addEventListener('ended', progress, { once: true });
-  setTimeout(progress, 7000); // safety: the film is 4.2 s; never hold the guest past ~7 s
+  setTimeout(progress, 9500); // safety: the slowed film is ≈4.8 s; never hold the guest past ~9.5 s
 }
 
 function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
-  /* Stage 8 · the seal breaks FIRST: halves split, crack line shows,
-     snap sound — the guest sees the seal break before anything else
-     moves. The rest of the ceremony runs 550 ms later, so the crack is
-     a beat, not a frame. */
-  hero.classList.add('seal-cracked');
+  /* Item 1 (owner, 6 Dec ~14:17 IST) · NO separate seal-crack beat and
+     NO second ribbon: the tap lands on the seal that sits on the one
+     ribbon's knot, and that same ribbon unties — slowly — in the very
+     next frame. The old sequence (seal cracks as its own 550 ms beat,
+     then a film ribbon fading in over the code ribbon) read as TWO
+     ribbons and is removed from the normal path entirely. */
   hero.classList.add('lg-opening'); // re-choreography: the cover UI holds through the whole ceremony
-  sfxCrack();
-  setTimeout(() => {
-  /* Restored-build re-choreography: the ceremony runs AFTER the tap, in
-     the owner's order — the ribbon unties over the sketch, the sketch
-     converts into the living fort (colour, depth, igniting light), and
-     only then does the dolly carry the guest through the gate. Sequenced
-     beats, one at a time; nothing piles up.
-     Flow integration: when the generated ribbon film is warmed and the
-     guest's device is not in eco / reduced-motion, the film plays the
-     ribbon beat; otherwise the built-in ribbon does, unchanged. */
+  /* The ceremony runs AFTER the tap, in the owner's order — the one
+     ribbon unties over the sketch, the sketch converts into the
+     living fort (colour, depth, igniting light), and only then does
+     the dolly carry the guest through the gate. Sequenced beats, one
+     at a time; nothing piles up.
+     Flow integration: when the generated ribbon film is warmed and
+     the guest's device is not in eco / reduced-motion, the film plays
+     the ribbon beat; otherwise the built-in ribbon does, unchanged. */
   hero.classList.remove('lg-cover');
   /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
@@ -1417,7 +1439,6 @@ function openGateway() {
     && flowRibbonVideo.readyState >= 3 && !flowRibbonVideo.error;
   if (useFilm) filmCeremony(hero, hadFocus);
   else legacyCeremony(hero, hadFocus);
-  }, 550); // Stage 8: close the seal-crack beat — everything above runs 550 ms after the seal breaks
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;
@@ -1442,7 +1463,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 4500); // Stage 8: 550 ms seal-crack beat + 3.4 s dolly + removal — focus lands after the hero is gone
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 10900); // Item 1: slowed ribbon film ≈4.8 s + alive-gate beat 2.4 s + 3.4 s dolly + removal — focus lands after the hero is gone
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);

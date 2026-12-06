@@ -2743,3 +2743,25 @@ body::before { opacity: .028; }
   radial-gradient(60% 100% at 50% 0%, rgba(232,160,168,.20), transparent 70%),
   var(--grain-06),
   linear-gradient(180deg, rgba(252,248,236,.97), rgba(244,233,205,.97)); }
+
+/* ===== Item 1 · ONE ribbon (owner, 6 Dec ~14:17 IST) =====
+   The double-ribbon defect: the cover dressed the built-in code
+   ribbon, the seal cracked as its own beat, and THEN the Flow film
+   faded in with a second, different bow. Now, when the film is the
+   opening (the .film-cover state set in lgSetCover), the cover's one
+   ribbon is the film's own tied bow — the video's poster frame,
+   shown in place over the sketch — and the code ribbon is hidden
+   from first paint. The seal (inside .hero-ui) rides above the
+   poster so the tap lands on the knot itself; the moment the film
+   starts playing, the cover UI fades away and the same ribbon
+   unties. In the fallback path (.no-film, set by legacyCeremony)
+   the film layer is removed outright and the code ribbon unties
+   alone — still exactly one ribbon. film-ribbon-done guarantees
+   the code ribbon can never surface on the alive gate afterwards
+   (Beat 4's base rule would otherwise dress it). */
+#s1.film-cover.lg-cover .lg-ribbon-film { opacity: 1; }
+#s1.film-cover.lg-cover .lg-ribbon { opacity: 0; }
+#s1.film-cover.lg-cover .hero-ui { z-index: 9; }
+#s1.film-on .hero-ui { opacity: 0; }
+#s1.no-film .lg-ribbon-film { display: none; }
+#s1.film-ribbon-done .lg-ribbon { opacity: 0 !important; }
