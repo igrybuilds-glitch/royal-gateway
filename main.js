@@ -1320,8 +1320,8 @@ function openGateway() {
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (below, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
-  setTimeout(() => { lgSetBeat(3); sfxBloom(); }, 1250); // the sketch converts — colour blooms in, the stage pushes in
-  setTimeout(() => { lgSetBeat(4); }, 2950);             // the alive gate — warm light and the diya flare ignite
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); }, 2350); // the sketch converts — colour blooms in, the stage pushes in (waits for the 2.3 s ditto ribbon untie to clear the frame)
+  setTimeout(() => { lgSetBeat(4); }, 4050);             // the alive gate — warm light and the diya flare ignite
   setTimeout(() => {
   /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
      smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
@@ -1351,7 +1351,7 @@ function openGateway() {
   }, 3500); // Stage 2 Round 2: the JS dolly runs 3.4 s — the old 2.6 s removal
   // (matched to the retired CSS dolly) killed it before q≈0.85, so the
   // swell never fired and the hero was already gone at the 3.3 s end-sample
-  }, 3750); // re-choreography: the dolly starts only once the fort is alive
+  }, 4850); // re-choreography: the dolly starts only once the fort is alive (ribbon pass: +1.1 s for the ditto untie)
   }, 550); // Stage 8: close the seal-crack beat — everything above runs 550 ms after the seal breaks
 }
 openBtn.addEventListener('click', () => {

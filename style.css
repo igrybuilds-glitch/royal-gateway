@@ -632,8 +632,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   pointer-events: none; opacity: 0; transition: opacity .6s var(--ease-soft); }
 #s1.lg-b4 .lg-ribbon { opacity: 1; }
 .lg-band { position: absolute; top: 10px; width: 50%; height: 22px;
-  background: linear-gradient(180deg, #8a2a22 0%, #6e1b1b 45%, #571310 100%);
-  border-top: 2px solid var(--gold-2); border-bottom: 2px solid var(--gold-2);
+  background: linear-gradient(180deg, #f2d67c 0%, #e3ba4e 45%, #c9962e 78%, #a87b24 100%);
+  border-top: 2px solid #ffe9a8; border-bottom: 2px solid #8a6420;
   box-shadow: 0 4px 14px rgba(20,5,0,.45);
   transition: transform .7s var(--ease-settle), opacity .7s var(--ease-soft); }
 .lg-band--l { left: 0; transform-origin: 0 50%; }
@@ -643,9 +643,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Stage 8 Round 2: the bow was 124 px wide and the 96 px seal covered
    all but a sliver of it — a "grand bow" must show its loops either side
    of the seal, so the bow is now 172 px and sits higher on the band. */
-.bow-loop path { fill: #7c1d12; stroke: var(--gold-2); stroke-width: 2; }
-.bow-tail { fill: #6e1b1b; stroke: var(--gold-2); stroke-width: 1.5; }
-.bow-knot { fill: #571310; stroke: var(--gold-2); stroke-width: 2; }
+.bow-loop path { fill: #d9ab3c; stroke: #8a6420; stroke-width: 2; }
+.bow-tail { fill: #c9962e; stroke: #8a6420; stroke-width: 1.5; }
+.bow-knot { fill: #b98a26; stroke: #8a6420; stroke-width: 2; }
 .bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
 /* Stage 40 · F2: the bow was a perfect mirror — loops 51.5×40.7 identical,
    tails 20×42 identical (D4 getBBox), the one element on the cover that
@@ -671,15 +671,76 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='30'><g><circle cx='14' cy='10' r='9' fill='%23f59b23'/><circle cx='14' cy='10' r='4' fill='%23f7b733'/><circle cx='48' cy='20' r='7.5' fill='%23e08b1f'/><circle cx='48' cy='20' r='3.2' fill='%23f7d774'/><circle cx='80' cy='10' r='9' fill='%23f59b23'/><circle cx='80' cy='10' r='4' fill='%23f7b733'/><path d='M28 22 q8 -8 16 0 q-8 5 -16 0 Z' fill='%237a8b5a'/><path d='M62 9 q8 -7 15 0 q-7 5 -15 0 Z' fill='%237a8b5a'/><circle cx='110' cy='13' r='8' fill='%23e8912d'/><circle cx='110' cy='13' r='3.5' fill='%23f7b733'/><circle cx='146' cy='21' r='9.5' fill='%23f59b23'/><circle cx='146' cy='21' r='4' fill='%23f7d774'/><circle cx='180' cy='11' r='7.5' fill='%23e08b1f'/><circle cx='180' cy='11' r='3' fill='%23f7b733'/><path d='M124 24 q9 -9 18 0 q-9 6 -18 0 Z' fill='%236b7d4a'/><path d='M162 10 q7 -8 16 1 q-8 6 -16 -1 Z' fill='%237a8b5a'/></g></svg>");
   background-size: 192px 30px; background-repeat: repeat-x; opacity: .95;
   transition: opacity .7s var(--ease-soft) .1s; }
-/* the untie: bow loops spring open, the knot vanishes, the two band halves
-   part and drop with a silk swing (staggered 60 ms), the swag fades */
-#s1.ribbon-open .bow-loop--l { transform: rotate(-42deg) scale(.55); opacity: 0; }
-#s1.ribbon-open .bow-loop--r { transform: rotate(42deg) scale(.55); opacity: 0; }
-#s1.ribbon-open .bow-tail { transform: translateY(10px) scale(.7); opacity: 0; }
-#s1.ribbon-open .bow-knot { transform: scale(0); opacity: 0; }
-#s1.ribbon-open .lg-band--l { transform: translateX(-34%) translateY(26px) rotate(-7deg); opacity: 0; }
-#s1.ribbon-open .lg-band--r { transform: translateX(34%) translateY(26px) rotate(7deg); opacity: 0; transition-delay: 60ms; }
-#s1.ribbon-open .lg-swag { opacity: 0; }
+/* the untie — DITTO GARVITISHA (owner, 6 Dec ~13:02 IST): in their
+   opening film the knot loosens first, the bow tails slip down and out,
+   and only then do the two silk bands glide horizontally off the edges
+   of the envelope — slow, weighted, no pop, no bounce, no fade shortcut
+   (the bands LEAVE the frame; the fade lands only once they are gone).
+   One ease family throughout: cubic-bezier(.22,.8,.24,1). Total ribbon
+   beat 2.3 s; openGateway's later beats are timed from its end.
+   The class end-states below double as the reduced-motion result (the
+   RM block kills the animations and the untie becomes the old fade). */
+#s1.ribbon-open .lg-band, #s1.ribbon-open .bow-loop, #s1.ribbon-open .bow-tail,
+#s1.ribbon-open .bow-knot, #s1.ribbon-open .lg-swag { transition: none; }
+@keyframes rg-knot {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  25% { transform: scale(.84) rotate(-5deg); opacity: 1; }
+  55% { transform: scale(.62) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(.3) rotate(-10deg); opacity: 0; }
+}
+@keyframes rg-tail-l {
+  0% { transform: translate(0, 0) rotate(-1deg) scale(1, .86); opacity: 1; }
+  30% { transform: translate(-3px, 12px) rotate(-5deg) scale(1, .9); opacity: 1; }
+  65% { transform: translate(-12px, 36px) rotate(-11deg) scale(1, .94); opacity: 1; }
+  100% { transform: translate(-24px, 58px) rotate(-14deg) scale(1, .96); opacity: 0; }
+}
+@keyframes rg-tail-r {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1.14); opacity: 1; }
+  30% { transform: translate(3px, 12px) rotate(5deg) scale(1, 1.1); opacity: 1; }
+  65% { transform: translate(12px, 36px) rotate(11deg) scale(1, 1.05); opacity: 1; }
+  100% { transform: translate(24px, 58px) rotate(14deg) scale(1, 1); opacity: 0; }
+}
+@keyframes rg-loop-l {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+  18% { transform: translate(5px, 3px) rotate(15deg) scale(.8, .8); opacity: 1; }
+  42% { transform: translate(-4px, 8px) rotate(-6deg) scale(.6, .48); opacity: 1; }
+  74% { transform: translate(-34vw, 10px) rotate(-14deg) scale(.55, .42); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(-68vw, 12px) rotate(-18deg) scale(.5, .4); opacity: 0; }
+}
+@keyframes rg-loop-r {
+  0% { transform: translate(0, 1.5px) rotate(2deg) scale(1.06, 1.02); opacity: 1; }
+  18% { transform: translate(-5px, 3px) rotate(-13deg) scale(.85, .84); opacity: 1; }
+  42% { transform: translate(4px, 8px) rotate(6deg) scale(.64, .5); opacity: 1; }
+  74% { transform: translate(34vw, 10px) rotate(14deg) scale(.58, .44); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(68vw, 12px) rotate(18deg) scale(.53, .42); opacity: 0; }
+}
+@keyframes rg-band-l {
+  0% { transform: translateX(0); opacity: 1; }
+  26% { transform: translateX(0); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateX(-106%); opacity: 0; }
+}
+@keyframes rg-band-r {
+  0% { transform: translateX(0); opacity: 1; }
+  26% { transform: translateX(0); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translateX(106%); opacity: 0; }
+}
+@keyframes rg-swag {
+  0% { opacity: .95; }
+  50% { opacity: .95; }
+  100% { opacity: 0; }
+}
+#s1.ribbon-open .bow-knot { transform: scale(.3) rotate(-10deg); opacity: 0; animation: rg-knot 1.5s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .bow-tail--l { transform: translate(-24px, 58px) rotate(-14deg) scale(1, .96); opacity: 0; animation: rg-tail-l 1.7s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .bow-tail--r { transform: translate(24px, 58px) rotate(14deg) scale(1, 1); opacity: 0; animation: rg-tail-r 1.7s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .bow-loop--l { transform: translate(-68vw, 12px) rotate(-18deg) scale(.5, .4); opacity: 0; animation: rg-loop-l 2.3s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .bow-loop--r { transform: translate(68vw, 12px) rotate(18deg) scale(.53, .42); opacity: 0; animation: rg-loop-r 2.3s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .lg-band--l { transform: translateX(-106%); opacity: 0; animation: rg-band-l 2.3s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .lg-band--r { transform: translateX(106%); opacity: 0; animation: rg-band-r 2.3s cubic-bezier(.22,.8,.24,1) .06s forwards; }
+#s1.ribbon-open .lg-swag { opacity: 0; animation: rg-swag 1.6s var(--ease-soft) forwards; }
 /* ---------- Stage 8 · the sealed gates (Garvitisha × Lohagarh) ----------
    Two scalloped doors in deep maroon with hand-embroidered rose vines
    (hand-drawn SVG, never repeating, never symmetric), a silk ribbon bow
@@ -766,9 +827,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* the bow, re-dressed as silk: sheen gradients, a real shadow, and the
    handmade −1.5° tilt (never perfectly straight) */
 .lg-bow { transform: translateX(-50%) rotate(-1.5deg); filter: drop-shadow(0 6px 10px rgba(20,5,0,.5)); }
-.bow-loop path:not(.bow-sheen) { fill: url(#bow-silk); stroke: var(--gold-2); stroke-width: 2; }
+.bow-loop path:not(.bow-sheen) { fill: url(#bow-silk); stroke: #8a6420; stroke-width: 2; }
 .bow-sheen { fill: none; }
-.bow-tail { fill: url(#bow-silk); stroke: var(--gold-2); stroke-width: 1.5; }
+.bow-tail { fill: url(#bow-silk); stroke: #8a6420; stroke-width: 1.5; }
+.bow-knot { fill: url(#bow-silk); stroke: #8a6420; stroke-width: 2; }
 /* the wax seal — the tap target. Pressed imperfectly (the blob path is
    hand-drawn, slightly off-centre), maroon wax, gold ring, M&A monogram.
    It waits dimmed until both diyas are lit, then warms to full colour. */
@@ -2196,6 +2258,10 @@ body.eco .lg-colour { animation: none; }
   .lg-band, .lg-bow, .bow-loop, .bow-tail, .bow-knot, .lg-swag { transition: opacity .3s ease !important; }
   #s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r, #s1.ribbon-open .bow-loop--l,
   #s1.ribbon-open .bow-loop--r, #s1.ribbon-open .bow-tail { transform: none; }
+  /* Ribbon pass: the ditto untie keyframes are ceremony motion — off here */
+  #s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r, #s1.ribbon-open .bow-loop--l,
+  #s1.ribbon-open .bow-loop--r, #s1.ribbon-open .bow-tail--l, #s1.ribbon-open .bow-tail--r,
+  #s1.ribbon-open .bow-knot, #s1.ribbon-open .lg-swag { animation: none !important; }
   .lg-arch-line path { animation: none !important; }
   .banner.unrolled { animation: none !important; transform: none; opacity: 1; }
   .rv { opacity: 1; transform: none; transition: none; }
@@ -2633,3 +2699,29 @@ body.eco .couple-beat-img, body.eco .couple-beat-light { animation: none; }
   -webkit-backdrop-filter: blur(7px) saturate(1.12); backdrop-filter: blur(7px) saturate(1.12);
   border: 1px solid rgba(201,150,46,.55); border-radius: 16px; padding-top: 20px; padding-bottom: 20px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 32px rgba(110,27,27,.08); }
+
+/* ===== Ribbon pass · fresher air (owner, 6 Dec ~13:02 IST) =====
+   "Old look kam karna hai" — a subtle lightening, not a redesign: the
+   ground ivory goes brighter, the paper grain thins, the fixed side
+   mandalas sit lighter, sections breathe a little more, and the gold
+   highlight warms up. Royal theme, palette family and every text
+   colour are untouched (no contrast regressions); these rules win by
+   source order over the base definitions. */
+:root {
+  --ivory: #FAF5E7;
+  --gold-1: #F0D67C;
+  --grain-05: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.035'/></svg>");
+  --grain-06: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.045'/></svg>");
+  --grain-09: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.06'/></svg>");
+}
+body::before { opacity: .028; }
+#preloader { background: radial-gradient(120% 90% at 50% 30%, #fffaf0 0%, var(--ivory) 55%, #f3e9cb 100%); }
+.side-mandala { opacity: .26; }
+.section { padding: 100px 20px; }
+@media (max-width: 720px) {
+  .section { padding: 72px 14px; }
+}
+.hero-plaque { background:
+  radial-gradient(60% 100% at 50% 0%, rgba(232,160,168,.20), transparent 70%),
+  var(--grain-06),
+  linear-gradient(180deg, rgba(252,248,236,.97), rgba(244,233,205,.97)); }
