@@ -1943,10 +1943,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
 (function family() {
   const host = $('#family-groups');
   const groups = CONFIG.side === 'bride' ? [...CONFIG.family].reverse() : CONFIG.family;
-  groups.forEach((group) => {
+  groups.forEach((group, gi) => {
     const wrap = document.createElement('div'); wrap.className = 'family-group';
     const cards = group.members.map((m, j) => `
-      <figure class="member-card rv ${j % 2 === 0 ? 'rv--l' : 'rv--r'}">
+      <figure class="member-card rv ${j % 2 === 0 ? 'rv--l' : 'rv--r'}" style="--d:${340 + gi * 225 + j * 75}ms">
         <div class="member-frame">
           <div class="portrait portrait--flat" style="background-image:image-set(url('assets/${m.art}.avif') type('image/avif'), url('assets/${m.art}.webp') type('image/webp'))"></div>
           <div class="jaali-door jaali-door--left"></div>
@@ -1957,7 +1957,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <p class="member-name">${m.name}</p>
         </figcaption>
       </figure>`).join('');
-    wrap.innerHTML = `<h3 class="family-subhead rv"><span>${group.side}</span></h3><div class="member-grid">${cards}</div>`;
+    wrap.innerHTML = `<h3 class="family-subhead rv" style="--d:${260 + gi * 225}ms"><span>${group.side}</span></h3><div class="member-grid">${cards}</div>`;
     host.appendChild(wrap);
   });
   $$('.member-frame', host).forEach((f) => doorIO35.observe(f));
@@ -1988,7 +1988,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
           <div class="banner-rod"></div><div class="banner-pendant"></div>
         </div>
       </div>
-      <div class="date-side rv ${i % 2 === 1 ? 'rv--l' : 'rv--r'}"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
+      <div class="date-side rv ${i % 2 === 1 ? 'rv--l' : 'rv--r'}" style="--d:${300 + i * 105}ms"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
     host.appendChild(row);
     // ambient motes drift inside every banner cloth — starlight on silk,
     // a handful of pure-CSS spans per banner (positions/timing randomised)
