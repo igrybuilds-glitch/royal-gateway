@@ -1456,6 +1456,16 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    under the date's halo). Tight vertical inset here: no halo reaches
    the next element, and the ivory field still sits behind its own glyphs. */
 .closing-section .closing-script::before, .closing-section .closing-hash::before, .closing-section .closing-date::before, .closing-section .closing-venue::before, .closing-section .closing-bless::before { inset: -6px -64px; } /* Stage 24 · T3: the blessings lines were the only closing lines with no halo — 12px #7a6a58 over the mandala wash read ~2.8:1 on mobile (pixel-proven). They join the tight halo family; the two halos merge into one ivory field behind both lines, and each line's z-index:1 stacking context keeps its own text above the neighbour's halo. */
+/* Stage 42 · F1 round 4: the closing halos were the slicer, not the mandala.
+   Each halo's ::before spans its line's FULL-WIDTH block box (1400px) as a
+   ~95%-opaque ivory band, so the script/date/venue halos painted two cream
+   strips across the viewport and cut the side rosettes into three bands
+   (probe-s42f6: killing the halos made the disc profile continuous 135–191
+   with no cream gaps; the floor + recolour rounds had chased the wrong layer).
+   Shrink the five halo owners to their text width (fit-content, centred) so
+   each halo hugs its glyphs and clears the discs at the viewport edges.
+   Legibility is untouched — the halo still covers every glyph. */
+.closing-script, .closing-hash, .closing-date, .closing-venue, .closing-bless { width: fit-content; margin-left: auto; margin-right: auto; }
 .closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #5a3a26; margin-top: 9px; } /* Stage 32 · F1: 12px #7a6a58 over the mandala wash measured cr 2.9-3.1 both widths (halo on) — the client's required verbatim lines were the weakest text in the build. Deepened to the invite-body brown #5a3a26; target cr ≥ 4.5, re-measured. */
 .closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 @media (max-width: 600px) { .closing-rsvp { padding: 0 54px; line-height: 1.9; } } /* Stage 21 · T8: the one-line RSVP ran under the fixed corner buttons and clipped at both ends on 390px — side clearance + wrap */
@@ -1732,6 +1742,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .wishes-grid .wish-note:nth-child(3) { transform: rotate(-.7deg); }
 .wishes-grid .wish-note:nth-child(1)::before { left: 42%; }
 .wishes-grid .wish-note:nth-child(2)::before { left: 58%; }
+/* Stage 42 · F4: S39 varied the pins' PLACES (42/58/50%) but all three
+   kept the same 14px red dot — hand-pressed pins would never match in
+   size and colour too. Note 2 gets a smaller brass pin, note 3 a larger
+   deeper-red pin, each with its own top offset. */
+.wishes-grid .wish-note:nth-child(2)::before { width: 12px; height: 12px; margin-left: -6px; top: -6px;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #d9a441 45%, #8a6d1f 80%, #5e4a12); }
+.wishes-grid .wish-note:nth-child(3)::before { width: 16px; height: 16px; margin-left: -8px; top: -8px;
+  background: radial-gradient(circle at 35% 30%, #e87a7a, #b03030 45%, #6e1a24 80%, #4a0e16); }
 .wish-note.fresh { transform: rotate(-.4deg) scale(1.02); }
 .f-field, #f-wish { background: linear-gradient(180deg, rgba(255,240,200,.18), rgba(255,240,200,.06));
   border: 1px solid rgba(233,199,102,.55);

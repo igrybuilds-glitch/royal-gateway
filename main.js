@@ -539,7 +539,14 @@ fontsGate.then(ensureRevealIO);
     s13top = $('#s13').getBoundingClientRect().top + scrollY;
     const inRamp = clamp01((scrollY + innerHeight - s4top) / innerHeight);
     const outRamp = 1 - clamp01((scrollY + innerHeight - s13top) / innerHeight);
-    target = Math.min(inRamp, outRamp);
+    /* Stage 42 · F1 round 2: the 0.35 floor (~0.10 full-layer opacity) only made
+       the visible bands richer — the cream rings stayed invisible against the
+       cream ground and the discs still read as three horizontal slices (F1
+       profile unchanged from S41). At S9 the full layer is ~0.295 and the
+       rosettes read complete, so the closing needs ~0.25: floor raised to 0.85
+       (0.85 × 0.30 desktop / × 0.28 mobile). The crossfade still breathes
+       mid-page (0.25 at the ends vs 0.30 in the middle). */
+    target = Math.max(0.85, Math.min(inRamp, outRamp));
   }
   addEventListener('scroll', measure, { passive: true });
   addEventListener('resize', measure);
