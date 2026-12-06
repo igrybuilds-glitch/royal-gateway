@@ -638,6 +638,15 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .bow-tail { fill: #6e1b1b; stroke: var(--gold-2); stroke-width: 1.5; }
 .bow-knot { fill: #571310; stroke: var(--gold-2); stroke-width: 2; }
 .bow-loop, .bow-tail, .bow-knot { transform-box: fill-box; transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
+/* Stage 40 · F2: the bow was a perfect mirror — loops 51.5×40.7 identical,
+   tails 20×42 identical (D4 getBBox), the one element on the cover that
+   read as clean vector. Hand-tie it: the right loop sits a touch larger
+   and lower with a 2° droop, the right tail hangs longer, the left tail
+   shorter. The untie rules below still win on .ribbon-open (higher
+   specificity), so the open animation is untouched. */
+.lg-bow .bow-loop--r { transform: rotate(2deg) scale(1.06, 1.02) translateY(1.5px); }
+.lg-bow .bow-tail--r { transform: scaleY(1.14); }
+.lg-bow .bow-tail--l { transform: scaleY(.86) rotate(-1deg); }
 .lg-swag { position: absolute; left: 12%; right: 12%; top: 38px; height: 26px;
   /* Stage 9 · real marigolds, not dots: an SVG cluster (orange petals,
      yellow heart, green leaf between) repeated along the band.
@@ -2454,9 +2463,26 @@ body.eco .wishes-grid .wish-note:not(.fresh) { animation: none; }
    panel's scalloped parapet, the way the real fort's parapet lights
    run at night. The seal-break entry trace is queued with the entry
    rebuild (Stage 11); this is its controlled-geometry reprise. */
+/* Stage 40 · F1: the dome was the last flat digital surface — a 3-stop navy
+   gradient reading 51–55 luminance flat across its whole interior (D2).
+   The S38/S39 lacquer at night scale: moonlight pooling at the top, a
+   faint painted starfield (deterministic dots, never over the tiles), the
+   shared grain, and a slightly lifted top so the moonlight reads. Fairy
+   trace and tiles untouched. */
 .finale-night { position: relative; margin: 20px auto 6px; max-width: 402px; padding: 30px 8px 20px; overflow: hidden;
   border-radius: 130px 130px 16px 16px;
-  background: linear-gradient(180deg, #101a3d 0%, #1d2a55 52%, #2a1e3f 100%);
+  background:
+  radial-gradient(circle at 10% 12%, rgba(255,240,200,.7) 0 1.5px, rgba(255,240,200,0) 2.5px),
+  radial-gradient(circle at 22% 20%, rgba(255,240,200,.5) 0 1px, rgba(255,240,200,0) 2px),
+  radial-gradient(circle at 88% 10%, rgba(255,240,200,.65) 0 1.5px, rgba(255,240,200,0) 2.5px),
+  radial-gradient(circle at 78% 22%, rgba(255,240,200,.45) 0 1px, rgba(255,240,200,0) 2px),
+  radial-gradient(circle at 94% 30%, rgba(255,240,200,.5) 0 1px, rgba(255,240,200,0) 2px),
+  radial-gradient(circle at 5% 28%, rgba(255,240,200,.4) 0 1px, rgba(255,240,200,0) 2px),
+  radial-gradient(circle at 50% 6%, rgba(255,236,190,.8) 0 2px, rgba(255,236,190,0) 3.5px),
+  radial-gradient(120% 55% at 50% 0%, rgba(255,214,150,.20), rgba(255,214,150,0) 62%),
+  radial-gradient(70% 40% at 82% 88%, rgba(120,90,160,.18), rgba(120,90,160,0) 70%),
+  var(--grain-09),
+  linear-gradient(180deg, #18244e 0%, #1d2a55 52%, #2a1e3f 100%);
   box-shadow: inset 0 0 0 1px rgba(233,199,102,.42), inset 0 0 46px rgba(0,0,0,.5), 0 18px 38px rgba(30,16,40,.35); }
 .finale-night .script-h { color: #f3d98b; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
 .finale-trace { position: absolute; top: 7px; left: 5%; width: 90%; height: 22px; pointer-events: none; }
