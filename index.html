@@ -15,8 +15,8 @@
      stylesheet, so first paint never waits on a font CDN. -->
 <link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/lohagarh-line.avif" as="image" type="image/avif" fetchpriority="high">
-<link rel="preload" href="assets/lohagarh-colour.avif" as="image" type="image/avif" fetchpriority="high">
+<link rel="preload" href="assets/flow-sketch.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/flow-hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked is-loading">
@@ -148,6 +148,20 @@
         <div class="lg-swag"></div>
       </div>
       <div class="lg-diyaflare" aria-hidden="true"></div>
+      <!-- Flow integration (6 Dec): the generated ribbon film (Google
+           Flow, flow-assets/ribbon-untie-flow-1080p.mp4 — trimmed to the
+           untie + sketch-to-colour conversion, web-optimised) plays OVER
+           the ceremony on the seal tap: the gold bow unties and the
+           sketch fills with royal colour as one beat, then the film
+           dissolves into the alive gate and the dolly takes over. The
+           code ribbon ceremony runs unchanged beneath it, so a film that
+           has not buffered (or fails) simply never fades in and the
+           guest sees that ceremony instead. Warmed behind the cover by
+           main.js; never part of the load gate. Reduced motion: the
+           film is never loaded or played. -->
+      <div class="lg-ribbon-film" id="lg-film" aria-hidden="true">
+        <video id="flow-ribbon" muted playsinline preload="none" data-src="assets/flow-ribbon.mp4" poster="assets/flow-ribbon-poster.webp"></video>
+      </div>
       <!-- Stage 8 · the sealed gates (Garvitisha × Lohagarh): two scalloped
            doors in deep maroon with hand-embroidered rose vines (hand-drawn
            SVG, never repeating, never symmetric), arriving from the SIDES
@@ -467,12 +481,15 @@
        ~12:10 IST): the varmala moment at the real gate — the couple
        together, laughing, garlands in hand. Gentle ken-burns + breathing
        light only; the formal introductions follow below.
-       FLOW SLOT: when the Flow couple-interaction clip lands in
-       flow-assets/, it replaces the still inside this same frame —
-       data-flow-slot="couple-beat". -->
+       FLOW SLOT — FILLED (6 Dec): the Flow couple-interaction clip
+       (flow-assets/playful-couple.mp4, cropped to the couple and
+       web-optimised) is the living scene inside this same frame; the
+       painted still stays beneath it as the poster and the fallback.
+       main.js loads and plays it only as the section nears; eco and
+       reduced-motion guests keep the still. -->
   <figure class="couple-beat rv" data-flow-slot="couple-beat" style="--d:250ms">
     <div class="couple-beat-frame">
-      <div class="couple-beat-img" role="img" aria-label="Manuj and Angel exchanging garlands at the Lohagarh gate, laughing together"></div>
+      <video class="couple-beat-video" muted loop playsinline preload="none" data-src="assets/flow-couple.mp4" poster="assets/flow-couple-poster.webp" aria-label="Manuj and Angel at the Lohagarh gate — Angel teasing Manuj with a marigold garland, both laughing, petals in the air"></video>
       <div class="couple-beat-light" aria-hidden="true"></div>
     </div>
     <figcaption class="couple-beat-cap">…and in that laughter, forever began</figcaption>
@@ -523,6 +540,10 @@
   <p class="overline rv" style="--d:0ms">2 days of celebration</p>
   <h2 class="caps-h rv" style="--d:115ms">THE ROYAL FESTIVITIES</h2>
   <p class="divider divider--lines rv" style="--d:205ms">— ◆ —</p>
+  <figure class="darbar-fig rv" style="--d:250ms">
+    <div class="darbar-frame"><img src="assets/flow-darbar.webp" alt="The royal welcome at Lohagarh Fort — turhi musicians and a shower of petals greet the wedding procession at the gate" loading="lazy" width="1400" height="782"></div>
+    <figcaption class="darbar-cap">…the darbar rose to welcome them</figcaption>
+  </figure>
   <div class="timeline" id="timeline">
     <div class="timeline-line" aria-hidden="true"></div>
     <div class="timeline-road" aria-hidden="true"></div>

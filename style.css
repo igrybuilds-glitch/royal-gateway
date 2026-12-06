@@ -577,14 +577,15 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .lg-approach { background: url("assets/lohagarh-approach.webp") 50% 50% / cover no-repeat #e8d9b0;
   background-image: image-set(url("assets/lohagarh-approach.avif") type("image/avif"), url("assets/lohagarh-approach.webp") type("image/webp"));
   transform: translateY(12px) scale(1.06); transition: opacity .5s var(--ease-soft), transform 1.6s var(--ease-soft); }
-.lg-line { background: url("assets/lohagarh-line.webp") 50% 62% / cover no-repeat #f7f0de;
-  background-image: image-set(url("assets/lohagarh-line.avif") type("image/avif"), url("assets/lohagarh-line.webp") type("image/webp"));
+/* Flow integration (6 Dec): the cover sketch and the colour fort are the
+   generated matched pair (flow-assets/sketch.png + hero.png, web-optimised
+   WebP) — one composition, so the conversion is a true transformation.
+   Focal point is the gatehouse centre / arch mouth of the Flow art. */
+.lg-line { background: url("assets/flow-sketch.webp") 50% 56% / cover no-repeat #f7f0de;
   clip-path: inset(0 100% 0 0); transition: clip-path 1.6s var(--ease-settle), opacity .3s var(--ease-soft); }
-.lg-convert { background: url("assets/lohagarh-convert.webp") 50% 62% / cover no-repeat #f7f0de;
-  background-image: image-set(url("assets/lohagarh-convert.avif") type("image/avif"), url("assets/lohagarh-convert.webp") type("image/webp"));
+.lg-convert { background: url("assets/flow-hero.webp") 50% 56% / cover no-repeat #f7f0de;
   clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease-settle), opacity .3s var(--ease-soft); }
-.lg-colour { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
-  background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp"));
+.lg-colour { background: url("assets/flow-hero.webp") 50% 56% / cover no-repeat #e8d9b0;
   filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s var(--ease-soft) .9s, filter 1.2s var(--ease-soft) .9s; }
 /* Beat 0 — establishing: the aerial drifts down over the resort */
 #s1.lg-b0 .lg-aerial { opacity: 1; transform: scale(1.02); }
@@ -627,6 +628,16 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   0% { opacity: 0; transform: translateX(-120%) skewX(-12deg); }
   15% { opacity: 1; } 85% { opacity: 1; }
   100% { opacity: 0; transform: translateX(120%) skewX(-12deg); } }
+/* Flow integration (6 Dec) — the ribbon film layer: sits above every
+   hero layer (diyas z 6, cream wipe z 5) and below the fixed chrome.
+   Fades in over the cracking seal, plays once, then dissolves out as
+   the conversion blooms (film-out). The poster (tied bow) is the first
+   frame, so the layer never flashes black or empty. */
+.lg-ribbon-film { position: absolute; inset: 0; z-index: 8; pointer-events: none;
+  opacity: 0; transition: opacity .45s var(--ease-soft); background: #f6efe0; }
+.lg-ribbon-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+#s1.film-on .lg-ribbon-film { opacity: 1; }
+#s1.film-out .lg-ribbon-film { opacity: 0; transition: opacity .7s var(--ease-soft); }
 /* Beat 4 — the ribbon, dressed on the alive gate; it unties on Tap to Open */
 .lg-ribbon { position: absolute; left: 0; right: 0; top: 50%; height: 90px; z-index: 3;
   pointer-events: none; opacity: 0; transition: opacity .6s var(--ease-soft); }
@@ -974,8 +985,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: linear-gradient(180deg, #ddd0ae, #c9b98d 55%, #b3a075); border: 1px solid #8a7a58; border-radius: 2px;
   box-shadow: inset 0 1px 0 rgba(255,250,230,.7), inset 0 -1px 2px rgba(60,40,10,.35), 0 1px 3px rgba(60,40,10,.35); } /* Stage 21 · T2: crisp vector plaque over the raster one — positioned by JS from the cover math, so it stays glued at every zoom and viewport */
 .s2-plaque-chip span { font-family: "Cinzel", serif; font-weight: 700; color: #3d2f16; letter-spacing: .12em; /* Stage 21 · R2: .18em + height-sized font spilled LOHAGARH past the tablet */ text-shadow: 0 1px 0 rgba(255,245,220,.5); white-space: nowrap; }
-.s2-gate { background: url("assets/lohagarh-colour.webp") 50% 62% / cover no-repeat #e8d9b0;
-  background-image: image-set(url("assets/lohagarh-colour.avif") type("image/avif"), url("assets/lohagarh-colour.webp") type("image/webp")); }
+/* Flow integration (6 Dec): S2 opens on the same Flow colour fort the
+   entry converted into, so the veil handoff is frame-continuous. */
+.s2-gate { background: url("assets/flow-hero.webp") 50% 62% / cover no-repeat #e8d9b0; }
 .s2-arch { background-position: 50% 25%; background-color: #e8d9b0; /* Stage 26 · T1: 34% cropped the image's top ~330 rendered px and the carved LOHAGARH letters (which start at image-y ≈155, above the old crop boundary ≈228) were sliced at the viewport top at the settled desktop arch beat. 25% moves the crop boundary to image-y ≈175, so the apices clear. The plate rect (+5) was never the letters' position — Stages 22–25 measured the wrong thing. Mobile keeps its own 50% 6% override below. */
   /* Stage 10 · the carved LOHAGARH sign read as a dark smear: the plate
      sits a touch higher in frame (the carved band clears the viewport
@@ -2667,10 +2679,8 @@ body.eco .wishes-grid .wish-note:not(.fresh) { animation: none; }
 .couple-beat-frame { position: relative; aspect-ratio: 4 / 4.7; border-radius: 999px 999px 18px 18px;
   overflow: hidden; border: 1px solid rgba(201,150,46,.6);
   box-shadow: 0 26px 60px rgba(110,27,27,.20), inset 0 0 0 6px rgba(247,240,222,.55), inset 0 0 0 7px rgba(201,150,46,.45); }
-.couple-beat-img { position: absolute; inset: 0;
-  background: url("assets/couple-together.webp") 50% 42% / cover no-repeat;
-  background-image: image-set(url("assets/couple-together.avif") type("image/avif"), url("assets/couple-together.webp") type("image/webp"));
-  animation: couple-kenburns 17s ease-in-out infinite alternate; will-change: transform; }
+.couple-beat-video { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 60% 45%; background: #e8d9b0; display: block; }
 @keyframes couple-kenburns { from { transform: scale(1) translateY(0); } to { transform: scale(1.08) translateY(-1.6%); } }
 .couple-beat-light { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(95% 55% at 50% 28%, rgba(255,216,150,.30), rgba(255,216,150,0) 62%);
@@ -2678,10 +2688,18 @@ body.eco .wishes-grid .wish-note:not(.fresh) { animation: none; }
 @keyframes couple-breathe { from { opacity: .5; } to { opacity: .9; } }
 .couple-beat-cap { margin-top: 18px; text-align: center; font-family: "Great Vibes", cursive;
   font-size: clamp(26px, 6.4vw, 34px); color: var(--script, #a63a4b); }
-body.eco .couple-beat-img, body.eco .couple-beat-light { animation: none; }
+body.eco .couple-beat-light { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .couple-beat-img, .couple-beat-light { animation: none; }
+  .couple-beat-light { animation: none; }
 }
+/* Flow integration (6 Dec) — the royal welcome at the head of the
+   festivities: one framed painting, gold-ruled like the couple frame. */
+.darbar-fig { margin: 26px auto 36px; max-width: 860px; }
+.darbar-frame { border-radius: 16px; overflow: hidden; border: 1px solid rgba(201,150,46,.6);
+  box-shadow: 0 22px 48px rgba(110,27,27,.18), inset 0 0 0 5px rgba(247,240,222,.5), inset 0 0 0 6px rgba(201,150,46,.4); }
+.darbar-frame img { display: block; width: 100%; height: auto; }
+.darbar-cap { margin-top: 14px; text-align: center; font-family: "Great Vibes", cursive;
+  font-size: clamp(24px, 5.6vw, 32px); color: var(--script, #a63a4b); }
 
 /* --- glass: countdown tiles (frosted jharokha glass over the finale) --- */
 .tile { -webkit-backdrop-filter: blur(7px) saturate(1.25); backdrop-filter: blur(7px) saturate(1.25);
