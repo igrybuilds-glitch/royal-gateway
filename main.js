@@ -291,7 +291,7 @@ onTick((now) => {
      rule: everything is in before the guest arrives). AVIF where the browser
      supports it (~45% lighter), WebP otherwise; the format is sniffed with a
      1-pixel test image so the preloader fetches exactly what the page will. */
-  const AVIF_NAMES = ['lohagarh-aerial', 'lohagarh-approach', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'aravalli-footer', 'groom', 'bride',
+  const AVIF_NAMES = ['lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset', 'aravalli-footer', 'groom', 'bride',
     /* Stage 6 · jaali / banner-cloth / map-fallback moved here from WEBP_NAMES:
        their AVIF files exist (no alpha — verified by pix_fmt) and are
        10-37% lighter; the CSS image-set rules serve the same files. */
@@ -305,10 +305,9 @@ onTick((now) => {
      below). Saves ~883 KB (AVIF) / ~1.24 MB (WebP-only) off the gate. */
   const WEBP_NAMES = ['mandala-side', 'mandala-teal', 'lotus', 'seal', 'car-top',
     'banner-hardware',
-    'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan', // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
-    ...CONFIG.galleryCaptions.map((_, i) => `gallery-thumb-${i + 1}`)];
+    'icon-lotus', 'icon-palette', 'icon-butterfly', 'icon-rings', 'icon-elephant', 'desert-caravan']; // Pass 8: WebP-only — this ffmpeg's AVIF encoder drops the alpha plane (verified: decoded AVIF alpha is 255 everywhere), so the transparent caravan layer ships as WebP, never AVIF
   const total = AVIF_NAMES.length + WEBP_NAMES.length + 2; // + fonts + music
-  let done = 0, finished = false, lazyKick = () => {}; // lazyKick is assigned once the AVIF sniff resolves (below)
+  let done = 0, finished = false, lazyKick = () => {}, warmKick = () => {}; // both assigned once the AVIF sniff resolves (below)
   const bump = () => {
     done++;
     const p = Math.min(1, done / total);
@@ -322,6 +321,7 @@ onTick((now) => {
     if (pct) pct.textContent = '100%';
     if (ring) ring.style.strokeDashoffset = '0';
     lazyKick(); // Stage 1: the S2 chain starts loading now — it rides in during the S1 beats, not behind the gate
+    warmKick(); // Restored-build re-choreography: every non-cover asset streams in behind the sketch cover — the gate no longer waits for it
     setTimeout(() => {
       wrap.classList.add('done');
       document.body.classList.remove('is-loading');
@@ -353,8 +353,15 @@ onTick((now) => {
        without pulling them into the gate (AVIF_NAMES is the gate list). */
     const AVIF_LAZY = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'couple-lohagarh', 'shahi-road'];
     const fmt = (n) => `assets/${n}.${ok && (AVIF_NAMES.includes(n) || AVIF_LAZY.includes(n)) ? 'avif' : 'webp'}`;
-    const phaseA = ['lohagarh-aerial', 'lohagarh-line', 'lohagarh-convert', 'lohagarh-colour', 'palace-sunset'].map(fmt);
-    const phaseB = [...AVIF_NAMES, ...WEBP_NAMES].filter((n) => !phaseA.includes(fmt(n))).map(fmt);
+    /* Restored-build re-choreography (owner, 6 Dec): the gate waits ONLY
+       for the pencil sketch itself and the fonts — the conversion +
+       colour frames are warmed FIRST the moment the cover lands (the
+       earliest any guest can reach the conversion is ~3 s after the tap:
+       diya cascade + seal crack + the ribbon's own second), so they are
+       always in hand before the sketch needs to become the fort. */
+    const GATE = ['lohagarh-line'].map(fmt);
+    const WARM = ['lohagarh-convert', 'lohagarh-colour', ...AVIF_NAMES, ...WEBP_NAMES].map(fmt).filter((s) => !GATE.includes(s));
+    warmKick = () => { WARM.forEach((s) => { const i = new Image(); i.src = s; }); };
     const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     const musicReady = new Promise((res) => {
       const m = $('#bg-music');
@@ -368,7 +375,7 @@ onTick((now) => {
     // Fire in priority order within the same tick — the gateway's art is
     // requested first, the music last — but everything races in parallel over
     // HTTP/2 instead of waiting in a queue; the gate still waits for ALL of it.
-    const all = [...phaseA.map(loadOne), ...phaseB.map(loadOne), fontsReady.then(bump, bump), musicReady];
+    const all = [...GATE.map(loadOne), fontsReady.then(bump, bump)];
     /* Stage 1 · lazy: the S2 chain (named arch, corridor, courtyard) + the
        hand-painted couple portrait load during the S1 beats, NOT behind the
        preloader gate — by the time the guest scrolls to S2 they are in
@@ -539,7 +546,14 @@ fontsGate.then(ensureRevealIO);
     s13top = $('#s13').getBoundingClientRect().top + scrollY;
     const inRamp = clamp01((scrollY + innerHeight - s4top) / innerHeight);
     const outRamp = 1 - clamp01((scrollY + innerHeight - s13top) / innerHeight);
-    target = Math.min(inRamp, outRamp);
+    /* Stage 42 · F1 round 2: the 0.35 floor (~0.10 full-layer opacity) only made
+       the visible bands richer — the cream rings stayed invisible against the
+       cream ground and the discs still read as three horizontal slices (F1
+       profile unchanged from S41). At S9 the full layer is ~0.295 and the
+       rosettes read complete, so the closing needs ~0.25: floor raised to 0.85
+       (0.85 × 0.30 desktop / × 0.28 mobile). The crossfade still breathes
+       mid-page (0.25 at the ends vs 0.30 in the middle). */
+    target = Math.max(0.85, Math.min(inRamp, outRamp));
   }
   addEventListener('scroll', measure, { passive: true });
   addEventListener('resize', measure);
@@ -1162,11 +1176,10 @@ function lightDiya(btn, silent) {
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
     openBtn.classList.remove('is-waiting');
-    /* Stage 8 · the label names the seal (Garvitisha: "TAP THE SEAL TO
-       OPEN") — but only once the cover has assembled (Beat 5); before
-       that the seal is not on screen yet, so the label stays LIGHT THE
-       DIYAS and Beat 5 flips it (see lgSetBeat). */
-    if (lgBeat >= 5) tapLabel.textContent = S('tapSeal');
+    /* The label names the seal (Garvitisha: "TAP THE SEAL TO OPEN") the
+       moment the rite completes — the re-choreographed cover is assembled
+       from first paint, so the seal is already on screen. */
+    tapLabel.textContent = S('tapSeal');
   }
 }
 /* Ritual physics (Pass 5, research checklist #1/#4): a diya is lit by
@@ -1258,22 +1271,30 @@ function lgSetBeat(n) {
      becomes TAP THE SEAL TO OPEN now that the seal is on screen. */
   if (n >= 5 && ritualDone) tapLabel.textContent = S('tapSeal');
 }
+/* Restored-build re-choreography (owner, 6 Dec ~12:09 IST): the cover IS
+   the pencil sketch — seal, silk ribbon, names and the tap label are
+   assembled on it from first paint. No auto-played film before it and no
+   doors: the painted gate is the door. The ceremony happens AFTER the
+   tap, inside openGateway: the seal breaks → the ribbon unties → the
+   sketch converts into the living fort → the dolly carries the guest
+   through the gate into the invitation. */
+function lgSetCover() {
+  const hero = $('#s1');
+  if (!hero) return;
+  lgSetBeat(2); // the sketch, drawn — the arch line strokes itself once
+  hero.classList.add('lg-cover');
+  if (ritualDone) tapLabel.textContent = S('tapSeal');
+}
 function lgSkipToAlive() {
   lgTimers.forEach(clearTimeout); lgTimers.length = 0;
   const hero = $('#s1');
   if (!hero) return;
   hero.classList.add('lg-instant');
-  lgSetBeat(5); // Stage 8: skipping lands on the assembled cover (doors closed, seal on) — never a half-painted gate, never half-open doors
+  lgSetCover(); // skipping lands on the assembled sketch cover — never a half-painted gate
 }
 function startLohagarhBeats() {
   if (!$('#s1')) return;
-  if (REDUCED) { lgSetBeat(5); return; }
-  lgSetBeat(0);
-  lgLater(() => lgSetBeat(1), 2600);                       // Beat 1 — approach
-  lgLater(() => { lgSetBeat(2); sfxPencil(); }, 4200);     // Beat 2 — the sketch draws
-  lgLater(() => { lgSetBeat(3); sfxBloom(); }, 6100);      // Beat 3 — sketch → 3D colour
-  lgLater(() => lgSetBeat(4), 8100);                       // Beat 4 — alive gate + ribbon
-  lgLater(() => lgSetBeat(5), 9600);                       // Beat 5 — Stage 8: the sealed gates close over the gate (doors in from the sides, seal + plaque land)
+  lgSetCover(); // the cover is the first thing the guest sees — nothing plays before it
 }
 function openGateway() {
   if (opened) return; opened = true;
@@ -1283,27 +1304,30 @@ function openGateway() {
      moves. The rest of the ceremony runs 550 ms later, so the crack is
      a beat, not a frame. */
   hero.classList.add('seal-cracked');
+  hero.classList.add('lg-opening'); // re-choreography: the cover UI holds through the whole ceremony
   sfxCrack();
   setTimeout(() => {
-  /* Stage 1: a guest tapping open early jumps straight to the alive gate
-     (lg-instant freezes the beat transitions so no half-drawn sketch is
-     ever caught mid-dolly); the ribbon unties with its silk sound, and
-     the dolly runs exactly as before. */
-  lgSkipToAlive();
-  /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
-     smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
-     the CSS transitions on the two dolly layers are already off and the
-     stylesheet's 1.24 scale can never snap in ahead of the ticker. */
-  hero.classList.add('dolly-js');
+  /* Restored-build re-choreography: the ceremony runs AFTER the tap, in
+     the owner's order — the ribbon unties over the sketch, the sketch
+     converts into the living fort (colour, depth, igniting light), and
+     only then does the dolly carry the guest through the gate. Sequenced
+     beats, one at a time; nothing piles up. */
+  hero.classList.remove('lg-cover');
   hero.classList.add('ribbon-open');
-  hero.classList.add('doors-open'); // Stage 8: the sealed gates part from the sides as the camera pushes in
   sfxSilk();
-  sfxSlide(); // the doors parting — a soft slide under the silk
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
   /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
      once the hero is gone (below, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); }, 1250); // the sketch converts — colour blooms in, the stage pushes in
+  setTimeout(() => { lgSetBeat(4); }, 2950);             // the alive gate — warm light and the diya flare ignite
+  setTimeout(() => {
+  /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
+     smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
+     the CSS transitions on the two dolly layers are already off and the
+     stylesheet's 1.24 scale can never snap in ahead of the ticker. */
+  hero.classList.add('dolly-js');
   hero.classList.add('open');
   startDolly();
   startMusic();
@@ -1327,6 +1351,7 @@ function openGateway() {
   }, 3500); // Stage 2 Round 2: the JS dolly runs 3.4 s — the old 2.6 s removal
   // (matched to the retired CSS dolly) killed it before q≈0.85, so the
   // swell never fired and the hero was already gone at the 3.3 s end-sample
+  }, 3750); // re-choreography: the dolly starts only once the fort is alive
   }, 550); // Stage 8: close the seal-crack beat — everything above runs 550 ms after the seal breaks
 }
 openBtn.addEventListener('click', () => {
@@ -2151,6 +2176,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
 /* ---------------- S9 gallery carousel ---------------- */
 (function gallery() {
   const host = $('#carousel'), thumbs = $('#thumbs'), ribbon = $('#caption-ribbon');
+  if (!host) return; // the invented-scenery gallery was cut from the page (owner: no imaginary imagery, wedding-first) — nothing to build
   const N = CONFIG.galleryCaptions.length;
   const slides = CONFIG.galleryCaptions.map((cap, i) => {
     const d = document.createElement('div'); d.className = 'slide';
