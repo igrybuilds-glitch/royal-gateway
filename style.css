@@ -2799,3 +2799,77 @@ body::before { opacity: .028; }
    2.2 s fade-out over it IS the conversion, mid-dolly. */
 #s1.lg-b3 .lg-convert { opacity: 0; }
 .hero-zoom { transform-origin: 42% 60%; }
+
+/* ===== Ribbon Garvitisha pass (owner verdict #5, 6 Dec ~22:47 IST) =====
+   His words: the ribbon must be GARVITISHA'S ribbon — the flat vector bow
+   read as "same as before", so the bow is now REAL GOLD SILK: one lush
+   photographed bow (full loops with true folds and specular silk light, a
+   wrapped knot, long swallow-tail ribbons), keyed to alpha and split at
+   the knot into two halves (.bow-half--l / --r) so the untie can still be
+   hand-choreographed exactly like Garvitisha's opening film: the knot
+   loosens first, the loops collapse flat toward the band line, the tails
+   slip down-and-out WITH their loops (no more floating darts), and the
+   halves glide fully off the screen edges with the bands — opacity held
+   to 92%, no fade shortcut. One ease family, 3.4 s, transform/opacity
+   only; openGateway's beats (gates at 3.6 s) are unchanged. The maroon
+   M&A seal sits on the knot and hides the split seam. The band is poured
+   deeper satin gold to sit with the silk. Nothing else on the page moves. */
+.lg-bow { width: 252px; height: auto; aspect-ratio: 768 / 902; top: -140px;
+  transform: translateX(-50%) rotate(-1deg);
+  filter: drop-shadow(0 10px 14px rgba(20,5,0,.45)); }
+@media (min-width: 900px) {
+  .lg-bow { width: 344px; top: -193px; }
+}
+.bow-half { position: absolute; inset: 0; display: block;
+  background: url("assets/bow-gold.webp") center / 100% 100% no-repeat;
+  transform-origin: 50% 48.7%;
+  transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
+.bow-half--l { clip-path: inset(0 49.7% 0 0); }
+.bow-half--r { clip-path: inset(0 0 0 50.3%); }
+/* the knot wrap itself: a centre strip of the same silk that stays while
+   the knot loosens, so the middle never notches open between the halves;
+   it shrinks and turns like Garvitisha's knot coming undone, and is gone
+   before the halves start their glide. On the cover it hides entirely
+   behind the M&A seal. */
+.bow-knotstrip { position: absolute; inset: 0; display: block;
+  background: url("assets/bow-gold.webp") center / 100% 100% no-repeat;
+  clip-path: inset(0 43.5% 0 43.5%); transform-origin: 50% 48.7%;
+  transition: transform .3s var(--ease-spring), opacity .3s var(--ease-soft); }
+@keyframes rg-knotstrip {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  30% { transform: scale(.82) rotate(-4deg); opacity: 1; }
+  52% { transform: scale(.58) rotate(-8deg); opacity: 1; }
+  68% { transform: scale(.44) rotate(-10deg); opacity: 0; }
+  100% { transform: scale(.4) rotate(-10deg); opacity: 0; }
+}
+#s1.ribbon-open .bow-knotstrip { transform: scale(.4) rotate(-10deg); opacity: 0; transition: none;
+  animation: rg-knotstrip 3.4s cubic-bezier(.22,.8,.24,1) forwards; }
+.lg-band { background: linear-gradient(180deg, #f7e08e 0%, #eec95f 26%, #dfae42 48%, #c9962e 72%, #a87b24 92%, #8a6420 100%);
+  box-shadow: 0 5px 16px rgba(20,5,0,.5), inset 0 1px 0 rgba(255,243,207,.85), inset 0 -2px 3px rgba(90,58,10,.55); }
+@keyframes rg-half-l {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+  16% { transform: translate(5px, 2px) rotate(3deg) scale(.93, .9); opacity: 1; }
+  40% { transform: translate(-3px, 10px) rotate(-5deg) scale(.6, .44); opacity: 1; }
+  72% { transform: translate(-36vw, 13px) rotate(-11deg) scale(.56, .42); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(-70vw, 15px) rotate(-14deg) scale(.52, .4); opacity: 0; }
+}
+@keyframes rg-half-r {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+  16% { transform: translate(-5px, 2px) rotate(-3deg) scale(.93, .9); opacity: 1; }
+  40% { transform: translate(3px, 10px) rotate(5deg) scale(.6, .44); opacity: 1; }
+  72% { transform: translate(36vw, 13px) rotate(11deg) scale(.56, .42); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(70vw, 15px) rotate(14deg) scale(.52, .4); opacity: 0; }
+}
+#s1.ribbon-open .bow-half { transition: none; }
+#s1.ribbon-open .bow-half--l { transform: translate(-70vw, 15px) rotate(-14deg) scale(.52, .4); opacity: 0;
+  animation: rg-half-l 3.4s cubic-bezier(.22,.8,.24,1) forwards; }
+#s1.ribbon-open .bow-half--r { transform: translate(70vw, 15px) rotate(14deg) scale(.52, .4); opacity: 0;
+  animation: rg-half-r 3.4s cubic-bezier(.22,.8,.24,1) .06s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  #s1.ribbon-open .bow-half--l, #s1.ribbon-open .bow-half--r { animation: none !important;
+    transition: opacity .3s ease !important; }
+  #s1.ribbon-open .bow-knotstrip { animation: none !important;
+    transition: opacity .3s ease !important; }
+}
