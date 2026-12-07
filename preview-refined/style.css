@@ -2873,8 +2873,10 @@ body::before { opacity: .028; }
 /* ===== Entry-door pass (owner spec, 7 Dec ~13:33 IST) =====
    Three changes, entry only — the rest of the page is untouched.
    (1) THE SEAL LEAVES LIKE GARVITISHA'S: on the tap the M&A seal no
-   longer vanishes instantly — it lifts, tilts and slides up and away
-   over 1.15 s while the golden ribbon begins its untie beneath it.
+   longer vanishes instantly — it lifts, tips and slides up and away
+   in staged keyframes, rotating to 40° over 3.2 s, while the golden
+   ribbon begins its untie beneath it from +1.5 s (their overlap —
+   owner, 23:47 IST: the ribbon opening mirrors their choreography).
    (2) THE DOORS OPEN LIKE DOORS: the two sketch gate panels stop
    sliding sideways and SWING INWARD on hinges at the screen edges —
    rotateY under perspective, 2.3 s on a weighted friction ease (slow
@@ -2885,11 +2887,13 @@ body::before { opacity: .028; }
    switched off, so exactly ONE motion — the camera — is alive. */
 @keyframes rg-seal-away {
   0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-  30% { transform: translate(-46%, -60%) scale(.97) rotate(3deg); opacity: 1; }
-  100% { transform: translate(-36%, -128%) scale(.9) rotate(7deg); opacity: 0; }
+  20% { transform: translate(-47%, -57%) scale(.98) rotate(7deg); opacity: 1; }
+  48% { transform: translate(-39%, -79%) scale(.95) rotate(19deg); opacity: 1; }
+  76% { transform: translate(-18%, -113%) scale(.92) rotate(32deg); opacity: .92; }
+  100% { transform: translate(4%, -152%) scale(.9) rotate(40deg); opacity: 0; }
 }
 #s1.lg-opening.ribbon-open .seal-btn { opacity: 1 !important;
-  animation: rg-seal-away 1.15s cubic-bezier(.3,.6,.3,1) forwards; }
+  animation: rg-seal-away 3.2s cubic-bezier(.3,.55,.3,1) forwards; }
 #s1.lg-opening.ribbon-open .tap-label { transition: opacity .5s ease; }
 .lg-gates { perspective: 1150px; perspective-origin: 50% 46%; }
 .lg-gate { transition: transform 2.3s cubic-bezier(.32,.52,.24,1), opacity .55s ease 1.8s;
@@ -3195,27 +3199,40 @@ body { background-color: #f2e8d3;
 #s1.lg-b3 .lg-stage, #s1.lg-b4 .lg-stage { transform: none; }
 
 /* --- RIBBON · GARVITISHA PACING (owner, 7 Dec 22:32 IST: "ribbon same
-   as Isha Garvitisha wala kar de") ---
-   Their untie (from the study): the seal leaves first, slowly; the
-   knot LOOSENS before anything glides; only then do the ribbon ends
-   travel to the sides. Our photographed bow + bands keep their staged
-   keyframes — what changes is the pacing: the knot's loosen gets its
-   own clear beat, the halves wait for it, the bands glide last, and
-   the whole untie breathes over ~4 s instead of ~3. The seal's exit
-   slows to match (1.15 s → 1.7 s). And "TAP TO OPEN" — already an
-   ivory pill riding the ribbon under the knot — is finally switched
-   ON for the cover (it was opacity-gated to a beat class the cover
-   never reaches, so the owner's recording shows no label at all);
-   it fades as the untie begins. --- */
-#s1.ribbon-open .bow-knotstrip { animation-duration: 3.6s; }
-#s1.ribbon-open .bow-half--l { animation-duration: 3.6s; animation-delay: .45s; }
-#s1.ribbon-open .bow-half--r { animation-duration: 3.6s; animation-delay: .51s; }
-#s1.ribbon-open .lg-band--l { animation-duration: 3.4s; animation-delay: .55s; }
-#s1.ribbon-open .lg-band--r { animation-duration: 3.4s; animation-delay: .61s; }
-#s1.ribbon-open .lg-swag { animation-duration: 2.4s; animation-delay: .3s; }
-#s1.lg-opening.ribbon-open .seal-btn { animation-duration: 1.7s; }
+   as Isha Garvitisha wala kar de"; sharpened 23:47 IST: the opening
+   animation mirrors their choreography — "kuch crazy soch") ---
+   Their structure (from the study): the seal pulses on the knot;
+   on the tap it exits over ~3.2 s in staged keyframes rotating to
+   ~40°, and the untie begins UNDER it at +1.5 s — overlap, not
+   sequence-after-sequence. Our photographed bow + bands keep their
+   staged keyframes; the pacing below now tracks theirs (see the
+   RETIMED note on the values). And "TAP TO OPEN" — the ivory pill
+   riding the ribbon under the knot — is switched ON for the cover
+   (it was opacity-gated to a beat class the cover never reaches,
+   so the owner's recording showed no label at all); it fades as
+   the ceremony begins. --- */
+/* RETIMED 23:47 IST — Garvitisha's overlap structure, tracked to
+   their timings: the seal's exit runs the full 3.2 s; the untie
+   begins UNDER the still-departing seal at +1.5 s (knot loosens
+   first), the bow halves follow at +2.0 s, the bands glide last
+   from +2.5 s; the untie is done by ~5.1 s and the doors take
+   their cue from it (codeCeremony: gates at 4.6 s). */
+#s1.ribbon-open .bow-knotstrip { animation-duration: 2.6s; animation-delay: 1.5s; }
+#s1.ribbon-open .bow-half--l { animation-duration: 2.8s; animation-delay: 2s; }
+#s1.ribbon-open .bow-half--r { animation-duration: 2.8s; animation-delay: 2.06s; }
+#s1.ribbon-open .lg-band--l { animation-duration: 2.6s; animation-delay: 2.5s; }
+#s1.ribbon-open .lg-band--r { animation-duration: 2.6s; animation-delay: 2.56s; }
+#s1.ribbon-open .lg-swag { animation-duration: 1.8s; animation-delay: 1.9s; }
+#s1.lg-opening.ribbon-open .seal-btn { animation-duration: 3.2s; }
 #s1.lg-cover .tap-label { opacity: 1; }
 #s1.lg-opening .tap-label { opacity: 0; }
+/* the seal breathes on the knot while it waits — Garvitisha's 2.6 s
+   pulse with a breathing halo (our ring was a faster 1.6 s) */
+.seal-svg { transform-origin: 50% 50%; animation: seal-breathe 2.6s ease-in-out infinite; }
+@keyframes seal-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+.seal-btn:not(.is-waiting)::after { animation-duration: 2.6s; }
+#s1.ribbon-open .seal-svg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .seal-svg { animation: none; } }
 
 /* --- First scenes · S2 arch frame (owner, 7 Dec 22:29 IST) ---
    A soft cusped-arch light-fall at the journey stage's edges: the guest
@@ -3292,25 +3309,53 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 .s2-gatewarm { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
   background: radial-gradient(85% 62% at 50% 60%, rgba(255,198,110,.5), rgba(255,198,110,0) 68%); }
 
-/* --- ENTRY · the camera glide (a film, staged-loaded after the tap) --- */
-.entry-glide { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
-  transition: opacity .55s ease; background: #1a0f08; }
-.entry-glide video { width: 100%; height: 100%; object-fit: cover; display: block; }
-#s1.glide-in .entry-glide { opacity: 1; }
-/* when the couple arrive, the film's last frame recedes into a soft
-   backdrop (the capture showed the painted couple looming at full
-   strength behind the real photographs — two couples competing).
-   The painting becomes atmosphere; the real Manuj & Angel own it. */
-#s1.meet-in .entry-glide, #s1.meet-join .entry-glide, #s1.title-in .entry-glide { opacity: .22; transition-duration: 1.4s; }
+/* --- ENTRY · the walk-in (real-photo depth layers, staged-loaded at
+   the tap — Entry V5, owner 23:46 IST: walk-in yes, film no) ---
+   Three real Lohagarh photographs: the gatehouse, its two stone
+   bastions as foreground pillars, and the courtyard inside. The
+   pillars sweep outward past the frame edges (the passing-through
+   cue), the gate scene drifts a breath upward, then the courtyard
+   crossfades in still settling forward. Translation + opacity
+   ONLY — no scale ever touches a plate. */
+.entry-walk { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
+  transition: opacity .55s ease; background: #1a0f08; overflow: hidden; }
+#s1.walk-in .entry-walk { opacity: 1; }
+.walk-scene { position: absolute; inset: 0; }
+.walk-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.walk-scene--gate { transition: transform 5.6s cubic-bezier(.25,.6,.3,1), opacity 1.15s ease; }
+#s1.walk-pass .walk-scene--gate { transform: translateY(-1.8%); }
+#s1.walk-arrive .walk-scene--gate { opacity: 0; }
+/* the courtyard plate is a wide panorama (pavilion left, palace
+   right): a centre slice would show only sky and lawn, so the scene
+   rides in a wider-than-viewport layer and PANS across the whole
+   photograph as it arrives — pavilion first, palace as it settles.
+   Translation only, like everything else in the walk. */
+.walk-scene--court { z-index: 1; width: 178%; left: -39%; opacity: 0; transform: translateY(2.2%) translateX(5.5%);
+  transition: opacity 1.15s ease, transform 4.4s cubic-bezier(.25,.6,.3,1); }
+.walk-scene--court img { object-position: 50% 68%; }
+#s1.walk-arrive .walk-scene--court { opacity: 1; transform: translateY(0) translateX(-5.5%); }
+.walk-pillar { position: absolute; top: 0; bottom: 0; z-index: 2; width: 37vw; max-width: 300px;
+  transition: transform 2.8s cubic-bezier(.55,.06,.75,.4), opacity .7s ease 2.15s; }
+.walk-pillar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.walk-pillar--l { left: -5vw; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 98%); mask-image: linear-gradient(90deg, #000 62%, transparent 98%); }
+.walk-pillar--r { right: -5vw; -webkit-mask-image: linear-gradient(-90deg, #000 62%, transparent 98%); mask-image: linear-gradient(-90deg, #000 62%, transparent 98%); }
+#s1.walk-pass .walk-pillar--l { transform: translateX(-118%); opacity: 0; }
+#s1.walk-pass .walk-pillar--r { transform: translateX(118%); opacity: 0; }
+.walk-shade { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(105% 82% at 50% 44%, rgba(0,0,0,0) 58%, rgba(26,10,2,.38) 100%); }
+/* when the couple arrive, the courtyard recedes (the meet's own
+   backdrop layer owns that beat — the two-couples fix, kept) */
+#s1.meet-in .entry-walk, #s1.meet-join .entry-walk, #s1.title-in .entry-walk { opacity: .22; transition-duration: 1.4s; }
 
-/* --- ENTRY · the couple meet (the real Manuj & Angel) --- */
+/* --- ENTRY · the couple meet (the painted Manuj & Angel — the real
+   photographs live ONLY in the S6 couple section; owner, 23:44 IST) --- */
 .entry-meet { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0;
   transition: opacity .7s ease; }
 #s1.meet-in .entry-meet, #s1.meet-join .entry-meet, #s1.title-in .entry-meet { opacity: 1; }
 .em-back { position: absolute; inset: 0;
   background: url("assets/m/couple-lohagarh.webp") center 42% / cover no-repeat #2c1a10;
-  /* static depth-of-field: the painting softens once (one paint, no
-     animation) so the real photographs stay the sharp subject */
+  /* static depth-of-field: the backdrop painting softens once (one
+     paint, no animation) so the painted portrait cards stay sharp */
   filter: blur(2.5px) brightness(.94); transform: scale(1.05); }
 .em-back::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(92% 72% at 50% 46%, rgba(20,6,0,.18) 42%, rgba(20,6,0,.52) 100%); }

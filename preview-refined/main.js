@@ -1340,35 +1340,39 @@ function startLohagarhBeats() {
    it. The separate cream `wipe` step is also retired: on the owner's
    recording it read as a long blank cream frame; the veil handoff
    below already covers the seam on its own. */
-/* ================= ENTRY V4 (owner, 7 Dec ~22:50 IST) =================
-   Supersedes the in-place dissolve shipped an hour earlier. His words:
-   the entry was "bakwas" — gates open and the CAMERA GOES INSIDE,
-   automatically; inside, the bride and groom come toward each other;
-   only THEN does the text land ("The Wedding Celebration of…").
-     1 · seal lifts/slides + the ONE golden ribbon unties (Garvitisha
-         pacing, as shipped in the V3 prototype — untouched);
-     2 · the sketch doors swing inward on their hinges; as they open,
-         Beat 3 raises the colour gate in the doorway and the pencil
-         treatment begins its fade;
-     3 · THE GLIDE: a pre-rendered film of the build's own Lohagarh
-         plates (gate -> approach -> Shahi Road -> corridor ->
-         courtyard -> the couple at the gate) fades in over the
-         doorway and plays — one hardware-decoded video layer, the
-         entering-the-resort feel with NO live transform on any large
-         painting (the crude scale-zoom stays dead). Garvitisha's
-         doctrine exactly: the big motion is a film; staged loading —
-         the file is only requested after the tap, and the ribbon +
-         doors buy its buffering time, as their intro film does;
-     4 · THE MEET: the film lands on the couple painting; the REAL
-         Manuj and Angel (owner-supplied photos, 23:00 IST) slide
-         toward each other over it and meet in one glow pulse;
+/* ================= ENTRY V5 (owner, 7 Dec, late) =================
+   V4's shape, two owner corrections applied: (23:44) the real couple
+   photographs live ONLY in S6 — the meet is the painted couple, as
+   before; (23:46) "walk-in rakho, par film ki jagah kuch aur socho"
+   — the walk-in stays, the pre-rendered film goes; (23:47) the
+   ribbon's opening mirrors Garvitisha's choreography.
+     1 · THE RIBBON, their choreography: the M&A seal breathes on
+         the knot (2.6 s pulse + halo); on the tap it exits over
+         3.2 s in staged keyframes rotating to 40°, and the golden
+         ribbon begins its untie UNDER the departing seal at
+         +1.5 s — knot loosens first, bow halves follow, bands
+         glide last (done ~5.1 s). Music starts on the tap itself.
+     2 · the sketch doors swing inward on their hinges as the bands
+         finish; Beat 3 raises the colour gate in the doorway and
+         the pencil treatment begins its fade;
+     3 · THE WALK-IN: real Lohagarh photographs as depth layers
+         fade in over the doorway — the gatehouse, its two stone
+         bastions sweeping past the frame edges as foreground,
+         then the courtyard inside. Translation + crossfades only;
+         NO scale ever touches a plate (the crude scale-zoom stays
+         dead). Staged loading — the layers are requested only at
+         the tap, and the ribbon + doors buy their loading time,
+         as Garvitisha's staged intro does;
+     4 · THE MEET: the walk arrives inside; the PAINTED Manuj and
+         Angel slide toward each other and meet in one glow pulse
+         (the real photographs live only in S6 — 23:44 IST);
      5 · THE TITLE lands last — "THE WEDDING CELEBRATION OF /
          Manuj & Angel" written in over the couple — never before;
      6 · the veil handoff into S2 (unchanged mechanics).
-   Failure design (also Garvitisha's): if the film errors, stalls or
-   is refused, timers carry the guest to the couple beat regardless —
-   nobody is ever trapped in the doorway. A second tap on the hero
-   (after the first second) skips straight to the invitation.
+   Failure design: the walk-in is timer-driven — no media event is
+   ever waited on, so nothing can stall the arrival; nobody is ever
+   trapped in the doorway. A second tap on the hero (after the
+   first second) skips straight to the invitation.
    Reduced motion: no ceremony at all — openGateway hands off at once. */
 const entryTimers = [];
 let entryFinished = false;
@@ -1380,8 +1384,6 @@ function clearEntryTimers() { entryTimers.forEach(clearTimeout); entryTimers.len
 function finishEntry(hero, hadFocus) {
   if (entryFinished) return; entryFinished = true;
   clearEntryTimers();
-  const gv = $('#entry-glide-video');
-  if (gv) { try { gv.pause(); } catch (e) {} }
   // veil-dissolve handoff: an ivory veil covers the seam, the hero is
   // removed beneath it, and the veil lifts to reveal the sunrise scene
   const veil = $('#veil');
@@ -1406,46 +1408,44 @@ function coupleMeet(hero, hadFocus) {
   entryLater(() => finishEntry(hero, hadFocus), 5800);       // the title holds, then the veil
 }
 
-function beginGlide(hero, hadFocus) {
+function beginWalk(hero, hadFocus) {
   if (entryFinished) return;
   hero.classList.add('dolly-js');   // legacy hook only: rests the petal canvas + the gate painting's own drift during the entry — no transform is driven under it
   hero.classList.add('open');
   startDissolve();
-  startMusic();
-  const gv = $('#entry-glide-video');
   let met = false;
   const startMeet = () => { if (!met) { met = true; coupleMeet(hero, hadFocus); } };
-  if (gv && !REDUCED) {
-    if (!gv.getAttribute('src') && gv.dataset.src) gv.src = gv.dataset.src;
-    gv.addEventListener('ended', startMeet, { once: true });
-    gv.addEventListener('error', startMeet, { once: true });
-    const pv = gv.play();
-    if (pv && pv.catch) pv.catch(() => {});   // a refused film must never stall the entry — the fallback timer carries on
-    hero.classList.add('glide-in');
-    entryLater(startMeet, 8400);   // fallback: the clip runs 5.9 s; if 'ended' never lands, the meet still does
-  } else {
-    entryLater(startMeet, 400);    // reduced motion / no film element: straight to the couple
-  }
+  hero.classList.add('walk-in');                          // the real gatehouse fades up in the doorway
+  entryLater(() => hero.classList.add('walk-pass'), 200);    // the bastions sweep past the frame edges — we are through the gate
+  entryLater(() => hero.classList.add('walk-arrive'), 3100); // the courtyard crossfades in, still settling forward
+  entryLater(startMeet, 5900);                            // the journey arrives at the painted couple
 }
 
 function codeCeremony(hero, hadFocus) {
   hero.classList.add('ribbon-open');
   sfxSilk();
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
+  startMusic(); // Garvitisha: the music starts on the tap itself, not minutes into the ceremony
   primeCoupleVideo(); // the couple clip is primed inside this tap's own gesture (see the couple block below)
-  entryLater(() => { hero.classList.add('gates-open'); }, 3600); // the doors begin as the ribbon's tails leave (Garvitisha overlap — their film starts while the seal is still sliding)
-  entryLater(() => { lgSetBeat(3); sfxBloom(); }, 4700);         // the colour gate rises in the doorway, the pencil begins to melt
-  entryLater(() => { beginGlide(hero, hadFocus); }, 5450);       // the camera starts through the doorway
-  entryLater(() => { lgSetBeat(4); }, 6300);                     // the alive gate — warm light blooms as the colour lands
+  /* staged loading, Garvitisha's doctrine: the walk-in's photo
+     layers are requested only now — the seal's 3.2 s exit, the
+     untie and the doors buy their loading time */
+  $$('#entry-walk img[data-src]').forEach((img) => { img.src = img.dataset.src; });
+  entryLater(() => { hero.classList.add('gates-open'); }, 4600); // the doors begin as the bands finish gliding (the untie ends ~5.1 s; the swing overlaps its last breath, as their film starts under the departing seal)
+  entryLater(() => { lgSetBeat(3); sfxBloom(); }, 5600);         // the colour gate rises in the doorway, the pencil begins to melt
+  entryLater(() => { beginWalk(hero, hadFocus); }, 6400);        // the guest walks inside — real-photo layers, no film
+  entryLater(() => { lgSetBeat(4); }, 7300);                     // the alive gate — warm light blooms as the colour lands
 }
 
 function openGateway() {
   if (opened) return; opened = true;
   const hero = $('#s1');
-  /* Entry V4 (owner, 7 Dec ~22:50 IST) · ONE tap on the ribbon starts
-     EVERYTHING automatically — ribbon unties → doors open → camera
-     glides inside → the couple meet → the title lands → the veil
-     hands off. No further guest steps; a second tap skips ahead. */
+  /* Entry V5 (owner, 7 Dec, late) · ONE tap on the ribbon starts
+     EVERYTHING automatically — seal exits + ribbon unties
+     (Garvitisha overlap) → doors open → the guest walks inside
+     through real-photo layers → the painted couple meet → the
+     title lands → the veil hands off. No further guest steps;
+     a second tap skips ahead. */
   hero.classList.add('lg-opening'); // re-choreography: the cover UI holds through the whole ceremony
   hero.classList.remove('lg-cover');
   /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
