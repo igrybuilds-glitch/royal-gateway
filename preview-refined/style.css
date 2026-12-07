@@ -3594,3 +3594,49 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
   #s1 .en-seal, #s1 .en-seal img, #s1 .en-seal::before, #s1 .en-hint, #s1 .en-bow,
   #s1 .en-band, #s1 .en-door, #s1 .en-wash, #veil.en-veil { animation: none !important; transition: none !important; }
 }
+
+/* ================================================================
+   ENTRY V9 · MASTER-PROMPT COVER + SWINGING GATE (reconciliation
+   8 Dec, ENTRY-MASTER-PROMPT-2026-12-08.md)
+   The V8 ditto ribbon now lives on the master prompt's gateway-arch
+   cover: the names hierarchy and an illuminated M&A crest join the
+   gate; the cue becomes "Touch to Enter the Celebration"; and the
+   reveal's last beat changes from sliding panels to the gate's two
+   halves SWINGING open (800 ms — the master's 500–800 ms class,
+   landing in the same slot as Garvitisha's door-part beat) onto
+   the existing hero. The ivory veil is retired: the doors open
+   onto S2's real first frame and the overlay dissolves — one
+   connected space, as the reconciliation rules Stage B.
+   ================================================================ */
+.en-stage { perspective: 1150px; }
+.en-head { position: absolute; top: 5.2%; left: 0; right: 0; z-index: 4; display: flex;
+  flex-direction: column; align-items: center; text-align: center; padding: 0 16px;
+  pointer-events: none; transition: opacity 600ms ease, transform 600ms ease; }
+.en-names { margin: 0; font-family: "Great Vibes", cursive; font-size: clamp(40px, 11.5vw, 54px);
+  line-height: 1.15; color: var(--maroon);
+  text-shadow: 0 1px 0 rgba(255,246,220,.65), 0 2px 14px rgba(255,240,200,.35); }
+.en-celeb { margin: 7px 0 0; font-family: "Cinzel", serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 3.4px; text-indent: 3.4px; color: #8a6420; text-shadow: 0 1px 0 rgba(255,246,220,.6); }
+.en-venue2 { margin: 5px 0 0; font-family: "Cinzel", serif; font-size: 10px;
+  letter-spacing: 2.4px; text-indent: 2.4px; color: #7c5a24; opacity: .85; }
+.en-crest { margin-top: 15px; width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 38%, #fff3cf 0%, #f3d98b 45%, #d9ab4a 78%, #b9822e 100%);
+  border: 1px solid rgba(146,102,32,.75);
+  box-shadow: 0 0 18px rgba(255,198,92,.85), 0 0 44px rgba(255,176,66,.4), inset 0 1px 3px rgba(255,255,255,.8);
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; color: #6e1b1b; }
+#s1.is-opening .en-head { opacity: 0; transform: translateY(-10px); }
+#s1 .guest-plate { top: 1.6%; }
+/* the swing — doors hinge at their OUTER edges and open inward,
+   into the fort; a soft shade deepens on each leaf as it turns */
+.en-door::after { content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  transition: opacity 800ms ease 2050ms; }
+.en-door-l::after { background: linear-gradient(90deg, rgba(43,22,0,0) 45%, rgba(43,22,0,.34) 100%); }
+.en-door-r::after { background: linear-gradient(270deg, rgba(43,22,0,0) 45%, rgba(43,22,0,.34) 100%); }
+.en-untie .en-door-l { transform: rotateY(57deg); transform-origin: 0% 50%;
+  transition: transform 800ms cubic-bezier(0.5, 0.05, 0.2, 1) 2050ms; }
+.en-untie .en-door-r { transform: rotateY(-57deg); transform-origin: 100% 50%;
+  transition: transform 800ms cubic-bezier(0.5, 0.05, 0.2, 1) 2050ms; }
+.en-untie .en-door::after { opacity: 1; }
+/* the seam — after the gate opens, the overlay dissolves over the hero */
+#s1.en.en-fadeout { opacity: 0; transition: opacity 550ms ease; }

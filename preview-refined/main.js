@@ -1172,34 +1172,37 @@ let guestName = '';
   if (brideCard) brideCard.style.order = '-1';
 })();
 
-/* ---------------- ENTRY V8 · THE RIBBON, DITTO (owner's order, 8 Dec) ----------------
-   The owner asked for Garvitisha's ribbon opening DITTO, not inspired:
-   same composition role, same motion, same feel, identity swapped.
-   Spec: research/garvitisha-ribbon-spec.md — measured from their live
-   style.css / script.js and their intro film, frame by frame. Their
-   choreography is reproduced with their numbers: the seal (a DOM
-   button ON the knot at 49.5%/51.9%, 27% of stage width) pulses 2.6s
-   with a breathing halo once ready; the tap (anywhere — pointerdown,
-   like theirs) starts the seal's 3.2s slide off right (their exact
-   sealSlide keyframes, in style.css); at +1500ms — their SEAL_LEAD_MS,
-   the seal clear of the knot first — the untie runs 3.0s; then their
-   ivory veil covers (650ms), swaps under itself, and lifts (1100ms)
-   onto S2, whose names write themselves in. Readiness is their model
-   too: assets decoded -> ready ("Loading" -> "Tap the seal to open"),
-   a failsafe makes the seal tappable regardless, and a tap before
-   ready does nothing.
+/* ---------------- ENTRY V8/V9 · THE RIBBON, DITTO + MASTER COVER ----------------
+   V8 (owner's order, 8 Dec): Garvitisha's ribbon opening DITTO, not
+   inspired — same composition role, same motion, same feel, identity
+   swapped. Spec: research/garvitisha-ribbon-spec.md — measured from
+   their live style.css / script.js and their intro film, frame by
+   frame. Their choreography is reproduced with their numbers: the
+   seal (a DOM button ON the knot at 49.5%/51.9%, 27% of stage width)
+   pulses 2.6s with a breathing halo once ready; the tap (anywhere —
+   pointerdown, like theirs) starts the seal's 3.2s slide off right
+   (their exact sealSlide keyframes, in style.css); at +1500ms —
+   their SEAL_LEAD_MS, the seal clear of the knot first — the untie
+   runs 3.0s. Readiness is their model too: assets decoded -> ready
+   ("Loading" -> the cue), a failsafe makes the seal tappable
+   regardless, and a tap before ready does nothing.
    ONE honest deviation, named: their untie is a FILM of a painted
    bow. A photographed golden bow cannot untie on film, so the same
    three film beats are performed live on layered artwork — bow
    pulled out to the right and gone by ~1.2s of untie-time, band
    (satin cropped from our own ribbon art) sliding out both sides by
-   ~2.0s, the gate-sketch doors parting by 3.0s onto S2's sunrise.
-   Everything else — timings, order, easings, failsafes, the
-   reduced-motion instant finish — is theirs. */
+   ~2.0s, doors opening by 3.0s.
+   V9 (master-prompt reconciliation, ENTRY-MASTER-PROMPT-2026-12-08.md):
+   the cover gains the gateway-arch composition — names hierarchy and
+   an illuminated M&A crest on the gate — the cue becomes "Touch to
+   Enter the Celebration", the doors SWING open (800ms, the master's
+   class, in the film's door-beat slot), and their ivory veil is
+   retired: the gate opens onto S2's real first frame and the overlay
+   dissolves — one connected space, as the reconciliation rules. */
 let opened = false, ritualDone = true; /* ritualDone: legacy flag still
    read by applyLangStrings — the diya ritual is retired and the label
    it chose (#tap-label) no longer exists. */
-let entryReady = false, entryFinished = false, veilStarted = false;
+let entryReady = false, entryFinished = false, revealStarted = false;
 let ceremonyStartedAt = 0, sketchFailed = false;
 let finishEntryFn = null;
 const entryTimers = [];
@@ -1219,35 +1222,24 @@ function finishEntryDirect(hero, hadFocus) {
   if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 450);
 }
 
-/* BEAT 3 — their ivory-dissolve handoff, on our existing #veil. */
-function finishVeil(hero, hadFocus) {
-  if (veilStarted || entryFinished) return; veilStarted = true;
-  const veil = $('#veil');
-  if (!veil) { finishEntryDirect(hero, hadFocus); return; }
-  veil.classList.add('en-veil');
-  void veil.offsetWidth; /* settle the resting scale before covering */
-  veil.classList.add('en-covering');
-  let swapped = false;
-  const swap = () => {
-    if (swapped || entryFinished) return; swapped = true; entryFinished = true;
-    hero.remove(); /* under the shut veil: the entry goes, the hero starts */
-    setTimeout(() => { const s2 = $('#s2'); if (s2) s2.classList.add('written'); }, 60);
-    if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 500);
-    setTimeout(() => { /* a beat for the hero's first frame, then the veil lifts */
-      veil.classList.add('en-lifting');
-      setTimeout(() => document.body.classList.remove('locked'), 1200);
-      setTimeout(() => veil.classList.remove('en-veil', 'en-covering', 'en-lifting'), 1500);
-    }, 180);
-  };
-  veil.addEventListener('transitionend', function te(e) {
-    if (e.propertyName === 'opacity') { veil.removeEventListener('transitionend', te); swap(); }
-  });
-  const whenShut = (tries) => { /* their poll: swap once the veil is shut */
-    if (swapped) return;
-    if (tries <= 0 || parseFloat(getComputedStyle(veil).opacity) >= 0.99) swap();
-    else setTimeout(() => whenShut(tries - 1), 100);
-  };
-  setTimeout(() => whenShut(15), 800);
+/* BEAT 3 — THE SEAM (reconciliation, 8 Dec): the gate has swung
+   open onto S2's real first frame — the hero was behind the doors
+   all along, its sunrise matched to the gate interior — so there
+   is no veil and no swap: the overlay simply dissolves while the
+   hero's names, triggered as the doors began to swing, write
+   themselves in. One connected space. */
+function finishReveal(hero, hadFocus, fadeMs) {
+  if (revealStarted || entryFinished) return; revealStarted = true;
+  hero.classList.add('en-fadeout');
+  setTimeout(() => {
+    if (entryFinished) return; entryFinished = true;
+    clearEntryTimers();
+    hero.remove();
+    document.body.classList.remove('locked');
+    scrollTo(0, 0);
+    const s2 = $('#s2'); if (s2) s2.classList.add('written');
+    if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 450);
+  }, fadeMs || 580);
 }
 
 function openGateway() {
@@ -1256,17 +1248,18 @@ function openGateway() {
   if (!hero) return;
   const hadFocus = hero.contains(document.activeElement);
   ceremonyStartedAt = performance.now();
-  finishEntryFn = () => finishVeil(hero, hadFocus);
+  finishEntryFn = () => finishReveal(hero, hadFocus);
   sfxTick(880);
   startMusic();       /* on this tap's own gesture, as before */
   primeCoupleVideo(); /* the couple clip is primed inside the gesture */
-  if (REDUCED) { finishEntryDirect(hero, hadFocus); return; } /* theirs: finish at once */
+  if (REDUCED) { finishReveal(hero, hadFocus, 120); return; } /* master prompt: reduced motion = a simple fade */
   hero.classList.add('open');       /* legacy hook: rests the petal canvas */
-  hero.classList.add('is-opening'); /* BEAT 1: the seal slide (CSS, 3.2s) */
-  if (sketchFailed) { entryLater(() => finishVeil(hero, hadFocus), 3000); return; } /* theirs: broken film — seal slides, finish at +3000 */
+  hero.classList.add('is-opening'); /* BEAT 1: the seal slide (CSS, 3.2s, Garvitisha's keyframes) */
+  if (sketchFailed) { entryLater(() => finishReveal(hero, hadFocus), 3000); return; } /* theirs: broken art — seal slides, finish at +3000 */
   entryLater(() => hero.classList.add('en-untie'), 1500); /* BEAT 2: the untie (3.0s) */
-  entryLater(() => finishVeil(hero, hadFocus), 4500);     /* untie end -> BEAT 3 */
-  entryLater(() => finishVeil(hero, hadFocus), 8500);     /* stall failsafe */
+  entryLater(() => { const s2 = $('#s2'); if (s2) s2.classList.add('written'); }, 3600); /* the hero's names write in as the gate swings */
+  entryLater(() => finishReveal(hero, hadFocus), 4500);    /* untie end -> BEAT 3: the dissolve */
+  entryLater(() => finishReveal(hero, hadFocus), 8500);    /* stall failsafe */
   entryLater(() => finishEntryDirect(hero, hadFocus), 10000); /* never trapped */
 }
 
@@ -1278,7 +1271,7 @@ let touchHandled = false;
 { const heroEl = $('#s1');
   if (heroEl) {
     const trySkip = () => {
-      if (opened && !veilStarted && !entryFinished && finishEntryFn && performance.now() - ceremonyStartedAt > 1000) finishEntryFn();
+      if (opened && !revealStarted && !entryFinished && finishEntryFn && performance.now() - ceremonyStartedAt > 1000) finishEntryFn();
     };
     const gestureStart = () => { touchHandled = true; openGateway(); trySkip(); };
     heroEl.addEventListener('pointerdown', gestureStart, { passive: true });
@@ -1311,7 +1304,7 @@ function startLohagarhBeats() {
   const setReady = () => {
     if (entryReady) return; entryReady = true;
     hero.classList.add('en-ready');
-    if (hint) { hint.classList.remove('is-loading'); hint.textContent = S('tapSealOpen'); }
+    if (hint) { hint.classList.remove('is-loading'); hint.textContent = S('enterCelebration'); }
   };
   const sketch = innerWidth <= 720 ? 'assets/m/flow-sketch.webp' : 'assets/flow-sketch.webp';
   const files = [sketch, 'assets/bow-gold.webp', 'assets/ribbon-band.webp', 'assets/seal.webp'];
@@ -2854,6 +2847,7 @@ const STR = {
   tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
   tapSeal: ['TAP TO OPEN', 'खोलने के लिए टैप करें'],
   tapSealOpen: ['Tap the seal to open', 'सील को टैप करके खोलें'],
+  enterCelebration: ['Touch to Enter the Celebration', 'उत्सव में प्रवेश के लिए स्पर्श करें'],
   loadingWord: ['Loading', 'लोड हो रहा है'],
   openInvite: ['Open the Invitation', 'निमंत्रण खोलें'],
   weddingOf: ['THE WEDDING CELEBRATION OF', 'शुभ विवाह'],
@@ -2958,7 +2952,7 @@ function applyLangStrings() {
   setText('.pre-note', S('preNote'));
   setText('.plate-label', S('plateLabel'));
   setText('#tap-label', ritualDone ? S('tapSeal') : S('tapDiyas'));
-  { const enHint = $('#en-hint'); if (enHint) enHint.textContent = entryReady ? S('tapSealOpen') : S('loadingWord'); } /* Entry V8: the hint follows the language */
+  { const enHint = $('#en-hint'); if (enHint) enHint.textContent = entryReady ? S('enterCelebration') : S('loadingWord'); } /* Entry V8: the hint follows the language */
   setText('.wedding-of', S('weddingOf'));
   const names = orderedNames(false), namesCaps = orderedNames(true);
   const joiner = LANG === 'hi' ? ' और ' : ' & ';
