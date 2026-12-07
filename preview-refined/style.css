@@ -3355,8 +3355,15 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 .em-back { position: absolute; inset: 0;
   background: url("assets/m/couple-lohagarh.webp") center 42% / cover no-repeat #2c1a10;
   /* static depth-of-field: the backdrop painting softens once (one
-     paint, no animation) so the painted portrait cards stay sharp */
-  filter: blur(2.5px) brightness(.94); transform: scale(1.05); }
+     paint, no animation) so the painted portrait cards stay sharp.
+     Entry V6 iteration: blur deepened and the backdrop fades to
+     atmosphere (opacity, composited) as the meet arrives — with the
+     couple's OWN royal portraits now in the cards, the generic
+     painted couple behind them must read as glow, never as figures,
+     or the guest sees two couples at once. */
+  filter: blur(6px) brightness(.88); transform: scale(1.05);
+  transition: opacity 1.4s ease; }
+#s1.meet-in .em-back, #s1.meet-join .em-back, #s1.title-in .em-back { opacity: .45; }
 .em-back::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(92% 72% at 50% 46%, rgba(20,6,0,.18) 42%, rgba(20,6,0,.52) 100%); }
 .em-card { position: absolute; top: 54%; width: min(40vw, 250px); aspect-ratio: 4 / 5; margin: 0;
