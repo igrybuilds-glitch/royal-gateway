@@ -255,6 +255,13 @@ onTick(() => {
    at q≈0.45 and a golden swell at q≈0.85; both route through the mute
    bus like every other voice. Reduced motion: the end state, instantly. */
 let dolly = null;
+/* Entry-door pass (owner, 7 Dec ~13:33 IST) · the friction glide: the
+   symmetric smoothstep read on his phone as a plain, laggy zoom. This
+   curve pushes against resistance first (near-zero slope at q=0 — the
+   weight of the door), sustains a steady glide through the middle, and
+   settles with a long soft tail (zero slope at q=1). One curve, one
+   motion: e = 1 − (1−q)³·(1+3q). */
+const friction01 = (t) => { t = clamp01(t); const u = 1 - t; return 1 - u * u * u * (1 + 3 * t); };
 function startDolly() {
   const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
   if (!hz || !lc) return;
@@ -266,9 +273,9 @@ onTick((now) => {
   if (!dolly) return;
   const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
   if (!hz || !lc) { dolly = null; return; }
-  const q = clamp01((now - dolly.t0) / 3400);
-  const e = smooth01(q);
-  const eLag = smooth01(clamp01((q - 0.12) / 0.88));
+  const q = clamp01((now - dolly.t0) / 3600);
+  const e = friction01(q);
+  const eLag = friction01(clamp01((q - 0.10) / 0.90));
   hz.style.transform = `scale(${(1 + 1.6 * e).toFixed(4)})`;
   lc.style.transform = `scale(${(1 + 0.24 * eLag).toFixed(4)})`;
   if (q >= 0.45 && !dolly.glide) { dolly.glide = true; sfxGlide(); }
@@ -1178,7 +1185,9 @@ function lightDiya(btn, silent) {
   if (!silent) sfxLog('bell');
   // Pass 13 · the lamp's catch, felt in the hand: one soft 12 ms buzz on
   // phones (feature-detected; silent everywhere else, incl. desktop).
-  if (navigator.vibrate) navigator.vibrate(12);
+  // Entry-door pass: silent lighting (the cover assembly) must not buzz —
+  // browsers block vibrate before any user gesture and log an error.
+  if (!silent && navigator.vibrate) navigator.vibrate(12);
   if (diyasLit >= 2 && !ritualDone) {
     ritualDone = true;
     openBtn.classList.remove('is-waiting');
@@ -1289,6 +1298,11 @@ function lgSetCover() {
   if (!hero) return;
   lgSetBeat(2); // the sketch, drawn — the arch line strokes itself once
   hero.classList.add('lg-cover');
+  /* Entry-door pass (owner, 7 Dec): the diyas stand LIT on the cover —
+     the rite is complete from first paint, so the seal's one tap starts
+     the ceremony immediately (no cascade, no shake, no second step) and
+     the label reads TAP TO OPEN from the start, on the seal itself. */
+  if (!ritualDone) { lightDiya($('#diya-left'), true); lightDiya($('#diya-right'), true); }
   /* Item 1 · final sequence (owner, 6 Dec ~14:19 IST): the cover's
      one ribbon is the built-in hand-crafted ribbon, dressed on the
      pencil-sketch gate (whose two halves are the doors). One tap on
@@ -1323,9 +1337,9 @@ function beginDolly(hero, hadFocus) {
   hero.classList.add('open');
   startDolly();
   startMusic();
-  setTimeout(() => { whoosh(); }, 2500); // the pass-through breath, timed to the arch crossing (q≈0.74)
-  setTimeout(() => { hero.classList.add('wipe'); }, 2900); // cream bloom as the dolly settles
-  setTimeout(() => {                                            // dolly completes ≈3.4s
+  setTimeout(() => { whoosh(); }, 2400); // the pass-through breath, timed to the arch crossing (q≈0.67)
+  setTimeout(() => { hero.classList.add('wipe'); }, 3150); // cream bloom as the dolly settles
+  setTimeout(() => {                                            // dolly completes ≈3.6s
     // veil-dissolve handoff: an ivory veil covers the seam, the hero is
     // removed beneath it, and the veil lifts to reveal the sunrise scene
     const veil = $('#veil');
@@ -1340,35 +1354,38 @@ function beginDolly(hero, hadFocus) {
       veil.style.opacity = '0';
       setTimeout(() => veil.remove(), 1300);
     }));
-  }, 3500); // Stage 2 Round 2: the JS dolly runs 3.4 s — the old 2.6 s removal
+  }, 3700); // Entry-door pass: the friction dolly runs 3.6 s — removal lands just after it settles
   // (matched to the retired CSS dolly) killed it before q≈0.85, so the
   // swell never fired and the hero was already gone at the 3.3 s end-sample
 }
 
-/* Item 1 · THE ceremony (owner's final sequence, 6 Dec ~14:19 IST),
-   hand-crafted in code per his route order. One tap has already
-   landed (openGateway); from here everything is automatic, one
-   motion at a time, beats strictly sequential:
-     1 · the ONE ribbon unties SLOWLY over the sketch (the untie
-         keyframes were lengthened: knot 2.4 s, tails 2.7 s, loops
-         and bands 3.4 s — the bands glide fully off the edges);
+/* Entry-door ceremony (owner's spec, 7 Dec ~13:33 IST — supersedes the
+   Item 1 timings). One tap has already landed (openGateway); from here
+   everything is automatic, one motion at a time, beats strictly
+   sequential, Garvitisha's opening as the motion reference:
+     1 · the M&A seal LIFTS and slides away (Garvitisha: the seal leaves
+         first) while the ONE golden ribbon unties over the sketch —
+         knot loosens, loops collapse, halves + bands glide fully off
+         the edges (3.0 s);
      2 · the pencil-sketch gate stands revealed for a breath;
-     3 · the sketch gate OPENS — the two sketch halves part at the
-         centre seam (1.9 s, .gates-open), still pure sketch, with
-         the pencil-treated real photograph waiting in the gap;
-     4 · the dolly starts AND the conversion lands with it: while
-         the guest is carried through the arch, the pencil treatment
-         of the real Lohagarh photograph fades (2.2 s) into the full
-         colour photograph — the real resort, recognisable;
+     3 · the DOORS open the way real doors open — the two gate panels
+         swing INWARD on hinges at the screen edges (rotateY under
+         perspective, 2.3 s, weighted friction ease), the pencil-treated
+         real photograph waiting in the doorway;
+     4 · the friction dolly starts AND the conversion lands with it:
+         a slow weighted push, a sustained glide, a long soft settle
+         (3.6 s) while the pencil treatment fades into the full-colour
+         photograph — the real resort, recognisable;
      5 · Beat 4 lands mid-entry: the warm alive light ignites.
    Only transform / opacity animate anywhere in the sequence. */
 function codeCeremony(hero, hadFocus) {
   hero.classList.add('ribbon-open');
   sfxSilk();
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
-  setTimeout(() => { hero.classList.add('gates-open'); }, 3600); // the sketch doors part (untie fully clear first)
-  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDolly(hero, hadFocus); }, 5700); // entering: the sketch converts into the real fort during the dolly
-  setTimeout(() => { lgSetBeat(4); }, 6900); // the alive gate — warm light and the diya flare ignite, mid-entry
+  warmCoupleVideo(); // Entry-door pass: the couple clip downloads during the ceremony, so it is ready and playing when its section arrives
+  setTimeout(() => { hero.classList.add('gates-open'); }, 3200); // the doors swing open on their hinges (untie fully clear first)
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDolly(hero, hadFocus); }, 5600); // entering: the friction dolly — the sketch converts into the real fort during the glide
+  setTimeout(() => { lgSetBeat(4); }, 6600); // the alive gate — warm light and the diya flare ignite, mid-entry
 }
 
 function openGateway() {
@@ -1391,14 +1408,11 @@ function openGateway() {
 openBtn.addEventListener('click', () => {
   if (opened) return;
   sfxTick(880);
-  if (ritualDone) { openGateway(); return; }
-  // guide, don't block: cascade the ritual, then open
-  openBtn.classList.add('shake');
-  $$('.diya').forEach((d) => d.classList.add('attention'));
-  audioGraph(); if (actx && actx.state === 'suspended') actx.resume();
-  setTimeout(() => lightDiya($('#diya-left'), false), 260);
-  setTimeout(() => lightDiya($('#diya-right'), false), 720);
-  setTimeout(() => { openBtn.classList.remove('shake'); openGateway(); }, 1250);
+  /* Entry-door pass (owner, 7 Dec): ONE tap on the seal starts
+     EVERYTHING — the diyas already stand lit on the cover, so there is
+     no cascade, no shake, no second step between the tap and the
+     ceremony. */
+  openGateway();
 });
 
 /* Pass 10 · skip link: keyboard guests jump straight into the invitation.
@@ -1411,24 +1425,39 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9400); // Item 1 final sequence: slow untie 3.6 s + sketch doors 2.1 s + 3.4 s dolly + removal — focus lands after the hero is gone
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9600); // Entry-door sequence: untie 3.2 s + door swing 2.3 s + 3.6 s friction dolly + removal — focus lands after the hero is gone
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
   }
 });
 
-/* Flow integration (6 Dec) · the Couple Beat clip: loads and plays only
-   as its frame scrolls near, pauses when it leaves. Eco and
-   reduced-motion guests keep the painted poster still (couple.png) —
+/* The Couple Beat clip (owner, 7 Dec): the clip STAYS and must visibly
+   PLAY on a phone. It used to lazy-load only as its frame neared
+   (preload="none" + data-src), so on the owner's phone it sat on its
+   poster and read as removed. Now: the file is re-encoded light
+   (720 px, ~0.92 MB, faststart), the element carries its src with
+   preload="metadata" (first frame paints early), warmCoupleVideo()
+   pulls the full file down the moment the entry ceremony starts, and
+   the IntersectionObserver plays/pauses it as its frame comes and
+   goes. Eco and reduced-motion guests keep the painted poster still —
    the frame is never empty. */
 const coupleVideo = $('.couple-beat-video');
+let coupleWarmed = false;
+function warmCoupleVideo() {
+  if (!coupleVideo || coupleWarmed) return;
+  if (REDUCED || document.body.classList.contains('eco')) return;
+  coupleWarmed = true;
+  if (!coupleVideo.getAttribute('src') && coupleVideo.dataset.src) coupleVideo.src = coupleVideo.dataset.src;
+  coupleVideo.preload = 'auto';
+  coupleVideo.load();
+}
 if (coupleVideo && 'IntersectionObserver' in window) {
   const coupleIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
         if (!REDUCED && !document.body.classList.contains('eco')) {
-          if (!coupleVideo.getAttribute('src')) { coupleVideo.src = coupleVideo.dataset.src; coupleVideo.load(); }
+          warmCoupleVideo();
           const pv = coupleVideo.play(); if (pv && pv.catch) pv.catch(() => {});
         }
       } else if (!coupleVideo.paused) coupleVideo.pause();
@@ -2856,7 +2885,7 @@ const STR = {
   preNote: ['PREPARING YOUR INVITATION', 'आपका निमंत्रण तैयार हो रहा है'],
   plateLabel: ['AN INVITATION FOR', 'निमंत्रण'],
   tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
-  tapSeal: ['TAP THE SEAL TO OPEN', 'मुहर छूकर खोलें'],
+  tapSeal: ['TAP TO OPEN', 'खोलने के लिए टैप करें'],
   weddingOf: ['THE WEDDING CELEBRATION OF', 'शुभ विवाह'],
   shubh: ['The Wedding Celebration of', 'शुभ विवाह'],
   calAdd: ['＋ ADD TO CALENDAR', '＋ कैलेंडर में जोड़ें'],

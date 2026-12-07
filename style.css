@@ -2768,10 +2768,10 @@ body::before { opacity: .028; }
 #s1.ribbon-open .bow-knot { animation-duration: 2.4s; }
 #s1.ribbon-open .bow-tail--l, #s1.ribbon-open .bow-tail--r { animation-duration: 2.7s; }
 #s1.ribbon-open .bow-loop--l, #s1.ribbon-open .bow-loop--r,
-#s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r { animation-duration: 3.4s; }
+#s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r { animation-duration: 3s; }
 #s1.ribbon-open .lg-swag { animation-duration: 2.6s; }
-#s1.lg-opening.ribbon-open .seal-btn,
 #s1.lg-opening.ribbon-open .tap-label { opacity: 0 !important; pointer-events: none; }
+#s1.lg-opening.ribbon-open .seal-btn { pointer-events: none; } /* Entry-door pass (7 Dec): the seal no longer vanishes — it lifts and slides away (rg-seal-away, appended block); an !important opacity here would override the animation's own fade, so the seal keeps only pointer-events from this rule. */
 .lg-gates { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .lg-gate { position: absolute; top: 0; bottom: 0; width: 50.6%; overflow: hidden;
   transition: transform 1.9s cubic-bezier(.3,.65,.25,1); will-change: transform; }
@@ -2843,7 +2843,7 @@ body::before { opacity: .028; }
   100% { transform: scale(.4) rotate(-10deg); opacity: 0; }
 }
 #s1.ribbon-open .bow-knotstrip { transform: scale(.4) rotate(-10deg); opacity: 0; transition: none;
-  animation: rg-knotstrip 3.4s cubic-bezier(.22,.8,.24,1) forwards; }
+  animation: rg-knotstrip 3s cubic-bezier(.22,.8,.24,1) forwards; }
 .lg-band { background: linear-gradient(180deg, #f7e08e 0%, #eec95f 26%, #dfae42 48%, #c9962e 72%, #a87b24 92%, #8a6420 100%);
   box-shadow: 0 5px 16px rgba(20,5,0,.5), inset 0 1px 0 rgba(255,243,207,.85), inset 0 -2px 3px rgba(90,58,10,.55); }
 @keyframes rg-half-l {
@@ -2864,12 +2864,52 @@ body::before { opacity: .028; }
 }
 #s1.ribbon-open .bow-half { transition: none; }
 #s1.ribbon-open .bow-half--l { transform: translate(-70vw, 15px) rotate(-14deg) scale(.52, .4); opacity: 0;
-  animation: rg-half-l 3.4s cubic-bezier(.22,.8,.24,1) forwards; }
+  animation: rg-half-l 3s cubic-bezier(.22,.8,.24,1) forwards; }
 #s1.ribbon-open .bow-half--r { transform: translate(70vw, 15px) rotate(14deg) scale(.52, .4); opacity: 0;
-  animation: rg-half-r 3.4s cubic-bezier(.22,.8,.24,1) .06s forwards; }
+  animation: rg-half-r 3s cubic-bezier(.22,.8,.24,1) .06s forwards; }
 @media (prefers-reduced-motion: reduce) {
   #s1.ribbon-open .bow-half--l, #s1.ribbon-open .bow-half--r { animation: none !important;
     transition: opacity .3s ease !important; }
   #s1.ribbon-open .bow-knotstrip { animation: none !important;
     transition: opacity .3s ease !important; }
+}
+
+/* ===== Entry-door pass (owner spec, 7 Dec ~13:33 IST) =====
+   Three changes, entry only — the rest of the page is untouched.
+   (1) THE SEAL LEAVES LIKE GARVITISHA'S: on the tap the M&A seal no
+   longer vanishes instantly — it lifts, tilts and slides up and away
+   over 1.15 s while the golden ribbon begins its untie beneath it.
+   (2) THE DOORS OPEN LIKE DOORS: the two sketch gate panels stop
+   sliding sideways and SWING INWARD on hinges at the screen edges —
+   rotateY under perspective, 2.3 s on a weighted friction ease (slow
+   push against the door's weight, steady swing, soft rest), a shade
+   gathering along each free edge as it turns into the room, then a
+   late fade so no sliver lingers at the frame edge.
+   (3) During the friction dolly the colour layer's Ken Burns drift is
+   switched off, so exactly ONE motion — the camera — is alive. */
+@keyframes rg-seal-away {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  30% { transform: translate(-46%, -60%) scale(.97) rotate(3deg); opacity: 1; }
+  100% { transform: translate(-36%, -128%) scale(.9) rotate(7deg); opacity: 0; }
+}
+#s1.lg-opening.ribbon-open .seal-btn {
+  animation: rg-seal-away 1.15s cubic-bezier(.3,.6,.3,1) forwards; }
+#s1.lg-opening.ribbon-open .tap-label { transition: opacity .5s ease; }
+.lg-gates { perspective: 1150px; perspective-origin: 50% 46%; }
+.lg-gate { transition: transform 2.3s cubic-bezier(.32,.52,.24,1), opacity .55s ease 1.8s;
+  backface-visibility: hidden; }
+.lg-gate--l { transform-origin: 0% 50%; }
+.lg-gate--r { transform-origin: 100% 50%; }
+.lg-gate::after { content: ""; position: absolute; inset: 0; opacity: 0;
+  transition: opacity 2.3s ease; pointer-events: none; }
+.lg-gate--l::after { background: linear-gradient(90deg, rgba(43,30,8,0) 52%, rgba(43,30,8,.40)); }
+.lg-gate--r::after { background: linear-gradient(270deg, rgba(43,30,8,0) 52%, rgba(43,30,8,.40)); }
+#s1.gates-open .lg-gate::after { opacity: 1; }
+#s1.gates-open .lg-gate--l { transform: rotateY(103deg); opacity: 0; }
+#s1.gates-open .lg-gate--r { transform: rotateY(-103deg); opacity: 0; }
+#s1.dolly-js .lg-colour { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #s1.lg-opening.ribbon-open .seal-btn { animation: none !important;
+    transition: opacity .3s ease !important; opacity: 0 !important; }
+  .lg-gate { transition: transform .01s, opacity .3s ease !important; }
 }
