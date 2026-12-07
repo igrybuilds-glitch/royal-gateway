@@ -287,6 +287,16 @@
           </g></svg>
         </div>
       </div>
+      <!-- V3 prototype (7 Dec rescue) · Layer 3: one slow warm light drift
+           over the gate scene; Layer 4: four warm flecks — OPENING ONLY.
+           Pure CSS, transform/opacity, paused while the hero is off-screen
+           (animation gate), static under reduced motion. The ribbon + door
+           ceremony is untouched. -->
+      <div class="v3-light v3-light--hero" aria-hidden="true"></div>
+      <i class="v3-fleck" style="left:14%;top:13%;animation-duration:8.2s;animation-delay:-1.5s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:83%;top:10%;animation-duration:9.6s;animation-delay:-4s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:67%;top:21%;animation-duration:10.4s;animation-delay:-6.5s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:27%;top:24%;animation-duration:8.8s;animation-delay:-8s" aria-hidden="true"></i>
     </div>
     <div class="hero-ui" id="hero-ui">
       <div class="guest-plate" id="guest-plate" hidden>
@@ -401,6 +411,13 @@
     <!-- Stage 11 · soft ivory scrim behind the title block during the zoom
          (E4): the flagpole no longer bisects "Manuj & Angel". -->
     <div class="s2-titlescrim" id="s2-titlescrim" aria-hidden="true"></div>
+    <!-- V3 prototype · first scenes (owner, 7 Dec 22:29 IST — Garvitisha's
+         opening studied, principles borrowed, identity ours): a soft arch
+         frame over the whole journey, so the guest watches the Lohagarh
+         chain through the gateway's own opening — one continuous place,
+         not stacked cards. Pure CSS gradient, STATIC, no animation, no
+         asset; the ticker-driven layers beneath are untouched. -->
+    <div class="v3-archframe" aria-hidden="true"></div>
     <div class="title-block" id="title-block" tabindex="-1">
       <div class="title-state title-state--1" id="title-1">
         <p class="shubh">The Wedding Celebration of</p>
@@ -419,7 +436,11 @@
 </section>
 
 <!-- ================= S3 · DATE CARD ================= -->
-<section id="s3" class="section date-section painted">
+<section id="s3" class="section date-section painted v3-host">
+  <!-- V3 prototype · first scenes: Layer 2 static gatehouse contour +
+       Layer 3 light drift — the journey's world continues into the date
+       scene instead of resetting to a card on ivory. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-depth"></div><div class="v3-light"></div></div>
   <div class="date-card rv rv--l" style="--d:0ms" id="date-card">
     <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.webp" alt=""></span>
     <div class="date-panel">
@@ -481,7 +502,11 @@
 </section>
 
 <!-- ================= S6 · THE ROYAL COUPLE ================= -->
-<section id="s6" class="section couple-section painted">
+<section id="s6" class="section couple-section painted v3-host">
+  <!-- V3 prototype · first scenes: Layer 3 light drift ONLY — per V3 §3.4
+       the couple scene stays calm and luminous; no depth image behind
+       the couple, ever. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div></div>
   <p class="overline rv" style="--d:0ms">With the blessings of our elders</p>
   <h2 class="caps-h rv" style="--d:105ms">THE ROYAL COUPLE</h2>
   <p class="divider divider--lines rv" style="--d:185ms">— ◆ —</p>
@@ -536,7 +561,12 @@
 </section>
 
 <!-- ================= S7 · OUR FAMILY (cards rendered from CONFIG) ================= -->
-<section id="s7" class="section family-section painted">
+<section id="s7" class="section family-section painted v3-host">
+  <!-- V3 prototype (7 Dec rescue) · the layered background system on ONE
+       content section: Layer 2 static subdued Lohagarh gatehouse contour
+       (never animated) + Layer 3 one slow light drift. No particles.
+       Rollout to other sections waits for the owner's verdict. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-depth"></div><div class="v3-light"></div></div>
   <p class="overline rv" style="--d:0ms">With love and blessings</p>
   <h2 class="caps-h rv" style="--d:105ms">OUR FAMILY</h2>
   <p class="divider rv" style="--d:180ms">— ◆ —</p>

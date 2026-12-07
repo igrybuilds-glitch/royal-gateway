@@ -248,40 +248,27 @@ onTick(() => {
   const v = lerp(-1, 1, p);
   if (Math.abs(v - finPxW) > 0.01) { finaleEl.style.setProperty('--fin-px', v.toFixed(3)); finPxW = v; }
 });
-/* Stage 2 · the cinematic dolly: one eased 3.4 s camera move on the shared
-   ticker — hero-zoom 1→2.6 on a smootherstep (slow settle, fast middle,
-   gentle stop), the colour layer lagging 12% behind so the camera travels
-   THROUGH the arch instead of scaling a poster. A soft air glide sounds
-   at q≈0.45 and a golden swell at q≈0.85; both route through the mute
-   bus like every other voice. Reduced motion: the end state, instantly. */
-let dolly = null;
-/* Entry-door pass (owner, 7 Dec ~13:33 IST) · the friction glide: the
-   symmetric smoothstep read on his phone as a plain, laggy zoom. This
-   curve pushes against resistance first (near-zero slope at q=0 — the
-   weight of the door), sustains a steady glide through the middle, and
-   settles with a long soft tail (zero slope at q=1). One curve, one
-   motion: e = 1 − (1−q)³·(1+3q). */
-const friction01 = (t) => { t = clamp01(t); const u = 1 - t; return 1 - u * u * u * (1 + 3 * t); };
-function startDolly() {
-  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
-  if (!hz || !lc) return;
-  if (REDUCED) { hz.style.transform = 'scale(2.6)'; lc.style.transform = 'scale(1.24)'; return; }
-  hz.style.transform = 'scale(1)'; lc.style.transform = 'scale(1)';
-  dolly = { t0: performance.now(), glide: false, swell: false };
+/* V3 RESCUE · THE DOLLY IS REMOVED (owner, 7 Dec 22:32 IST, from his own
+   phone recording: "Lohagarh fort me zoom ki jagah kuch or acha kar" —
+   "Bahut laggy hai"). The friction dolly scaled #hero-zoom 1→2.6 and the
+   colour painting 1→1.24 for 3.6 s: a full-screen raster rescaled every
+   frame — the prime tearing suspect on his phone, and the soft smear in
+   his recording. It is replaced by a DISSOLVE IN PLACE: the doors swing
+   open, Beat 3 raises the full-colour gate beneath the still-opaque
+   pencil layer, and the pencil layer's own 2.2 s fade IS the conversion
+   — the sketch gate melts into the real coloured Lohagarh gate where it
+   stands, with the warm light (Beat 4) blooming as the colour arrives.
+   NO scale transform is applied to any large painting layer anywhere in
+   the entry; the only animated properties are opacity. The golden swell
+   sounds as the colour lands; the camera-glide whoosh is retired with
+   the camera. Reduced motion: the classes produce the end state, as
+   before — no transform is set there either. */
+function startDissolve() {
+  /* Nothing to drive: the dissolve is pure CSS opacity (Beat 3 + the
+     pencil layer's fade, see style.css). This hook stays so the
+     ceremony's callers keep one obvious seam — and so no future edit
+     reintroduces a transform here by accident. */
 }
-onTick((now) => {
-  if (!dolly) return;
-  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
-  if (!hz || !lc) { dolly = null; return; }
-  const q = clamp01((now - dolly.t0) / 3600);
-  const e = friction01(q);
-  const eLag = friction01(clamp01((q - 0.10) / 0.90));
-  hz.style.transform = `scale(${(1 + 1.6 * e).toFixed(4)})`;
-  lc.style.transform = `scale(${(1 + 0.24 * eLag).toFixed(4)})`;
-  if (q >= 0.45 && !dolly.glide) { dolly.glide = true; sfxGlide(); }
-  if (q >= 0.85 && !dolly.swell) { dolly.swell = true; sfxSwell(); }
-  if (q >= 1) dolly = null;
-});
 
 /* ---------------- preloader: EVERYTHING cached before the gateway is shown ----------------
    The hero used to paint while its art was still downloading ("the first thing
@@ -289,7 +276,9 @@ onTick((now) => {
    file; only when all of them have settled does it fade and reveal Tap to Open,
    so a guest never sees a pop-in anywhere on the page. A per-asset error still
    counts as settled (a broken asset must not trap the guest on the loader), and
-   a 15 s failsafe guarantees the same. */
+   a failsafe guarantees the same (15 s originally; 6 s since the V3 UX pass,
+   7 Dec — the gate only waits for the sketch + fonts, and a guest on a slow
+   connection should meet the cover, not a loading screen). */
 (function preloader() {
   const bar = $('#load-fill'), pct = $('#load-pct'), wrap = $('#preloader'), ring = $('#load-ring');
   if (!wrap) return;
@@ -407,7 +396,7 @@ onTick((now) => {
       });
     };
     Promise.all(all).then(finish);
-    setTimeout(finish, 15000); // failsafe: a stuck asset must never trap a guest
+    setTimeout(finish, 6000); // V3 UX pass: failsafe cut 15 s → 6 s — a stuck asset must never trap a guest, and the gate is only the sketch + fonts
   });
 })();
 
@@ -1183,7 +1172,7 @@ let guestName = '';
   if (brideCard) brideCard.style.order = '-1';
 })();
 
-/* ---------------- S1: diya ritual → dolly-through the gateway ----------------
+/* ---------------- S1: diya ritual → dissolve through the gateway ----------------
    Template flow preserved (one tap opens), elevated: two diyas flank the
    gate; lighting both by hand activates the button. Tapping the button first
    lights the diyas in a quick cascade and then opens — the ritual always
@@ -1307,7 +1296,7 @@ function lgSetBeat(n) {
    assembled on it from first paint. No auto-played film before it and no
    doors: the painted gate is the door. The ceremony happens AFTER the
    tap, inside openGateway: the seal breaks → the ribbon unties → the
-   sketch converts into the living fort → the dolly carries the guest
+   sketch converts into the living fort → the dissolve carries the guest
    through the gate into the invitation. */
 function lgSetCover() {
   const hero = $('#s1');
@@ -1342,20 +1331,22 @@ function startLohagarhBeats() {
    NOT warmed either; it loads when its section nears
    (IntersectionObserver below). */
 
-/* The dolly + handoff (extracted verbatim from the restored build's
-   openGateway). */
-function beginDolly(hero, hadFocus) {
-  /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
-     smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
-     the CSS transitions on the two dolly layers are already off and the
-     stylesheet's 1.24 scale can never snap in ahead of the ticker. */
+/* The dissolve + handoff (was beginDolly; the dolly is REMOVED — owner,
+   7 Dec 22:32 IST, see startDissolve). The `dolly-js` class name is
+   kept as a legacy hook: it stills the colour layer's Ken Burns drift
+   and rests the petal canvas during the ceremony — but no transform is
+   driven under it any more. The conversion is the pencil layer's own
+   2.2 s opacity fade over the colour gate that Beat 3 raises beneath
+   it. The separate cream `wipe` step is also retired: on the owner's
+   recording it read as a long blank cream frame; the veil handoff
+   below already covers the seam on its own. */
+function beginDissolve(hero, hadFocus) {
   hero.classList.add('dolly-js');
   hero.classList.add('open');
-  startDolly();
+  startDissolve();
   startMusic();
-  setTimeout(() => { whoosh(); }, 2400); // the pass-through breath, timed to the arch crossing (q≈0.67)
-  setTimeout(() => { hero.classList.add('wipe'); }, 3150); // cream bloom as the dolly settles
-  setTimeout(() => {                                            // dolly completes ≈3.6s
+  setTimeout(() => { sfxSwell(); }, 1400); // the golden swell as the colour arrives and the bloom peaks
+  setTimeout(() => {                                            // dissolve completes ≈2.5 s (2.2 s fade + .3 s delay)
     // veil-dissolve handoff: an ivory veil covers the seam, the hero is
     // removed beneath it, and the veil lifts to reveal the sunrise scene
     const veil = $('#veil');
@@ -1370,9 +1361,7 @@ function beginDolly(hero, hadFocus) {
       veil.style.opacity = '0';
       setTimeout(() => veil.remove(), 1300);
     }));
-  }, 3700); // Entry-door pass: the friction dolly runs 3.6 s — removal lands just after it settles
-  // (matched to the retired CSS dolly) killed it before q≈0.85, so the
-  // swell never fired and the hero was already gone at the 3.3 s end-sample
+  }, 2900); // removal lands just after the dissolve settles
 }
 
 /* Entry-door ceremony (owner's spec, 7 Dec ~13:33 IST — supersedes the
@@ -1388,20 +1377,26 @@ function beginDolly(hero, hadFocus) {
          swing INWARD on hinges at the screen edges (rotateY under
          perspective, 2.3 s, weighted friction ease), the pencil-treated
          real photograph waiting in the doorway;
-     4 · the friction dolly starts AND the conversion lands with it:
-         a slow weighted push, a sustained glide, a long soft settle
-         (3.6 s) while the pencil treatment fades into the full-colour
-         photograph — the real resort, recognisable;
-     5 · Beat 4 lands mid-entry: the warm alive light ignites.
-   Only transform / opacity animate anywhere in the sequence. */
+     4 · the conversion lands as a DISSOLVE IN PLACE (V3 rescue,
+         7 Dec 22:32 IST — the friction dolly is REMOVED on the owner's
+         word from his own recording): Beat 3 raises the full-colour
+         photograph beneath the still-opaque pencil layer and the
+         pencil treatment fades into it over 2.2 s — the sketch gate
+         melts into the real coloured Lohagarh gate where it stands,
+         no camera move, no scale on the painting;
+     5 · Beat 4 lands mid-dissolve: the warm alive light blooms as
+         the colour arrives.
+   Only opacity animates on the large layers; the ribbon, seal and
+   doors keep their transform choreography (small elements, hinged
+   panels — never the painting itself). */
 function codeCeremony(hero, hadFocus) {
   hero.classList.add('ribbon-open');
   sfxSilk();
   sfxDrone(); // Stage 3: the low drone beds the entry bell chord
   warmCoupleVideo(); // Entry-door pass: the couple clip downloads during the ceremony, so it is ready and playing when its section arrives
-  setTimeout(() => { hero.classList.add('gates-open'); }, 3200); // the doors swing open on their hinges (untie fully clear first)
-  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDolly(hero, hadFocus); }, 5600); // entering: the friction dolly — the sketch converts into the real fort during the glide
-  setTimeout(() => { lgSetBeat(4); }, 6600); // the alive gate — warm light and the diya flare ignite, mid-entry
+  setTimeout(() => { hero.classList.add('gates-open'); }, 4000); // the doors swing open on their hinges (the Garvitisha-slowed untie, 3.95 s, fully clear first)
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDissolve(hero, hadFocus); }, 6400); // entering: the sketch DISSOLVES into the real fort in place — no dolly, no zoom
+  setTimeout(() => { lgSetBeat(4); }, 7300); // the alive gate — warm light and the diya flare bloom mid-dissolve
 }
 
 function openGateway() {
@@ -1417,7 +1412,7 @@ function openGateway() {
   hero.classList.remove('lg-cover');
   /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
      both die with the hero. Remember it now, land focus on the S2 names
-     once the hero is gone (in beginDolly, beside the 'written' cue). */
+     once the hero is gone (in beginDissolve, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
   codeCeremony(hero, hadFocus);
 }
@@ -1441,7 +1436,7 @@ if (skipLink) skipLink.addEventListener('click', (e) => {
   const tb = $('#title-block');
   if (!opened) {
     openGateway();
-    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9600); // Entry-door sequence: untie 3.2 s + door swing 2.3 s + 3.6 s friction dolly + removal — focus lands after the hero is gone
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9800); // Entry sequence: untie ~4 s + door swing 2.6 s + 2.5 s dissolve + removal — focus lands after the hero is gone
   } else {
     $('#s2').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
@@ -3223,104 +3218,38 @@ function applyLang(lang) {
   applyLang(stored);
 })();
 
-/* ---------------- living ground: gold-dust motes (7 Dec — Garvitisha principle, original code) ----------------
-   Garvitisha drifts ~6 golden motes across its day cards; here ~16 soft motes
-   of light rise slowly across the whole viewport like dust in diya light —
-   alpha <= .26, sprites pre-rendered once (no per-frame gradients), DPR
-   capped at 1.5. Pauses with the tab, stands down while S2 owns the screen
-   (body.s2-active — the same one-motion-at-a-time rule as the petals), runs
-   at half rate in eco mode, and reduced-motion guests get none at all (the
-   CSS also hides the canvas; the static washes remain as the still ground). */
+/* ---------------- gold-dust motes canvas — RETIRED (V3 rescue, 7 Dec 22:14) ----------------
+   The page-wide fixed canvas repainted every frame on every section —
+   part of the cost that tore on the owner's phone ("photo tut rhi
+   hai"). The canvas stays in the DOM (display:none in style.css) but
+   never starts; the V3 prototype's only particles are four CSS flecks
+   in the opening. Kept as a stub so the element lookup elsewhere can
+   never throw. */
 (function motes() {
   const cv = document.getElementById('motes');
-  if (!cv) return;
-  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (REDUCED) return;
-  const ctx = cv.getContext('2d');
-  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-  let W = 0, H = 0, frameNo = 0, running = true;
-  function makeSprite(stops) {
-    const c = document.createElement('canvas'); c.width = c.height = 64;
-    const g = c.getContext('2d');
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    for (const [o, col] of stops) grad.addColorStop(o, col);
-    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
-    return c;
-  }
-  const sprites = [
-    makeSprite([[0, 'rgba(255,248,214,.9)'], [0.35, 'rgba(255,236,170,.5)'], [1, 'rgba(233,199,102,0)']]),
-    makeSprite([[0, 'rgba(246,214,124,.8)'], [0.35, 'rgba(233,199,102,.4)'], [1, 'rgba(201,150,46,0)']])
-  ];
-  const N = Math.max(8, Math.min(13, Math.round(window.innerWidth / 30))); // PERF 7 Dec evening: fewer motes, slightly larger — same air, less canvas work
-  const motes = [];
-  function seed(m, anywhere) {
-    m.x = Math.random() * W;
-    m.y = anywhere ? Math.random() * H : H + 30 + Math.random() * 40;
-    m.r = 9 + Math.random() * 17;              // sprite half-size on screen, px
-    m.vy = -(0.10 + Math.random() * 0.20);     // slow rise, px per frame @60fps
-    m.ph = Math.random() * Math.PI * 2;        // sway / twinkle phase
-    m.sw = 0.12 + Math.random() * 0.22;        // sway amplitude
-    m.tw = 0.5 + Math.random() * 0.9;          // twinkle speed
-    m.a = 0.14 + Math.random() * 0.20;         // peak alpha, <= .34
-    m.s = sprites[Math.random() < 0.5 ? 0 : 1];
-    return m;
-  }
-  function resize() {
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-  for (let i = 0; i < N; i++) motes.push(seed({}, true));
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { running = false; }
-    else if (!running) { running = true; requestAnimationFrame(draw); }
-  });
-  function draw(t) {
-    if (!running) return;
-    requestAnimationFrame(draw);
-    frameNo++;
-    if (typeof RG !== 'undefined' && RG.eco && frameNo % 2 === 0) return; // eco: half rate, like the petals
-    ctx.clearRect(0, 0, W, H);
-    if (document.body.classList.contains('s2-active') || document.getElementById('s1')) return; // the journey owns the screen — and while the opaque hero stands (cover + ceremony) every mote drawn is invisible waste (PERF 7 Dec evening)
-    const time = (t || 0) * 0.001;
-    for (const m of motes) {
-      m.y += m.vy;
-      m.x += Math.sin(time * 0.4 + m.ph) * m.sw * 0.14;
-      if (m.y < -34) seed(m, false);
-      const tw = 0.55 + 0.45 * Math.sin(time * m.tw + m.ph);
-      ctx.globalAlpha = m.a * tw;
-      ctx.drawImage(m.s, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2);
-    }
-    ctx.globalAlpha = 1;
-  }
-  requestAnimationFrame(draw);
+  if (cv) cv.style.display = 'none';
 })();
 
-/* ---------------- animation gate + living painting v3 (7 Dec night) ----------------
-   PERF GATE: an IntersectionObserver keeps .in-view on every .section,
-   the .finale and the closing section only while near the viewport;
-   the stylesheet pauses ALL CSS animation inside sections that lack
-   it. Before this gate the cover alone carried 83 running animations
-   — every section's loops ticking at once on every phone. (Manmohan,
-   20:21 IST: "pure build bahut laggy hai, fat raha hai.")
-   LIVING PAINTING v3 (Manmohan, 21:53 IST: "Ishita Garvitisha jaisa
-   background animated kar de — uska dekh ke aa kitna mast lag raha
-   hai"): v2 lit a flat wash; Garvitisha's sections sit on PAINTED
-   SCENES THAT MOVE — one living painting per screen, cards gliding
-   over it. v3 puts one of Royal Gateway's own Lohagarh watercolours
-   behind every white-type section as a 112vh SCENE that travels
-   with the guest through the section, and animates the painting
-   itself — a slow Ken Burns drift inside the scene, sun glinting
-   across its surface, petals and dust drifting through it, diya-glow
-   breathing where the scene holds lamps — behind an ivory veil that
-   keeps the type serene. Their technique, our artwork.
-   Reduced-motion guests are never injected; the static Stage-8
-   washes remain their poster. */
-(function livingPainting() {
-  const REDUCED_M = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sections = document.querySelectorAll('.section, .finale, .closing-section');
+/* ---------------- animation gate (kept) + living painting v3 — REMOVED ----------------
+   PERF GATE (kept, from the v2 perf pass): an IntersectionObserver
+   keeps .in-view on every .section, the .finale, the closing section
+   and the hero only while near the viewport; the stylesheet pauses
+   ALL CSS animation inside hosts that lack it. Before this gate the
+   cover alone carried 83 running animations.
+   LIVING PAINTING v3 (REMOVED by the V3 rescue): the per-section
+   112vh travelling plates, Ken Burns plate drift, in-scene petals /
+   twinkles / shimmer / glow and the per-frame scene-travel ticker
+   are gone — the owner's phone verdict (22:14 IST: "Too much lag
+   and photo tut rhi hai") killed the approach; his phone is the
+   gate, not the rig. Sections stand on their static .painted
+   washes again. In their place, the V3 PROTOTYPE layered background
+   (style.css, end of file) runs on exactly two hosts — the opening
+   (#s1: one light drift + four flecks) and Family (#s7: static
+   contour + one light drift) — pure CSS, no JS, no ticker, nothing
+   repainting a large image on scroll. Rollout waits for his
+   verdict. */
+(function animationGate() {
+  const sections = document.querySelectorAll('.section, .finale, .closing-section, .hero');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => {
       for (const e of es) e.target.classList.toggle('in-view', e.isIntersecting);
@@ -3329,110 +3258,4 @@ function applyLang(lang) {
   } else {
     sections.forEach((el) => el.classList.add('in-view'));
   }
-  if (REDUCED_M) return;
-
-  /* one plate per section — the Lohagarh story, told in order:
-     the golden gate for the date, the engraved gatehouse for the
-     invitation words, the heralds' court for the reveal, the couple
-     at the gate, the venue lawns for the family, the baraat road
-     for the festivities, the estate from above for the venue, the
-     gatehouse guests will arrive at for the RSVP, and the palace
-     at sunset for the farewell. m = 900px phone variant. */
-  const PLATES = {
-    s3:  { m: 'assets/m/lohagarh-arch.webp',     f: 'assets/lohagarh-arch.webp',     w: 1080, kb: 'a', glow: 1 },
-    s4:  { m: 'assets/m/lohagarh-line.webp',     f: 'assets/lohagarh-line.webp',     w: 1080, kb: 'b' },
-    s5:  { m: 'assets/m/lohagarh-court.webp',    f: 'assets/lohagarh-court.webp',    w: 1440, kb: 'a' },
-    s6:  { m: 'assets/m/couple-lohagarh.webp',   f: null,                            w: 720,  kb: 'b', glow: 1 },
-    s7:  { m: 'assets/m/lohagarh-courtyard.webp', f: 'assets/lohagarh-courtyard.webp', w: 1080, kb: 'a' },
-    s8:  { m: 'assets/m/shahi-road.webp',        f: 'assets/shahi-road.webp',        w: 1600, kb: 'b' },
-    s10: { m: 'assets/m/lohagarh-aerial.webp',   f: 'assets/lohagarh-aerial.webp',   w: 1080, kb: 'a' },
-    s11: { m: 'assets/m/lohagarh-approach.webp', f: 'assets/lohagarh-approach.webp', w: 1080, kb: 'b' },
-    s13: { m: 'assets/m/palace-sunset.webp',     f: 'assets/palace-sunset.webp',     w: 1920, kb: 'a' }
-  };
-  const FLOATS = [[16, 30], [78, 20], [56, 70]];
-  const FALLS = [[30, 15, 0], [57, 20, -6], [84, 23, -12]];
-  const TWS = [[13, 16], [85, 24], [68, 82]];
-  const grounds = [];
-  const targets = document.querySelectorAll('.painted, .closing-section');
-  targets.forEach((sec, i) => {
-    const p = PLATES[sec.id];
-    if (!p) return;
-    const g = document.createElement('div');
-    g.className = 'living-ground';
-    g.setAttribute('aria-hidden', 'true');
-    const scene = document.createElement('div');
-    scene.className = 'lp-scene';
-
-    const wrap = document.createElement('div');
-    wrap.className = 'lp-platewrap';
-    const img = document.createElement('img');
-    img.className = 'lp-plate' + (p.kb === 'b' ? ' lp-plate--b' : '');
-    img.src = p.m;
-    if (p.f) { img.srcset = p.m + ' 900w, ' + p.f + ' ' + p.w + 'w'; img.sizes = '100vw'; }
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    img.alt = '';
-    img.onerror = () => { img.style.display = 'none'; };
-    wrap.appendChild(img);
-    scene.appendChild(wrap);
-
-    const veil = document.createElement('div');
-    veil.className = 'lp-veil';
-    scene.appendChild(veil);
-
-    const shimmer = document.createElement('div');
-    shimmer.className = 'lp-shimmer';
-    scene.appendChild(shimmer);
-
-    if (p.glow) {
-      const glow = document.createElement('div');
-      glow.className = 'lp-glow';
-      scene.appendChild(glow);
-    }
-
-    const petals = document.createElement('div');
-    petals.className = 'lp-petals';
-    let ph = '';
-    for (let k = 0; k < FLOATS.length; k++) {
-      const cls = k === 1 ? 'lp-petal lp-petal--rose lp-float' : 'lp-petal lp-float';
-      ph += '<i class="' + cls + '" style="left:' + FLOATS[k][0] + '%;top:' + FLOATS[k][1] + '%;animation-duration:' + (6.4 + k * 1.1).toFixed(1) + 's;animation-delay:' + (-(k * 1.7 + i * 0.6)).toFixed(1) + 's"></i>';
-    }
-    for (let k = 0; k < FALLS.length; k++) {
-      const cls = k === 1 ? 'lp-petal lp-petal--dust lp-fall' : 'lp-petal lp-petal--rose lp-fall';
-      ph += '<i class="' + cls + '" style="left:' + FALLS[k][0] + '%;top:0;animation-duration:' + FALLS[k][1] + 's;animation-delay:' + (FALLS[k][2] - i * 1.3).toFixed(1) + 's"></i>';
-    }
-    petals.innerHTML = ph;
-    scene.appendChild(petals);
-
-    for (let k = 0; k < TWS.length; k++) {
-      const tw = document.createElement('div');
-      tw.className = 'lp-tw';
-      const left = 4 + ((TWS[k][0] + i * 13) % 88);
-      tw.style.left = left + '%';
-      tw.style.top = TWS[k][1] + '%';
-      tw.style.animationDelay = (-(k * 0.9 + i * 0.7)).toFixed(1) + 's';
-      scene.appendChild(tw);
-    }
-
-    g.appendChild(scene);
-    sec.insertBefore(g, sec.firstChild);
-    grounds.push({ sec, scene, last: -1 });
-  });
-  /* scene travel: the painting hangs in the viewport while the
-     section's cards glide over it — the ticker slides each in-view
-     scene down by exactly the distance its section has scrolled,
-     clamped to the section's own height. Change-guarded writes on
-     the shared ticker; eco mode halves the update rate. */
-  let tick = 0;
-  onTick(() => {
-    if (RG.eco && (++tick % 2)) return;
-    for (const g of grounds) {
-      if (!g.sec.classList.contains('in-view')) continue;
-      const r = g.sec.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > innerHeight + 80) continue;
-      const max = Math.max(0, r.height - g.scene.offsetHeight);
-      const y = Math.max(0, Math.min(max, -r.top));
-      if (Math.abs(y - g.last) > 0.5) { g.scene.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; g.last = y; }
-    }
-  });
 })();

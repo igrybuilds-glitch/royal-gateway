@@ -3080,123 +3080,161 @@ body{background-image:var(--grain-05)}
 .hero-plaque .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 
 /* ==========================================================================
-   LIVING PAINTING v3 + ANIMATION GATE (Manmohan, 7 Dec 20:18-21:53 IST:
-   "Ishita Garvitisha jaisa background animated kar de — uska dekh ke aa
-   kitna mast lag raha hai." Three escalations, one lesson: a lit wash
-   is not a living painting. Garvitisha's sections sit on PAINTED
-   SCENES THAT MOVE — one living painting per screen, the guest's
-   cards gliding over it. v3 gives every white-type section a real
-   painted plate of the Lohagarh story as its ground, framed as a
-   SCENE one screen tall that travels with the guest through the
-   section (JS-driven, below), and animates the painting itself:
-   a slow Ken Burns drift inside the scene, sun glinting across its
-   surface, petals and dust drifting through it, diya-glow breathing
-   where the scene holds lamps — all behind an ivory veil that keeps
-   the type serene. Their technique, our artwork: every plate is
-   Royal Gateway's own.
+   V3 PROTOTYPE — PERFORMANCE RESCUE + MODERN ROYAL LAYERED BACKGROUND
+   (Manmohan's phone verdict on Living-Painting v3, 7 Dec 22:14 IST:
+   "Too much lag and photo tut rhi hai." His phone is the gate; the rig
+   numbers did not match his device. The 112vh travelling plates + Ken
+   Burns are DEAD — stripped below, not tuned. Governing brief is now
+   royal_gateway_muse_modern_royal_prompt_v3.md §3/§4/§6: a continuous
+   LAYERED background system, NOT one giant image per section, NOT heavy
+   video, transform/opacity only, paused off-screen, reduced-motion
+   static fallback — and STAGED: prototype on the opening + ONE content
+   section first, owner verdict before any rollout.)
 
-   1) ANIMATION GATE — (unchanged from v2) every decorative CSS
-   animation inside a section is PAUSED until the section nears the
-   viewport (JS adds .in-view via IntersectionObserver, rootMargin
-   55%). Before this gate, the cover alone carried 83 running
-   animations. The hero (#s1, class .hero, not .section) and fixed UI
-   sit outside the gate: the opening ceremony always runs at full life.
+   WHAT WAS STRIPPED (was: the block that used to sit here):
+   - .living-ground / .lp-scene travelling 112vh stages + the JS scene
+     travel ticker (a large transformed layer repainted every frame);
+   - Ken Burns drift on full plates (.lp-plate, lp-kb-a/b);
+   - in-scene particle layers (.lp-petals floats/falls, .lp-tw
+     twinkles, .lp-shimmer 9s sweep, .lp-glow breath) — 13 animated
+     elements per painted section;
+   - the page-wide gold-dust motes canvas (JS retired in main.js too):
+     a full-screen canvas repainting every frame on every section.
+   Sections keep their pre-v3 static grounds: the .painted layered
+   washes (foldin-era, zero per-frame cost).
 
-   2) LIVING PAINTING v3 — JS injects one .living-ground per .painted
-   section + the closing section, holding one .lp-scene:
-   (a) .lp-scene — a 112vh stage pinned to the section's top; the
-       shared ticker slides it down as the guest scrolls, so the
-       painting hangs in the viewport while the section's cards
-       glide over it, exactly like walking past Garvitisha's cards.
-       One transform write per frame, in-view sections only.
-   (b) .lp-platewrap > .lp-plate — the section's own watercolour
-       plate (900 px phone variant, full plate on wide screens,
-       lazy-loaded), breathing through a slow Ken Burns drift
-       (36-48 s, alternate, desynced per section).
-   (c) .lp-veil — an ivory light veil over the plate, pooled with
-       the section's own wash colours: the painting glows through
-       morning light, the type keeps its contrast.
-   (d) .lp-shimmer — a wide diagonal band of warm light gliding
-       across the painting's surface on 9 s: sun moving over
-       watercolour, the Garvitisha glint.
-   (e) .lp-glow — a warm radial breath (5.5 s), only where the scene
-       itself holds light: the gate lanterns (S3), the diyas at the
-       couple's feet (S6).
-   (f) .lp-petals — six petals/dust motes drifting INSIDE the scene:
-       three float and sway in the light, three fall slowly through
-       the frame and fade — the way petals cross Garvitisha's cards.
-   (g) three twinkling specks (kept from v2, thinned).
-   Every layer is transform/opacity only; everything pauses unless
-   the section is .in-view; under prefers-reduced-motion JS never
-   injects the ground and the static Stage-8 washes remain the still
-   poster. The gold-dust mote canvas (#motes, main.js) rides above
-   the grounds and stands down during the opening ceremony. S1 hero
-   and the S2 journey are untouched: the ribbon + door opening
-   stays the single hero.
+   WHAT STAYS: the ANIMATION GATE (from the v2 perf pass) — every
+   decorative CSS animation inside a section is paused until the
+   section nears the viewport (.in-view via IntersectionObserver in
+   main.js). The ribbon + door opening is untouched.
+
+   THE PROTOTYPE (exactly two places):
+   - Layer 1 · tonal foundation — body carries a continuous warm
+     stone/pearl gradient under the grain, so no blank white slab or
+     hard white reset exists anywhere on the page.
+   - OPENING (#s1, inside #lg-stage, above the gate layers, below the
+     cover UI): Layer 3 one slow warm light drift (34s, transform
+     only) + Layer 4 four warm flecks (opening only, opacity-only
+     twinkle, 9s). The gate imagery itself is the depth — no new
+     plate is added to the hero.
+   - FAMILY / BLESSINGS (#s7, the hardest readability test): Layer 1
+     section ground becomes a warm pearl→stone gradient under its own
+     washes; Layer 2 a STATIC, heavily subdued contour of our own
+     engraved Lohagarh gatehouse (assets/m/lohagarh-contour.webp,
+     720px derived variant, opacity .13, anchored to the section foot,
+     never animated — a distant depth, not a wallpaper); Layer 3 the
+     same slow light drift (38s). No particles.
+   Animated-element budget: the prototype adds exactly 6 animations
+   page-wide (2 light drifts + 4 flecks), each transform/opacity
+   only, each paused when its host is off-screen, all static under
+   prefers-reduced-motion. Rollout to other sections waits for
+   Manmohan's verdict on this prototype.
    ========================================================================== */
 
-/* --- 1) the gate --- */
+/* --- retained: the animation gate + retired motes canvas --- */
 .section:not(.in-view) *, .finale:not(.in-view) * { animation-play-state: paused !important; }
+.hero:not(.in-view) .v3-light, .hero:not(.in-view) .v3-fleck { animation-play-state: paused !important; }
+#motes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: none; }
 
-/* --- 2) living painting --- */
-.painted { isolation: isolate; }
-.living-ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.lp-scene { position: absolute; left: 0; right: 0; top: 0; height: 112vh; will-change: transform; }
-.lp-scene > div { position: absolute; pointer-events: none; }
-.lp-platewrap { inset: -3% 0; overflow: hidden; }
-.lp-plate { display: block; width: 100%; height: 100%; object-fit: cover; opacity: var(--lp-o, .55);
-  animation: lp-kb-a 40s ease-in-out infinite alternate; will-change: transform; }
-.lp-plate--b { animation-name: lp-kb-b; }
-@keyframes lp-kb-a { from { transform: scale(1.07) translate3d(-1.4%, -1%, 0); } to { transform: scale(1.16) translate3d(1.5%, 1.1%, 0); } }
-@keyframes lp-kb-b { from { transform: scale(1.15) translate3d(1.3%, .8%, 0); } to { transform: scale(1.07) translate3d(-1.5%, -1%, 0); } }
-.lp-veil { inset: 0; background:
-  radial-gradient(58% 44% at 24% 14%, var(--wash-a, rgba(201,150,46,.24)), rgba(0,0,0,0) 70%),
-  radial-gradient(52% 46% at 84% 88%, var(--wash-b, rgba(110,27,27,.18)), rgba(0,0,0,0) 70%),
-  linear-gradient(180deg, rgba(253,248,233,.64), rgba(253,248,233,.40) 34%, rgba(253,248,233,.38) 66%, rgba(253,248,233,.60)); }
-.lp-shimmer { inset: -12% -70%;
-  background: linear-gradient(104deg, rgba(255,240,196,0) 42%, rgba(255,240,196,.20) 50%, rgba(255,240,196,0) 58%);
-  animation: lp-sweep 9s ease-in-out infinite alternate; }
-@keyframes lp-sweep { from { transform: translate3d(-13%, 0, 0); } to { transform: translate3d(13%, 0, 0); } }
-.lp-glow { left: 50%; bottom: -6%; width: 130%; height: 46%; transform: translateX(-50%);
-  background: radial-gradient(50% 62% at 50% 88%, rgba(255,176,84,.34), rgba(255,176,84,0) 70%);
-  animation: lp-glowbreathe 5.5s ease-in-out infinite alternate; }
-@keyframes lp-glowbreathe { from { opacity: .45; } to { opacity: 1; } }
-.lp-petals { inset: 0; }
-.lp-petal { position: absolute; width: 11px; height: 11px; border-radius: 62% 4px 62% 4px;
-  background: radial-gradient(circle at 35% 35%, #f6c453, #dd8a2e 78%); opacity: 0; }
-.lp-petal--rose { background: radial-gradient(circle at 35% 35%, #f3b8c6, #c65b78 78%); }
-.lp-petal--dust { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,196,.95), rgba(233,199,102,0) 72%); }
-.lp-float { animation: lp-float 7s ease-in-out infinite alternate; }
-@keyframes lp-float { from { transform: translate3d(-6px, -4px, 0) rotate(-14deg); opacity: 0; } 18% { opacity: .75; } 82% { opacity: .75; } to { transform: translate3d(8px, 7px, 0) rotate(16deg); opacity: 0; } }
-.lp-fall { animation: lp-fall 16s linear infinite; }
-@keyframes lp-fall {
-  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
-  7% { opacity: .8; }
-  30% { transform: translate3d(2.6vw, 12vh, 0) rotate(120deg); }
-  55% { transform: translate3d(-1.8vw, 24vh, 0) rotate(230deg); opacity: .8; }
-  78% { transform: translate3d(2vw, 34vh, 0) rotate(320deg); opacity: .55; }
-  100% { transform: translate3d(0, 42vh, 0) rotate(390deg); opacity: 0; }
-}
-.lp-tw { position: absolute; width: 13px; height: 13px; opacity: 0;
-  background: radial-gradient(circle, rgba(255,244,200,.95) 0 22%, rgba(233,199,102,.55) 42%, rgba(233,199,102,0) 70%);
-  animation: lp-twinkle 3.4s ease-in-out infinite; }
-@keyframes lp-twinkle { 0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(35deg); } }
-/* per-section plates: focal point, Ken Burns tempo, presence */
-#s3 { --lp-o: .58; } #s3 .lp-plate { object-position: 50% 36%; animation-duration: 38s; }
-#s4 { --lp-o: .68; } #s4 .lp-plate { object-position: 50% 58%; animation-duration: 44s; animation-delay: -14s; }
-#s5 .lp-plate { object-position: 50% 60%; animation-duration: 36s; animation-delay: -8s; }
-#s6 .lp-plate { object-position: 50% 18%; animation-duration: 42s; animation-delay: -20s; }
-#s7 { --lp-o: .45; } #s7 .lp-plate { object-position: 50% 42%; animation-duration: 46s; animation-delay: -5s; }
-#s8 { --lp-o: .52; } #s8 .lp-plate { object-position: 50% 38%; animation-duration: 39s; animation-delay: -17s; }
-#s10 { --lp-o: .55; } #s10 .lp-plate { object-position: 50% 32%; animation-duration: 43s; animation-delay: -11s; }
-#s11 { --lp-o: .48; } #s11 .lp-plate { object-position: 50% 52%; animation-duration: 41s; animation-delay: -23s; }
-.closing-section { isolation: isolate; --lp-o: .50; }
-.closing-section .lp-plate { object-position: 50% 30%; animation-duration: 48s; animation-delay: -9s; }
-#s5 .lp-shimmer, #s8 .lp-shimmer { animation-delay: -4.5s; }
-#s6 .lp-shimmer, #s11 .lp-shimmer { animation-delay: -7s; }
-/* gold-dust motes canvas (JS at the end of main.js) — above the section
-   grounds, below every fixed UI layer */
-#motes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+/* --- Layer 1 · continuous tonal foundation (page-wide) --- */
+body { background-color: #f2e8d3;
+  background-image: var(--grain-05),
+    linear-gradient(180deg, #f7f0df 0%, #f3ead6 34%, #efe3c9 62%, #f4ecda 100%); }
+
+/* --- prototype host plumbing --- */
+.v3-host { isolation: isolate; }
+.v3-atmo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  animation: v3-fade 1.4s ease-out both; }
+@keyframes v3-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Layer 2 · distant depth: static Lohagarh gatehouse contour (Family) --- */
+.v3-depth { position: absolute; left: 0; right: 0; bottom: 0; height: 54%;
+  background: url("assets/m/lohagarh-contour.webp") center bottom / contain no-repeat;
+  opacity: .13; }
+
+/* --- Layer 3 · light and atmosphere: one slow drift, almost subconscious --- */
+.v3-light { position: absolute; inset: -16% -28%; pointer-events: none;
+  background: radial-gradient(42% 38% at 50% 50%, rgba(255,226,160,.34), rgba(255,226,160,0) 70%);
+  opacity: .42; will-change: transform;
+  animation: v3-drift 38s ease-in-out infinite alternate; }
+@keyframes v3-drift { from { transform: translate3d(-4.5%, -1.5%, 0); } to { transform: translate3d(4.5%, 1.5%, 0); } }
+.v3-light--hero { inset: -10% -20%; opacity: .30; animation-duration: 34s;
+  background: radial-gradient(45% 40% at 50% 42%, rgba(255,232,175,.50), rgba(255,232,175,0) 70%); }
+
+/* --- Layer 4 · opening only: four warm flecks, never anywhere else --- */
+.v3-fleck { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,244,200,.95), rgba(233,199,102,0) 70%);
+  opacity: 0; animation: v3-fleck 9s ease-in-out infinite; }
+@keyframes v3-fleck { 0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); } 50% { opacity: .75; transform: translate3d(0, -9px, 0); } }
+
+/* --- Family prototype ground: warm pearl→stone under its own washes --- */
+#s7 { background:
+  radial-gradient(60% 42% at 10% 6%, var(--wash-a), transparent 70%),
+  radial-gradient(55% 48% at 90% 94%, var(--wash-b), transparent 70%),
+  var(--grain-09),
+  linear-gradient(180deg, #f8f0de 0%, #f3e8cf 55%, #eee0bf 100%); }
+
+/* --- ENTRY · THE ZOOM IS REMOVED (owner, 7 Dec 22:32 IST, from his own
+   phone recording: the friction dolly read as a long, soft, laggy zoom
+   into the painting — "Bahut laggy hai") ---
+   · The stylesheet's own push-in on the colour painting is killed:
+     .hero.open .lg-colour carried transform: scale(1.24) — no scale
+     transform may touch the large painting anywhere in the entry.
+   · The conversion is a dissolve in place (Beat 3 + the pencil
+     layer's 2.2 s fade, already in the beat rules) with Beat 4's warm
+     light blooming as the colour arrives. --- */
+#s1.open .lg-colour { transform: none; }
+/* …and the beat-3/4 "settle" scale on the whole stage (scale 1.045 —
+   caught by the entry probe, 7 Dec) goes too: the stage holds the
+   paintings, so it may not scale either. */
+#s1.lg-b3 .lg-stage, #s1.lg-b4 .lg-stage { transform: none; }
+
+/* --- RIBBON · GARVITISHA PACING (owner, 7 Dec 22:32 IST: "ribbon same
+   as Isha Garvitisha wala kar de") ---
+   Their untie (from the study): the seal leaves first, slowly; the
+   knot LOOSENS before anything glides; only then do the ribbon ends
+   travel to the sides. Our photographed bow + bands keep their staged
+   keyframes — what changes is the pacing: the knot's loosen gets its
+   own clear beat, the halves wait for it, the bands glide last, and
+   the whole untie breathes over ~4 s instead of ~3. The seal's exit
+   slows to match (1.15 s → 1.7 s). And "TAP TO OPEN" — already an
+   ivory pill riding the ribbon under the knot — is finally switched
+   ON for the cover (it was opacity-gated to a beat class the cover
+   never reaches, so the owner's recording shows no label at all);
+   it fades as the untie begins. --- */
+#s1.ribbon-open .bow-knotstrip { animation-duration: 3.6s; }
+#s1.ribbon-open .bow-half--l { animation-duration: 3.6s; animation-delay: .45s; }
+#s1.ribbon-open .bow-half--r { animation-duration: 3.6s; animation-delay: .51s; }
+#s1.ribbon-open .lg-band--l { animation-duration: 3.4s; animation-delay: .55s; }
+#s1.ribbon-open .lg-band--r { animation-duration: 3.4s; animation-delay: .61s; }
+#s1.ribbon-open .lg-swag { animation-duration: 2.4s; animation-delay: .3s; }
+#s1.lg-opening.ribbon-open .seal-btn { animation-duration: 1.7s; }
+#s1.lg-cover .tap-label { opacity: 1; }
+#s1.lg-opening .tap-label { opacity: 0; }
+
+/* --- First scenes · S2 arch frame (owner, 7 Dec 22:29 IST) ---
+   A soft cusped-arch light-fall at the journey stage's edges: the guest
+   looks THROUGH the gateway at the Lohagarh chain. Static gradient —
+   no animation, no asset, no repaint on scroll. Centre stays fully
+   transparent so the names and plates are never darkened. */
+.v3-archframe { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(118% 88% at 50% 40%, rgba(0,0,0,0) 58%, rgba(38,14,2,.30) 88%, rgba(24,8,0,.46) 100%); }
+
+/* --- UX pass (owner, 7 Dec 22:22 IST: "improve lag and user experience
+   also") — measured fixes, prototype reach first:
+   · Family reveals drop the filter leg of their transition (filter
+     repaints; opacity/transform composite) and run at the 340 ms token.
+   · Pressables measured under the 44 px comfort floor get it as a
+     min-height: .ev-act (event Maps/Calendar pills), .map-open and
+     .host-btn (venue), .btn-pass (entry pass). The opening itself was
+     already compliant — seal 96×96, diyas 72×72, language toggle
+     44×44 (UX probe, 7 Dec). --- */
+#s7 .rv { transition-property: opacity, transform; transition-duration: var(--dur-2); }
+.ev-act, .map-open, .host-btn, .btn-pass { min-height: 44px; }
+.ev-act, .map-open, .host-btn { align-items: center; }
+
+/* --- reduced motion: the prototype is a still, warm page --- */
 @media (prefers-reduced-motion: reduce) {
-  #motes { display: none; }
+  .v3-light, .v3-fleck, .v3-atmo { animation: none !important; }
+  .v3-fleck { opacity: .35; }
 }
