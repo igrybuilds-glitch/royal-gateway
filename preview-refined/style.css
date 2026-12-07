@@ -8,10 +8,8 @@
    these rules come later in the cascade and win where the files exist. */
 @font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); }
 @font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/Cinzel.woff2") format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/PlayfairDisplay.woff2") format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/PlayfairDisplay-Italic.woff2") format("woff2"); }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("assets/fonts/Jost.woff2") format("woff2"); }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/CormorantGaramond-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/CormorantGaramond.woff2") format("woff2"); } /* Fold-in #4: upright Cormorant (variable 400-700, latin) — the body/editorial job finally has its real face; Playfair + Jost retired. */
 /* Pass 7 — Devanagari faces for the bilingual (EN/हिंदी) toggle. These are
    fetched ONLY when a guest switches to Hindi (font-display: swap, no
    @font-face is loaded until its glyphs are used), so the English preload
@@ -24,7 +22,7 @@
    Latin glyphs (names, monogram, hashtag) keep their Latin faces via the
    fallback stacks — only Devanagari text changes face. Letter-spacing is
    relaxed for Devanagari (tracked caps + matras collide). */
-html[lang="hi"] body { font-family: "Tiro Devanagari Hindi", "Playfair Display", Georgia, serif; }
+html[lang="hi"] body { font-family: "Tiro Devanagari Hindi", "Cormorant Garamond", Georgia, serif; }
 html[lang="hi"] .pre-mono, html[lang="hi"] .lantern-name, html[lang="hi"] .overline,
 html[lang="hi"] .script-h, html[lang="hi"] .hero-names, html[lang="hi"] .shubh,
 html[lang="hi"] .person-script, html[lang="hi"] .family-subhead span, html[lang="hi"] .event-date,
@@ -36,7 +34,7 @@ html[lang="hi"] .name-amp--caps, html[lang="hi"] .date-line, html[lang="hi"] .ti
 html[lang="hi"] .scratch-title, html[lang="hi"] .person-name, html[lang="hi"] .member-name,
 html[lang="hi"] .banner-name, html[lang="hi"] .venue-name, html[lang="hi"] .wishes-h,
 html[lang="hi"] .closing-names, html[lang="hi"] .tear-leaf { font-family: "Rozha One", "Cinzel", serif; letter-spacing: 1px; }
-html[lang="hi"] .name-tc, html[lang="hi"] .name-amp { font-family: "Tiro Devanagari Hindi", "Playfair Display", serif; }
+html[lang="hi"] .name-tc, html[lang="hi"] .name-amp { font-family: "Tiro Devanagari Hindi", "Great Vibes", cursive; }
 html[lang="hi"] .pre-names, html[lang="hi"] .pre-pct, html[lang="hi"] .pre-note,
 html[lang="hi"] .plate-label, html[lang="hi"] .tap-label, html[lang="hi"] .wedding-of,
 html[lang="hi"] .date-venue, html[lang="hi"] .tile-label, html[lang="hi"] .scratch-sub,
@@ -46,7 +44,7 @@ html[lang="hi"] .f-field input, html[lang="hi"] .f-field textarea, html[lang="hi
 html[lang="hi"] .wish-attr, html[lang="hi"] .btn-maroon, html[lang="hi"] .closing-date,
 html[lang="hi"] .btn-pass, html[lang="hi"] .replay-btn, html[lang="hi"] .host-note,
 html[lang="hi"] .host-btn, html[lang="hi"] .muhurat-line, html[lang="hi"] .btn-cal,
-html[lang="hi"] .map-open, html[lang="hi"] .lang-toggle, html[lang="hi"] .event-no { font-family: "Tiro Devanagari Hindi", "Jost", sans-serif; letter-spacing: .5px; }
+html[lang="hi"] .map-open, html[lang="hi"] .lang-toggle, html[lang="hi"] .event-no { font-family: "Tiro Devanagari Hindi", "Cinzel", serif; letter-spacing: .5px; }
 html[lang="hi"] .wish-quote, html[lang="hi"] .host-note { font-family: "Tiro Devanagari Hindi", "Cormorant Garamond", serif; }
 html[lang="hi"] .caps-h, html[lang="hi"] .date-line, html[lang="hi"] .person-name,
 html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
@@ -78,7 +76,7 @@ html[lang="hi"] .member-name, html[lang="hi"] .wishes-h { letter-spacing: 1px; }
 html, body { overscroll-behavior: none; }
 button { touch-action: manipulation; }
 html { scroll-behavior: smooth; }
-body { font-family: "Playfair Display", Georgia, serif; background: var(--ivory); color: #3a2a1a; overflow-x: hidden; }
+body { font-family: "Cormorant Garamond", Georgia, serif; background: var(--ivory); color: #3a2a1a; overflow-x: hidden; }
 body.locked { overflow: hidden; }
 img { max-width: 100%; }
 
@@ -95,12 +93,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .pre-mandala { width: 92px; height: 92px; animation: pre-spin 16s linear infinite; filter: sepia(.9) saturate(2.8) hue-rotate(-15deg) brightness(1.02) drop-shadow(0 6px 14px rgba(110,27,27,.25)); } /* Stage 14 - T2: the loader medallion was the same cold blue */
 @keyframes pre-spin { 0% { transform: rotate(0deg); } 23% { transform: rotate(88deg); } 51% { transform: rotate(176deg); } 76% { transform: rotate(268deg); } 100% { transform: rotate(360deg); } } /* Stage 36 · F3: uneven steps, not a metronome — the same hurry-and-linger pacing as spin-in (Stage 10's hand-turned wheel), so the loader medallion turns like a thali in a palm instead of a bearing in a machine */
 .pre-mono { font-family: "Great Vibes", cursive; font-size: 46px; color: var(--maroon); line-height: 1; margin-top: 4px; }
-.pre-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--script); }
+.pre-names { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 4px; color: var(--script); }
 .pre-bar { width: 190px; height: 2px; margin-top: 16px; background: rgba(169,127,36,.25); border-radius: 2px; overflow: hidden; }
 .pre-bar span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0);
   background: linear-gradient(90deg, var(--gold-2), var(--gold-1)); transition: transform .25s var(--ease-expo); }
-.pre-pct { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--gold-text); }
-.pre-note { font-family: "Jost", sans-serif; font-size: 9px; letter-spacing: 3px; color: #a08b62; margin-top: 2px; }
+.pre-pct { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 2px; color: var(--gold-text); }
+.pre-note { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: 3px; color: #a08b62; margin-top: 2px; }
 /* ================= SIGNATURE LAYER =================
    Elevations on the SAME Royal Gateway (template structure untouched):
    diya ritual at the gate, dolly-through opening, guest nameplate,
@@ -113,7 +111,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-even
 .guest-plate::before, .guest-plate::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; border-radius: 50%;
   transform: translateY(-50%); background: radial-gradient(circle at 35% 35%, #ffe9a8, #7c5410); box-shadow: inset 0 -1px 1px rgba(0,0,0,.4); }
 .guest-plate::before { left: 7px; } .guest-plate::after { right: 7px; }
-.plate-label { display: block; font-family: "Jost", sans-serif; font-size: 8px; letter-spacing: 3px; color: #5e430a; }
+.plate-label { display: block; font-family: "Cinzel", serif; font-size: 8px; letter-spacing: 3px; color: #5e430a; }
 .plate-name { display: block; font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(14px, 4vw, 20px); letter-spacing: .5px; color: #3d2703;
   text-shadow: 0 1px 0 rgba(255,244,200,.7), 0 -1px 1px rgba(60,40,0,.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -431,7 +429,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    page itself. Persists in localStorage; ?lang=hi deep-links it. */
 .lang-toggle { position: fixed; top: 14px; right: 14px; top: max(14px, env(safe-area-inset-top, 14px)); right: max(14px, env(safe-area-inset-right, 14px)); z-index: 60; width: 44px; height: 44px; min-height: 44px; padding: 0;
   border-radius: 50%; border: 2px solid var(--gold-2); background: var(--maroon); color: var(--gold-1);
-  font-family: "Jost", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px; cursor: pointer;
+  font-family: "Cinzel", serif; font-size: 13px; font-weight: 600; letter-spacing: .5px; cursor: pointer;
   box-shadow: 0 4px 14px rgba(60,30,0,.35), inset 0 0 0 2px rgba(233,199,102,.25); }
 .lang-toggle:active { transform: scale(.96); }
 
@@ -450,7 +448,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Skip link: off-screen until focused, then a gold pill top-left. */
 .skip-link { position: fixed; top: -60px; left: 14px; left: max(14px, env(safe-area-inset-left, 14px)); z-index: 200; padding: 12px 18px;
   border-radius: 999px; background: var(--maroon); color: var(--gold-1);
-  font-family: "Jost", sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 1px;
+  font-family: "Cinzel", serif; font-size: 14px; font-weight: 600; letter-spacing: 1px;
   text-decoration: none; border: 1px solid var(--gold-2);
   box-shadow: 0 8px 24px rgba(60,30,0,.35); transition: top .25s var(--ease-expo); }
 .skip-link:focus-visible { top: 14px; top: max(14px, env(safe-area-inset-top, 14px)); outline: 2px solid var(--gold-1); outline-offset: 2px; }
@@ -925,7 +923,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   opacity: 0; transition: opacity .7s var(--ease-soft) .2s; }
 #s1.lg-b5 .guest-plate { opacity: 1; }
 .tap-label { position: absolute; top: calc(50% + 66px); left: 50%; transform: translateX(-50%); width: max-content; margin: 0; z-index: 4;
-  font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6e1b1b;
+  font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #6e1b1b;
   background: rgba(247,240,222,.94); padding: 6px 20px; border-radius: 999px;
   box-shadow: 0 1px 8px rgba(43,16,0,.4), inset 0 0 0 1px rgba(201,150,46,.6);
   opacity: 0; transition: opacity .7s var(--ease-soft) .55s; } /* Stage 13 R2 · the gold text crossed the bow tails — an ivory pill reads on them */
@@ -936,7 +934,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #s1.lg-b5 .tap-label { opacity: 1; }
 /* the plaque rises from below at Beat 5; its ink is maroon on ivory
    paper — the old floating white-on-gate text is gone */
-.hero-plaque .wedding-of { margin: 0; font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 4px; color: #8a6420; }
+.hero-plaque .wedding-of { margin: 0; font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 4px; color: #8a6420; }
 .hero-plaque .hero-names { font-family: "Great Vibes", cursive; font-size: 44px; color: #6e1b1b; text-shadow: 0 1px 0 rgba(255,244,200,.8); }
 /* Stage 10 · desktop entry: the plaque is a centred card, not a
    full-width band, and the seal scales up to the canvas. (Placed after
@@ -953,7 +951,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
     linear-gradient(180deg, rgba(255,214,140,.2), transparent 22%),
     linear-gradient(168deg, #7c1d12 0%, #6e1b1b 42%, #571310 100%); }
 }
-.wedding-of { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 4px; color: #fdf6dd; text-shadow: 0 1px 12px rgba(43, 16, 0, .5), 0 0 3px rgba(43, 16, 0, .35); }
+.wedding-of { font-family: "Cinzel", serif; font-size: 12px; letter-spacing: 4px; color: #fdf6dd; text-shadow: 0 1px 12px rgba(43, 16, 0, .5), 0 0 3px rgba(43, 16, 0, .35); }
 .hero-names { font-family: "Great Vibes", cursive; font-size: 44px; color: #fff8e6; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
 .cream-wipe { position: absolute; inset: 0; background: var(--ivory); opacity: 0; pointer-events: none; transition: opacity .5s ease; z-index: 5; }
 .hero.wipe .cream-wipe { opacity: 1; }
@@ -999,7 +997,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    gate stays closed until the S1 beats have run. */
 .s2-road { background-position: 50% 62%; background-color: #e8d9b0; }
 .s2-roadlabel { position: absolute; left: 0; right: 0; top: 12%; z-index: 3; text-align: center; pointer-events: none; opacity: 0;
-  font-family: "Jost", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .34em; color: #f7f0de;
+  font-family: "Cinzel", serif; font-size: 12px; font-weight: 600; letter-spacing: .34em; color: #f7f0de;
   text-shadow: 0 1px 3px rgba(43,16,0,.7), 0 0 14px rgba(43,16,0,.55); }
 .s2-roadlabel em { font-style: normal; color: #e9c766; margin: 0 .6em; }
 /* Stage 17 · T11: a hairline + centre bead under the label, so it sits on the road instead of floating unanchored in the sky. */
@@ -1129,8 +1127,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .title-block .shubh::before { content: ""; position: absolute; left: 50%; width: min(560px, 88vw); transform: translateX(-50%); top: -14px; bottom: -14px; z-index: -1;
   background: radial-gradient(closest-side, rgba(247,240,222,.95), rgba(247,240,222,.7) 60%, rgba(247,240,222,0) 88%); pointer-events: none; } /* Stage 21 · T3: same strip fix for the shubh line's halo. Stage 33 · F1 R2 REVERTED: the wash rebuilt as a soft-edged ivory panel read as a white box slapped on the painting, lifted the zoom script only to cr 1.48, and HURT the arch beat (2.59 → 1.46 — it pulled the dark plate toward the text's own luminance). The radial halo is restored; the fix moved to the glyphs themselves (R3 text-stroke). */
 .shubh--small { font-size: 30px; }
-.name-tc { font-family: "Playfair Display", serif; font-size: 64px; line-height: 1.05; color: var(--ink, #6E1B1B); }
-.name-amp { font-family: "Playfair Display", serif; font-size: 30px; color: var(--ink, #6E1B1B); }
+.name-tc { font-family: "Great Vibes", cursive; font-size: 64px; line-height: 1.05; color: var(--ink, #6E1B1B); }
+.name-amp { font-family: "Great Vibes", cursive; font-size: 30px; color: var(--ink, #6E1B1B); }
 .name-caps { font-family: "Cinzel", serif; font-size: clamp(40px, 7vw, 68px); letter-spacing: 3px; color: var(--ink, #6E1B1B); line-height: 1.08; text-shadow: 0 1px 16px rgba(70,25,0,.28); }
 .name-amp--caps { font-family: "Cinzel", serif; font-size: 30px; color: var(--ink, #6E1B1B); line-height: 1.1; }
 @media (max-width: 560px) { .name-tc { font-size: 48px; } }
@@ -1171,7 +1169,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='30'><g fill='none' stroke='%23e9c766' stroke-width='1.8'><path d='M32 28 C 22 20 22 10 32 2 C 42 10 42 20 32 28 Z'/><path d='M32 28 C 16 22 12 12 20 4'/><path d='M32 28 C 48 22 52 12 44 4'/><circle cx='32' cy='22' r='2' fill='%23e9c766' stroke='none'/></g></svg>") center / contain no-repeat; opacity: .9; }
 .date-mono { font-family: "Great Vibes", cursive; font-size: 32px; line-height: 1; color: var(--gold-1); margin: 0; }
 .date-line { font-family: "Cinzel", serif; font-size: 30px; color: var(--cream); }
-.date-venue { margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--gold-1); }
+.date-venue { margin-top: 10px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: var(--gold-1); }
 .jaali-door { position: absolute; top: 0; height: 100%; width: 50%; z-index: 3;
   /* A5: jaali lattice texture (ivory stone jaali with gold border inlay) */
   background: url("assets/jaali.webp") center / 92px repeat #e7cf8e;
@@ -1208,13 +1206,13 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 /* Stage 37 · F4: the shared solid #5E1410 ::before painted over the per-tile jewel gradients — all four tiles had IDENTICAL flat maroon interiors and only a 7px coloured rim. Each tile now gets its own painted wash: a soft radial top-light at a different position + a vertical gradient in its own jewel tone at a different angle, so the four plaques read as hand-lacquered Meenakari, not app chips. Grounds stay dark — the gold numerals keep their contrast. */
 .tile-finial { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .tile-num { position: relative; display: block; margin-top: 34px; font-family: "Cinzel", serif; font-size: 40px; color: #f6e3ac; }
-.tile-label { position: relative; display: block; margin-top: 16px; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f3e6c8; }
+.tile-label { position: relative; display: block; margin-top: 16px; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 2px; color: #f3e6c8; }
 
 /* ---------- S5 scratch ---------- */
 .scratch-card { width: min(620px, 94vw); margin: 0 auto; background: var(--cream); border-radius: 18px; border: 1px solid rgba(201,150,46,.45); position: relative; /* Stage 37 · F1: the muhurat stamp's containing block now — it straddles the zone corner from the card */
   box-shadow: 0 2px 6px rgba(110,27,27,.08), 0 18px 50px rgba(110,27,27,.16), 0 42px 90px rgba(110,27,27,.10), inset 0 0 0 5px rgba(233,199,102,.12); padding: 34px 26px 40px; }
 .scratch-title { font-family: "Cinzel", serif; font-size: 26px; color: var(--maroon); }
-.scratch-sub { font-family: "Jost", sans-serif; font-size: 13px; color: #888; margin: 8px 0 20px; min-height: 1.2em; }
+.scratch-sub { font-family: "Cormorant Garamond", Georgia, serif; font-size: 15px; color: #888; margin: 8px 0 20px; min-height: 1.2em; }
 .scratch-zone { position: relative; width: min(520px, 100%); height: 240px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
 /* Stage 4: the foil pill lives in the bottom band of the canvas
    (y 202–228 of 240). The revealed content used to be centred on the full
@@ -1243,7 +1241,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   background-size: 250% 100%, 100% 100%; background-position: 120% 0, 0 0; animation: foil-sheen 6s ease-in-out infinite; transition: opacity .5s ease; }
 @keyframes foil-sheen { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
 #scratch-canvas:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
-.reveal-tag { position: absolute; right: 8px; bottom: 8px; z-index: 3; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 1px; background: rgba(94,20,16,.85); color: var(--gold-1); border: 1px solid var(--gold-2); border-radius: 99px; padding: 3px 10px; cursor: pointer; }
+.reveal-tag { position: absolute; right: 8px; bottom: 8px; z-index: 3; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 1px; background: rgba(94,20,16,.85); color: var(--gold-1); border: 1px solid var(--gold-2); border-radius: 99px; padding: 3px 10px; cursor: pointer; }
 .confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
 
 /* ---------- S6/S7 door cards ---------- */
@@ -1295,7 +1293,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    travel leaves a visible sliver inside the frame — they need ±125% to clear out */
 .member-frame.doors-open .jaali-door--left { transform: translateX(-125%); }
 .member-frame.doors-open .jaali-door--right { transform: translateX(125%); }
-.ribbon { margin: 14px auto 0; width: fit-content; background: linear-gradient(180deg, #a83a2c, #7c1d12 45%, #571310 55%, #8a2a22); color: var(--cream); font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; padding: 7px 18px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+.ribbon { margin: 14px auto 0; width: fit-content; background: linear-gradient(180deg, #a83a2c, #7c1d12 45%, #571310 55%, #8a2a22); color: var(--cream); font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 2px; padding: 7px 18px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
   /* Stage 10 · silk, not a flat bar: a folded-silk gradient with a
      light top edge (clip-path clips box-shadow, so the silk is in the
      gradient itself) */
@@ -1367,7 +1365,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   /* Stage 6 · AVIF where supported (WebP line above stays the fallback). */
   background-image: linear-gradient(rgba(84,12,4,.22), rgba(84,12,4,.22)), image-set(url("assets/banner-cloth.avif") type("image/avif"), url("assets/banner-cloth.webp") type("image/webp"));
   border: 2px solid var(--gold-2); outline: 1px solid rgba(233,199,102,.55); outline-offset: -7px; }
-.banner-event { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #f7e3a1; display: inline-block; background: rgba(94,20,16,.6); border: 1px solid rgba(233,199,102,.5); padding: 4px 12px 3px; border-radius: 999px; } /* Stage 16 · T6: pale gold on light silk was illegible — a dark pill carries it on all three washes */
+.banner-event { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #f7e3a1; display: inline-block; background: rgba(94,20,16,.6); border: 1px solid rgba(233,199,102,.5); padding: 4px 12px 3px; border-radius: 999px; } /* Stage 16 · T6: pale gold on light silk was illegible — a dark pill carries it on all three washes */
 .banner-icon { margin: 10px auto 2px; width: 28px; height: 28px; }
 .banner-icon img { width: 100%; height: 100%; object-fit: contain; }
 .banner-name { font-family: "Cinzel", serif; font-size: clamp(20px, 5.9vw, 28px); letter-spacing: .5px; color: var(--gold-1); margin-top: 6px; white-space: nowrap; } /* Stage 16 · T4: 6.8vw overflowed WEDDING CEREMONY by 17px at 390px (probe-measured) */ /* Stage 14 - T11: "WEDDING CEREMONY" wrapped to two lines at 30px on a ~300px banner — 6.8vw = 26.5px at 390px, ~263px wide, fits */
@@ -1400,7 +1398,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   box-shadow: 0 6px 16px rgba(94,20,16,.35), inset 0 1px 0 rgba(255,240,200,.35); }
 /* Pass 14 — keyboard hint under the gallery (desktop only: it names a
    keyboard feature, so it shows only where a keyboard exists). */
-.gal-hint { display: none; margin-top: 10px; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 2px; color: rgba(110,27,27,.55); text-transform: uppercase; }
+.gal-hint { display: none; margin-top: 10px; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 2px; color: rgba(110,27,27,.55); text-transform: uppercase; }
 @media (hover: hover) { .gal-hint { display: block; } }
 /* Pass 14 — side slides are clickable (click-to-focus); the pointer is the affordance. */
 .slide--side { cursor: pointer; }
@@ -1426,12 +1424,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .venue-name { font-family: "Cinzel", serif; font-size: clamp(18px, 5.2vw, 40px); color: var(--gold-1); margin-top: 6px; white-space: nowrap; } /* Stage 14 - T6: Stage 13's clamp(22px, 6.2vw) never fit the ~346px card — "RESORT" still wrapped alone. 5.2vw = 20.3px at 390px, ~252px wide, fits with room. */
 .venue-row { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
 .venue-icon { flex: none; width: 46px; height: 46px; border: 1.5px solid var(--gold-1); border-radius: 50%; color: var(--gold-1); display: flex; align-items: center; justify-content: center; font-size: 19px; }
-.venue-label { display: block; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; }
+.venue-label { display: block; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; }
 .venue-value { display: block; font-size: 19px; color: var(--cream); margin-top: 2px; }
 .btn-gold { display: inline-block; margin-top: 18px; padding: 13px 30px; border: 1px solid #8a6420; border-radius: 999px; cursor: pointer;
   /* Stage 10 · deeper gold with a dark foot, so the pill reads as solid
      gold, not a flat yellow bar */
-  background: linear-gradient(160deg, #f2d67c, var(--gold-2) 55%, #a67c1e); color: #4a1408; font-family: "Jost", sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-decoration: none;
+  background: linear-gradient(160deg, #f2d67c, var(--gold-2) 55%, #a67c1e); color: #4a1408; font-family: "Cinzel", serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(90,50,0,.35), 0 8px 20px rgba(94,20,16,.30); }
 .venue-map { flex: 1; position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 880 / 586; min-height: 0; /* Stage 18 · T2: the 880x586 cartography was cover-cropped at every container aspect, clipping the "TO AMER FORT" label — the box now matches the art so cover never crops */
   /* Stage 9 Round 2 · the map is a painted panel now: a gold frame and a
@@ -1470,9 +1468,9 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
   /* A21: gold beaded badge seal art; the monogram sits on its plain centre disc */
   background: radial-gradient(circle at 50% 46%, rgba(247,233,200,.97) 0 36%, rgba(247,233,200,0) 68%), url("assets/seal.webp") center / cover no-repeat; } /* Stage 20 · T7: plain ground behind the monogram — the beaded rings muddied the letters */
 .rsvp-script { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 40px; color: var(--gold-1); }
-.rsvp-names { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #f0d48a; margin-top: 4px; }
+.rsvp-names { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #f0d48a; margin-top: 4px; }
 #rsvp-form { text-align: left; }
-.f-label { display: block; font-family: "Jost", sans-serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; margin: 18px 0 7px; }
+.f-label { display: block; font-family: "Cinzel", serif; font-size: 10px; letter-spacing: 2px; color: #f0d48a; margin: 18px 0 7px; }
 .f-field { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); border-radius: 12px; padding: 0 14px; min-height: 50px;
   /* Stage 9 · the fields are dressed ivory-on-maroon, not bare boxes:
      a warm inner glow at the top edge, a gold hairline that reads */
@@ -1483,7 +1481,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .f-error { color: #ffb3a0; font-size: 13px; margin-top: 6px; }
 .attend-row { display: flex; gap: 4%; }
 .attend-btn { flex: 0 0 48%; border-radius: 12px; padding: 12px 6px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; align-items: center;
-  background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); color: var(--cream); font-family: "Jost", sans-serif; }
+  background: rgba(0,0,0,.25); border: 1px solid rgba(233,199,102,.55); color: var(--cream); font-family: "Cinzel", serif; }
 .attend-btn.is-active { background: linear-gradient(160deg, var(--gold-1), var(--gold-2)); color: var(--maroon); border-color: var(--gold-1); }
 .attend-title { font-size: 12.5px; font-weight: 500; letter-spacing: .5px; }
 @media (max-width: 860px) { .attend-title { font-size: 10.5px; letter-spacing: 0; white-space: nowrap; } /* Stage 18 · T7 R2: 11.5px still wrapped — Jost caps run wide; 10.5px + no tracking fits with room (probe-verified) */ }
@@ -1511,8 +1509,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .wish-note.fresh { animation: wish-in .8s ease; }
 @keyframes wish-in { from { background: #f3dfae; transform: translateY(-6px); } to { background: #faf3e0; transform: none; } }
 .wish-quote { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 16.5px; color: #4a3423; }
-.wish-attr { font-family: "Jost", sans-serif; font-size: 12px; color: #8a8378; margin-top: 8px; }
-.btn-maroon { width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 999px; cursor: pointer; background: var(--maroon); color: var(--gold-1); font-family: "Jost", sans-serif; font-size: 13px; letter-spacing: 2px; }
+.wish-attr { font-family: "Cormorant Garamond", Georgia, serif; font-size: 13.5px; color: #8a8378; margin-top: 8px; }
+.btn-maroon { width: 100%; margin-top: 24px; padding: 14px; border: none; border-radius: 999px; cursor: pointer; background: var(--maroon); color: var(--gold-1); font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 2px; }
 
 /* ---------- S13 closing ---------- */
 .closing-section { position: relative; z-index: 2; padding: 60px 20px 190px; text-align: center; overflow-x: clip; background: radial-gradient(120% 26% at 50% 0%, rgba(232,145,45,.12), rgba(232,145,45,0) 70%); } /* Stage 12 · G5 clip + bottom room for the Aravalli ridge band (idea 12); Stage 17 · T10: top trimmed 90→60 — the wishes→closing seam was a dead beat of plain cream; Stage 38 · G1: the closing's top band was the one place the painted world thinned out (~150px of empty pale ground above the thread on mobile). A rose-gold wash rises from the toran toward the script — the courtyard's golden-hour sky, echoed in the finale — so the last thing a guest sees is dressed, not empty. */
@@ -1521,15 +1519,15 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .rsvp-section { padding-bottom: 56px; }
 .closing-script { font-family: "Great Vibes", cursive; font-size: 40px; color: var(--script); }
 .closing-names { font-family: "Cinzel", serif; font-size: clamp(32px, 7vw, 54px); color: var(--maroon); margin-top: 8px; position: relative; z-index: 2; } /* Stage 14 - R4-1: the closing-script's halo (28px past its element, later-painting sibling context) covered the foil names -- foil text is the element background, so a neighbour halo paints over it. z-index 2 lifts the names above every z-index:1 halo in the closing; nothing else overlaps this band. */
-.closing-date { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 10px; position: relative; z-index: 2; } /* Stage 14 - R4-1: same family as the names -- the venue's halo washed the date's bottom, and #7a6a58 was too light at 11px over the mandala. Deep gold + z-index 2. */
+.closing-date { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 10px; position: relative; z-index: 2; } /* Stage 14 - R4-1: same family as the names -- the venue's halo washed the date's bottom, and #7a6a58 was too light at 11px over the mandala. Deep gold + z-index 2. */
 /* Stage 10 · Garvitisha structure — venue named in the hero plaque with
    their tagline; the closing carries the venue line, a LIVE countdown
    finale, the blessings honour-roll, the special-request line and the
    RSVP footer (their closing order, our art). */
-.hero-plaque .hero-venue { margin: 7px 0 0; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #8a6420; }
+.hero-plaque .hero-venue { margin: 7px 0 0; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #8a6420; }
 .hero-plaque .hero-tag { margin: 1px 0 0; font-family: "Great Vibes", cursive; font-size: 21px; line-height: 1.25; color: #a03a2a; }
 .countdown--finale { margin: 16px 0 4px; }
-.closing-venue { font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 5px; } /* Stage 14 - R3-1: 11px #8a6420 over the pale mandala was nearly invisible — deep gold, and it joins the halo family below */
+.closing-venue { font-family: "Cinzel", serif; font-size: 11px; letter-spacing: 3px; color: #6b4d0e; margin-top: 5px; } /* Stage 14 - R3-1: 11px #8a6420 over the pale mandala was nearly invisible — deep gold, and it joins the halo family below */
 /* Stage 14 - R5: the halo chain -- the shared halo reaches 28px past its
    element while the closing's lines sit 5-10px apart, so each halo
    overlapped and washed the next line (the venue went pale on desktop
@@ -1546,8 +1544,8 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
    each halo hugs its glyphs and clears the discs at the viewport edges.
    Legibility is untouched — the halo still covers every glyph. */
 .closing-script, .closing-hash, .closing-date, .closing-venue, .closing-bless { width: fit-content; margin-left: auto; margin-right: auto; }
-.closing-bless { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: 2px; color: #5a3a26; margin-top: 9px; } /* Stage 32 · F1: 12px #7a6a58 over the mandala wash measured cr 2.9-3.1 both widths (halo on) — the client's required verbatim lines were the weakest text in the build. Deepened to the invite-body brown #5a3a26; target cr ≥ 4.5, re-measured. */
-.closing-rsvp { font-family: "Jost", sans-serif; font-size: 12.5px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
+.closing-bless { font-family: "Cormorant Garamond", Georgia, serif; font-size: 13.5px; letter-spacing: 2px; color: #5a3a26; margin-top: 9px; } /* Stage 32 · F1: 12px #7a6a58 over the mandala wash measured cr 2.9-3.1 both widths (halo on) — the client's required verbatim lines were the weakest text in the build. Deepened to the invite-body brown #5a3a26; target cr ≥ 4.5, re-measured. */
+.closing-rsvp { font-family: "Cormorant Garamond", Georgia, serif; font-size: 14px; letter-spacing: 1px; color: #6e1b1b; margin-top: 13px; }
 @media (max-width: 600px) { .closing-rsvp { padding: 0 54px; line-height: 1.9; } } /* Stage 21 · T8: the one-line RSVP ran under the fixed corner buttons and clipped at both ends on 390px — side clearance + wrap */
 .closing-rsvp a { color: #5a3a26; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; } /* Stage 23 · T1: the phone number wrapped mid-number on mobile ("+91 75971 / 10008") — links never break now; the line still wraps between segments. Stage 32 · F2: 12.5px #8a6420 measured cr 3.06-3.25 both widths. Deepened to the invite-body brown #5a3a26 (re-measured 5.48-6.03, no halo — a halo on this element inflates its scrollWidth 350→414 and trips the S21-T8 no-clip guard, so the colour alone carries the fix). */
 .closing-hash { font-family: "Great Vibes", cursive; font-size: 26px; color: var(--maroon); margin-top: 8px; }
@@ -1984,14 +1982,14 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 
 /* ---------- Buttons & calendar actions ---------- */
 .btn-cal { display: block; margin: 18px auto 0; padding: 12px 24px; border-radius: 999px; cursor: pointer;
-  font-family: "Jost", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .18em; color: var(--maroon);
+  font-family: "Cinzel", serif; font-size: 12.5px; font-weight: 700; letter-spacing: .18em; color: var(--maroon);
   background: linear-gradient(180deg, #fffdf6, #f2dfae); border: 1.5px solid var(--gold-deep);
   /* Stage 10 · the inner gold hairline dresses the pill like the closing pills */
   box-shadow: 0 8px 20px rgba(94,20,16,.16), inset 0 1px 0 #fff, inset 0 0 0 3px rgba(233,199,102,.3);
   transition: transform .3s var(--ease-expo), box-shadow .3s ease; }
 .btn-cal--dark { background: linear-gradient(180deg, #8e231c, #6e1b1b); color: #ffeec2; border-color: #c9962e; margin-top: 16px; }
 .replay-btn { display: block; margin: 20px auto 28px; padding: 11px 22px; border-radius: 999px; cursor: pointer;
-  font-family: "Jost", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--maroon);
+  font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--maroon);
   /* Pass 18 — was background: transparent: on mobile the two side mandalas
      meet behind the closing buttons and maroon small-caps over the busy blue
      eye pattern was barely legible. An ivory fill makes them proper pills
@@ -2035,7 +2033,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 .entry-pass[hidden] { display: none; }
 .entry-pass img { width: min(320px, 100%); border-radius: 12px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
 .btn-pass { display: inline-block; padding: 10px 20px; border-radius: 999px; text-decoration: none;
-  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; color: #5e1410;
+  font-family: "Cinzel", serif; font-size: 11.5px; font-weight: 700; letter-spacing: .18em; color: #5e1410;
   background: linear-gradient(180deg, #f6dc8e, #d9ab3c); box-shadow: 0 8px 18px rgba(0,0,0,.3), inset 0 1px 0 #fff8; }
 
 /* ---------- Finale: stars + drifting desert ---------- */
@@ -2211,7 +2209,7 @@ body.eco .lg-colour { animation: none; }
 .venue-map.live iframe { opacity: 1; pointer-events: auto; }
 .map-open { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2;
   padding: 10px 20px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 2px;
+  font-family: "Cinzel", serif; font-size: 11.5px; font-weight: 600; letter-spacing: 2px;
   color: var(--maroon); background: linear-gradient(160deg, var(--gold-1), var(--gold-2));
   border: 1px solid rgba(255,246,214,.8); box-shadow: 0 10px 24px rgba(40,10,0,.35), inset 0 1px 0 rgba(255,255,255,.65);
   transition: transform .3s var(--ease-expo), box-shadow .3s ease, opacity .4s ease; }
@@ -2233,7 +2231,7 @@ body.eco .lg-colour { animation: none; }
 .host-note { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 20px; color: #f3d67c; }
 .host-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 .host-btn { padding: 10px 18px; border-radius: 999px; text-decoration: none;
-  font-family: "Jost", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px;
+  font-family: "Cinzel", serif; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px;
   color: var(--gold-1); border: 1.5px solid var(--gold-2); background: rgba(255,246,214,.06);
   transition: transform .3s var(--ease-expo), background .3s ease, color .3s ease; }
 .host-btn:hover { background: var(--gold-1); color: var(--maroon); transform: translateY(-2px); }
@@ -2930,7 +2928,7 @@ body::before { opacity: .028; }
 /* Typography discipline: Cinzel caps carry headings; Cormorant italic
    carries body flourishes; Great Vibes is reserved for names and
    signatures (overline/script-h demoted from script to small caps). */
-.overline{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-text)}
+.overline{font-family:"Cinzel",serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-text)}
 .caps-h{letter-spacing:3.5px;font-weight:600}
 .script-h{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;letter-spacing:.2px}
 .name-caps{letter-spacing:4px}
@@ -2968,3 +2966,122 @@ body::before { opacity: .028; }
 .desert-caravan,.desert-caravan-bob,.desert-dust i,.desert-shimmer{animation:none !important}
 .finale-trace circle{animation:none !important}
 .s2-checker i{transition:none}
+
+/* ================================================================
+   FOLD-IN LAYER — 7 Dec 2026 (research Top-10 #4–#8, #10 folded in,
+   + the owner's 13:57 IST escalation: "make the difference clearly
+   visible — stronger visual upgrade, same identity and structure").
+   Appended after the Pass 1+2 refinement layer; wins at equal
+   specificity. Identity, structure, content untouched. #9 (RSVP →
+   WhatsApp) is NOT here — held for the owner's explicit word.
+   ================================================================ */
+:root{
+  --gold-text:#856327; /* #8 · deeper AA gold for text — 4.8:1 on the ivory
+     ground (bright gold stays decoration-only, Mubaarak discipline) */
+  --gold-deep:#856327;
+  --ink:#2e1a12;       /* the one royal ink, now actually defined */
+  /* #10 · one motion-token system for UI + reveals: 3 durations, 2 easings.
+     The entry ceremony keeps its own weighted timings (it is the hero
+     interaction, not UI); everything else moves in this language. */
+  --dur-1:180ms; --dur-2:340ms; --dur-3:560ms;
+  --ease-tok-a:cubic-bezier(.22,.61,.36,1);
+  --ease-tok-b:cubic-bezier(.65,0,.35,1);
+}
+/* #10 · tokens applied: reveals */
+.rv{transition:opacity var(--dur-3) var(--ease-tok-a),transform var(--dur-3) var(--ease-tok-a);transition-delay:var(--d,0ms)}
+.tile.rv,.medallion.rv,.divider.rv,.date-card.rv{transition:opacity var(--dur-3) var(--ease-tok-a),transform var(--dur-3) var(--ease-tok-a),filter var(--dur-3) var(--ease-tok-a);transition-delay:var(--d,0ms)}
+/* #10 · tokens applied: every pressable surface */
+.btn-gold,.btn-cal,.btn-maroon,.btn-submit,.replay-btn,.btn-pass,.host-btn,.map-open,.attend-btn,.ev-act,.nav-btn,.lang-toggle{transition:background-color var(--dur-1) var(--ease-tok-a),box-shadow var(--dur-1) var(--ease-tok-a),transform var(--dur-1) var(--ease-tok-a),color var(--dur-1) var(--ease-tok-a),border-color var(--dur-1) var(--ease-tok-a)}
+.btn-gold:active,.btn-cal:active,.btn-maroon:active,.replay-btn:active,.ev-act:active{transform:scale(.97)}
+
+/* ---- Visible upgrade · paper grain over the whole journey (print suite
+   texture instead of flat digital ivory; sections with their own grounds
+   simply cover it) ---- */
+body{background-image:var(--grain-05)}
+
+/* ---- Visible upgrade · typography with more presence ---- */
+.caps-h{font-size:clamp(30px,6.2vw,46px);font-weight:700;color:#5e1410}
+.overline{font-size:12px;padding-top:15px;background:linear-gradient(90deg,transparent,rgba(169,124,44,.55),transparent) center top/min(300px,64vw) 1px no-repeat}
+.name-tc{font-size:clamp(52px,13.5vw,70px);line-height:1.12}
+.invite-body{font-size:20px}
+.family-subhead span{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.closing-hash{font-family:"Cinzel",serif;font-size:15px;letter-spacing:3px}
+.closing-names{background:linear-gradient(180deg,#b98a2e,#856327 62%,#6e521f);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---- Visible upgrade · the cover plaque becomes a printed card ---- */
+.hero-plaque{border-radius:8px;box-shadow:0 18px 44px rgba(20,8,0,.45),inset 0 0 0 1px rgba(169,124,44,.85),inset 0 0 0 6px rgba(252,248,236,.92),inset 0 0 0 7px rgba(169,124,44,.5)}
+.hero-plaque .hero-names{font-size:clamp(48px,12vw,60px);line-height:1.18}
+.hero-plaque .wedding-of{color:#856327}
+.lg-colour{filter:saturate(1.07) contrast(1.05)}
+
+/* ---- Visible upgrade · richer gold buttons ---- */
+.btn-gold{background:linear-gradient(160deg,#e8c96a,#b98a2e 55%,#8a6420);box-shadow:0 10px 24px rgba(110,27,27,.28),inset 0 1px 0 rgba(255,246,214,.7)}
+
+/* ---- #8 · countdown tiles: ONE deep royal ink set (the four candy jewel
+   grounds — orange/blue/maroon/indigo — retire; shape, finials and gold
+   numerals stay, over a single gold top-light) ---- */
+.tile--orange,.tile--blue,.tile--maroon,.tile--indigo{background:linear-gradient(180deg,#4a2410,#2e1606 58%,#1f0e04)}
+.tile::before{background:radial-gradient(90% 62% at 32% 0%,rgba(242,214,124,.30),transparent 70%),linear-gradient(178deg,rgba(217,188,122,.16),rgba(0,0,0,.20))}
+.tile-num{color:#f2d67c}
+
+/* ---- #5 · the monogram as a system: preloader + date card join the seal's
+   Cinzel mark (the events, entry pass and closing carry the same SVG) ---- */
+.pre-mono{font-family:"Cinzel",serif;font-weight:700;font-size:27px;letter-spacing:4px;color:var(--maroon)}
+.date-mono{font-family:"Cinzel",serif;font-weight:700;font-size:19px;letter-spacing:2px;color:#f2d67c;width:68px;height:68px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:1px solid rgba(242,214,124,.75);border-radius:50%;box-shadow:inset 0 0 0 3px rgba(0,0,0,.16),inset 0 0 0 4px rgba(242,214,124,.5)}
+/* #8 · KRT move: the real Lohagarh, blurred into atmosphere, behind the
+   monogram on the date card — depth via blur, hierarchy via the sharp mark */
+.date-panel{isolation:isolate}
+.date-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url("assets/lohagarh-approach.webp") center 32%/cover no-repeat;filter:blur(7px) brightness(.6) saturate(.85);opacity:.5;z-index:0}
+.date-panel::before{z-index:1}
+.date-panel>*{position:relative;z-index:1}
+.ma-mark--closing{width:64px;height:64px;margin:16px auto 4px;color:#8a6420}
+.ma-mark--closing svg{width:100%;height:100%;display:block}
+
+/* ---- Visible upgrade · the couple frame becomes a double frame ---- */
+.couple-beat-frame{outline:1px solid rgba(150,118,46,.65);outline-offset:5px;box-shadow:inset 0 0 0 1px rgba(217,188,122,.8),0 24px 60px rgba(43,16,0,.28)}
+
+/* ---- #6 · the royal event folio: each event hangs inside a jharokha
+   (cusped-arch) frame in one consistent hand — a page from a printed
+   suite. Per-event mood lives in the frame wash; the Pheras frame is the
+   quietest. Typography, border language and the monogram stay locked. ---- */
+.folio{position:relative;width:100%;display:flex;justify-content:center;padding:30px 12px 26px;
+  border:1px solid rgba(150,118,46,.55);border-radius:150px 150px 12px 12px;
+  background:linear-gradient(180deg,rgba(255,253,246,.66),rgba(247,240,222,.38));
+  box-shadow:inset 0 0 0 4px rgba(247,240,222,.65),inset 0 0 0 5px rgba(150,118,46,.35),0 18px 40px rgba(43,16,0,.14)}
+.folio::before{content:"";position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-7px;
+  background:var(--gold-2);transform:rotate(45deg);border:1px solid #856327;z-index:2}
+.folio--ev1{background:linear-gradient(180deg,rgba(110,27,27,.12),rgba(247,240,222,.35))}
+.folio--ev2{background:linear-gradient(180deg,rgba(201,150,46,.18),rgba(247,240,222,.35))}
+.folio--ev3{border-color:rgba(150,118,46,.38);background:linear-gradient(180deg,rgba(255,253,246,.78),rgba(247,240,222,.45))}
+.folio--ev3 .banner-cloth{filter:saturate(.86) brightness(1.03)}
+.folio-mark{width:44px;height:44px;margin:0 auto 8px;color:#f2d67c}
+.folio-mark svg{width:100%;height:100%;display:block}
+/* #6 · complete utility inside each event: Maps + Add to Calendar */
+.ev-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ev-act{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(242,214,124,.75);background:rgba(43,16,0,.35);color:#f7e3a1;
+  font-family:"Cinzel",serif;font-size:10.5px;letter-spacing:1.6px;text-decoration:none}
+.ev-act:hover{background:rgba(43,16,0,.55)}
+
+/* ---- #10 · phone-sized plates (<=720px): the same art at 900px wide.
+   The JS preloader/lazy loader fetches the matching files from assets/m/;
+   these overrides dress the CSS-worn layers. ---- */
+@media (max-width:720px){
+  .lg-colour,.lg-convert{background-image:url("assets/m/flow-hero.webp")}
+  .s2-gate{background-image:url("assets/m/flow-hero.webp")}
+  .lg-line{background-image:url("assets/m/flow-sketch.webp")}
+  .lg-aerial{background-image:url("assets/m/lohagarh-aerial.webp")}
+  .lg-approach{background-image:url("assets/m/lohagarh-approach.webp")}
+  .aravalli-footer{background-image:url("assets/m/aravalli-footer.webp")}
+}
+@media (prefers-reduced-motion: reduce){
+  .btn-gold,.btn-cal,.btn-maroon,.btn-submit,.replay-btn,.btn-pass,.host-btn,.map-open,.attend-btn,.ev-act,.nav-btn,.lang-toggle{transition:none}
+}
+
+/* Cover frame — printed-suite double hairline around the whole first screen */
+#s1::after{content:"";position:absolute;inset:9px;border:1px solid rgba(150,108,44,.6);outline:1px solid rgba(150,108,44,.3);outline-offset:5px;pointer-events:none;z-index:6}
+#s1 .overline,#s1 .wedding-of{color:#856327}
+
+/* Cover names — antique-gold gradient signature (matches the closing) */
+.hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-plaque .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}

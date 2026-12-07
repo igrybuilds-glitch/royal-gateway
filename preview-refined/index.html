@@ -15,9 +15,11 @@
      stylesheet, so first paint never waits on a font CDN. -->
 <link rel="preload" href="assets/fonts/GreatVibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/flow-sketch.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/flow-sketch.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 721px)">
+<link rel="preload" href="assets/m/flow-sketch.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 720px)">
 <link rel="preload" href="assets/bow-gold.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="preload" href="assets/flow-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/flow-hero.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 721px)">
+<link rel="preload" href="assets/m/flow-hero.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 720px)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked is-loading">
@@ -429,20 +431,17 @@
   <div class="chevron" aria-hidden="true">⌄</div>
 </section>
 
-<!-- ================= S4 · INVITATION TEXT + COUNTDOWN ================= -->
+<!-- ================= S4 · INVITATION TEXT ================= -->
 <section id="s4" class="section painted">
   <div class="invite-section">
   <div class="medallion medallion--teal rv rv--l" style="--d:0ms" aria-hidden="true"></div>
   <h2 class="script-h rv rv--r" style="--d:110ms">With the blessings of</h2>
   <p class="invite-body"><span id="typewriter"></span><span class="caret" id="caret">|</span></p>
   <p class="divider divider--lines rv" style="--d:190ms">— ◆ —</p>
-  <h3 class="script-h script-h--small rv" style="--d:280ms">Counting down to Forever</h3>
-  <div class="countdown" id="countdown" role="timer" aria-label="Counting down to the wedding on 25 January 2027">
-    <div class="tile tile--orange rv" style="--d:0ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="days">00</span><span class="tile-label">DAYS</span></div>
-    <div class="tile tile--blue rv" style="--d:170ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="hours">00</span><span class="tile-label">HOURS</span></div>
-    <div class="tile tile--maroon rv" style="--d:90ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="minutes">00</span><span class="tile-label">MINUTES</span></div>
-    <div class="tile tile--indigo rv" style="--d:260ms"><span class="tile-finial"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="tile-num" data-unit="seconds">00</span><span class="tile-label">SECONDS</span></div>
-  </div>
+  <!-- Fold-in #7 (7 Dec 2026): the S4 countdown tiles are REMOVED. The render
+       carried TWO live countdowns (here + the S13 finale); the client's hard
+       requirement is ONE live countdown as the LAST section — #countdown-finale
+       in S13 is now the only countdown on the page. The muhurat line stays. -->
   <p class="muhurat-line rv rv--r" style="--d:330ms">MUHURAT · 7:00 PM · LOHAGARH FORT RESORT</p>
   </div>
 </section>
@@ -494,7 +493,7 @@
        reduced-motion guests keep the still. -->
   <figure class="couple-beat rv" data-flow-slot="couple-beat" style="--d:250ms">
     <div class="couple-beat-frame">
-      <video class="couple-beat-video" muted loop playsinline preload="auto" src="assets/flow-couple.mp4" data-src="assets/flow-couple.mp4" poster="assets/flow-couple-poster.webp" aria-label="Manuj and Angel at the Lohagarh gate — Angel teasing Manuj with a marigold garland, both laughing, petals in the air"></video>
+      <video class="couple-beat-video" muted loop playsinline preload="auto" src="assets/flow-couple.mp4" data-src="assets/flow-couple.mp4" poster="assets/m/flow-couple-poster.webp" aria-label="Manuj and Angel at the Lohagarh gate — Angel teasing Manuj with a marigold garland, both laughing, petals in the air"></video>
       <div class="couple-beat-light" aria-hidden="true"></div>
     </div>
     <figcaption class="couple-beat-cap">…and in that laughter, forever began</figcaption>
@@ -546,7 +545,7 @@
   <h2 class="caps-h rv" style="--d:115ms">THE ROYAL FESTIVITIES</h2>
   <p class="divider divider--lines rv" style="--d:205ms">— ◆ —</p>
   <figure class="darbar-fig rv" style="--d:250ms">
-    <div class="darbar-frame"><img src="assets/flow-darbar.webp" alt="The royal welcome at Lohagarh Fort — turhi musicians and a shower of petals greet the wedding procession at the gate" loading="lazy" width="1400" height="782"></div>
+    <div class="darbar-frame"><img src="assets/flow-darbar.webp" srcset="assets/m/flow-darbar.webp 900w, assets/flow-darbar.webp 1400w" sizes="(max-width: 720px) 94vw, 900px" alt="The royal welcome at Lohagarh Fort — turhi musicians and a shower of petals greet the wedding procession at the gate" loading="lazy" width="1400" height="782"></div>
     <figcaption class="darbar-cap">…the darbar rose to welcome them</figcaption>
   </figure>
   <div class="timeline" id="timeline">
@@ -661,6 +660,10 @@
     <circle class="thread-knot-dot" cx="497" cy="25" r="2.5"/>
   </svg>
   <p class="closing-script rv rv--l" style="--d:0ms">With love, awaiting your gracious presence</p>
+  <!-- Fold-in #5: the M&A monogram as a system — the same mark as the cover
+       seal, the date card, every event folio and the entry pass, re-inked
+       here in deep gold for the closing ground. -->
+  <div class="ma-mark ma-mark--closing rv" style="--d:80ms" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M50 0.8 L53.2 4 L50 7.2 L46.8 4 Z" fill="currentColor"/><path d="M50 92.8 L53.2 96 L50 99.2 L46.8 96 Z" fill="currentColor"/><text x="50" y="60" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="27" letter-spacing="1" fill="currentColor">M&amp;A</text></svg></div>
   <h2 class="closing-names rv" style="--d:120ms">MANUJ &amp; ANGEL</h2>
   <p class="closing-date rv rv--r" style="--d:220ms">MONDAY, 25 JANUARY 2027</p>
   <p class="closing-venue rv rv--l" style="--d:300ms">LOHAGARH FORT RESORT · KUKAS, JAIPUR</p>

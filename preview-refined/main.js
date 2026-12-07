@@ -42,9 +42,9 @@ const CONFIG = {
       { name: 'KAMINI RAJPUT', role: 'MOTHER OF THE BRIDE', art: 'sister' } ] }
   ],
   events: [
-    { n: 1, name: 'SANGEET', icon: 'butterfly', note: null, date: '24 Jan 2027', time: '6:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Starlit Soirée' },
-    { n: 2, name: 'HALDI', icon: 'lotus', note: null, date: '25 Jan 2027', time: '10:30 AM', venue: 'Lohagarh Fort Resort', mood: 'The Sun-Kissed Soirée' },
-    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: 'Pheras at the Jal Mandap<br>on the water, beneath the sacred tree', date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras' }
+    { n: 1, name: 'SANGEET', icon: 'butterfly', note: null, date: '24 Jan 2027', time: '6:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Starlit Soirée', utc: Date.UTC(2027, 0, 24, 12, 30, 0) },
+    { n: 2, name: 'HALDI', icon: 'lotus', note: null, date: '25 Jan 2027', time: '10:30 AM', venue: 'Lohagarh Fort Resort', mood: 'The Sun-Kissed Soirée', utc: Date.UTC(2027, 0, 25, 5, 0, 0) },
+    { n: 3, name: 'WEDDING CEREMONY', icon: 'rings', note: 'Pheras at the Jal Mandap<br>on the water, beneath the sacred tree', date: '25 Jan 2027', time: '7:00 PM', venue: 'Lohagarh Fort Resort', mood: 'The Royal Pheras', utc: Date.UTC(2027, 0, 25, 13, 30, 0) }
   ],
   galleryCaptions: ['The Wedding Mandap', 'The Jharokha', 'The Lake Palace', 'The Royal Mandapam', 'The Palace Gardens', 'The Sunset Terrace', 'The Grand Durbar Hall'],
   wishes: [
@@ -125,8 +125,8 @@ function T(key) {
    as the page; Latin text is unaffected either way. */
 function canvasFonts() {
   return LANG === 'hi'
-    ? { script: '"Rozha One", "Great Vibes", cursive', serif: '"Tiro Devanagari Hindi", "Playfair Display", serif', sans: '"Tiro Devanagari Hindi", "Jost", sans-serif' }
-    : { script: '"Great Vibes", cursive', serif: '"Playfair Display", serif', sans: '"Jost", sans-serif' };
+    ? { script: '"Rozha One", "Great Vibes", cursive', serif: '"Tiro Devanagari Hindi", "Cormorant Garamond", serif', sans: '"Tiro Devanagari Hindi", "Cinzel", serif' }
+    : { script: '"Great Vibes", cursive', serif: '"Cormorant Garamond", Georgia, serif', sans: '"Cinzel", serif' };
 }
 /* Pass 16 · fit a guest's name inside the card: a name typed in ALL CAPS
    (or a 42-char ?to= name) measures wider than the canvas — the entry
@@ -363,7 +363,11 @@ onTick((now) => {
        154->112KB, couple 209->120KB) — AVIF_LAZY routes them through AVIF
        without pulling them into the gate (AVIF_NAMES is the gate list). */
     const AVIF_LAZY = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'couple-lohagarh', 'shahi-road'];
-    const fmt = (n) => `assets/${n}.${ok && (AVIF_NAMES.includes(n) || AVIF_LAZY.includes(n)) ? 'avif' : 'webp'}`;
+    /* Fold-in #10 · phones (<=720px) fetch the 900px WebP variants of the
+       heavy plates from assets/m/ — same art, roughly a third of the bytes. */
+    const PHONE = window.matchMedia && matchMedia('(max-width: 720px)').matches;
+    const M_VARIANTS = ['lohagarh-arch', 'lohagarh-corridor', 'lohagarh-courtyard', 'shahi-road', 'palace-sunset'];
+    const fmt = (n) => (PHONE && M_VARIANTS.includes(n)) ? `assets/m/${n}.webp` : `assets/${n}.${ok && (AVIF_NAMES.includes(n) || AVIF_LAZY.includes(n)) ? 'avif' : 'webp'}`;
     /* Restored-build re-choreography (owner, 6 Dec): the gate waits ONLY
        for the pencil sketch itself and the fonts — the conversion +
        colour frames are warmed FIRST the moment the cover lands (the
@@ -372,8 +376,8 @@ onTick((now) => {
        always in hand before the sketch needs to become the fort. */
     /* Flow integration (6 Dec): the sketch + colour frames named above
        are now the generated Flow pair, wired explicitly here. */
-    const GATE = ['assets/flow-sketch.webp'];
-    const WARM = ['assets/flow-hero.webp', (ok ? 'assets/photos/photo-gate.avif' : 'assets/photos/photo-gate.jpg'), ...AVIF_NAMES.map(fmt), ...WEBP_NAMES.map(fmt)].filter((s) => !GATE.includes(s));
+    const GATE = [PHONE ? 'assets/m/flow-sketch.webp' : 'assets/flow-sketch.webp'];
+    const WARM = [PHONE ? 'assets/m/flow-hero.webp' : 'assets/flow-hero.webp', (ok ? 'assets/photos/photo-gate.avif' : 'assets/photos/photo-gate.jpg'), ...AVIF_NAMES.map(fmt), ...WEBP_NAMES.map(fmt)].filter((s) => !GATE.includes(s));
     warmKick = () => { WARM.forEach((s) => { const i = new Image(); i.src = s; }); };
     const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
     const musicReady = new Promise((res) => {
@@ -1739,9 +1743,10 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
      zeros on a review link; a real client's future date is untouched. */
   let target = CONFIG.weddingInstantUTC;
   while (target <= Date.now()) { const d = new Date(target); d.setUTCFullYear(d.getUTCFullYear() + 1); target = d.getTime(); }
-  /* Stage 10 · the countdown drives BOTH tile sets — S4's and the S13
-     finale's (the client's hard requirement: a live countdown at the end,
-     Garvitisha manner). Every [data-unit] tile on the page ticks. */
+  /* Fold-in #7 · ONE live countdown — the S13 finale's (the client's hard
+     requirement: a live countdown at the end, Garvitisha manner). The S4
+     tile set was removed from the render; every [data-unit] tile left on
+     the page is the finale's, and all of them tick. */
   const els = { days: $$('[data-unit="days"]'), hours: $$('[data-unit="hours"]'), minutes: $$('[data-unit="minutes"]'), seconds: $$('[data-unit="seconds"]') };
   const pad = (n) => String(n).padStart(2, '0');
   let primed = false;
@@ -1871,7 +1876,7 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
   function drawPill() {
     ctx.globalCompositeOperation = 'source-over';                   // never erase: the jaali overlay re-calls this after destination-out is armed
     ctx.fillStyle = 'rgba(94,20,16,.9)';                            // pill
-    ctx.font = (LANG === 'hi' ? '11px "Tiro Devanagari Hindi", "Jost", sans-serif' : '11px Jost, sans-serif');
+    ctx.font = (LANG === 'hi' ? '11px "Tiro Devanagari Hindi", "Cinzel", serif' : '11px "Cinzel", serif');
     ctx.textAlign = 'center';
     const pw = Math.min(W - 16, Math.ceil(ctx.measureText(pillText).width) + 36), ph = 26, px = (W - pw) / 2, py = H - ph - 12;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 13); ctx.fill();
@@ -2083,14 +2088,20 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
 /* ---------------- S8 festivities (rendered from CONFIG) ---------------- */
 (function festivities() {
   const host = $('#event-rows');
+  /* Fold-in #5 · THE monogram — one mark, defined once here (and mirrored
+     in the closing's inline SVG): double hairline rings, twin diamonds,
+     Cinzel M&A. Re-inked per ground via currentColor, never redrawn. */
+  const MA_MARK_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="50" r="40.5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M50 0.8 L53.2 4 L50 7.2 L46.8 4 Z" fill="currentColor"/><path d="M50 92.8 L53.2 96 L50 99.2 L46.8 96 Z" fill="currentColor"/><text x="50" y="60" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="27" letter-spacing="1" fill="currentColor">M&amp;A</text></svg>';
   CONFIG.events.forEach((ev, i) => {
     const row = document.createElement('div');
     row.className = 'event-row' + (i % 2 === 1 ? ' event-row--flip' : '');
     row.innerHTML = `
       <div class="banner-wrap">
+        <div class="folio folio--ev${ev.n}">
         <div class="banner banner--ev${ev.n}">
           <div class="banner-rod-art"></div>
           <div class="banner-cloth">
+            <div class="folio-mark" aria-hidden="true">${MA_MARK_SVG}</div>
             <p class="banner-event">EVENT ${ev.n}</p>
             <div class="banner-icon"><img src="assets/icon-${ev.icon}.webp" alt=""></div>
             <p class="banner-mood">${ev.mood}</p>
@@ -2100,8 +2111,13 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
             <p class="banner-line"><span class="li">▦</span>${ev.date}</p>
             <p class="banner-line"><span class="li">◷</span>${ev.time}</p>
             <p class="banner-line"><span class="li">◎</span>${ev.venue}</p>
+            <p class="ev-actions">
+              <a class="ev-act ev-act--maps" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(CONFIG.mapsQuery)}" target="_blank" rel="noopener"><span class="ev-act-t">VIEW ON MAPS</span></a>
+              <button type="button" class="ev-act ev-act--cal" data-ev="${i}"><span class="ev-act-t">ADD TO CALENDAR</span></button>
+            </p>
           </div>
           <div class="banner-rod"></div><div class="banner-pendant"></div>
+        </div>
         </div>
       </div>
       <div class="date-side rv ${i % 2 === 1 ? 'rv--l' : 'rv--r'}" style="--d:${300 + i * 105}ms"><span class="event-no">${String(ev.n).padStart(2, '0')}</span><span class="event-date">${ev.date}</span></div>`;
@@ -2109,15 +2125,20 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     // ambient motes drift inside every banner cloth — starlight on silk,
     // a handful of pure-CSS spans per banner (positions/timing randomised)
     const cloth = row.querySelector('.banner-cloth');
-    const motes = document.createElement('span');
-    motes.className = 'motes'; motes.setAttribute('aria-hidden', 'true');
-    let mh = '';
-    for (let k = 0; k < 11; k++) {
-      const s = (1.5 + Math.random() * 2.6).toFixed(1);
-      mh += `<i style="left:${(Math.random() * 96).toFixed(1)}%;top:${(Math.random() * 94).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(2.2 + Math.random() * 2.4).toFixed(2)}s;animation-delay:${(-Math.random() * 3).toFixed(2)}s"></i>`;
+    /* Fold-in #6 · per-event mood: the Wedding / Royal Pheras cloth is
+       QUIETER — no drifting motes, no mirror burst. The sacred ceremony
+       rests; Sangeet sparkles, Haldi glows, the Pheras are still. */
+    if (ev.n !== 3) {
+      const motes = document.createElement('span');
+      motes.className = 'motes'; motes.setAttribute('aria-hidden', 'true');
+      let mh = '';
+      for (let k = 0; k < 11; k++) {
+        const s = (1.5 + Math.random() * 2.6).toFixed(1);
+        mh += `<i style="left:${(Math.random() * 96).toFixed(1)}%;top:${(Math.random() * 94).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(2.2 + Math.random() * 2.4).toFixed(2)}s;animation-delay:${(-Math.random() * 3).toFixed(2)}s"></i>`;
+      }
+      motes.innerHTML = mh;
+      cloth.appendChild(motes);
     }
-    motes.innerHTML = mh;
-    cloth.appendChild(motes);
     // Stage 11 · Sangeet only: a Sheesh Mahal mirror burst — 18 small
     // mirror diamonds down the cloth's edges, flipping in one by one as
     // the banner unrolls, then twinkling slowly (the sangeet room is the
@@ -2148,6 +2169,28 @@ typeIO.observe($('#s4')); typeIO.observe($('#s5'));
     // belongs to an event this invitation does not have, so it has no cloth
     // to live on.
   });
+  /* Fold-in #6 · per-event Add to Calendar: a real .ics per function, the
+     same convention as the wedding file (absolute UTC instant from CONFIG
+     + 3h), so every event folio carries complete utility — Maps + Calendar
+     inside each event, verified data only. */
+  function eventICS(ev, idx) {
+    const dt = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const hi = T('events')[idx];
+    const label = (LANG === 'hi' && hi && hi.name) ? hi.name : ev.name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Royal Gateway//Invite//EN', 'BEGIN:VEVENT',
+      `UID:${Date.now()}-${ev.n}@royal-gateway`, `DTSTAMP:${dt(Date.now())}`,
+      `DTSTART:${dt(ev.utc)}`, `DTEND:${dt(ev.utc + 3 * 36e5)}`,
+      `SUMMARY:${label} — ${CONFIG.groomName} & ${CONFIG.brideName}`,
+      `LOCATION:${CONFIG.venueName}\\, ${CONFIG.venueAddress}`,
+      `DESCRIPTION:${CONFIG.hashtag}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+    a.download = `manuj-angel-${ev.name.toLowerCase().replace(/\s+/g, '-')}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $$('.ev-act--cal', host).forEach((b) => b.addEventListener('click', () => { sfxTick(740); eventICS(CONFIG.events[+b.dataset.ev], +b.dataset.ev); }));
+  $$('.ev-act--maps', host).forEach((b) => b.addEventListener('click', () => sfxTick(740)));
   // banner unroll on IO 40%
   const unrollIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('unrolled'); unrollIO.unobserve(e.target); } });
@@ -2637,8 +2680,16 @@ CONFIG.wishes.forEach((w) => wishesGrid.appendChild(wishNote(w, false)));
       try { g.letterSpacing = '6px'; } catch (e) {}
       g.font = `600 25px ${F.sans}`;
       g.fillText(LANG === 'hi' ? 'शाही प्रवेश-पत्र' : 'ROYAL ENTRY PASS', 500, 92);
-      g.font = `92px ${F.script}`; g.fillStyle = '#8a5a13';
-      g.fillText(CONFIG.monogram, 500, 205);
+      /* Fold-in #5 · the pass carries the SAME mark as the seal, the date
+         card, every event folio and the closing — two hairline rings and
+         Cinzel M&A, re-inked in the pass's own gold-brown. */
+      g.strokeStyle = '#c9962e'; g.fillStyle = '#8a5a13';
+      g.lineWidth = 2.5; g.beginPath(); g.arc(500, 168, 62, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 1; g.beginPath(); g.arc(500, 168, 53, 0, Math.PI * 2); g.stroke();
+      g.font = '700 40px "Cinzel", serif';
+      try { g.letterSpacing = '2px'; } catch (e) {}
+      g.fillText(CONFIG.monogram, 500, 183);
+      try { g.letterSpacing = '6px'; } catch (e) {}
       fitFont(g, name.slice(0, 34), 54, 900, F.serif); g.fillStyle = '#3a2a1a';
       g.fillText(name.slice(0, 34), 500, 300);
       g.font = `500 27px ${F.sans}`; g.fillStyle = '#6e1b1b';
@@ -2944,7 +2995,9 @@ const STR = {
   hours: ['HOURS', 'घंटे'],
   minutes: ['MINUTES', 'मिनट'],
   seconds: ['SECONDS', 'सेकंड'],
-  eventWord: ['EVENT', 'समारोह']
+  eventWord: ['EVENT', 'समारोह'],
+  evMaps: ['VIEW ON MAPS', 'मानचित्र पर देखें'],
+  evCal: ['ADD TO CALENDAR', 'कैलेंडर में जोड़ें']
 };
 function S(key) { const p = STR[key]; return p ? p[LANG === 'hi' ? 1 : 0] : key; }
 const HI_DIGITS = ['१', '२', '३', '४', '५'];
@@ -3006,8 +3059,7 @@ function applyLangStrings() {
   setWords($('#s4 .script-h:not(.script-h--small)'), S('together'));
   $$('.script-h--small').forEach((el) => setWords(el, S('forever'))); // Stage 10: S4 + the S13 finale both carry the line
   setAllText('.tile-label', [S('days'), S('hours'), S('minutes'), S('seconds')]);
-  $('#countdown').setAttribute('aria-label', S('cdLabel')); // Pass 10: timer label follows the language
-  const cdf = $('#countdown-finale'); if (cdf) cdf.setAttribute('aria-label', S('cdLabel')); // Stage 10: the finale timer too
+  const cdf = $('#countdown-finale'); if (cdf) cdf.setAttribute('aria-label', S('cdLabel')); // Fold-in #7: the finale timer is the ONLY countdown now
   setText('.muhurat-line', S('muhurat'));
   /* typewriter lines: if already typed, swap the full line; if not started,
      the observer will type the translated text when the section arrives */
@@ -3057,6 +3109,10 @@ function applyLangStrings() {
     if (bnote) bnote.innerHTML = LANG === 'hi' ? (eh.note || '') : (ev.note || ''); /* Stage 16 · T5: textContent escaped the <br> in CONFIG — the note rendered literally as "Mandap<br>on the" (read as "by" in script). CONFIG strings are ours; innerHTML is safe here. */
     const bev = row.querySelector('.banner-event');
     if (bev) bev.textContent = LANG === 'hi' ? `${S('eventWord')} ${HI_DIGITS[i]}` : `${S('eventWord')} ${ev.n}`;
+    const am = row.querySelector('.ev-act--maps .ev-act-t');
+    if (am) am.textContent = S('evMaps');
+    const ac = row.querySelector('.ev-act--cal .ev-act-t');
+    if (ac) ac.textContent = S('evCal');
     const lines = row.querySelectorAll('.banner-line');
     if (lines[0]) setLineText(lines[0], LANG === 'hi' ? eh.date : ev.date);
     if (lines[1]) setLineText(lines[1], LANG === 'hi' ? eh.time : ev.time);
