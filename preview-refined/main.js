@@ -3209,3 +3209,78 @@ function applyLang(lang) {
   if (btn) btn.addEventListener('click', () => { sfxTick(740); applyLang(LANG === 'en' ? 'hi' : 'en'); });
   applyLang(stored);
 })();
+
+/* ---------------- living ground: gold-dust motes (7 Dec — Garvitisha principle, original code) ----------------
+   Garvitisha drifts ~6 golden motes across its day cards; here ~16 soft motes
+   of light rise slowly across the whole viewport like dust in diya light —
+   alpha <= .26, sprites pre-rendered once (no per-frame gradients), DPR
+   capped at 1.5. Pauses with the tab, stands down while S2 owns the screen
+   (body.s2-active — the same one-motion-at-a-time rule as the petals), runs
+   at half rate in eco mode, and reduced-motion guests get none at all (the
+   CSS also hides the canvas; the static washes remain as the still ground). */
+(function motes() {
+  const cv = document.getElementById('motes');
+  if (!cv) return;
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (REDUCED) return;
+  const ctx = cv.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  let W = 0, H = 0, frameNo = 0, running = true;
+  function makeSprite(stops) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    for (const [o, col] of stops) grad.addColorStop(o, col);
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  const sprites = [
+    makeSprite([[0, 'rgba(255,248,214,.9)'], [0.35, 'rgba(255,236,170,.5)'], [1, 'rgba(233,199,102,0)']]),
+    makeSprite([[0, 'rgba(246,214,124,.8)'], [0.35, 'rgba(233,199,102,.4)'], [1, 'rgba(201,150,46,0)']])
+  ];
+  const N = Math.max(10, Math.min(20, Math.round(window.innerWidth / 26)));
+  const motes = [];
+  function seed(m, anywhere) {
+    m.x = Math.random() * W;
+    m.y = anywhere ? Math.random() * H : H + 30 + Math.random() * 40;
+    m.r = 9 + Math.random() * 17;              // sprite half-size on screen, px
+    m.vy = -(0.10 + Math.random() * 0.20);     // slow rise, px per frame @60fps
+    m.ph = Math.random() * Math.PI * 2;        // sway / twinkle phase
+    m.sw = 0.12 + Math.random() * 0.22;        // sway amplitude
+    m.tw = 0.5 + Math.random() * 0.9;          // twinkle speed
+    m.a = 0.12 + Math.random() * 0.18;         // peak alpha, <= .30
+    m.s = sprites[Math.random() < 0.5 ? 0 : 1];
+    return m;
+  }
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < N; i++) motes.push(seed({}, true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { running = false; }
+    else if (!running) { running = true; requestAnimationFrame(draw); }
+  });
+  function draw(t) {
+    if (!running) return;
+    requestAnimationFrame(draw);
+    frameNo++;
+    if (typeof RG !== 'undefined' && RG.eco && frameNo % 2 === 0) return; // eco: half rate, like the petals
+    ctx.clearRect(0, 0, W, H);
+    if (document.body.classList.contains('s2-active')) return; // the journey owns the screen
+    const time = (t || 0) * 0.001;
+    for (const m of motes) {
+      m.y += m.vy;
+      m.x += Math.sin(time * 0.4 + m.ph) * m.sw * 0.14;
+      if (m.y < -34) seed(m, false);
+      const tw = 0.55 + 0.45 * Math.sin(time * m.tw + m.ph);
+      ctx.globalAlpha = m.a * tw;
+      ctx.drawImage(m.s, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(draw);
+})();

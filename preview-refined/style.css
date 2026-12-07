@@ -3085,3 +3085,55 @@ body{background-image:var(--grain-05)}
 /* Cover names — antique-gold gradient signature (matches the closing) */
 .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-plaque .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+
+/* ==========================================================================
+   LIVING GROUND — animated background (Manmohan's order, 7 Dec 15:26 IST:
+   "white background ki jagah animated background rakho — Garvitisha jaisa").
+   Garvitisha's recipe (full code study, research/garvitisha-study.md): the
+   ground is never flat — a warm painted ground with SLOW AMBIENT LIGHT moving
+   over it: ~6 golden motes drifting on the day cards, ~10 twinkling specks on
+   the night cards, foreground layers swaying gently, everything low-count
+   and low-alpha, pausing off-screen, killed by prefers-reduced-motion.
+   This is an ORIGINAL equivalent in Royal Gateway's own palette (ivory,
+   antique brass, a whisper of Lohagarh peacock) — no Garvitisha assets, art
+   or code. Two transform-only drift layers inside every .painted section
+   (compositor-cheap: the gradients rasterise once, only the transform
+   animates) + one sparse gold-dust mote canvas (#motes, main.js). The
+   ribbon + door opening stays the hero: the hero (z 10) and the S2 journey
+   sit above this layer and are untouched, and the motes stand down while
+   S2 owns the screen — one motion at a time.
+   ========================================================================== */
+.painted { isolation: isolate; }
+.painted::before { content: ""; position: absolute; inset: -6% -5%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 42% at 22% 12%, rgba(233,199,102,.20), rgba(233,199,102,0) 70%),
+    radial-gradient(48% 40% at 82% 88%, rgba(180,80,110,.10), rgba(180,80,110,0) 70%),
+    radial-gradient(70% 55% at 55% 55%, rgba(255,246,214,.12), rgba(255,246,214,0) 72%);
+  animation: ground-drift-a 54s ease-in-out infinite alternate; }
+.painted::after { content: ""; position: absolute; inset: -6% -5%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 86% 10%, rgba(38,61,55,.07), rgba(38,61,55,0) 70%),
+    radial-gradient(52% 44% at 12% 90%, rgba(201,150,46,.14), rgba(201,150,46,0) 70%);
+  animation: ground-drift-b 72s ease-in-out infinite alternate; }
+/* desync the sections — one sun crossing the whole palace, not eight metronomes */
+#s4::before, #s7::before, #s10::before { animation-delay: -27s; }
+#s5::before, #s8::before, #s11::before { animation-delay: -41s; }
+#s4::after, #s7::after, #s10::after { animation-delay: -36s; }
+#s5::after, #s8::after, #s11::after { animation-delay: -55s; }
+@keyframes ground-drift-a { from { transform: translate3d(-4%, -2%, 0) scale(1.02); } to { transform: translate3d(4%, 2.5%, 0) scale(1.09); } }
+@keyframes ground-drift-b { from { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: .7; } to { transform: translate3d(-3%, -2.5%, 0) scale(1.01); opacity: 1; } }
+/* the finale ground breathes too, lighter — the rising lanterns own that sky */
+.closing-section { isolation: isolate; }
+.closing-section::before { content: ""; position: absolute; inset: -5% -4%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(50% 40% at 24% 16%, rgba(233,199,102,.13), rgba(233,199,102,0) 70%),
+    radial-gradient(55% 45% at 78% 84%, rgba(201,150,46,.10), rgba(201,150,46,0) 70%);
+  animation: ground-drift-a 64s ease-in-out infinite alternate; }
+/* gold-dust motes canvas (JS at the end of main.js) — above the section
+   grounds, below every fixed UI layer; the hero (z 10) covers it while the
+   opening ceremony plays */
+#motes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+@media (prefers-reduced-motion: reduce) {
+  .painted::before, .painted::after, .closing-section::before { animation: none; }
+  #motes { display: none; }
+}
