@@ -3298,24 +3298,29 @@ function applyLang(lang) {
   requestAnimationFrame(draw);
 })();
 
-/* ---------------- animation gate + living ground v2 (7 Dec evening) ----------------
-   PERF GATE: an IntersectionObserver keeps .in-view on every .section and
-   the .finale only while it is near the viewport; the stylesheet pauses
-   ALL CSS animation inside sections that lack it. Before this gate the
-   cover alone carried 83 running animations — every section's loops
-   ticking at once on every phone. (Manmohan, 20:21 IST: "pure build
-   bahut laggy hai, fat raha hai.")
-   LIVING GROUND v2 (Manmohan, 20:18 IST: the white-type grounds get the
-   FULL Garvitisha-style animated background): one injected ground per
-   .painted section + the closing section — a gliding light-wash in the
-   section's own colours, a jaali shimmer band, two swaying corner
-   sprigs and four twinkling specks, all transform/opacity, all paused
-   off-screen by the gate, plus a gentle scroll parallax on the shared
-   ticker. Reduced-motion guests are never injected; the static washes
-   remain their ground. Original art and code — no Garvitisha assets. */
-(function livingGround() {
+/* ---------------- animation gate + living painting v3 (7 Dec night) ----------------
+   PERF GATE: an IntersectionObserver keeps .in-view on every .section,
+   the .finale and the closing section only while near the viewport;
+   the stylesheet pauses ALL CSS animation inside sections that lack
+   it. Before this gate the cover alone carried 83 running animations
+   — every section's loops ticking at once on every phone. (Manmohan,
+   20:21 IST: "pure build bahut laggy hai, fat raha hai.")
+   LIVING PAINTING v3 (Manmohan, 21:53 IST: "Ishita Garvitisha jaisa
+   background animated kar de — uska dekh ke aa kitna mast lag raha
+   hai"): v2 lit a flat wash; Garvitisha's sections sit on PAINTED
+   SCENES THAT MOVE — one living painting per screen, cards gliding
+   over it. v3 puts one of Royal Gateway's own Lohagarh watercolours
+   behind every white-type section as a 112vh SCENE that travels
+   with the guest through the section, and animates the painting
+   itself — a slow Ken Burns drift inside the scene, sun glinting
+   across its surface, petals and dust drifting through it, diya-glow
+   breathing where the scene holds lamps — behind an ivory veil that
+   keeps the type serene. Their technique, our artwork.
+   Reduced-motion guests are never injected; the static Stage-8
+   washes remain their poster. */
+(function livingPainting() {
   const REDUCED_M = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sections = document.querySelectorAll('.section, .finale');
+  const sections = document.querySelectorAll('.section, .finale, .closing-section');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => {
       for (const e of es) e.target.classList.toggle('in-view', e.isIntersecting);
@@ -3326,42 +3331,98 @@ function applyLang(lang) {
   }
   if (REDUCED_M) return;
 
-  const SPRIG = '<svg viewBox="0 0 148 148" fill="none" aria-hidden="true">'
-    + '<path d="M4 144 C8 92 24 52 62 26 C86 10 114 4 144 6" stroke="#7a8b5a" stroke-width="3" stroke-linecap="round"/>'
-    + '<path d="M8 110 C30 98 48 80 58 54" stroke="#8a9a68" stroke-width="2.2" stroke-linecap="round"/>'
-    + '<g fill="#7a8b5a" opacity=".85">'
-    + '<path d="M26 100 q-17-1-24-16 q17-1 24 16Z"/>'
-    + '<path d="M40 78 q-16-5-20-21 q16 2 20 21Z"/>'
-    + '<path d="M58 54 q-14-8-15-24 q14 5 15 24Z"/>'
-    + '<path d="M84 32 q-11-11-9-26 q12 8 9 26Z"/>'
-    + '<path d="M104 18 q-8-13-4-27 q10 10 4 27Z"/>'
-    + '</g>'
-    + '<g fill="#c9962e"><circle cx="70" cy="42" r="3"/><circle cx="98" cy="22" r="2.6"/><circle cx="48" cy="66" r="2.6"/></g>'
-    + '<circle cx="122" cy="11" r="5" fill="#e8912d"/><circle cx="122" cy="11" r="2.2" fill="#f2a541"/>'
-    + '</svg>';
-  const TW = [[13, 16], [85, 24], [70, 80], [24, 87]];
+  /* one plate per section — the Lohagarh story, told in order:
+     the golden gate for the date, the engraved gatehouse for the
+     invitation words, the heralds' court for the reveal, the couple
+     at the gate, the venue lawns for the family, the baraat road
+     for the festivities, the estate from above for the venue, the
+     gatehouse guests will arrive at for the RSVP, and the palace
+     at sunset for the farewell. m = 900px phone variant. */
+  const PLATES = {
+    s3:  { m: 'assets/m/lohagarh-arch.webp',     f: 'assets/lohagarh-arch.webp',     w: 1080, kb: 'a', glow: 1 },
+    s4:  { m: 'assets/m/lohagarh-line.webp',     f: 'assets/lohagarh-line.webp',     w: 1080, kb: 'b' },
+    s5:  { m: 'assets/m/lohagarh-court.webp',    f: 'assets/lohagarh-court.webp',    w: 1440, kb: 'a' },
+    s6:  { m: 'assets/m/couple-lohagarh.webp',   f: null,                            w: 720,  kb: 'b', glow: 1 },
+    s7:  { m: 'assets/m/lohagarh-courtyard.webp', f: 'assets/lohagarh-courtyard.webp', w: 1080, kb: 'a' },
+    s8:  { m: 'assets/m/shahi-road.webp',        f: 'assets/shahi-road.webp',        w: 1600, kb: 'b' },
+    s10: { m: 'assets/m/lohagarh-aerial.webp',   f: 'assets/lohagarh-aerial.webp',   w: 1080, kb: 'a' },
+    s11: { m: 'assets/m/lohagarh-approach.webp', f: 'assets/lohagarh-approach.webp', w: 1080, kb: 'b' },
+    s13: { m: 'assets/m/palace-sunset.webp',     f: 'assets/palace-sunset.webp',     w: 1920, kb: 'a' }
+  };
+  const FLOATS = [[16, 30], [78, 20], [56, 70]];
+  const FALLS = [[30, 15, 0], [57, 20, -6], [84, 23, -12]];
+  const TWS = [[13, 16], [85, 24], [68, 82]];
   const grounds = [];
   const targets = document.querySelectorAll('.painted, .closing-section');
   targets.forEach((sec, i) => {
+    const p = PLATES[sec.id];
+    if (!p) return;
     const g = document.createElement('div');
     g.className = 'living-ground';
     g.setAttribute('aria-hidden', 'true');
-    let html = '<div class="lg2-wash"></div><div class="lg2-shimmer"></div>'
-      + '<div class="lg2-sprig lg2-sprig--tl">' + SPRIG + '</div>'
-      + '<div class="lg2-sprig lg2-sprig--br">' + SPRIG + '</div>';
-    for (let k = 0; k < TW.length; k++) {
-      const left = 4 + ((TW[k][0] + i * 13) % 88);
-      const top = TW[k][1];
-      html += '<div class="lg2-tw" style="left:' + left + '%;top:' + top + '%;animation-delay:' + (-(k * 0.9 + i * 0.7)).toFixed(1) + 's"></div>';
+    const scene = document.createElement('div');
+    scene.className = 'lp-scene';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'lp-platewrap';
+    const img = document.createElement('img');
+    img.className = 'lp-plate' + (p.kb === 'b' ? ' lp-plate--b' : '');
+    img.src = p.m;
+    if (p.f) { img.srcset = p.m + ' 900w, ' + p.f + ' ' + p.w + 'w'; img.sizes = '100vw'; }
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.alt = '';
+    img.onerror = () => { img.style.display = 'none'; };
+    wrap.appendChild(img);
+    scene.appendChild(wrap);
+
+    const veil = document.createElement('div');
+    veil.className = 'lp-veil';
+    scene.appendChild(veil);
+
+    const shimmer = document.createElement('div');
+    shimmer.className = 'lp-shimmer';
+    scene.appendChild(shimmer);
+
+    if (p.glow) {
+      const glow = document.createElement('div');
+      glow.className = 'lp-glow';
+      scene.appendChild(glow);
     }
-    g.innerHTML = html;
+
+    const petals = document.createElement('div');
+    petals.className = 'lp-petals';
+    let ph = '';
+    for (let k = 0; k < FLOATS.length; k++) {
+      const cls = k === 1 ? 'lp-petal lp-petal--rose lp-float' : 'lp-petal lp-float';
+      ph += '<i class="' + cls + '" style="left:' + FLOATS[k][0] + '%;top:' + FLOATS[k][1] + '%;animation-duration:' + (6.4 + k * 1.1).toFixed(1) + 's;animation-delay:' + (-(k * 1.7 + i * 0.6)).toFixed(1) + 's"></i>';
+    }
+    for (let k = 0; k < FALLS.length; k++) {
+      const cls = k === 1 ? 'lp-petal lp-petal--dust lp-fall' : 'lp-petal lp-petal--rose lp-fall';
+      ph += '<i class="' + cls + '" style="left:' + FALLS[k][0] + '%;top:0;animation-duration:' + FALLS[k][1] + 's;animation-delay:' + (FALLS[k][2] - i * 1.3).toFixed(1) + 's"></i>';
+    }
+    petals.innerHTML = ph;
+    scene.appendChild(petals);
+
+    for (let k = 0; k < TWS.length; k++) {
+      const tw = document.createElement('div');
+      tw.className = 'lp-tw';
+      const left = 4 + ((TWS[k][0] + i * 13) % 88);
+      tw.style.left = left + '%';
+      tw.style.top = TWS[k][1] + '%';
+      tw.style.animationDelay = (-(k * 0.9 + i * 0.7)).toFixed(1) + 's';
+      scene.appendChild(tw);
+    }
+
+    g.appendChild(scene);
     sec.insertBefore(g, sec.firstChild);
-    grounds.push({ sec, el: g, last: 0 });
+    grounds.push({ sec, scene, last: -1 });
   });
-  /* gentle parallax: the ground drifts a few px against the scroll, so
-     the washes read at depth behind the cards. Change-guarded writes on
-     the shared ticker, visible sections only — the same discipline as
-     the finale parallax above. Eco mode halves the update rate. */
+  /* scene travel: the painting hangs in the viewport while the
+     section's cards glide over it — the ticker slides each in-view
+     scene down by exactly the distance its section has scrolled,
+     clamped to the section's own height. Change-guarded writes on
+     the shared ticker; eco mode halves the update rate. */
   let tick = 0;
   onTick(() => {
     if (RG.eco && (++tick % 2)) return;
@@ -3369,9 +3430,9 @@ function applyLang(lang) {
       if (!g.sec.classList.contains('in-view')) continue;
       const r = g.sec.getBoundingClientRect();
       if (r.bottom < -80 || r.top > innerHeight + 80) continue;
-      const c = (r.top + r.height / 2 - innerHeight / 2) / Math.max(1, innerHeight);
-      const y = Math.max(-12, Math.min(12, -c * 14));
-      if (Math.abs(y - g.last) > 0.6) { g.el.style.setProperty('--lg2-shift', y.toFixed(1) + 'px'); g.last = y; }
+      const max = Math.max(0, r.height - g.scene.offsetHeight);
+      const y = Math.max(0, Math.min(max, -r.top));
+      if (Math.abs(y - g.last) > 0.5) { g.scene.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; g.last = y; }
     }
   });
 })();

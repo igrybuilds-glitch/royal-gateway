@@ -3080,80 +3080,120 @@ body{background-image:var(--grain-05)}
 .hero-plaque .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 
 /* ==========================================================================
-   LIVING GROUND v2 + ANIMATION GATE (Manmohan, 7 Dec 20:18-20:21 IST:
-   "pura animated type background kar dena" — and in the same breath
-   "pure build bahut laggy hai, fat raha hai". Two systems, one rule:
-   the painting is alive; the phone never pays for motion it cannot see.)
+   LIVING PAINTING v3 + ANIMATION GATE (Manmohan, 7 Dec 20:18-21:53 IST:
+   "Ishita Garvitisha jaisa background animated kar de — uska dekh ke aa
+   kitna mast lag raha hai." Three escalations, one lesson: a lit wash
+   is not a living painting. Garvitisha's sections sit on PAINTED
+   SCENES THAT MOVE — one living painting per screen, the guest's
+   cards gliding over it. v3 gives every white-type section a real
+   painted plate of the Lohagarh story as its ground, framed as a
+   SCENE one screen tall that travels with the guest through the
+   section (JS-driven, below), and animates the painting itself:
+   a slow Ken Burns drift inside the scene, sun glinting across its
+   surface, petals and dust drifting through it, diya-glow breathing
+   where the scene holds lamps — all behind an ivory veil that keeps
+   the type serene. Their technique, our artwork: every plate is
+   Royal Gateway's own.
 
-   1) ANIMATION GATE — every decorative CSS animation inside a section
-   is PAUSED until the section nears the viewport (JS adds .in-view via
-   IntersectionObserver, rootMargin 55%). Before this gate, the cover
-   alone carried 83 running animations — all nine sections' loops
-   ticking at once, on every phone, all the time. One-shot entrance
-   animations now simply play when their section arrives. The hero
-   (#s1, class .hero, not .section) and fixed UI sit outside the gate:
-   the opening ceremony always runs at full life.
+   1) ANIMATION GATE — (unchanged from v2) every decorative CSS
+   animation inside a section is PAUSED until the section nears the
+   viewport (JS adds .in-view via IntersectionObserver, rootMargin
+   55%). Before this gate, the cover alone carried 83 running
+   animations. The hero (#s1, class .hero, not .section) and fixed UI
+   sit outside the gate: the opening ceremony always runs at full life.
 
-   2) LIVING GROUND v2 — JS injects one .living-ground per .painted
-   section + the closing section. THREE compositor layers, nothing more:
-   (a) .lg2-wash — large light pools in the section's own wash colours,
-   gliding +-5% on a 13 s breath with an 8 s opacity breathe: light
-   visibly travelling across the ivory within seconds, not minutes.
-   (b) .lg2-shimmer — a wide diagonal band of warm light gliding on
-   9 s, like sun moving through a jaali.
-   (c) .lg2-sprig x2 — painted corner foliage (inline SVG, sage +
-   brass) swaying +-2.1 deg on ~6 s: Garvitisha's swaying foreground
-   corners, in Royal Gateway's own hand. Plus four twinkling specks.
-   The wrapper takes a gentle scroll parallax (--lg2-shift, written by
-   the shared ticker, visible sections only) so the ground reads at
-   depth behind the cards. All layers are transform/opacity only; all
-   pause unless the section is .in-view; under prefers-reduced-motion
-   JS never injects them and the static Stage-8 washes remain. The
-   gold-dust mote canvas (#motes, main.js) rides above the grounds and
-   now also stands down during the opening ceremony — under the opaque
-   hero its pixels were pure waste.
+   2) LIVING PAINTING v3 — JS injects one .living-ground per .painted
+   section + the closing section, holding one .lp-scene:
+   (a) .lp-scene — a 112vh stage pinned to the section's top; the
+       shared ticker slides it down as the guest scrolls, so the
+       painting hangs in the viewport while the section's cards
+       glide over it, exactly like walking past Garvitisha's cards.
+       One transform write per frame, in-view sections only.
+   (b) .lp-platewrap > .lp-plate — the section's own watercolour
+       plate (900 px phone variant, full plate on wide screens,
+       lazy-loaded), breathing through a slow Ken Burns drift
+       (36-48 s, alternate, desynced per section).
+   (c) .lp-veil — an ivory light veil over the plate, pooled with
+       the section's own wash colours: the painting glows through
+       morning light, the type keeps its contrast.
+   (d) .lp-shimmer — a wide diagonal band of warm light gliding
+       across the painting's surface on 9 s: sun moving over
+       watercolour, the Garvitisha glint.
+   (e) .lp-glow — a warm radial breath (5.5 s), only where the scene
+       itself holds light: the gate lanterns (S3), the diyas at the
+       couple's feet (S6).
+   (f) .lp-petals — six petals/dust motes drifting INSIDE the scene:
+       three float and sway in the light, three fall slowly through
+       the frame and fade — the way petals cross Garvitisha's cards.
+   (g) three twinkling specks (kept from v2, thinned).
+   Every layer is transform/opacity only; everything pauses unless
+   the section is .in-view; under prefers-reduced-motion JS never
+   injects the ground and the static Stage-8 washes remain the still
+   poster. The gold-dust mote canvas (#motes, main.js) rides above
+   the grounds and stands down during the opening ceremony. S1 hero
+   and the S2 journey are untouched: the ribbon + door opening
+   stays the single hero.
    ========================================================================== */
 
 /* --- 1) the gate --- */
 .section:not(.in-view) *, .finale:not(.in-view) * { animation-play-state: paused !important; }
 
-/* --- 2) living ground --- */
+/* --- 2) living painting --- */
 .painted { isolation: isolate; }
-.living-ground { position: absolute; inset: -3.5% 0; z-index: -1; overflow: hidden; pointer-events: none;
-  transform: translate3d(0, var(--lg2-shift, 0px), 0); }
-.living-ground > div { position: absolute; pointer-events: none; animation-play-state: paused; }
-.in-view .living-ground > div { animation-play-state: running; }
-.lg2-wash { inset: -8% -6%;
-  background:
-    radial-gradient(58% 44% at 24% 14%, var(--wash-a, rgba(201,150,46,.24)), rgba(0,0,0,0) 70%),
-    radial-gradient(52% 46% at 84% 88%, var(--wash-b, rgba(110,27,27,.18)), rgba(0,0,0,0) 70%),
-    radial-gradient(64% 50% at 58% 52%, rgba(255,246,214,.14), rgba(255,246,214,0) 72%);
-  animation: lg2-glide 13s ease-in-out infinite alternate, lg2-breathe 8s ease-in-out infinite alternate; }
-.lg2-shimmer { inset: -12% -70%;
-  background: linear-gradient(104deg, rgba(255,240,196,0) 42%, rgba(255,240,196,.17) 50%, rgba(255,240,196,0) 58%);
-  animation: lg2-sweep 9s ease-in-out infinite alternate; }
-.lg2-sprig { width: 148px; height: 148px; opacity: .55; }
-.lg2-sprig svg { display: block; width: 100%; height: 100%; }
-.lg2-sprig--tl { top: -14px; left: -14px; transform-origin: 12% 12%; animation: lg2-sway 6.2s ease-in-out infinite alternate; }
-.lg2-sprig--br { bottom: -14px; right: -14px; transform-origin: 88% 88%; animation: lg2-sway 7.1s ease-in-out -3s infinite alternate; }
-.lg2-sprig--br svg { transform: scale(-1, -1); }
-.lg2-tw { width: 13px; height: 13px; opacity: 0;
+.living-ground { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.lp-scene { position: absolute; left: 0; right: 0; top: 0; height: 112vh; will-change: transform; }
+.lp-scene > div { position: absolute; pointer-events: none; }
+.lp-platewrap { inset: -3% 0; overflow: hidden; }
+.lp-plate { display: block; width: 100%; height: 100%; object-fit: cover; opacity: var(--lp-o, .55);
+  animation: lp-kb-a 40s ease-in-out infinite alternate; will-change: transform; }
+.lp-plate--b { animation-name: lp-kb-b; }
+@keyframes lp-kb-a { from { transform: scale(1.07) translate3d(-1.4%, -1%, 0); } to { transform: scale(1.16) translate3d(1.5%, 1.1%, 0); } }
+@keyframes lp-kb-b { from { transform: scale(1.15) translate3d(1.3%, .8%, 0); } to { transform: scale(1.07) translate3d(-1.5%, -1%, 0); } }
+.lp-veil { inset: 0; background:
+  radial-gradient(58% 44% at 24% 14%, var(--wash-a, rgba(201,150,46,.24)), rgba(0,0,0,0) 70%),
+  radial-gradient(52% 46% at 84% 88%, var(--wash-b, rgba(110,27,27,.18)), rgba(0,0,0,0) 70%),
+  linear-gradient(180deg, rgba(253,248,233,.64), rgba(253,248,233,.40) 34%, rgba(253,248,233,.38) 66%, rgba(253,248,233,.60)); }
+.lp-shimmer { inset: -12% -70%;
+  background: linear-gradient(104deg, rgba(255,240,196,0) 42%, rgba(255,240,196,.20) 50%, rgba(255,240,196,0) 58%);
+  animation: lp-sweep 9s ease-in-out infinite alternate; }
+@keyframes lp-sweep { from { transform: translate3d(-13%, 0, 0); } to { transform: translate3d(13%, 0, 0); } }
+.lp-glow { left: 50%; bottom: -6%; width: 130%; height: 46%; transform: translateX(-50%);
+  background: radial-gradient(50% 62% at 50% 88%, rgba(255,176,84,.34), rgba(255,176,84,0) 70%);
+  animation: lp-glowbreathe 5.5s ease-in-out infinite alternate; }
+@keyframes lp-glowbreathe { from { opacity: .45; } to { opacity: 1; } }
+.lp-petals { inset: 0; }
+.lp-petal { position: absolute; width: 11px; height: 11px; border-radius: 62% 4px 62% 4px;
+  background: radial-gradient(circle at 35% 35%, #f6c453, #dd8a2e 78%); opacity: 0; }
+.lp-petal--rose { background: radial-gradient(circle at 35% 35%, #f3b8c6, #c65b78 78%); }
+.lp-petal--dust { width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,196,.95), rgba(233,199,102,0) 72%); }
+.lp-float { animation: lp-float 7s ease-in-out infinite alternate; }
+@keyframes lp-float { from { transform: translate3d(-6px, -4px, 0) rotate(-14deg); opacity: 0; } 18% { opacity: .75; } 82% { opacity: .75; } to { transform: translate3d(8px, 7px, 0) rotate(16deg); opacity: 0; } }
+.lp-fall { animation: lp-fall 16s linear infinite; }
+@keyframes lp-fall {
+  0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+  7% { opacity: .8; }
+  30% { transform: translate3d(2.6vw, 12vh, 0) rotate(120deg); }
+  55% { transform: translate3d(-1.8vw, 24vh, 0) rotate(230deg); opacity: .8; }
+  78% { transform: translate3d(2vw, 34vh, 0) rotate(320deg); opacity: .55; }
+  100% { transform: translate3d(0, 42vh, 0) rotate(390deg); opacity: 0; }
+}
+.lp-tw { position: absolute; width: 13px; height: 13px; opacity: 0;
   background: radial-gradient(circle, rgba(255,244,200,.95) 0 22%, rgba(233,199,102,.55) 42%, rgba(233,199,102,0) 70%);
-  animation: lg2-twinkle 3.4s ease-in-out infinite; }
-/* per-section phase desync — one sun crossing the palace, not nine metronomes */
-#s4 .lg2-wash, #s7 .lg2-wash, #s10 .lg2-wash { animation-delay: -6s, -3s; }
-#s5 .lg2-wash, #s8 .lg2-wash, #s11 .lg2-wash { animation-delay: -10s, -5s; }
-#s4 .lg2-shimmer, #s8 .lg2-shimmer { animation-delay: -4.5s; }
-#s6 .lg2-shimmer, #s11 .lg2-shimmer { animation-delay: -7s; }
-#s7 .lg2-sprig--tl, #s10 .lg2-sprig--tl, #s11 .lg2-sprig--tl { animation-delay: -2.8s; }
-@keyframes lg2-glide { from { transform: translate3d(-5%, -2.5%, 0) scale(1.03); } to { transform: translate3d(5%, 3%, 0) scale(1.10); } }
-@keyframes lg2-breathe { from { opacity: .72; } to { opacity: 1; } }
-@keyframes lg2-sweep { from { transform: translate3d(-13%, 0, 0); } to { transform: translate3d(13%, 0, 0); } }
-@keyframes lg2-sway { from { transform: rotate(-2.1deg); } to { transform: rotate(2.1deg); } }
-@keyframes lg2-twinkle { 0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(35deg); } }
-/* the closing ground runs lighter — the rising lanterns own that sky */
-.closing-section { isolation: isolate; }
-.closing-section .living-ground { opacity: .7; }
+  animation: lp-twinkle 3.4s ease-in-out infinite; }
+@keyframes lp-twinkle { 0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(35deg); } }
+/* per-section plates: focal point, Ken Burns tempo, presence */
+#s3 { --lp-o: .58; } #s3 .lp-plate { object-position: 50% 36%; animation-duration: 38s; }
+#s4 { --lp-o: .68; } #s4 .lp-plate { object-position: 50% 58%; animation-duration: 44s; animation-delay: -14s; }
+#s5 .lp-plate { object-position: 50% 60%; animation-duration: 36s; animation-delay: -8s; }
+#s6 .lp-plate { object-position: 50% 18%; animation-duration: 42s; animation-delay: -20s; }
+#s7 { --lp-o: .45; } #s7 .lp-plate { object-position: 50% 42%; animation-duration: 46s; animation-delay: -5s; }
+#s8 { --lp-o: .52; } #s8 .lp-plate { object-position: 50% 38%; animation-duration: 39s; animation-delay: -17s; }
+#s10 { --lp-o: .55; } #s10 .lp-plate { object-position: 50% 32%; animation-duration: 43s; animation-delay: -11s; }
+#s11 { --lp-o: .48; } #s11 .lp-plate { object-position: 50% 52%; animation-duration: 41s; animation-delay: -23s; }
+.closing-section { isolation: isolate; --lp-o: .50; }
+.closing-section .lp-plate { object-position: 50% 30%; animation-duration: 48s; animation-delay: -9s; }
+#s5 .lp-shimmer, #s8 .lp-shimmer { animation-delay: -4.5s; }
+#s6 .lp-shimmer, #s11 .lp-shimmer { animation-delay: -7s; }
 /* gold-dust motes canvas (JS at the end of main.js) — above the section
    grounds, below every fixed UI layer */
 #motes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
