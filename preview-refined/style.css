@@ -584,7 +584,7 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .lg-convert { background: url("assets/flow-hero.webp") 50% 56% / cover no-repeat #f7f0de;
   clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease-settle), opacity .3s var(--ease-soft); }
 .lg-colour { background: url("assets/flow-hero.webp") 50% 56% / cover no-repeat #e8d9b0;
-  filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s var(--ease-soft) .9s, filter 1.2s var(--ease-soft) .9s; }
+  filter: saturate(.85); transition: transform 2.6s var(--ease-expo), opacity .6s var(--ease-soft) .9s; } /* PERF 7 Dec: filter no longer transitions — a 1.2s full-screen filter repaint sat inside the entry ceremony; the saturate step now lands instantly under the opacity crossfade, where no eye can catch it */
 /* Beat 0 — establishing: the aerial drifts down over the resort */
 #s1.lg-b0 .lg-aerial { opacity: 1; transform: scale(1.02); }
 /* Beat 1 — approach: crossfade to the forecourt walk */
@@ -1728,20 +1728,16 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
 
 /* ---------- Glass: countdown tiles ---------- */
 /* Stage 37 · F4: the tiles read as flat uniform chips — the shared solid #5E1410 ::before (and these glass rules' identical 160deg two-stop gradients) hid any painted variation. Each tile now carries its own painted wash: a soft radial top-light at a different position + a vertical gradient in its own jewel tone at a different angle, so the four plaques read as hand-lacquered Meenakari, not app chips. Grounds stay dark — the gold numerals keep their contrast. (The first cut put these washes at lines ~1092-1095, where this later glass section overrode them; they live here now.) */
-.tile--orange::before { background: radial-gradient(90% 62% at 32% 0%, rgba(255,196,110,.5), transparent 70%), linear-gradient(178deg, rgba(208,80,20,.88), rgba(178,54,10,.78));
-  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+.tile--orange::before { background: radial-gradient(90% 62% at 32% 0%, rgba(255,196,110,.5), transparent 70%), linear-gradient(178deg, rgba(208,80,20,.96), rgba(178,54,10,.92));
   border: 1px solid rgba(255,240,200,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,10,0,.25), 0 12px 26px rgba(94,20,16,.22); }
-.tile--blue::before { background: radial-gradient(90% 62% at 64% 0%, rgba(150,190,255,.45), transparent 70%), linear-gradient(182deg, rgba(37,86,214,.88), rgba(23,58,168,.78));
-  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+.tile--blue::before { background: radial-gradient(90% 62% at 64% 0%, rgba(150,190,255,.45), transparent 70%), linear-gradient(182deg, rgba(37,86,214,.96), rgba(23,58,168,.92));
   border: 1px solid rgba(220,238,255,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(0,10,50,.28), 0 12px 26px rgba(94,20,16,.22); }
-.tile--indigo::before { background: radial-gradient(90% 62% at 56% 0%, rgba(180,160,255,.45), transparent 70%), linear-gradient(185deg, rgba(58,42,122,.88), rgba(36,23,87,.78));
-  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+.tile--indigo::before { background: radial-gradient(90% 62% at 56% 0%, rgba(180,160,255,.45), transparent 70%), linear-gradient(185deg, rgba(58,42,122,.96), rgba(36,23,87,.92));
   border: 1px solid rgba(220,225,255,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(10,5,50,.28), 0 12px 26px rgba(94,20,16,.22); } /* Stage 14 - R6: the pink tile is gone (T3) so its glass rule was dead -- replaced by the indigo seconds tile's own colour-matched glass, which had been falling back to the maroon base */
-.tile--maroon::before { background: radial-gradient(90% 62% at 46% 0%, rgba(255,150,130,.42), transparent 70%), linear-gradient(175deg, rgba(147,64,46,.88), rgba(94,21,12,.78));
-  backdrop-filter: blur(6px) saturate(1.3); -webkit-backdrop-filter: blur(6px) saturate(1.3);
+.tile--maroon::before { background: radial-gradient(90% 62% at 46% 0%, rgba(255,150,130,.42), transparent 70%), linear-gradient(175deg, rgba(147,64,46,.96), rgba(94,21,12,.92));
   border: 1px solid rgba(255,240,200,.5);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 24px rgba(60,10,0,.25), 0 12px 26px rgba(94,20,16,.22); } /* Stage 37 · F4: maroon had no glass rule, so it fell back to the flat solid #5E1410 base — the only truly flat tile. Now it matches its siblings, with its own wash. */
 .muhurat-line { margin-top: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; color: var(--gold-deep); white-space: normal; max-width: 94%; margin-left: auto; margin-right: auto; line-height: 1.8; }
@@ -2700,19 +2696,16 @@ body.eco .couple-beat-light { animation: none; }
   font-size: clamp(24px, 5.6vw, 32px); color: var(--script, #a63a4b); }
 
 /* --- glass: countdown tiles (frosted jharokha glass over the finale) --- */
-.tile { -webkit-backdrop-filter: blur(7px) saturate(1.25); backdrop-filter: blur(7px) saturate(1.25);
+.tile { /* PERF 7 Dec: backdrop blur removed — frosted look now baked into the tile washes */
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -14px 28px rgba(255,255,255,.10), 0 14px 34px rgba(30,10,40,.28); }
 /* --- glass: RSVP panel (frosted lacquer — the maroon goes translucent) --- */
-.rsvp-card { background: var(--grain-09), radial-gradient(120% 50% at 30% 0%, rgba(255,196,130,.16), rgba(255,196,130,0) 60%), linear-gradient(170deg, rgba(110,24,20,.88), rgba(94,20,16,.86) 60%, rgba(74,15,13,.90));
-  -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15);
+.rsvp-card { background: var(--grain-09), radial-gradient(120% 50% at 30% 0%, rgba(255,196,130,.16), rgba(255,196,130,0) 60%), linear-gradient(170deg, rgba(110,24,20,.985), rgba(94,20,16,.98) 60%, rgba(74,15,13,.99));
   box-shadow: inset 0 1px 0 rgba(255,226,160,.35), inset 0 0 0 1px rgba(233,199,102,.4), 0 22px 60px rgba(94,20,16,.35); }
 /* --- glass: scratch-card frame (frosted ivory over the jaali) --- */
-.scratch-card { background: linear-gradient(rgba(255,253,247,.80), rgba(255,243,214,.78)), url("assets/jaali.webp") center / 90px;
-  -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1);
+.scratch-card { background: linear-gradient(rgba(255,253,247,.90), rgba(255,243,214,.88)), url("assets/jaali.webp") center / 90px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 18px 44px rgba(110,27,27,.12); }
 /* --- glass: event date plates (a frosted card behind each celebration) --- */
-.event-row .date-side { background: linear-gradient(165deg, rgba(255,252,242,.66), rgba(255,246,224,.46));
-  -webkit-backdrop-filter: blur(7px) saturate(1.12); backdrop-filter: blur(7px) saturate(1.12);
+.event-row .date-side { background: linear-gradient(165deg, rgba(255,252,242,.86), rgba(255,246,224,.74));
   border: 1px solid rgba(201,150,46,.55); border-radius: 16px; padding-top: 20px; padding-bottom: 20px;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 12px 32px rgba(110,27,27,.08); }
 
@@ -3087,53 +3080,83 @@ body{background-image:var(--grain-05)}
 .hero-plaque .hero-names{background:linear-gradient(160deg,#8a5a1e,#c9962e 45%,#7c4f16);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 
 /* ==========================================================================
-   LIVING GROUND — animated background (Manmohan's order, 7 Dec 15:26 IST:
-   "white background ki jagah animated background rakho — Garvitisha jaisa").
-   Garvitisha's recipe (full code study, research/garvitisha-study.md): the
-   ground is never flat — a warm painted ground with SLOW AMBIENT LIGHT moving
-   over it: ~6 golden motes drifting on the day cards, ~10 twinkling specks on
-   the night cards, foreground layers swaying gently, everything low-count
-   and low-alpha, pausing off-screen, killed by prefers-reduced-motion.
-   This is an ORIGINAL equivalent in Royal Gateway's own palette (ivory,
-   antique brass, a whisper of Lohagarh peacock) — no Garvitisha assets, art
-   or code. Two transform-only drift layers inside every .painted section
-   (compositor-cheap: the gradients rasterise once, only the transform
-   animates) + one sparse gold-dust mote canvas (#motes, main.js). The
-   ribbon + door opening stays the hero: the hero (z 10) and the S2 journey
-   sit above this layer and are untouched, and the motes stand down while
-   S2 owns the screen — one motion at a time.
+   LIVING GROUND v2 + ANIMATION GATE (Manmohan, 7 Dec 20:18-20:21 IST:
+   "pura animated type background kar dena" — and in the same breath
+   "pure build bahut laggy hai, fat raha hai". Two systems, one rule:
+   the painting is alive; the phone never pays for motion it cannot see.)
+
+   1) ANIMATION GATE — every decorative CSS animation inside a section
+   is PAUSED until the section nears the viewport (JS adds .in-view via
+   IntersectionObserver, rootMargin 55%). Before this gate, the cover
+   alone carried 83 running animations — all nine sections' loops
+   ticking at once, on every phone, all the time. One-shot entrance
+   animations now simply play when their section arrives. The hero
+   (#s1, class .hero, not .section) and fixed UI sit outside the gate:
+   the opening ceremony always runs at full life.
+
+   2) LIVING GROUND v2 — JS injects one .living-ground per .painted
+   section + the closing section. THREE compositor layers, nothing more:
+   (a) .lg2-wash — large light pools in the section's own wash colours,
+   gliding +-5% on a 13 s breath with an 8 s opacity breathe: light
+   visibly travelling across the ivory within seconds, not minutes.
+   (b) .lg2-shimmer — a wide diagonal band of warm light gliding on
+   9 s, like sun moving through a jaali.
+   (c) .lg2-sprig x2 — painted corner foliage (inline SVG, sage +
+   brass) swaying +-2.1 deg on ~6 s: Garvitisha's swaying foreground
+   corners, in Royal Gateway's own hand. Plus four twinkling specks.
+   The wrapper takes a gentle scroll parallax (--lg2-shift, written by
+   the shared ticker, visible sections only) so the ground reads at
+   depth behind the cards. All layers are transform/opacity only; all
+   pause unless the section is .in-view; under prefers-reduced-motion
+   JS never injects them and the static Stage-8 washes remain. The
+   gold-dust mote canvas (#motes, main.js) rides above the grounds and
+   now also stands down during the opening ceremony — under the opaque
+   hero its pixels were pure waste.
    ========================================================================== */
+
+/* --- 1) the gate --- */
+.section:not(.in-view) *, .finale:not(.in-view) * { animation-play-state: paused !important; }
+
+/* --- 2) living ground --- */
 .painted { isolation: isolate; }
-.painted::before { content: ""; position: absolute; inset: -6% -5%; z-index: -1; pointer-events: none;
+.living-ground { position: absolute; inset: -3.5% 0; z-index: -1; overflow: hidden; pointer-events: none;
+  transform: translate3d(0, var(--lg2-shift, 0px), 0); }
+.living-ground > div { position: absolute; pointer-events: none; animation-play-state: paused; }
+.in-view .living-ground > div { animation-play-state: running; }
+.lg2-wash { inset: -8% -6%;
   background:
-    radial-gradient(55% 42% at 22% 12%, rgba(233,199,102,.20), rgba(233,199,102,0) 70%),
-    radial-gradient(48% 40% at 82% 88%, rgba(180,80,110,.10), rgba(180,80,110,0) 70%),
-    radial-gradient(70% 55% at 55% 55%, rgba(255,246,214,.12), rgba(255,246,214,0) 72%);
-  animation: ground-drift-a 54s ease-in-out infinite alternate; }
-.painted::after { content: ""; position: absolute; inset: -6% -5%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(46% 38% at 86% 10%, rgba(38,61,55,.07), rgba(38,61,55,0) 70%),
-    radial-gradient(52% 44% at 12% 90%, rgba(201,150,46,.14), rgba(201,150,46,0) 70%);
-  animation: ground-drift-b 72s ease-in-out infinite alternate; }
-/* desync the sections — one sun crossing the whole palace, not eight metronomes */
-#s4::before, #s7::before, #s10::before { animation-delay: -27s; }
-#s5::before, #s8::before, #s11::before { animation-delay: -41s; }
-#s4::after, #s7::after, #s10::after { animation-delay: -36s; }
-#s5::after, #s8::after, #s11::after { animation-delay: -55s; }
-@keyframes ground-drift-a { from { transform: translate3d(-4%, -2%, 0) scale(1.02); } to { transform: translate3d(4%, 2.5%, 0) scale(1.09); } }
-@keyframes ground-drift-b { from { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: .7; } to { transform: translate3d(-3%, -2.5%, 0) scale(1.01); opacity: 1; } }
-/* the finale ground breathes too, lighter — the rising lanterns own that sky */
+    radial-gradient(58% 44% at 24% 14%, var(--wash-a, rgba(201,150,46,.24)), rgba(0,0,0,0) 70%),
+    radial-gradient(52% 46% at 84% 88%, var(--wash-b, rgba(110,27,27,.18)), rgba(0,0,0,0) 70%),
+    radial-gradient(64% 50% at 58% 52%, rgba(255,246,214,.14), rgba(255,246,214,0) 72%);
+  animation: lg2-glide 13s ease-in-out infinite alternate, lg2-breathe 8s ease-in-out infinite alternate; }
+.lg2-shimmer { inset: -12% -70%;
+  background: linear-gradient(104deg, rgba(255,240,196,0) 42%, rgba(255,240,196,.17) 50%, rgba(255,240,196,0) 58%);
+  animation: lg2-sweep 9s ease-in-out infinite alternate; }
+.lg2-sprig { width: 148px; height: 148px; opacity: .55; }
+.lg2-sprig svg { display: block; width: 100%; height: 100%; }
+.lg2-sprig--tl { top: -14px; left: -14px; transform-origin: 12% 12%; animation: lg2-sway 6.2s ease-in-out infinite alternate; }
+.lg2-sprig--br { bottom: -14px; right: -14px; transform-origin: 88% 88%; animation: lg2-sway 7.1s ease-in-out -3s infinite alternate; }
+.lg2-sprig--br svg { transform: scale(-1, -1); }
+.lg2-tw { width: 13px; height: 13px; opacity: 0;
+  background: radial-gradient(circle, rgba(255,244,200,.95) 0 22%, rgba(233,199,102,.55) 42%, rgba(233,199,102,0) 70%);
+  animation: lg2-twinkle 3.4s ease-in-out infinite; }
+/* per-section phase desync — one sun crossing the palace, not nine metronomes */
+#s4 .lg2-wash, #s7 .lg2-wash, #s10 .lg2-wash { animation-delay: -6s, -3s; }
+#s5 .lg2-wash, #s8 .lg2-wash, #s11 .lg2-wash { animation-delay: -10s, -5s; }
+#s4 .lg2-shimmer, #s8 .lg2-shimmer { animation-delay: -4.5s; }
+#s6 .lg2-shimmer, #s11 .lg2-shimmer { animation-delay: -7s; }
+#s7 .lg2-sprig--tl, #s10 .lg2-sprig--tl, #s11 .lg2-sprig--tl { animation-delay: -2.8s; }
+@keyframes lg2-glide { from { transform: translate3d(-5%, -2.5%, 0) scale(1.03); } to { transform: translate3d(5%, 3%, 0) scale(1.10); } }
+@keyframes lg2-breathe { from { opacity: .72; } to { opacity: 1; } }
+@keyframes lg2-sweep { from { transform: translate3d(-13%, 0, 0); } to { transform: translate3d(13%, 0, 0); } }
+@keyframes lg2-sway { from { transform: rotate(-2.1deg); } to { transform: rotate(2.1deg); } }
+@keyframes lg2-twinkle { 0%, 100% { opacity: 0; transform: scale(.45) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(35deg); } }
+/* the closing ground runs lighter — the rising lanterns own that sky */
 .closing-section { isolation: isolate; }
-.closing-section::before { content: ""; position: absolute; inset: -5% -4%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(50% 40% at 24% 16%, rgba(233,199,102,.13), rgba(233,199,102,0) 70%),
-    radial-gradient(55% 45% at 78% 84%, rgba(201,150,46,.10), rgba(201,150,46,0) 70%);
-  animation: ground-drift-a 64s ease-in-out infinite alternate; }
+.closing-section .living-ground { opacity: .7; }
 /* gold-dust motes canvas (JS at the end of main.js) — above the section
-   grounds, below every fixed UI layer; the hero (z 10) covers it while the
-   opening ceremony plays */
+   grounds, below every fixed UI layer */
 #motes { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 @media (prefers-reduced-motion: reduce) {
-  .painted::before, .painted::after, .closing-section::before { animation: none; }
   #motes { display: none; }
 }

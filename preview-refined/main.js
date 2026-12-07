@@ -467,7 +467,7 @@ fontsGate.then(ensureRevealIO);
   let frameNo = 0;
   (function draw(now) {
     frameNo++;
-    if (document.body.classList.contains('s2-active')) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion */
+    const _h1 = document.getElementById('s1'); if (document.body.classList.contains('s2-active') || (_h1 && (_h1.classList.contains('open') || _h1.classList.contains('seal-cracked') || _h1.classList.contains('dolly-js')))) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion. PERF 7 Dec (evening): they also rest during the entry ceremony — the doors and dolly own that screen. */
     if (RG.eco && frameNo % 2 === 0) { requestAnimationFrame(draw); return; } // eco: petals at half rate
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
@@ -478,24 +478,37 @@ fontsGate.then(ensureRevealIO);
        cover is sealed — they read as dirt on the doors. The rects are
        read once per frame (the canvas is viewport-fixed, so the rects
        align); once the hero is open the exclusion lifts. */
-    let sealR = null, plaqueR = null, closeR = null, s4R = null, closeNamesR = null, closeHashR = null;
-    if (document.querySelector('#s1')) {
-      const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
-      if (sealEl) sealR = sealEl.getBoundingClientRect();
-      if (plaqueEl) plaqueR = plaqueEl.getBoundingClientRect();
+    /* PERF 7 Dec (evening): these six getBoundingClientRect reads ran EVERY
+       frame, forever — a standing layout tax on every phone. Petals drift
+       slowly, so the rects are now cached and refreshed at ~4 Hz, and only
+       read at all when the owning section is .in-view (the animation gate's
+       class) or, for the seal/plaque, while the sealed cover is up. */
+    if (!petals._rc || frameNo - petals._rc.f > 15) {
+      const rc = { f: frameNo };
+      if (document.querySelector('#s1')) {
+        const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
+        if (sealEl) rc.seal = sealEl.getBoundingClientRect();
+        if (plaqueEl) rc.plaque = plaqueEl.getBoundingClientRect();
+      }
+      const fin = document.querySelector('.finale');
+      if (fin && fin.classList.contains('in-view')) {
+        const closeEl = document.querySelector('.closing-script');
+        if (closeEl) rc.close = closeEl.getBoundingClientRect();
+        const closeNamesEl = document.querySelector('.closing-names');
+        if (closeNamesEl) rc.closeNames = closeNamesEl.getBoundingClientRect();
+        const closeHashEl = document.querySelector('.closing-hash');
+        if (closeHashEl) rc.closeHash = closeHashEl.getBoundingClientRect();
+      }
+      const s4 = document.getElementById('s4');
+      if (s4 && s4.classList.contains('in-view')) {
+        const s4El = document.querySelector('.invite-section .script-h');
+        if (s4El) rc.s4 = s4El.getBoundingClientRect();
+      }
+      petals._rc = rc;
     }
-    /* Stage 11 · the same exclusion covers the closing script and the S4
-       invitation script — petals were landing on both (teardown G5). */
-    const closeEl = document.querySelector('.closing-script');
-    if (closeEl) closeR = closeEl.getBoundingClientRect();
-    const s4El = document.querySelector('.invite-section .script-h');
-    if (s4El) s4R = s4El.getBoundingClientRect();
-    /* Stage 11 · same for the closing names + hashtag — a petal sat on
-       #ManujWedsAngel in the Round 2 closing still. */
-    const closeNamesEl = document.querySelector('.closing-names');
-    if (closeNamesEl) closeNamesR = closeNamesEl.getBoundingClientRect();
-    const closeHashEl = document.querySelector('.closing-hash');
-    if (closeHashEl) closeHashR = closeHashEl.getBoundingClientRect();
+    const _rc = petals._rc;
+    const sealR = _rc.seal || null, plaqueR = _rc.plaque || null, closeR = _rc.close || null,
+      s4R = _rc.s4 || null, closeNamesR = _rc.closeNames || null, closeHashR = _rc.closeHash || null;
     list.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
@@ -3238,7 +3251,7 @@ function applyLang(lang) {
     makeSprite([[0, 'rgba(255,248,214,.9)'], [0.35, 'rgba(255,236,170,.5)'], [1, 'rgba(233,199,102,0)']]),
     makeSprite([[0, 'rgba(246,214,124,.8)'], [0.35, 'rgba(233,199,102,.4)'], [1, 'rgba(201,150,46,0)']])
   ];
-  const N = Math.max(10, Math.min(20, Math.round(window.innerWidth / 26)));
+  const N = Math.max(8, Math.min(13, Math.round(window.innerWidth / 30))); // PERF 7 Dec evening: fewer motes, slightly larger — same air, less canvas work
   const motes = [];
   function seed(m, anywhere) {
     m.x = Math.random() * W;
@@ -3248,7 +3261,7 @@ function applyLang(lang) {
     m.ph = Math.random() * Math.PI * 2;        // sway / twinkle phase
     m.sw = 0.12 + Math.random() * 0.22;        // sway amplitude
     m.tw = 0.5 + Math.random() * 0.9;          // twinkle speed
-    m.a = 0.12 + Math.random() * 0.18;         // peak alpha, <= .30
+    m.a = 0.14 + Math.random() * 0.20;         // peak alpha, <= .34
     m.s = sprites[Math.random() < 0.5 ? 0 : 1];
     return m;
   }
@@ -3270,7 +3283,7 @@ function applyLang(lang) {
     frameNo++;
     if (typeof RG !== 'undefined' && RG.eco && frameNo % 2 === 0) return; // eco: half rate, like the petals
     ctx.clearRect(0, 0, W, H);
-    if (document.body.classList.contains('s2-active')) return; // the journey owns the screen
+    if (document.body.classList.contains('s2-active') || document.getElementById('s1')) return; // the journey owns the screen — and while the opaque hero stands (cover + ceremony) every mote drawn is invisible waste (PERF 7 Dec evening)
     const time = (t || 0) * 0.001;
     for (const m of motes) {
       m.y += m.vy;
@@ -3283,4 +3296,82 @@ function applyLang(lang) {
     ctx.globalAlpha = 1;
   }
   requestAnimationFrame(draw);
+})();
+
+/* ---------------- animation gate + living ground v2 (7 Dec evening) ----------------
+   PERF GATE: an IntersectionObserver keeps .in-view on every .section and
+   the .finale only while it is near the viewport; the stylesheet pauses
+   ALL CSS animation inside sections that lack it. Before this gate the
+   cover alone carried 83 running animations — every section's loops
+   ticking at once on every phone. (Manmohan, 20:21 IST: "pure build
+   bahut laggy hai, fat raha hai.")
+   LIVING GROUND v2 (Manmohan, 20:18 IST: the white-type grounds get the
+   FULL Garvitisha-style animated background): one injected ground per
+   .painted section + the closing section — a gliding light-wash in the
+   section's own colours, a jaali shimmer band, two swaying corner
+   sprigs and four twinkling specks, all transform/opacity, all paused
+   off-screen by the gate, plus a gentle scroll parallax on the shared
+   ticker. Reduced-motion guests are never injected; the static washes
+   remain their ground. Original art and code — no Garvitisha assets. */
+(function livingGround() {
+  const REDUCED_M = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = document.querySelectorAll('.section, .finale');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) e.target.classList.toggle('in-view', e.isIntersecting);
+    }, { rootMargin: '55% 0px 55% 0px' });
+    sections.forEach((el) => io.observe(el));
+  } else {
+    sections.forEach((el) => el.classList.add('in-view'));
+  }
+  if (REDUCED_M) return;
+
+  const SPRIG = '<svg viewBox="0 0 148 148" fill="none" aria-hidden="true">'
+    + '<path d="M4 144 C8 92 24 52 62 26 C86 10 114 4 144 6" stroke="#7a8b5a" stroke-width="3" stroke-linecap="round"/>'
+    + '<path d="M8 110 C30 98 48 80 58 54" stroke="#8a9a68" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<g fill="#7a8b5a" opacity=".85">'
+    + '<path d="M26 100 q-17-1-24-16 q17-1 24 16Z"/>'
+    + '<path d="M40 78 q-16-5-20-21 q16 2 20 21Z"/>'
+    + '<path d="M58 54 q-14-8-15-24 q14 5 15 24Z"/>'
+    + '<path d="M84 32 q-11-11-9-26 q12 8 9 26Z"/>'
+    + '<path d="M104 18 q-8-13-4-27 q10 10 4 27Z"/>'
+    + '</g>'
+    + '<g fill="#c9962e"><circle cx="70" cy="42" r="3"/><circle cx="98" cy="22" r="2.6"/><circle cx="48" cy="66" r="2.6"/></g>'
+    + '<circle cx="122" cy="11" r="5" fill="#e8912d"/><circle cx="122" cy="11" r="2.2" fill="#f2a541"/>'
+    + '</svg>';
+  const TW = [[13, 16], [85, 24], [70, 80], [24, 87]];
+  const grounds = [];
+  const targets = document.querySelectorAll('.painted, .closing-section');
+  targets.forEach((sec, i) => {
+    const g = document.createElement('div');
+    g.className = 'living-ground';
+    g.setAttribute('aria-hidden', 'true');
+    let html = '<div class="lg2-wash"></div><div class="lg2-shimmer"></div>'
+      + '<div class="lg2-sprig lg2-sprig--tl">' + SPRIG + '</div>'
+      + '<div class="lg2-sprig lg2-sprig--br">' + SPRIG + '</div>';
+    for (let k = 0; k < TW.length; k++) {
+      const left = 4 + ((TW[k][0] + i * 13) % 88);
+      const top = TW[k][1];
+      html += '<div class="lg2-tw" style="left:' + left + '%;top:' + top + '%;animation-delay:' + (-(k * 0.9 + i * 0.7)).toFixed(1) + 's"></div>';
+    }
+    g.innerHTML = html;
+    sec.insertBefore(g, sec.firstChild);
+    grounds.push({ sec, el: g, last: 0 });
+  });
+  /* gentle parallax: the ground drifts a few px against the scroll, so
+     the washes read at depth behind the cards. Change-guarded writes on
+     the shared ticker, visible sections only — the same discipline as
+     the finale parallax above. Eco mode halves the update rate. */
+  let tick = 0;
+  onTick(() => {
+    if (RG.eco && (++tick % 2)) return;
+    for (const g of grounds) {
+      if (!g.sec.classList.contains('in-view')) continue;
+      const r = g.sec.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > innerHeight + 80) continue;
+      const c = (r.top + r.height / 2 - innerHeight / 2) / Math.max(1, innerHeight);
+      const y = Math.max(-12, Math.min(12, -c * 14));
+      if (Math.abs(y - g.last) > 0.6) { g.el.style.setProperty('--lg2-shift', y.toFixed(1) + 'px'); g.last = y; }
+    }
+  });
 })();
