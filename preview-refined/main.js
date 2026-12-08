@@ -248,27 +248,40 @@ onTick(() => {
   const v = lerp(-1, 1, p);
   if (Math.abs(v - finPxW) > 0.01) { finaleEl.style.setProperty('--fin-px', v.toFixed(3)); finPxW = v; }
 });
-/* V3 RESCUE · THE DOLLY IS REMOVED (owner, 7 Dec 22:32 IST, from his own
-   phone recording: "Lohagarh fort me zoom ki jagah kuch or acha kar" —
-   "Bahut laggy hai"). The friction dolly scaled #hero-zoom 1→2.6 and the
-   colour painting 1→1.24 for 3.6 s: a full-screen raster rescaled every
-   frame — the prime tearing suspect on his phone, and the soft smear in
-   his recording. It is replaced by a DISSOLVE IN PLACE: the doors swing
-   open, Beat 3 raises the full-colour gate beneath the still-opaque
-   pencil layer, and the pencil layer's own 2.2 s fade IS the conversion
-   — the sketch gate melts into the real coloured Lohagarh gate where it
-   stands, with the warm light (Beat 4) blooming as the colour arrives.
-   NO scale transform is applied to any large painting layer anywhere in
-   the entry; the only animated properties are opacity. The golden swell
-   sounds as the colour lands; the camera-glide whoosh is retired with
-   the camera. Reduced motion: the classes produce the end state, as
-   before — no transform is set there either. */
-function startDissolve() {
-  /* Nothing to drive: the dissolve is pure CSS opacity (Beat 3 + the
-     pencil layer's fade, see style.css). This hook stays so the
-     ceremony's callers keep one obvious seam — and so no future edit
-     reintroduces a transform here by accident. */
+/* Stage 2 · the cinematic dolly: one eased 3.4 s camera move on the shared
+   ticker — hero-zoom 1→2.6 on a smootherstep (slow settle, fast middle,
+   gentle stop), the colour layer lagging 12% behind so the camera travels
+   THROUGH the arch instead of scaling a poster. A soft air glide sounds
+   at q≈0.45 and a golden swell at q≈0.85; both route through the mute
+   bus like every other voice. Reduced motion: the end state, instantly. */
+let dolly = null;
+/* Entry-door pass (owner, 7 Dec ~13:33 IST) · the friction glide: the
+   symmetric smoothstep read on his phone as a plain, laggy zoom. This
+   curve pushes against resistance first (near-zero slope at q=0 — the
+   weight of the door), sustains a steady glide through the middle, and
+   settles with a long soft tail (zero slope at q=1). One curve, one
+   motion: e = 1 − (1−q)³·(1+3q). */
+const friction01 = (t) => { t = clamp01(t); const u = 1 - t; return 1 - u * u * u * (1 + 3 * t); };
+function startDolly() {
+  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
+  if (!hz || !lc) return;
+  if (REDUCED) { hz.style.transform = 'scale(2.6)'; lc.style.transform = 'scale(1.24)'; return; }
+  hz.style.transform = 'scale(1)'; lc.style.transform = 'scale(1)';
+  dolly = { t0: performance.now(), glide: false, swell: false };
 }
+onTick((now) => {
+  if (!dolly) return;
+  const hz = $('#hero-zoom'), lc = document.querySelector('.lg-colour');
+  if (!hz || !lc) { dolly = null; return; }
+  const q = clamp01((now - dolly.t0) / 3600);
+  const e = friction01(q);
+  const eLag = friction01(clamp01((q - 0.10) / 0.90));
+  hz.style.transform = `scale(${(1 + 1.6 * e).toFixed(4)})`;
+  lc.style.transform = `scale(${(1 + 0.24 * eLag).toFixed(4)})`;
+  if (q >= 0.45 && !dolly.glide) { dolly.glide = true; sfxGlide(); }
+  if (q >= 0.85 && !dolly.swell) { dolly.swell = true; sfxSwell(); }
+  if (q >= 1) dolly = null;
+});
 
 /* ---------------- preloader: EVERYTHING cached before the gateway is shown ----------------
    The hero used to paint while its art was still downloading ("the first thing
@@ -276,9 +289,7 @@ function startDissolve() {
    file; only when all of them have settled does it fade and reveal Tap to Open,
    so a guest never sees a pop-in anywhere on the page. A per-asset error still
    counts as settled (a broken asset must not trap the guest on the loader), and
-   a failsafe guarantees the same (15 s originally; 6 s since the V3 UX pass,
-   7 Dec — the gate only waits for the sketch + fonts, and a guest on a slow
-   connection should meet the cover, not a loading screen). */
+   a 15 s failsafe guarantees the same. */
 (function preloader() {
   const bar = $('#load-fill'), pct = $('#load-pct'), wrap = $('#preloader'), ring = $('#load-ring');
   if (!wrap) return;
@@ -396,7 +407,7 @@ function startDissolve() {
       });
     };
     Promise.all(all).then(finish);
-    setTimeout(finish, 6000); // V3 UX pass: failsafe cut 15 s → 6 s — a stuck asset must never trap a guest, and the gate is only the sketch + fonts
+    setTimeout(finish, 15000); // failsafe: a stuck asset must never trap a guest
   });
 })();
 
@@ -456,7 +467,7 @@ fontsGate.then(ensureRevealIO);
   let frameNo = 0;
   (function draw(now) {
     frameNo++;
-    const _h1 = document.getElementById('s1'); if (document.body.classList.contains('s2-active') || (_h1 && (_h1.classList.contains('open') || _h1.classList.contains('seal-cracked') || _h1.classList.contains('dolly-js')))) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion. PERF 7 Dec (evening): they also rest during the entry ceremony — the doors and dolly own that screen. */
+    if (document.body.classList.contains('s2-active')) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion */
     if (RG.eco && frameNo % 2 === 0) { requestAnimationFrame(draw); return; } // eco: petals at half rate
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
@@ -467,37 +478,24 @@ fontsGate.then(ensureRevealIO);
        cover is sealed — they read as dirt on the doors. The rects are
        read once per frame (the canvas is viewport-fixed, so the rects
        align); once the hero is open the exclusion lifts. */
-    /* PERF 7 Dec (evening): these six getBoundingClientRect reads ran EVERY
-       frame, forever — a standing layout tax on every phone. Petals drift
-       slowly, so the rects are now cached and refreshed at ~4 Hz, and only
-       read at all when the owning section is .in-view (the animation gate's
-       class) or, for the seal/plaque, while the sealed cover is up. */
-    if (!petals._rc || frameNo - petals._rc.f > 15) {
-      const rc = { f: frameNo };
-      if (document.querySelector('#s1')) {
-        const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
-        if (sealEl) rc.seal = sealEl.getBoundingClientRect();
-        if (plaqueEl) rc.plaque = plaqueEl.getBoundingClientRect();
-      }
-      const fin = document.querySelector('.finale');
-      if (fin && fin.classList.contains('in-view')) {
-        const closeEl = document.querySelector('.closing-script');
-        if (closeEl) rc.close = closeEl.getBoundingClientRect();
-        const closeNamesEl = document.querySelector('.closing-names');
-        if (closeNamesEl) rc.closeNames = closeNamesEl.getBoundingClientRect();
-        const closeHashEl = document.querySelector('.closing-hash');
-        if (closeHashEl) rc.closeHash = closeHashEl.getBoundingClientRect();
-      }
-      const s4 = document.getElementById('s4');
-      if (s4 && s4.classList.contains('in-view')) {
-        const s4El = document.querySelector('.invite-section .script-h');
-        if (s4El) rc.s4 = s4El.getBoundingClientRect();
-      }
-      petals._rc = rc;
+    let sealR = null, plaqueR = null, closeR = null, s4R = null, closeNamesR = null, closeHashR = null;
+    if (document.querySelector('#s1')) {
+      const sealEl = document.querySelector('#open-btn'), plaqueEl = document.querySelector('.hero-plaque');
+      if (sealEl) sealR = sealEl.getBoundingClientRect();
+      if (plaqueEl) plaqueR = plaqueEl.getBoundingClientRect();
     }
-    const _rc = petals._rc;
-    const sealR = _rc.seal || null, plaqueR = _rc.plaque || null, closeR = _rc.close || null,
-      s4R = _rc.s4 || null, closeNamesR = _rc.closeNames || null, closeHashR = _rc.closeHash || null;
+    /* Stage 11 · the same exclusion covers the closing script and the S4
+       invitation script — petals were landing on both (teardown G5). */
+    const closeEl = document.querySelector('.closing-script');
+    if (closeEl) closeR = closeEl.getBoundingClientRect();
+    const s4El = document.querySelector('.invite-section .script-h');
+    if (s4El) s4R = s4El.getBoundingClientRect();
+    /* Stage 11 · same for the closing names + hashtag — a petal sat on
+       #ManujWedsAngel in the Round 2 closing still. */
+    const closeNamesEl = document.querySelector('.closing-names');
+    if (closeNamesEl) closeNamesR = closeNamesEl.getBoundingClientRect();
+    const closeHashEl = document.querySelector('.closing-hash');
+    if (closeHashEl) closeHashR = closeHashEl.getBoundingClientRect();
     list.forEach((d) => {
       const y = ((d.y + t / d.fall) % 1) * H;
       const x = d.x * W + Math.sin(t * 0.7 + d.ph) * (d.sway + gust);
@@ -1172,207 +1170,300 @@ let guestName = '';
   if (brideCard) brideCard.style.order = '-1';
 })();
 
-/* ---------------- ENTRY V8/V9 · THE RIBBON, DITTO + MASTER COVER ----------------
-   V8 (owner's order, 8 Dec): Garvitisha's ribbon opening DITTO, not
-   inspired — same composition role, same motion, same feel, identity
-   swapped. Spec: research/garvitisha-ribbon-spec.md — measured from
-   their live style.css / script.js and their intro film, frame by
-   frame. Their choreography is reproduced with their numbers: the
-   seal (a DOM button ON the knot at 49.5%/51.9%, 27% of stage width)
-   pulses 2.6s with a breathing halo once ready; the tap (anywhere —
-   pointerdown, like theirs) starts the seal's 3.2s slide off right
-   (their exact sealSlide keyframes, in style.css); at +1500ms —
-   their SEAL_LEAD_MS, the seal clear of the knot first — the untie
-   runs 3.0s. Readiness is their model too: assets decoded -> ready
-   ("Loading" -> the cue), a failsafe makes the seal tappable
-   regardless, and a tap before ready does nothing.
-   ONE honest deviation, named: their untie is a FILM of a painted
-   bow. A photographed golden bow cannot untie on film, so the same
-   three film beats are performed live on layered artwork — bow
-   pulled out to the right and gone by ~1.2s of untie-time, band
-   (satin cropped from our own ribbon art) sliding out both sides by
-   ~2.0s, doors opening by 3.0s.
-   V9 (master-prompt reconciliation, ENTRY-MASTER-PROMPT-2026-12-08.md):
-   the cover gains the gateway-arch composition — names hierarchy and
-   an illuminated M&A crest on the gate — the cue becomes "Touch to
-   Enter the Celebration", the doors SWING open (800ms, the master's
-   class, in the film's door-beat slot), and their ivory veil is
-   retired: the gate opens onto S2's real first frame and the overlay
-   dissolves — one connected space, as the reconciliation rules. */
-let opened = false, ritualDone = true; /* ritualDone: legacy flag still
-   read by applyLangStrings — the diya ritual is retired and the label
-   it chose (#tap-label) no longer exists. */
-let entryReady = false, entryFinished = false, revealStarted = false;
-let ceremonyStartedAt = 0, sketchFailed = false;
-let finishEntryFn = null;
-const entryTimers = [];
-function entryLater(fn, ms) { entryTimers.push(setTimeout(fn, ms)); }
-function clearEntryTimers() { entryTimers.forEach(clearTimeout); entryTimers.length = 0; }
-
-/* Direct finish — skip link and the absolute failsafe only. */
-function finishEntryDirect(hero, hadFocus) {
-  if (entryFinished) return; entryFinished = true;
-  clearEntryTimers();
-  const veil = $('#veil');
-  if (veil) veil.classList.remove('en-veil', 'en-covering', 'en-lifting');
-  hero.remove();
-  document.body.classList.remove('locked');
-  scrollTo(0, 0);
-  setTimeout(() => { const s2 = $('#s2'); if (s2) s2.classList.add('written'); }, 60);
-  if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 450);
+/* ---------------- S1: diya ritual → dolly-through the gateway ----------------
+   Template flow preserved (one tap opens), elevated: two diyas flank the
+   gate; lighting both by hand activates the button. Tapping the button first
+   lights the diyas in a quick cascade and then opens — the ritual always
+   happens, nobody is ever trapped on the hero. */
+let opened = false, diyasLit = 0, ritualDone = false;
+const openBtn = $('#open-btn'), tapLabel = $('#tap-label');
+function lightDiya(btn, silent) {
+  if (!btn || btn.classList.contains('lit')) return;
+  btn.classList.add('lit'); diyasLit++;
+  // the world answers the rite: the gateway itself warms as the lamps catch
+  const hero = $('#s1');
+  if (hero) hero.classList.add(diyasLit >= 2 ? 'both-lit' : 'one-lit');
+  if (!silent) bellChime(btn.id === 'diya-left' ? 1318 : 1568);
+  /* Stage 33 · F2: bellChime() never logs, so the diya ritual — the first
+     interaction — was the only sound with no __rgSfx trace. Log here, not
+     inside bellChime (its other call sites already log chime2/chime3/slam). */
+  if (!silent) sfxLog('bell');
+  // Pass 13 · the lamp's catch, felt in the hand: one soft 12 ms buzz on
+  // phones (feature-detected; silent everywhere else, incl. desktop).
+  if (navigator.vibrate) navigator.vibrate(12);
+  if (diyasLit >= 2 && !ritualDone) {
+    ritualDone = true;
+    openBtn.classList.remove('is-waiting');
+    /* The label names the seal (Garvitisha: "TAP THE SEAL TO OPEN") the
+       moment the rite completes — the re-choreographed cover is assembled
+       from first paint, so the seal is already on screen. */
+    tapLabel.textContent = S('tapSeal');
+  }
 }
+/* Ritual physics (Pass 5, research checklist #1/#4): a diya is lit by
+   BRINGING the flame to it — press and hold ~550 ms while the flame grows
+   under your finger; release early and it falters, then catches slowly on
+   its own (a plain tap still works — no elder is ever trapped). Keyboard
+   lighting is instant. The rite is always skippable via the open button's
+   cascade, and the lit state persists. */
+$$('.diya').forEach((d) => {
+  let raf = 0, t0 = 0, held = false;
+  const HOLD_MS = 550;
+  /* Stage 4 · the hold is HEARD as well as seen: one soft sine rises
+     with the flame (523 → 784 Hz) while the finger holds, and dies the
+     moment the finger leaves or the lamp catches. Very quiet (≤0.012),
+     through the mute bus — a muted guest hears nothing, and a tap that
+     never holds never starts it. */
+  let holdOsc = null, holdGain = null;
+  function holdStart() {
+    if (holdOsc || !actx || musicLevel === 0) return;
+    try {
+      const t = actx.currentTime;
+      holdOsc = actx.createOscillator(); holdGain = actx.createGain();
+      holdOsc.type = 'sine'; holdOsc.frequency.value = 523.25;
+      holdGain.gain.setValueAtTime(0, t);
+      holdGain.gain.linearRampToValueAtTime(0.012, t + 0.15);
+      holdOsc.connect(holdGain); holdGain.connect(stemOut());
+      holdOsc.start(t); sfxLog('hold');
+    } catch (e) { holdOsc = null; holdGain = null; }
+  }
+  function holdStop() {
+    if (!holdOsc) return;
+    try { const t = actx.currentTime; holdGain.gain.setTargetAtTime(0, t, 0.05); holdOsc.stop(t + 0.3); } catch (e) {}
+    holdOsc = null; holdGain = null;
+  }
+  function grow(now) {
+    const p = Math.min(1, (now - t0) / HOLD_MS);
+    d.style.setProperty('--hold', p.toFixed(3));
+    if (holdOsc) { try { holdOsc.frequency.setTargetAtTime(523.25 + p * 261.75, actx.currentTime, 0.03); } catch (e) {} }
+    if (p >= 1) { held = true; d.classList.remove('holding'); holdStop(); lightDiya(d, false); return; }
+    raf = requestAnimationFrame(grow);
+  }
+  d.addEventListener('pointerdown', (e) => {
+    if (d.classList.contains('lit')) return;
+    e.preventDefault();
+    audioGraph(); if (actx && actx.state === 'suspended') actx.resume();
+    held = false; t0 = performance.now();
+    d.classList.add('holding');
+    holdStart();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(grow);
+  });
+  const release = () => {
+    if (d.classList.contains('lit') || !d.classList.contains('holding')) return;
+    cancelAnimationFrame(raf);
+    holdStop();
+    d.classList.remove('holding');
+    d.style.setProperty('--hold', '0');
+    if (!held) { // a tap: the flame still catches, just slowly and on its own
+      d.classList.add('lighting');
+      setTimeout(() => { d.classList.remove('lighting'); lightDiya(d, false); }, 650);
+    }
+  };
+  d.addEventListener('pointerup', release);
+  d.addEventListener('pointerleave', release);
+  d.addEventListener('pointercancel', release);
+  d.addEventListener('click', (e) => { if (e.detail === 0) lightDiya(d, false); }); // keyboard only — pointer clicks are handled above
+});/* ---------------- Stage 1 · Lohagarh entry beats (S1) ----------------
+   The ceremony, timed from the moment the preloader parts: Beat 0
+   aerial (2.6 s) → Beat 1 approach (1.6 s) → Beat 2 the sketch draws
+   itself (1.6 s + 0.3 s hold) → Beat 3 sketch → 3D colour (2.0 s) →
+   Beat 4 the alive gate, ribbon dressed, diya ritual live → Beat 5
+   (Stage 8) the sealed gates: doors close in from the sides, silk bow +
+   wax seal land, TAP THE SEAL TO OPEN. A guest who taps open early
+   skips straight to the assembled cover (lgSkipToAlive).
+   Reduced motion: no ceremony at all — the alive gate, ribbon dressed. */
+const lgTimers = [];
+function lgLater(fn, ms) { lgTimers.push(setTimeout(fn, ms)); }
+function lgSetBeat(n) {
+  const hero = $('#s1');
+  if (!hero) return;
+  lgBeat = n; // Stage 2: the breathing light reads the beat from here
+  if (REDUCED) { // reduced motion: static warm light, no breathing, no parallax
+    hero.style.setProperty('--lg-warm', '1');
+    hero.style.setProperty('--lg-glow', '0.6');
+    hero.style.setProperty('--lg-flare', '0.9');
+  }
+  for (let i = 0; i <= 5; i++) hero.classList.toggle('lg-b' + i, i <= n);
+  /* Stage 8 · Beat 5 is the cover assembling (doors in from the sides,
+     seal + plaque landing). If the ritual is already done, the label
+     becomes TAP THE SEAL TO OPEN now that the seal is on screen. */
+  if (n >= 5 && ritualDone) tapLabel.textContent = S('tapSeal');
+}
+/* Restored-build re-choreography (owner, 6 Dec ~12:09 IST): the cover IS
+   the pencil sketch — seal, silk ribbon, names and the tap label are
+   assembled on it from first paint. No auto-played film before it and no
+   doors: the painted gate is the door. The ceremony happens AFTER the
+   tap, inside openGateway: the seal breaks → the ribbon unties → the
+   sketch converts into the living fort → the dolly carries the guest
+   through the gate into the invitation. */
+function lgSetCover() {
+  const hero = $('#s1');
+  if (!hero) return;
+  lgSetBeat(2); // the sketch, drawn — the arch line strokes itself once
+  hero.classList.add('lg-cover');
+  /* Entry-door pass (owner, 7 Dec): the diyas stand LIT on the cover —
+     the rite is complete from first paint, so the seal's one tap starts
+     the ceremony immediately (no cascade, no shake, no second step) and
+     the label reads TAP TO OPEN from the start, on the seal itself. */
+  if (!ritualDone) { lightDiya($('#diya-left'), true); lightDiya($('#diya-right'), true); }
+  /* Item 1 · final sequence (owner, 6 Dec ~14:19 IST): the cover's
+     one ribbon is the built-in hand-crafted ribbon, dressed on the
+     pencil-sketch gate (whose two halves are the doors). One tap on
+     the seal — which sits on the ribbon's knot — starts everything:
+     see codeCeremony. No film is involved anywhere in the entry. */
+  if (ritualDone) tapLabel.textContent = S('tapSeal');
+}
+function lgSkipToAlive() {
+  lgTimers.forEach(clearTimeout); lgTimers.length = 0;
+  const hero = $('#s1');
+  if (!hero) return;
+  hero.classList.add('lg-instant');
+  lgSetCover(); // skipping lands on the assembled sketch cover — never a half-painted gate
+}
+function startLohagarhBeats() {
+  if (!$('#s1')) return;
+  lgSetCover(); // the cover is the first thing the guest sees — nothing plays before it
+}
+/* Item 1 · final sequence: no film is warmed or loaded for the entry
+   any more — the ceremony is hand-crafted in code. The couple clip is
+   NOT warmed either; it loads when its section nears
+   (IntersectionObserver below). */
 
-/* BEAT 3 — THE SEAM (reconciliation, 8 Dec): the gate has swung
-   open onto S2's real first frame — the hero was behind the doors
-   all along, its sunrise matched to the gate interior — so there
-   is no veil and no swap: the overlay simply dissolves while the
-   hero's names, triggered as the doors began to swing, write
-   themselves in. One connected space. */
-function finishReveal(hero, hadFocus, fadeMs) {
-  if (revealStarted || entryFinished) return; revealStarted = true;
-  hero.classList.add('en-fadeout');
-  setTimeout(() => {
-    if (entryFinished) return; entryFinished = true;
-    clearEntryTimers();
+/* The dolly + handoff (extracted verbatim from the restored build's
+   openGateway). */
+function beginDolly(hero, hadFocus) {
+  /* Stage 2: the dolly is JS-driven on the shared ticker (3.4 s,
+     smootherstep) — the `dolly-js` class goes on BEFORE `open` lands, so
+     the CSS transitions on the two dolly layers are already off and the
+     stylesheet's 1.24 scale can never snap in ahead of the ticker. */
+  hero.classList.add('dolly-js');
+  hero.classList.add('open');
+  startDolly();
+  startMusic();
+  setTimeout(() => { whoosh(); }, 2400); // the pass-through breath, timed to the arch crossing (q≈0.67)
+  setTimeout(() => { hero.classList.add('wipe'); }, 3150); // cream bloom as the dolly settles
+  setTimeout(() => {                                            // dolly completes ≈3.6s
+    // veil-dissolve handoff: an ivory veil covers the seam, the hero is
+    // removed beneath it, and the veil lifts to reveal the sunrise scene
+    const veil = $('#veil');
+    if (veil) { veil.style.transition = 'none'; veil.style.opacity = '1'; }
     hero.remove();
     document.body.classList.remove('locked');
     scrollTo(0, 0);
-    const s2 = $('#s2'); if (s2) s2.classList.add('written');
-    if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 450);
-  }, fadeMs || 580);
+    setTimeout(() => $('#s2').classList.add('written'), 350);   // the names write themselves in
+    if (hadFocus) setTimeout(() => { const tb = $('#title-block'); if (tb) tb.focus({ preventScroll: true }); }, 400);
+    if (veil) requestAnimationFrame(() => requestAnimationFrame(() => {
+      veil.style.transition = 'opacity 1.1s ease';
+      veil.style.opacity = '0';
+      setTimeout(() => veil.remove(), 1300);
+    }));
+  }, 3700); // Entry-door pass: the friction dolly runs 3.6 s — removal lands just after it settles
+  // (matched to the retired CSS dolly) killed it before q≈0.85, so the
+  // swell never fired and the hero was already gone at the 3.3 s end-sample
+}
+
+/* Entry-door ceremony (owner's spec, 7 Dec ~13:33 IST — supersedes the
+   Item 1 timings). One tap has already landed (openGateway); from here
+   everything is automatic, one motion at a time, beats strictly
+   sequential, Garvitisha's opening as the motion reference:
+     1 · the M&A seal LIFTS and slides away (Garvitisha: the seal leaves
+         first) while the ONE golden ribbon unties over the sketch —
+         knot loosens, loops collapse, halves + bands glide fully off
+         the edges (3.0 s);
+     2 · the pencil-sketch gate stands revealed for a breath;
+     3 · the DOORS open the way real doors open — the two gate panels
+         swing INWARD on hinges at the screen edges (rotateY under
+         perspective, 2.3 s, weighted friction ease), the pencil-treated
+         real photograph waiting in the doorway;
+     4 · the friction dolly starts AND the conversion lands with it:
+         a slow weighted push, a sustained glide, a long soft settle
+         (3.6 s) while the pencil treatment fades into the full-colour
+         photograph — the real resort, recognisable;
+     5 · Beat 4 lands mid-entry: the warm alive light ignites.
+   Only transform / opacity animate anywhere in the sequence. */
+function codeCeremony(hero, hadFocus) {
+  hero.classList.add('ribbon-open');
+  sfxSilk();
+  sfxDrone(); // Stage 3: the low drone beds the entry bell chord
+  warmCoupleVideo(); // Entry-door pass: the couple clip downloads during the ceremony, so it is ready and playing when its section arrives
+  setTimeout(() => { hero.classList.add('gates-open'); }, 3200); // the doors swing open on their hinges (untie fully clear first)
+  setTimeout(() => { lgSetBeat(3); sfxBloom(); beginDolly(hero, hadFocus); }, 5600); // entering: the friction dolly — the sketch converts into the real fort during the glide
+  setTimeout(() => { lgSetBeat(4); }, 6600); // the alive gate — warm light and the diya flare ignite, mid-entry
 }
 
 function openGateway() {
-  if (opened || !entryReady || entryFinished) return; opened = true;
+  if (opened) return; opened = true;
   const hero = $('#s1');
-  if (!hero) return;
+  /* Item 1 (owner, 6 Dec ~14:17–14:19 IST) · ONE tap on the ribbon
+     starts EVERYTHING automatically: no seal-crack beat, no second
+     ribbon, no film, no further guest steps. The hand-crafted code
+     ceremony runs the owner's exact order — ribbon unties slowly →
+     sketch gate → sketch doors part → sketch converts into the real
+     Lohagarh photograph while entering → the invitation begins. */
+  hero.classList.add('lg-opening'); // re-choreography: the cover UI holds through the whole ceremony
+  hero.classList.remove('lg-cover');
+  /* Pass 10: a keyboard guest's focus sits on the seal button or a diya —
+     both die with the hero. Remember it now, land focus on the S2 names
+     once the hero is gone (in beginDolly, beside the 'written' cue). */
   const hadFocus = hero.contains(document.activeElement);
-  ceremonyStartedAt = performance.now();
-  finishEntryFn = () => finishReveal(hero, hadFocus);
+  codeCeremony(hero, hadFocus);
+}
+openBtn.addEventListener('click', () => {
+  if (opened) return;
   sfxTick(880);
-  startMusic();       /* on this tap's own gesture, as before */
-  primeCoupleVideo(); /* the couple clip is primed inside the gesture */
-  if (REDUCED) { finishReveal(hero, hadFocus, 120); return; } /* master prompt: reduced motion = a simple fade */
-  hero.classList.add('open');       /* legacy hook: rests the petal canvas */
-  hero.classList.add('is-opening'); /* BEAT 1: the seal slide (CSS, 3.2s, Garvitisha's keyframes) */
-  if (sketchFailed) { entryLater(() => finishReveal(hero, hadFocus), 3000); return; } /* theirs: broken art — seal slides, finish at +3000 */
-  entryLater(() => hero.classList.add('en-untie'), 1500); /* BEAT 2: the untie (3.0s) */
-  entryLater(() => { const s2 = $('#s2'); if (s2) s2.classList.add('written'); }, 3600); /* the hero's names write in as the gate swings */
-  entryLater(() => finishReveal(hero, hadFocus), 4500);    /* untie end -> BEAT 3: the dissolve */
-  entryLater(() => finishReveal(hero, hadFocus), 8500);    /* stall failsafe */
-  entryLater(() => finishEntryDirect(hero, hadFocus), 10000); /* never trapped */
-}
+  /* Entry-door pass (owner, 7 Dec): ONE tap on the seal starts
+     EVERYTHING — the diyas already stand lit on the cover, so there is
+     no cascade, no shake, no second step between the tap and the
+     ceremony. */
+  openGateway();
+});
 
-/* The seal is the target, but a tap anywhere on the cover opens it
-   too — their handler set, with their touch/click dedupe. A second
-   tap after the first second goes straight to the veil (our one
-   guest-protection addition; the ceremony itself is unchanged). */
-let touchHandled = false;
-{ const heroEl = $('#s1');
-  if (heroEl) {
-    const trySkip = () => {
-      if (opened && !revealStarted && !entryFinished && finishEntryFn && performance.now() - ceremonyStartedAt > 1000) finishEntryFn();
-    };
-    const gestureStart = () => { touchHandled = true; openGateway(); trySkip(); };
-    heroEl.addEventListener('pointerdown', gestureStart, { passive: true });
-    heroEl.addEventListener('touchend', gestureStart, { passive: true });
-    heroEl.addEventListener('click', () => {
-      if (touchHandled) { touchHandled = false; return; }
-      openGateway(); trySkip();
-    });
-  }
-}
-
-/* Skip link: keyboard guests jump straight into the invitation. */
+/* Pass 10 · skip link: keyboard guests jump straight into the invitation.
+   If the gateway is still closed, open it first (the ritual cascade runs),
+   then land focus on the S2 names once the hero is gone (~3.05 s). */
 const skipLink = $('#skip-link');
 if (skipLink) skipLink.addEventListener('click', (e) => {
   e.preventDefault();
-  const hero = $('#s1');
-  if (!hero || entryFinished) return;
-  if (!opened) { opened = true; startMusic(); }
-  finishEntryDirect(hero, true);
+  sfxTick(880);
+  const tb = $('#title-block');
+  if (!opened) {
+    openGateway();
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 9600); // Entry-door sequence: untie 3.2 s + door swing 2.3 s + 3.6 s friction dolly + removal — focus lands after the hero is gone
+  } else {
+    $('#s2').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => { if (tb) tb.focus({ preventScroll: true }); }, 450);
+  }
 });
 
-/* Readiness — called by the preloader the moment it parts. Their
-   model: the seal becomes tappable when the art is decoded, the
-   hint swaps "Loading" -> "Tap the seal to open", and a failsafe
-   guarantees a tappable seal even on a bad network. */
-function startLohagarhBeats() {
-  const hero = $('#s1');
-  if (!hero) return;
-  const hint = $('#en-hint');
-  const setReady = () => {
-    if (entryReady) return; entryReady = true;
-    hero.classList.add('en-ready');
-    if (hint) { hint.classList.remove('is-loading'); hint.textContent = S('enterCelebration'); }
-  };
-  const sketch = innerWidth <= 720 ? 'assets/m/flow-sketch.webp' : 'assets/flow-sketch.webp';
-  const files = [sketch, 'assets/bow-gold.webp', 'assets/ribbon-band.webp', 'assets/seal.webp'];
-  let settled = 0;
-  files.forEach((f, i) => {
-    const im = new Image();
-    im.onload = () => { if (++settled === files.length) setReady(); };
-    im.onerror = () => { if (i === 0) sketchFailed = true; if (++settled === files.length) setReady(); };
-    im.src = f;
-  });
-  setTimeout(setReady, 2500); /* theirs waits 6s on a film; our art is lighter */
-}
-
-/* The Couple Beat clip — ROOT CAUSE of "couples ki video nahi chal
-   rahi", established 7 Dec (late), in two parts:
-   (1) On the LIVE build the owner was watching, BOTH the warm-up and
-       the observer's play() were gated on NOT-eco — and eco engages
-       automatically on exactly the slow phones that then never saw
-       the clip: no warm, no play, the poster sat forever and read as
-       "removed". (This build's line never eco-gates the clip.)
-   (2) Every earlier "verified playing" came from harnesses launched
-       with --autoplay-policy=no-user-gesture-required, a flag no real
-       phone has. A play() refused by a strict browser (Data Saver,
-       gesture-gated WebViews) was swallowed by an empty catch — no
-       trace, no recovery.
-   The fix, layered: the element is PRIMED inside the seal tap's own
-   gesture (the one moment every browser grants playback) and parked
-   on its first frame, fully buffered; it is never load()-restarted
-   (that aborted the fetch preload="auto" had already begun); the
-   observer tracks should-play state and retries on canplay; and a
-   refused play() now logs its reason and re-arms on the guest's
-   next touch — the guest is always touching to scroll, so the clip
-   starts with their hand already on the screen. Reduced-motion
-   guests keep the painted poster — the frame is never empty. */
+/* The Couple Beat clip (owner, 7 Dec): the clip STAYS and must visibly
+   PLAY on a phone. It used to lazy-load only as its frame neared
+   (preload="none" + data-src), so on the owner's phone it sat on its
+   poster and read as removed. Now: the file is re-encoded light
+   (720 px, ~0.92 MB, faststart), the element carries its src with
+   preload="metadata" (first frame paints early), warmCoupleVideo()
+   pulls the full file down the moment the entry ceremony starts, and
+   the IntersectionObserver plays/pauses it as its frame comes and
+   goes. Eco and reduced-motion guests keep the painted poster still —
+   the frame is never empty. */
 const coupleVideo = $('.couple-beat-video');
-let coupleShouldPlay = false, couplePrimed = false, coupleGestureArmed = false;
-function tryCouplePlay(why) {
-  if (!coupleVideo || REDUCED || !coupleShouldPlay || !coupleVideo.paused) return;
-  const pv = coupleVideo.play();
-  if (pv && pv.catch) pv.catch((err) => {
-    console.warn('[couple-video] play() refused (' + why + '):', err && err.name);
-    armCoupleGesture();
-  });
-}
-function armCoupleGesture() {
-  if (coupleGestureArmed || !coupleVideo) return;
-  coupleGestureArmed = true;
-  const onGesture = () => { tryCouplePlay('guest-touch'); };
-  addEventListener('pointerdown', onGesture, { passive: true });
-  addEventListener('touchend', onGesture, { passive: true });
-}
-function primeCoupleVideo() {
-  if (!coupleVideo || couplePrimed || REDUCED) return;
-  couplePrimed = true;
+let coupleWarmed = false;
+function warmCoupleVideo() {
+  if (!coupleVideo || coupleWarmed) return;
+  if (REDUCED) return; /* Refinement 7 Dec: eco no longer gates the couple clip — eco engages precisely on slow phones, which then never saw the video play and read it as removed (owner, Addendum A #4). The clip is now 367 KB; reduced-motion guests still keep the poster. */
+  coupleWarmed = true;
   if (!coupleVideo.getAttribute('src') && coupleVideo.dataset.src) coupleVideo.src = coupleVideo.dataset.src;
-  coupleVideo.preload = 'auto';   // no load(): never abort a fetch already in flight
-  const pv = coupleVideo.play();  // inside the tap's activation: unlock the element + buffer the file
-  if (pv && pv.then) pv.then(() => {
-    const park = () => { coupleVideo.pause(); coupleVideo.removeEventListener('timeupdate', park); };
-    coupleVideo.addEventListener('timeupdate', park);
-  }).catch(() => {});
+  coupleVideo.preload = 'auto';
+  coupleVideo.load();
 }
 if (coupleVideo && 'IntersectionObserver' in window) {
-  coupleVideo.addEventListener('canplay', () => tryCouplePlay('canplay'));
   const coupleIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { coupleShouldPlay = true; tryCouplePlay('in-view'); }
-      else { coupleShouldPlay = false; if (!coupleVideo.paused) coupleVideo.pause(); }
+      if (e.isIntersecting) {
+        if (!REDUCED) {
+          warmCoupleVideo();
+          const pv = coupleVideo.play(); if (pv && pv.catch) pv.catch(() => {});
+        }
+      } else if (!coupleVideo.paused) coupleVideo.pause();
     });
   }, { rootMargin: '240px 0px' });
   coupleIO.observe(coupleVideo);
@@ -1392,7 +1483,6 @@ if (coupleVideo && 'IntersectionObserver' in window) {
     court = $('#s2-courtyard'), flash = $('#s2-flash'), couple = $('#s2-couple'),
     halo = $('#s2-namehalo'), t1 = $('#title-1'), t2 = $('#title-2'), block = $('#title-block'),
     bg = document.getElementById('sunrise-bg'),
-    gatewarm = $('#s2-gatewarm'),
     /* Stage 3 · courtyard/corridor craft overlays — driven on the same
        phases as the plates they dress (garland + lanterns with the
        courtyard, motes + second shaft with the corridor). */
@@ -1504,7 +1594,7 @@ if (coupleVideo && 'IntersectionObserver' in window) {
       gate.style.opacity = (phGate * (1 - phRoadIn)).toFixed(3);
       gate.style.transform = `translateX(${(Math.sin(p * Math.PI) * 0.8).toFixed(2)}%) scale(${zScale.toFixed(4)})`;
       gate.style.transformOrigin = '50% 62%';
-      if (gatewarm) gatewarm.style.opacity = ((bright - 1) * 4).toFixed(3); /* Entry V4 perf (full-build audit): this was gate.style.filter = brightness() — a filter on the 1920px gate plate forces a full repaint of the journey's largest layer on EVERY scroll frame; on a mid-range phone GPU that is the scroll's heaviest single cost and a prime "fluctuation" suspect. The approach-light is now a warm pool whose opacity rides the same curve — composited, no repaint. */
+      gate.style.filter = `brightness(${bright.toFixed(3)})`;
       if (bg) bg.style.transform = `translateY(${lerp(0, -2.5, p).toFixed(2)}%)`;
       /* Round 2: the vignette used to start at phZoom 0.8, so at p=.70 it
          had only reached 0.27 — the arch mouth read flat instead of
@@ -2846,10 +2936,6 @@ const STR = {
   plateLabel: ['AN INVITATION FOR', 'निमंत्रण'],
   tapDiyas: ['LIGHT THE DIYAS', 'दीये जलाइए'],
   tapSeal: ['TAP TO OPEN', 'खोलने के लिए टैप करें'],
-  tapSealOpen: ['Tap the seal to open', 'सील को टैप करके खोलें'],
-  enterCelebration: ['Touch to Enter the Celebration', 'उत्सव में प्रवेश के लिए स्पर्श करें'],
-  loadingWord: ['Loading', 'लोड हो रहा है'],
-  openInvite: ['Open the Invitation', 'निमंत्रण खोलें'],
   weddingOf: ['THE WEDDING CELEBRATION OF', 'शुभ विवाह'],
   shubh: ['The Wedding Celebration of', 'शुभ विवाह'],
   calAdd: ['＋ ADD TO CALENDAR', '＋ कैलेंडर में जोड़ें'],
@@ -2952,7 +3038,6 @@ function applyLangStrings() {
   setText('.pre-note', S('preNote'));
   setText('.plate-label', S('plateLabel'));
   setText('#tap-label', ritualDone ? S('tapSeal') : S('tapDiyas'));
-  { const enHint = $('#en-hint'); if (enHint) enHint.textContent = entryReady ? S('enterCelebration') : S('loadingWord'); } /* Entry V8: the hint follows the language */
   setText('.wedding-of', S('weddingOf'));
   const names = orderedNames(false), namesCaps = orderedNames(true);
   const joiner = LANG === 'hi' ? ' और ' : ' & ';
@@ -3123,46 +3208,4 @@ function applyLang(lang) {
   const btn = $('#lang-toggle');
   if (btn) btn.addEventListener('click', () => { sfxTick(740); applyLang(LANG === 'en' ? 'hi' : 'en'); });
   applyLang(stored);
-})();
-
-/* ---------------- gold-dust motes canvas — RETIRED (V3 rescue, 7 Dec 22:14) ----------------
-   The page-wide fixed canvas repainted every frame on every section —
-   part of the cost that tore on the owner's phone ("photo tut rhi
-   hai"). The canvas stays in the DOM (display:none in style.css) but
-   never starts; the V3 prototype's only particles are four CSS flecks
-   in the opening. Kept as a stub so the element lookup elsewhere can
-   never throw. */
-(function motes() {
-  const cv = document.getElementById('motes');
-  if (cv) cv.style.display = 'none';
-})();
-
-/* ---------------- animation gate (kept) + living painting v3 — REMOVED ----------------
-   PERF GATE (kept, from the v2 perf pass): an IntersectionObserver
-   keeps .in-view on every .section, the .finale, the closing section
-   and the hero only while near the viewport; the stylesheet pauses
-   ALL CSS animation inside hosts that lack it. Before this gate the
-   cover alone carried 83 running animations.
-   LIVING PAINTING v3 (REMOVED by the V3 rescue): the per-section
-   112vh travelling plates, Ken Burns plate drift, in-scene petals /
-   twinkles / shimmer / glow and the per-frame scene-travel ticker
-   are gone — the owner's phone verdict (22:14 IST: "Too much lag
-   and photo tut rhi hai") killed the approach; his phone is the
-   gate, not the rig. Sections stand on their static .painted
-   washes again. In their place, the V3 PROTOTYPE layered background
-   (style.css, end of file) runs on exactly two hosts — the opening
-   (#s1: one light drift + four flecks) and Family (#s7: static
-   contour + one light drift) — pure CSS, no JS, no ticker, nothing
-   repainting a large image on scroll. Rollout waits for his
-   verdict. */
-(function animationGate() {
-  const sections = document.querySelectorAll('.section, .finale, .closing-section, .hero');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) e.target.classList.toggle('in-view', e.isIntersecting);
-    }, { rootMargin: '55% 0px 55% 0px' });
-    sections.forEach((el) => io.observe(el));
-  } else {
-    sections.forEach((el) => el.classList.add('in-view'));
-  }
 })();
