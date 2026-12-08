@@ -1,0 +1,394 @@
+/* ════════════════════════════════════════════════════════════════
+   THE ROYAL GATEWAY — Redesign V6 · the living night, deepened
+   V4's concept, sequence and content, raised again: a TRUE video
+   crossfade between scenes (the outgoing film fades over the incoming
+   one, V4's colour-dissolve bleed retired as the primary seam), a
+   deeper night Pheras (six diyas, wider lantern halos), the Haldi
+   morning as a full floral carnival, the Sangeet calm zone baked
+   into the painting itself, and one more breath in the entry.
+   Palette: ivory, emerald ink, one gold, deep maroon. No pink.
+   Motion tokens: 180 / 340 / 560 / 900 / 1400 ms · two easings only.
+   ════════════════════════════════════════════════════════════════ */
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(assets/fonts/GreatVibes.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rozha One";src:url(assets/fonts/RozhaOne.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(assets/fonts/TiroDevanagariHindi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(assets/fonts/TiroDevanagariHindi-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-400-devanagari.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-600-devanagari.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ivory:#FAF6EE; --paper:#FFFDF8;
+  --ink:#173F3C; --ink-deep:#0B2926; --ink-soft:#3E5A56;
+  --gold:#B3892E; --gold-soft:#D9BC7A; --gold-text:#7C5A14;
+  --maroon:#71182B; --maroon-deep:#571222;
+  --hair:rgba(179,137,46,.45);
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+  /* scene-matched grounds: each section rests on the average tone of its
+     own painting, so a seam or a not-yet-playing film never flashes ivory */
+  --tone-gate:#E7D6B2; --tone-corridor:#EDE3CC; --tone-arch:#D9BC72;
+  --tone-garden:#DFE3C4; --tone-road:#E9DCBA; --tone-aerial:#DCE0CC;
+  --tone-approach:#EADFC0; --tone-sunset:#EACBA2;
+  --tone-dusk:#DFC08D; --tone-morning:#E7E8CC; --tone-night:#46392A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+html{background:var(--tone-gate)}
+body{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  background:var(--tone-gate); color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.locked{overflow:hidden;height:100dvh}
+img{display:block;max-width:100%}
+a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+
+/* ── shared type ── */
+.eyebrow{font-family:Cinzel,serif;font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-text)}
+.eyebrow.gold{color:var(--gold-soft)}
+.section-title{font-family:Cinzel,serif;font-weight:600;font-size:clamp(25px,6.8vw,34px);letter-spacing:.07em;margin-top:14px;color:var(--ink);text-wrap:balance}
+.deep .section-title{color:#F5EEDC}
+.section-lede{font-size:clamp(19px,5.2vw,22px);line-height:1.6;font-weight:500;color:var(--ink-soft);margin-top:22px}
+.section-lede.soft{opacity:.85}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 4px;color:var(--gold)}
+.rule i{display:block;width:56px;height:1px;background:var(--hair)}
+.rule b{font-size:9px;font-weight:400}
+.monogram{width:104px;height:104px;filter:drop-shadow(0 2px 10px rgba(250,246,238,.85))}
+.monogram.sm{width:88px;height:88px}
+/* one quiet twinkle on the monogram's crown diamond — nothing more */
+.monogram .gem{transform-box:fill-box;transform-origin:center;animation:gemTwinkle 3.6s ease-in-out infinite}
+@keyframes gemTwinkle{0%,100%{transform:scale(.84);opacity:.6}50%{transform:scale(1.14);opacity:1}}
+
+/* ── sections on living scenes ── */
+.section{position:relative;padding:clamp(76px,13vh,118px) 22px;overflow:hidden;background:var(--tone-gate)}
+/* the sticky pin is clamped to the section's content box, so a top
+   padding would strand a band of bare ground above every scene. The
+   top spacing moves into the content block instead: the painting now
+   leads from the section's very first pixel, the words keep their air. */
+.section:not(.hero){padding-top:0}
+.section:not(.hero) .inner{padding-top:clamp(76px,13vh,118px)}
+#hero{background:var(--tone-gate)}
+#blessings{background:var(--tone-corridor)}
+#couple{background:var(--tone-arch)}
+#family{background:var(--tone-garden)}
+#sangeet{background:var(--tone-dusk)}
+#haldi{background:var(--tone-morning)}
+#pheras{background:var(--tone-night)}
+#venue{background:var(--tone-aerial)}
+#rsvp{background:var(--tone-approach)}
+#countdown{background:var(--tone-sunset)}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none;background:inherit}
+.scene-pin{background:inherit}
+.scene-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+/* scenes bleed into each other: V5's true video crossfade (the #xfade
+   layer, driven from main.js) is the seam now; this colour dissolve
+   remains underneath as a safety net, so a seam never flashes even if
+   the crossfade layer is ever paused */
+.scene-pin::before{content:"";position:absolute;left:0;right:0;top:0;height:22vh;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--bleed,rgba(0,0,0,0)),rgba(0,0,0,0))}
+#blessings{--bleed:rgba(231,214,178,.88)}
+#couple{--bleed:rgba(237,227,204,.88)}
+#family{--bleed:rgba(217,188,114,.85)}
+#sangeet{--bleed:rgba(223,227,196,.88)}
+#haldi{--bleed:rgba(223,192,141,.88)}
+#pheras{--bleed:rgba(231,232,204,.85)}
+#venue{--bleed:rgba(70,57,42,.85)}
+#rsvp{--bleed:rgba(220,224,204,.88)}
+#countdown{--bleed:rgba(234,223,192,.88)}
+.scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* the crossfade layer: a fixed full-viewport film that holds the
+   OUTGOING scene while the incoming scene plays beneath it, then
+   dissolves away. It sits above every scene pin (z 0) and below every
+   word (z 2), never intercepts a tap, and stays out of the entry
+   (z 50) entirely. V5 retires the colour-dissolve bleed as the seam:
+   the bleed gradient remains only as a safety net underneath. */
+#xfade{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0}
+#xfade.fading{transition:opacity 1.4s var(--ease-soft)}
+.scene-veil{position:absolute;inset:0}
+.veil-light{background:linear-gradient(180deg,rgba(250,246,238,.58),rgba(250,246,238,.32) 22%,rgba(250,246,238,.30) 45%,rgba(250,246,238,.34) 72%,rgba(250,246,238,.60))}
+.veil-hero{background:radial-gradient(95% 62% at 50% 42%,rgba(250,246,238,.52),rgba(250,246,238,.16) 58%,rgba(250,246,238,0) 80%),linear-gradient(180deg,rgba(250,246,238,.20),rgba(250,246,238,0) 40%,rgba(250,246,238,0) 70%,rgba(250,246,238,.30))}
+.veil-deep{background:linear-gradient(180deg,rgba(9,34,31,.80),rgba(9,34,31,.68) 50%,rgba(9,34,31,.84))}
+.veil-dusk{background:linear-gradient(180deg,rgba(24,10,14,.42),rgba(24,10,14,.30) 45%,rgba(24,10,14,.55))}
+.section .inner{position:relative;z-index:2;max-width:660px;margin:0 auto;text-align:center}
+
+/* translucent ivory panels where text needs quiet */
+.panel{background:rgba(255,253,248,.84);border:1px solid var(--hair);border-radius:18px;padding:44px 28px 40px;box-shadow:0 16px 40px rgba(23,40,38,.16)}
+.panel.slim{padding:30px 24px 26px;margin-top:26px}
+.panel-eyebrow{display:inline-block;background:rgba(255,253,248,.82);border:1px solid var(--hair);border-radius:999px;padding:8px 16px 7px}
+.panel-title{display:inline-block;background:rgba(255,253,248,.82);border:1px solid var(--hair);border-radius:14px;padding:10px 22px 12px}
+
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center}
+.hero-names{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(58px,16.5vw,92px);line-height:1.12;color:var(--ink);margin-top:16px;text-shadow:0 2px 22px rgba(250,246,238,.9),0 0 44px rgba(250,246,238,.75)}
+.hero-names .amp{color:var(--gold);font-size:.72em;vertical-align:.08em}
+.hero-date{font-family:Cinzel,serif;font-size:clamp(14px,4vw,17px);letter-spacing:.26em;margin-top:16px;color:var(--ink)}
+.hero-venue{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:8px}
+.scroll-cue{margin-top:44px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;color:var(--gold-text);line-height:1.5}
+.scroll-cue span{font-size:16px;letter-spacing:0}
+
+/* reveals — one small rise, then still */
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease-soft),transform .7s var(--ease-soft)}
+html.js .reveal.revealed{opacity:1;transform:none}
+
+/* blessings */
+.hindi-display{font-family:"Rozha One",serif;font-size:clamp(42px,11.5vw,56px);color:var(--ink);line-height:1.25}
+.blessing-parents{margin-top:30px;display:grid;gap:20px}
+.p-label{display:block;font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text)}
+.p-names{display:block;font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(19px,5.4vw,23px);color:var(--ink);margin-top:6px;line-height:1.45}
+
+/* couple */
+.couple-cards{display:grid;gap:38px;margin-top:36px}
+@media(min-width:620px){.couple-cards{grid-template-columns:1fr 1fr;gap:26px}}
+.person{text-align:center}
+.arch-photo{border-radius:999px 999px 12px 12px;padding:5px;background:linear-gradient(165deg,var(--gold-soft),var(--gold) 55%,#8A6420);box-shadow:0 18px 38px rgba(0,0,0,.35)}
+.arch-photo img{border-radius:994px 994px 8px 8px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.person-role{font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:20px}
+.person-name{font-family:Cinzel,serif;font-weight:600;font-size:clamp(21px,5.8vw,25px);letter-spacing:.06em;color:#F5EEDC;margin-top:8px}
+.person-line{font-family:"Tiro Devanagari Hindi",serif;font-size:16.5px;color:rgba(245,238,220,.82);margin-top:7px;line-height:1.5}
+.couple-film{margin:46px auto 0;max-width:400px}
+.couple-film video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#071B19;box-shadow:0 18px 42px rgba(0,0,0,.4)}
+.couple-film figcaption{font-style:italic;font-size:19px;color:rgba(245,238,220,.88);margin-top:16px}
+
+/* family */
+.family-cards{display:grid;gap:18px;margin-top:34px}
+@media(min-width:620px){.family-cards{grid-template-columns:1fr 1fr}}
+.family-card{background:rgba(255,253,248,.9);border:1px solid var(--hair);border-radius:14px;padding:30px 20px 26px;box-shadow:0 10px 26px rgba(23,63,60,.10)}
+.family-name{font-family:Cinzel,serif;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text)}
+.family-members{font-size:18.5px;line-height:1.55;color:var(--ink-soft);margin-top:14px}
+.family-child{font-family:"Great Vibes",cursive;font-size:36px;color:var(--maroon);margin-top:8px}
+.blessings-line{font-family:"Noto Serif Devanagari",serif;font-size:clamp(18px,5vw,21px);color:var(--ink);line-height:1.55}
+.blessings-line.soft{margin-top:10px;color:var(--ink-soft);font-size:clamp(16.5px,4.6vw,19px)}
+.panel .blessings-line:first-child{margin-top:0}
+
+/* events — each in its own painted world, graded to its hour, the words
+   resting directly on the painting (owner direction, 8 Dec 22:18 IST,
+   from the reference): no cards; legibility comes from the scene's calm
+   zones and one soft pool of light — or of shade, at night — behind the
+   words. No border, no box, nothing that reads as a panel. */
+.on-scene{position:relative;padding:40px 24px 36px}
+.on-scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(96% 82% at 50% 46%,rgba(250,246,238,.92),rgba(250,246,238,.58) 48%,rgba(250,246,238,0) 72%)}
+/* V5: the Sangeet road now carries its calm zone inside the painting
+   itself (baked into the plate), so the pool thins to a whisper —
+   the road shows through everywhere, the words still rest easy */
+#sangeet .on-scene::before{background:radial-gradient(96% 82% at 50% 46%,rgba(250,246,238,.78),rgba(250,246,238,.42) 48%,rgba(250,246,238,0) 72%)}
+.on-scene>*{position:relative}
+.on-scene.deep::before{background:radial-gradient(96% 82% at 50% 46%,rgba(13,22,20,.80),rgba(13,22,20,.50) 48%,rgba(13,22,20,0) 72%)}
+.fest-head .eyebrow{text-shadow:0 1px 10px rgba(250,246,238,.9)}
+.fest-head .section-title{text-shadow:0 2px 16px rgba(250,246,238,.95),0 0 34px rgba(250,246,238,.8)}
+.event-kicker{font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-text)}
+.event-name{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(48px,12.5vw,58px);color:var(--ink);margin-top:10px;line-height:1.15;text-wrap:balance}
+.event-when{font-family:Cinzel,serif;font-size:13px;font-weight:600;letter-spacing:.09em;margin-top:12px;color:var(--ink)}
+.event-where{font-style:italic;font-size:18px;color:var(--ink-soft);margin-top:6px}
+.event-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.on-scene .event-kicker,.on-scene .event-name,.on-scene .event-when,.on-scene .event-where{text-shadow:0 1px 12px rgba(250,246,238,.65)}
+.on-scene.deep .event-kicker{color:var(--gold-soft)}
+.on-scene.deep .event-name{color:var(--gold-soft)}
+.on-scene.deep .event-when{color:#F5EEDC}
+.on-scene.deep .event-where{color:rgba(245,238,220,.78)}
+.on-scene.deep .event-kicker,.on-scene.deep .event-name,.on-scene.deep .event-when,.on-scene.deep .event-where{text-shadow:0 1px 12px rgba(10,16,14,.55)}
+
+/* buttons */
+.btn{display:inline-block;font-family:Cinzel,serif;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:999px;transition:opacity .18s var(--ease-soft)}
+.btn:active{opacity:.75}
+.btn.solid{background:var(--maroon);color:#FBF3E4;box-shadow:0 8px 20px rgba(113,24,43,.28)}
+.btn.ghost{border:1px solid var(--gold);color:var(--gold-text);background:rgba(255,253,248,.55)}
+.on-scene.deep .btn.ghost{color:var(--gold-soft);background:rgba(11,20,18,.30);border-color:rgba(217,188,122,.65)}
+.btn.ghost.light{color:#F5EEDC;border-color:rgba(217,188,122,.65);background:rgba(11,20,18,.35)}
+
+/* venue */
+.venue-wide img,.venue-half img{width:100%;height:100%;object-fit:cover}
+.venue-wide{border-radius:16px;overflow:hidden;margin-top:34px;aspect-ratio:4/3;box-shadow:0 14px 34px rgba(23,63,60,.22)}
+.venue-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.venue-half{border-radius:14px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 12px 28px rgba(23,63,60,.2)}
+.venue-facts{margin-top:26px}
+.venue-name{font-family:Cinzel,serif;font-weight:600;font-size:clamp(19px,5.4vw,23px);letter-spacing:.1em;color:var(--ink)}
+.venue-addr{font-size:19px;color:var(--ink-soft);margin-top:8px}
+.venue-when{font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.18em;margin-top:10px;color:var(--gold-text)}
+.venue-facts .btn{margin-top:22px}
+
+/* rsvp */
+.rsvp-name{font-family:"Great Vibes",cursive;font-size:clamp(40px,10.5vw,48px);color:var(--maroon);margin-top:26px}
+.rsvp-number{font-family:Cinzel,serif;font-size:clamp(17px,5vw,20px);letter-spacing:.16em;color:var(--ink);margin-top:8px}
+.rsvp-actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+/* the one invitation to act gets a slow, warm pulse — same rhythm family
+   as the seal, never louder than a breath */
+#rsvp .btn.solid{animation:rsvpPulse 2.8s ease-in-out infinite}
+@keyframes rsvpPulse{0%,100%{box-shadow:0 8px 20px rgba(113,24,43,.28)}50%{box-shadow:0 8px 24px rgba(113,24,43,.30),0 0 0 7px rgba(179,137,46,.15)}}
+
+/* countdown — last */
+.tiles{display:flex;gap:10px;justify-content:center;margin-top:36px}
+.tile{flex:1;max-width:86px;border:1px solid rgba(217,188,122,.55);border-radius:12px;padding:16px 4px 12px;background:rgba(16,10,12,.48);box-shadow:0 10px 26px rgba(10,4,6,.3)}
+.tile span{display:block;font-family:Cinzel,serif;font-weight:600;font-size:clamp(26px,8vw,34px);color:#F8EFDA;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-family:Cinzel,serif;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-top:6px}
+.cd-date{font-style:italic;font-size:18.5px;color:rgba(248,239,218,.88);margin-top:22px;text-shadow:0 1px 12px rgba(20,8,10,.5)}
+.closing-names{font-family:"Great Vibes",cursive;font-size:clamp(42px,11vw,52px);color:#F8EFDA;margin-top:26px;text-shadow:0 2px 18px rgba(20,8,10,.45)}
+.closing-names span{color:var(--gold-soft)}
+.closing-line{font-family:"Noto Serif Devanagari",serif;font-size:17.5px;color:rgba(248,239,218,.92);margin-top:14px;line-height:1.55}
+.closing-line.soft{color:rgba(248,239,218,.68);margin-top:6px}
+#relive{margin-top:32px}
+#countdown .eyebrow.gold{text-shadow:0 1px 10px rgba(20,8,10,.5)}
+
+/* ════════════════ ENTRY CEREMONY ════════════════ */
+#entry{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--tone-gate);transition:opacity 1.25s var(--ease-soft),visibility 1.25s}
+#entry.done{opacity:0;visibility:hidden;pointer-events:none}
+.stage{position:absolute;inset:0}
+.entry-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* the gate scene (cover) — fades as we step up to the doors */
+.stage-gate{z-index:3;transition:opacity 1s var(--ease-soft)}
+#entry.s-gateout .stage-gate{opacity:0}
+.gate-shade{position:absolute;inset:0;background:radial-gradient(95% 60% at 50% 30%,rgba(250,246,238,.34),rgba(250,246,238,0) 62%),linear-gradient(180deg,rgba(24,16,8,.10),rgba(24,16,8,0) 30%,rgba(24,16,8,0) 58%,rgba(24,16,8,.30))}
+
+/* inside: the golden hall */
+.stage-arch{z-index:1;opacity:0;transition:opacity 1s var(--ease-soft)}
+#entry.s-doors .stage-arch{opacity:1}
+.arch-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,4,.14),rgba(30,18,4,0) 34%,rgba(30,18,4,0) 64%,rgba(30,18,4,.34))}
+.fort-caption{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:#F8F1DE;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity .9s var(--ease-soft) .7s;text-shadow:0 2px 14px rgba(20,10,2,.6);z-index:2}
+.fort-caption span{display:block;font-size:15px;letter-spacing:.24em;margin-bottom:6px}
+#entry.s-doors .fort-caption{opacity:1}
+#entry.s-float .fort-caption{opacity:0;transition-delay:0s}
+
+/* frames */
+.stage-frames{z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;justify-items:center;padding:0 34px;pointer-events:none}
+.frame{width:min(38vw,168px);background:linear-gradient(160deg,#E8CF92,var(--gold) 55%,#8A6420);padding:5px;border-radius:8px;box-shadow:0 22px 44px rgba(4,18,16,.5);opacity:0;transform:translateY(20px) scale(.96);transition:opacity .85s var(--ease-soft),transform .85s var(--ease-soft)}
+.frame img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.frame figcaption{font-family:Cinzel,serif;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:#2E1F05;text-align:center;padding:6px 2px 3px}
+.frame.f1{transform:translateY(20px) rotate(-2deg)}
+.frame.f2{transform:translateY(20px) rotate(1.6deg)}
+.frame.f3{transform:translateY(20px) rotate(1.4deg)}
+.frame.f4{transform:translateY(20px) rotate(-1.8deg)}
+#entry.s-frames .frame{opacity:1}
+#entry.s-frames .frame.f1{transform:rotate(-2deg);transition-delay:0s}
+#entry.s-frames .frame.f2{transform:rotate(1.6deg);transition-delay:.3s}
+#entry.s-frames .frame.f3{transform:rotate(1.4deg);transition-delay:.6s}
+#entry.s-frames .frame.f4{transform:rotate(-1.8deg);transition-delay:.9s}
+#entry.s-float .frame{opacity:0;transition:opacity 1.8s var(--ease-soft),transform 1.8s var(--ease-inout);transition-delay:0s}
+#entry.s-float .frame.f1{transform:translate(-56vw,-40vh) rotate(-14deg)}
+#entry.s-float .frame.f2{transform:translate(56vw,-34vh) rotate(12deg)}
+#entry.s-float .frame.f3{transform:translate(-54vw,38vh) rotate(10deg)}
+#entry.s-float .frame.f4{transform:translate(58vw,42vh) rotate(-11deg)}
+
+/* meet */
+.stage-meet{z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 62% at 50% 44%,rgba(250,246,238,.93),rgba(250,246,238,.72) 55%,rgba(250,246,238,0) 78%);opacity:0;pointer-events:none;transition:opacity 1.25s var(--ease-soft) .45s}
+#entry.s-float .stage-meet{opacity:1}
+/* a soft gold bloom behind the couple as they rise — one slow breath,
+   in the same moment as the dust, then it simply stays, quiet */
+.meet-glow{position:absolute;left:50%;top:40%;width:min(88vw,420px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(242,220,156,.55),rgba(242,220,156,.18) 46%,rgba(242,220,156,0) 70%);opacity:0;transition:opacity 1.8s var(--ease-soft) .5s}
+#entry.s-float .meet-glow{opacity:1}
+.meet-pair{display:flex;align-items:center;gap:10px}
+.meet-photo{width:min(37vw,164px);border-radius:999px 999px 10px 10px;padding:4px;background:linear-gradient(165deg,var(--gold-soft),var(--gold) 55%,#8A6420);box-shadow:0 20px 40px rgba(11,41,38,.3);opacity:0;transform:translateY(26px);transition:opacity 1.25s var(--ease-soft) .5s,transform 1.25s var(--ease-soft) .5s}
+.meet-photo img{border-radius:994px 994px 7px 7px;width:100%;aspect-ratio:4/5;object-fit:cover}
+#entry.s-float .meet-photo{opacity:1;transform:none}
+.meet-amp{font-family:"Great Vibes",cursive;font-size:34px;color:var(--gold);z-index:2;text-shadow:0 2px 10px rgba(250,246,238,.9)}
+.meet-names{font-family:"Great Vibes",cursive;font-size:clamp(46px,13vw,60px);color:var(--ink);margin-top:18px;opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease-soft) 1.15s,transform 1s var(--ease-soft) 1.15s}
+.meet-names span{color:var(--gold);font-size:.7em}
+#entry.s-float .meet-names{opacity:1;transform:none}
+/* the title as one composed block: name, date, venue — each on its own
+   line by design, at sizes that always fit 390 px (V3's single small
+   line wrapped after "RESORT," and stranded "JAIPUR") */
+.meet-title{font-family:Cinzel,serif;font-size:14px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-text);text-align:center;margin-top:16px;opacity:0;transition:opacity .9s var(--ease-soft)}
+#entry.s-title .meet-title{opacity:1;background:linear-gradient(100deg,#7C5A14 15%,#B3892E 38%,#F2DC9C 50%,#B3892E 62%,#7C5A14 85%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleSheen 2.8s var(--ease-soft) .25s 1 both}
+@keyframes titleSheen{from{background-position:112% 0}to{background-position:-12% 0}}
+.meet-sub{text-align:center;margin-top:11px;opacity:0;transition:opacity .9s var(--ease-soft) .18s}
+#entry.s-title .meet-sub{opacity:1}
+.meet-date{display:block;font-family:Cinzel,serif;font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.meet-venue{display:block;font-family:Cinzel,serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:7px}
+/* gold dust for the one moment that earns it: the couple's rise.
+   Twelve motes, one breath, then gone — pure CSS, no layer, no loop */
+.dust{position:absolute;left:50%;top:42%;z-index:1;pointer-events:none}
+.dust i{position:absolute;left:0;top:0;width:var(--s,5px);height:var(--s,5px);border-radius:50%;background:radial-gradient(circle,#F6E2A4,#B3892E 68%,rgba(179,137,46,0));opacity:0}
+#entry.s-float .dust i{animation:dustRise 2.4s var(--ease-soft) forwards;animation-delay:var(--dl,0s)}
+@keyframes dustRise{0%{transform:translate(0,12px) scale(.55);opacity:0}16%{opacity:.85}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+
+/* doors — deep maroon wood with a gold arch */
+.door{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,rgba(0,0,0,0) 2px 26px),
+  repeating-linear-gradient(0deg,rgba(255,220,160,.028) 0 3px,rgba(0,0,0,0) 3px 9px),
+  linear-gradient(180deg,#671627,var(--maroon) 42%,var(--maroon-deep));
+  transition:transform 1.7s var(--ease-inout)}
+.door-l{left:0;border-right:1px solid rgba(217,188,122,.75);box-shadow:inset -18px 0 34px -22px rgba(0,0,0,.55)}
+.door-r{right:0;border-left:1px solid rgba(217,188,122,.75);box-shadow:inset 18px 0 34px -22px rgba(0,0,0,.55)}
+.door-arch{position:absolute;inset:16px;border:1px solid rgba(217,188,122,.55);pointer-events:none}
+.door-l .door-arch{border-radius:6px 150px 6px 6px;border-right:0}
+.door-r .door-arch{border-radius:150px 6px 6px 6px;border-left:0}
+#entry.s-doors .door-l{transform:translateX(-103%)}
+#entry.s-doors .door-r{transform:translateX(103%)}
+
+/* cover content */
+.cover-content{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10dvh;text-align:center;pointer-events:none;transition:opacity .55s var(--ease-soft),transform .55s var(--ease-soft)}
+.cover-content>*{position:relative}
+#entry.s-gateout .cover-content{opacity:0;transform:translateY(-12px)}
+.cover-content .eyebrow{margin-top:24px;text-shadow:0 1px 8px rgba(250,246,238,.8)}
+.cover-names{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,15.5vw,76px);line-height:1.15;color:var(--ink);margin-top:14px;padding:0 12px;text-shadow:0 2px 20px rgba(250,246,238,.92),0 0 40px rgba(250,246,238,.8)}
+.cover-names span{color:var(--gold);font-size:.7em}
+.cover-venue{font-family:Cinzel,serif;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text);margin-top:18px;padding:0 16px;line-height:1.75;text-shadow:0 1px 8px rgba(250,246,238,.85)}
+.cover-date{font-size:19px;font-style:italic;color:var(--ink-soft);margin-top:8px;text-shadow:0 1px 8px rgba(250,246,238,.85)}
+.cover-for{font-size:16.5px;font-style:italic;color:var(--ink-soft);margin-top:26px;opacity:.85}
+
+/* ribbon — one band, one knot, the seal upon it */
+#ribbon{position:absolute;left:0;right:0;bottom:14dvh;height:118px;z-index:7;width:100%}
+.tail{position:absolute;top:60px;height:33px;width:50.5%;background:linear-gradient(180deg,#83202F,var(--maroon) 45%,var(--maroon-deep));box-shadow:0 10px 22px rgba(87,18,34,.35);transition:transform 1.3s var(--ease-inout),opacity 1.3s var(--ease-inout)}
+.tail-l{left:0}
+.tail-r{right:0}
+.knot{position:absolute;left:50%;top:0;transform:translateX(-50%);width:158px;height:86px;pointer-events:none}
+.loop{position:absolute;top:8px;width:76px;height:48px;border:11px solid var(--maroon);border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform 1.15s var(--ease-inout),opacity 1.15s var(--ease-inout)}
+.loop-l{left:4px;transform:rotate(-26deg)}
+.loop-r{right:4px;transform:rotate(26deg)}
+.ribbon-text{position:absolute;left:50%;top:66px;transform:translateX(-50%);font-family:Cinzel,serif;font-size:11.5px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:#F8ECD2;white-space:nowrap;animation:ribbonPulse 2.6s ease-in-out infinite alternate;transition:opacity .3s var(--ease-soft);pointer-events:none}
+@keyframes ribbonPulse{from{opacity:.62}to{opacity:1}}
+#entry.s-untie .loop-l{transform:rotate(-72deg) translate(-16px,-8px) scale(.55);opacity:0}
+#entry.s-untie .loop-r{transform:rotate(72deg) translate(16px,-8px) scale(.55);opacity:0}
+#entry.s-untie .ribbon-text{opacity:0;animation:none}
+#entry.s-ribbon .tail-l{transform:translateX(-104%);opacity:0}
+#entry.s-ribbon .tail-r{transform:translateX(104%);opacity:0}
+#entry.opened #ribbon{pointer-events:none}
+#entry.opened #seal{pointer-events:none}
+
+/* the gold wax seal, sitting on the knot */
+#seal{position:absolute;left:50%;top:-6px;margin-left:-47px;width:94px;height:94px;z-index:8;-webkit-tap-highlight-color:transparent;border-radius:50%}
+#seal:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.seal-disc{position:absolute;inset:0;display:grid;place-items:center;border-radius:49% 51% 52% 48%/53% 48% 52% 47%;
+  background:radial-gradient(circle at 34% 28%,#F2DFA6,#D9B968 42%,#B3892E 68%,#8A6420);
+  border:1.5px solid rgba(122,90,20,.55);
+  color:#571222;font-family:Cinzel,serif;font-size:19px;font-weight:700;letter-spacing:.05em;
+  box-shadow:0 8px 20px rgba(90,55,8,.42),0 2px 4px rgba(90,55,8,.35),inset 0 2px 5px rgba(255,246,214,.75),inset 0 -4px 8px rgba(122,90,20,.45);
+  animation:sealPulse 2.6s ease-in-out infinite}
+.seal-disc::after{content:'';position:absolute;inset:9px;border-radius:inherit;border:1px solid rgba(87,18,34,.4);box-shadow:inset 0 1px 3px rgba(87,18,34,.25)}
+#seal::before{content:'';position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(233,207,145,.55),rgba(233,207,145,0) 68%);animation:sealHalo 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes sealHalo{0%,100%{opacity:0;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+/* on tap the seal lifts, drifts right and turns away — one long leave */
+#entry.s-seal #seal{animation:sealOff 3.2s forwards}
+#entry.s-seal #seal::before{animation:none;opacity:0;transition:opacity .7s var(--ease-soft)}
+#entry.s-seal .seal-disc{animation:none}
+@keyframes sealOff{
+  0%{transform:translate(0,0) rotate(0deg);opacity:1;animation-timing-function:cubic-bezier(.25,0,.35,1)}
+  24%{transform:translate(4%,-10%) rotate(4deg);opacity:1;animation-timing-function:cubic-bezier(.55,0,.3,1)}
+  86%{transform:translate(330%,-5%) rotate(36deg);opacity:1;animation-timing-function:cubic-bezier(.4,0,.6,1)}
+  100%{transform:translate(395%,-3%) rotate(40deg);opacity:0}
+}
+
+/* skip */
+#skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:10;font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#F5EEDC;background:rgba(11,41,38,.55);border:1px solid rgba(217,188,122,.5);padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease-soft)}
+#skip.show{opacity:1;pointer-events:auto}
+#entry.done #skip{opacity:0;pointer-events:none}
+
+/* wide screens: the invitation lives in a centred column, like a card */
+@media(min-width:600px){
+  body{background:#E9DFCB}
+  #page,#entry{max-width:480px;margin:0 auto}
+  #entry{left:50%;right:auto;width:480px;transform:translateX(-50%)}
+  .section{box-shadow:0 0 60px rgba(60,40,10,.18)}
+}
+
+/* reduced motion: no choreography, posters instead of films */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ribbon-text,.seal-disc,#seal::before,.monogram .gem,#rsvp .btn.solid,.dust i{animation:none}
+  #entry.s-title .meet-title{animation:none;color:var(--gold-text)}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+}
