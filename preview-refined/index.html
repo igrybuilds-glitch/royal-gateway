@@ -94,7 +94,7 @@
 </div>
 
 <!-- Music (A22) + mute toggle: four equaliser bars, animated while playing -->
-<audio id="bg-music" loop preload="auto" src="assets/music-loop.mp3"></audio>
+<audio id="bg-music" loop preload="metadata" src="assets/music-loop.mp3"></audio>
 <button id="mute-toggle" type="button" aria-label="Toggle music" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 
 <!-- Bilingual toggle (Pass 7): EN/हिंदी on the gate — fixed top-right so it
@@ -375,11 +375,25 @@
        his mirror-mosaic horse. The glide-together DOM motion is
        their animation. The real photographs themselves still live
        ONLY in the S6 placeholder cards. -->
+  <!-- Entry frames (owner, 8 Dec 09:05 IST: "Ab is entry me jaha
+       real fort hai vaha frames ke saath portrait me 4 alag photo
+       ek saath"): the walk-in's arrive beat is now FOUR real
+       Lohagarh photographs standing together in golden frames —
+       portrait, two above, two below — the Mukhya Dwar gatehouse,
+       the tree-lined stone road, the pool with its wooden bridge,
+       and the white palace. The pillar sweep and the courtyard pan
+       are gone; the photographs themselves never move — only the
+       group's one crossfade carries the beat. -->
   <div class="entry-walk" id="entry-walk" aria-hidden="true">
     <div class="walk-scene walk-scene--gate"><img data-src="assets/photos/walk-gate.webp" alt="" width="880" height="645"></div>
-    <div class="walk-pillar walk-pillar--l"><img data-src="assets/photos/walk-pillar-l.webp" alt="" width="200" height="732"></div>
-    <div class="walk-pillar walk-pillar--r"><img data-src="assets/photos/walk-pillar-r.webp" alt="" width="260" height="732"></div>
-    <div class="walk-scene walk-scene--court"><img data-src="assets/photos/walk-court.webp" alt="" width="880" height="586"></div>
+    <div class="walk-frames">
+      <div class="wf-grid">
+        <figure class="wf"><img data-src="assets/photos/frame-gate.webp" alt="" width="560"></figure>
+        <figure class="wf"><img data-src="assets/photos/frame-road.webp" alt="" width="560"></figure>
+        <figure class="wf"><img data-src="assets/photos/frame-jal.webp" alt="" width="560"></figure>
+        <figure class="wf"><img data-src="assets/photos/frame-palace.webp" alt="" width="560"></figure>
+      </div>
+    </div>
     <div class="walk-shade"></div>
   </div>
   <div class="entry-meet" id="entry-meet" aria-hidden="true">
@@ -582,7 +596,7 @@
        reduced-motion guests keep the still. -->
   <figure class="couple-beat rv" data-flow-slot="couple-beat" style="--d:250ms">
     <div class="couple-beat-frame">
-      <video class="couple-beat-video" muted loop playsinline preload="auto" src="assets/flow-couple.mp4" data-src="assets/flow-couple.mp4" poster="assets/m/flow-couple-poster.webp" aria-label="Manuj and Angel at the Lohagarh gate — Angel teasing Manuj with a marigold garland, both laughing, petals in the air"></video>
+      <video class="couple-beat-video" muted loop playsinline preload="none" data-src="assets/flow-couple.mp4" poster="assets/m/flow-couple-poster.webp" aria-label="Manuj and Angel at the Lohagarh gate — Angel teasing Manuj with a marigold garland, both laughing, petals in the air"></video>
       <div class="couple-beat-light" aria-hidden="true"></div>
     </div>
     <figcaption class="couple-beat-cap">…and in that laughter, forever began</figcaption>

@@ -3311,12 +3311,10 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 
 /* --- ENTRY · the walk-in (real-photo depth layers, staged-loaded at
    the tap — Entry V5, owner 23:46 IST: walk-in yes, film no) ---
-   Three real Lohagarh photographs: the gatehouse, its two stone
-   bastions as foreground pillars, and the courtyard inside. The
-   pillars sweep outward past the frame edges (the passing-through
-   cue), the gate scene drifts a breath upward, then the courtyard
-   crossfades in still settling forward. Translation + opacity
-   ONLY — no scale ever touches a plate. */
+   The real gatehouse fades up in the doorway and drifts a breath
+   upward; then (8 Dec) the four framed real photographs crossfade
+   in as one still group. Opacity ONLY on the photographs — no
+   scale, no pan ever touches a plate. */
 .entry-walk { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
   transition: opacity .55s ease; background: #1a0f08; overflow: hidden; }
 #s1.walk-in .entry-walk { opacity: 1; }
@@ -3325,22 +3323,26 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 .walk-scene--gate { transition: transform 5.6s cubic-bezier(.25,.6,.3,1), opacity 1.15s ease; }
 #s1.walk-pass .walk-scene--gate { transform: translateY(-1.8%); }
 #s1.walk-arrive .walk-scene--gate { opacity: 0; }
-/* the courtyard plate is a wide panorama (pavilion left, palace
-   right): a centre slice would show only sky and lawn, so the scene
-   rides in a wider-than-viewport layer and PANS across the whole
-   photograph as it arrives — pavilion first, palace as it settles.
-   Translation only, like everything else in the walk. */
-.walk-scene--court { z-index: 1; width: 178%; left: -39%; opacity: 0; transform: translateY(2.2%) translateX(5.5%);
-  transition: opacity 1.15s ease, transform 4.4s cubic-bezier(.25,.6,.3,1); }
-.walk-scene--court img { object-position: 50% 68%; }
-#s1.walk-arrive .walk-scene--court { opacity: 1; transform: translateY(0) translateX(-5.5%); }
-.walk-pillar { position: absolute; top: 0; bottom: 0; z-index: 2; width: 37vw; max-width: 300px;
-  transition: transform 2.8s cubic-bezier(.55,.06,.75,.4), opacity .7s ease 2.15s; }
-.walk-pillar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.walk-pillar--l { left: -5vw; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 98%); mask-image: linear-gradient(90deg, #000 62%, transparent 98%); }
-.walk-pillar--r { right: -5vw; -webkit-mask-image: linear-gradient(-90deg, #000 62%, transparent 98%); mask-image: linear-gradient(-90deg, #000 62%, transparent 98%); }
-#s1.walk-pass .walk-pillar--l { transform: translateX(-118%); opacity: 0; }
-#s1.walk-pass .walk-pillar--r { transform: translateX(118%); opacity: 0; }
+/* Entry frames (owner, 8 Dec 09:05 IST): the arrive beat no longer
+   pans one wide courtyard photograph — FOUR real Lohagarh
+   photographs stand together in golden frames, portrait, two
+   above and two below. The photographs themselves are perfectly
+   STILL; the only motion is the group's single 1.15 s crossfade,
+   the same the courtyard crossfade used. The pillar sweep and the
+   pan (two moving full-screen photo layers) are deleted — one
+   less repaint-heavy motion in the entry. */
+.walk-frames { position: absolute; inset: 0; z-index: 1; display: flex;
+  align-items: center; justify-content: center; opacity: 0;
+  transition: opacity 1.15s ease; }
+#s1.walk-arrive .walk-frames { opacity: 1; }
+.wf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  width: min(84vw, 396px, 62vh); }
+.wf { margin: 0; padding: 6px;
+  background: linear-gradient(155deg, #efd88f 0%, #c9962e 52%, #96700f 100%);
+  border: 1px solid #6e5410;
+  box-shadow: 0 12px 30px rgba(16,6,0,.5), inset 0 0 0 2px rgba(255,246,205,.5); }
+.wf img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border: 4px solid #f7f0de; box-sizing: border-box; background: #2c1a10; }
 .walk-shade { position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: radial-gradient(105% 82% at 50% 44%, rgba(0,0,0,0) 58%, rgba(26,10,2,.38) 100%); }
 /* when the couple arrive, the courtyard recedes (the meet's own

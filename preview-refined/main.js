@@ -1416,9 +1416,9 @@ function beginWalk(hero, hadFocus) {
   let met = false;
   const startMeet = () => { if (!met) { met = true; coupleMeet(hero, hadFocus); } };
   hero.classList.add('walk-in');                          // the real gatehouse fades up in the doorway
-  entryLater(() => hero.classList.add('walk-pass'), 200);    // the bastions sweep past the frame edges — we are through the gate
-  entryLater(() => hero.classList.add('walk-arrive'), 3100); // the courtyard crossfades in, still settling forward
-  entryLater(startMeet, 5900);                            // the journey arrives at the painted couple
+  entryLater(() => hero.classList.add('walk-pass'), 200);    // the gate scene drifts a breath upward — we are through the gate
+  entryLater(() => hero.classList.add('walk-arrive'), 3100); // the four framed real photographs crossfade in as one still group
+  entryLater(startMeet, 6900);                            // the frames hold a full breath longer (8 Dec), then the journey arrives at the painted couple
 }
 
 function codeCeremony(hero, hadFocus) {
