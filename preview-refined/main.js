@@ -423,6 +423,17 @@ const fontsGate = (document.fonts && document.fonts.ready)
   : Promise.resolve();
 fontsGate.then(ensureRevealIO);
 
+/* Premium finish (8 Dec): content photographs fade in over the section
+   ground as they land — never a raw pop-in. The hero's own art is
+   excluded (the gate runs its own staged loading); anything already
+   cached paints at once. */
+$$('#page img').forEach((img) => {
+  if (img.complete && img.naturalWidth) return;
+  img.classList.add('lz');
+  img.addEventListener('load', () => img.classList.add('in'), { once: true });
+  img.addEventListener('error', () => img.classList.add('in'), { once: true });
+});
+
 /* ---------------- petals v2 (Pass 4): shaped petals, flutter, colour moods ----------------
    Real petal silhouettes (bezier teardrops) that spin and flutter as they
    fall — not dots. One system, five moods: the colour drifts rose →
@@ -456,7 +467,7 @@ fontsGate.then(ensureRevealIO);
   let frameNo = 0;
   (function draw(now) {
     frameNo++;
-    const _h1 = document.getElementById('s1'); if (document.body.classList.contains('s2-active') || (_h1 && (_h1.classList.contains('open') || _h1.classList.contains('seal-cracked') || _h1.classList.contains('dolly-js')))) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion. PERF 7 Dec (evening): they also rest during the entry ceremony — the doors and dolly own that screen. */
+    const _h1 = document.getElementById('s1'); if (document.body.classList.contains('s2-active') || (_h1 && (_h1.classList.contains('open') || _h1.classList.contains('seal-cracked') || _h1.classList.contains('dolly-js') || _h1.classList.contains('film-on')))) { ctx.clearRect(0, 0, W, H); if (!REDUCED) requestAnimationFrame(draw); return; } /* Refinement 7 Dec: petals rest during the S2 journey — the scene's own motion is the only motion. PERF 7 Dec (evening): they also rest during the entry ceremony — the doors and dolly own that screen. */
     if (RG.eco && frameNo % 2 === 0) { requestAnimationFrame(draw); return; } // eco: petals at half rate
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
@@ -1421,19 +1432,26 @@ function beginWalk(hero, hadFocus) {
   startDissolve();
   let met = false;
   const startMeet = () => { if (!met) { met = true; coupleMeet(hero, hadFocus); } };
-  hero.classList.add('walk-in');                          // the real gatehouse fades up in the doorway
-  /* 8 Dec fix: inline opacity as well as the class (see coupleMeet) —
-     the walk layer MUST come up even if the class rule never lands. */
+  /* 8 Dec · LOGIC PASS (owner, 13:53 IST — "entry thoda aur logical
+     banao"): the guest has just stepped THROUGH the main gate, so no
+     second gate picture may wait inside. The doorway light blooms
+     (pass-through) while the colour fort stands beyond the open doors;
+     then the walk layer rises and the four framed photographs of the
+     walk arrive in reading order — gatehouse, tree-lined road, pool
+     garden, palace — the places the guest passes, kept like postcards.
+     The old gatehouse-photo beat (a fresh closed gate AFTER entering)
+     is cut, and with it the walk-pass drift. */
+  hero.classList.add('walk-in');
+  hero.classList.add('pass-through');
   const walkEl = $('#entry-walk');
-  if (walkEl) { walkEl.style.transition = 'opacity .55s ease'; walkEl.style.opacity = '1'; }
-  entryLater(() => hero.classList.add('walk-pass'), 200);    // the gate scene drifts a breath upward — we are through the gate
-  entryLater(() => {                                        // the four framed real photographs crossfade in as one still group
+  entryLater(() => {                                        // the walk arrives inside: the framed photographs cascade in, in walking order
     hero.classList.add('walk-arrive');
+    /* 8 Dec fix: inline opacity as well as the class (see coupleMeet) —
+       the walk layer MUST come up even if the class rule never lands. */
+    if (walkEl) { walkEl.style.transition = 'opacity 1s ease'; walkEl.style.opacity = '1'; }
     const fr = walkEl && walkEl.querySelector('.walk-frames');
     if (fr) { fr.style.transition = 'opacity 1.15s ease'; fr.style.opacity = '1'; }
-    const gs = walkEl && walkEl.querySelector('.walk-scene--gate');
-    if (gs) { gs.style.transition = 'opacity 1.15s ease'; gs.style.opacity = '0'; }
-  }, 3100);
+  }, 2900);
   /* 8 Dec · the frames' exit (owner 13:29 IST): after the group has been
      seen, the four frames FLOAT out — each toward its own side — and
      vanish; the painted couple emerge UNDER the second half of that
@@ -1489,7 +1507,73 @@ function openGateway() {
     entryLater(() => finishEntry(hero, hadFocus), 450);
     return;
   }
+  if (filmUsable()) { filmCeremony(hero, hadFocus); return; }
   codeCeremony(hero, hadFocus);
+}
+
+/* ================= ENTRY FILM (8 Dec · smoothness rebuild) =================
+   The owner's phone verdict on the layered DOM ceremony was tearing
+   and flutter (13:49 IST) — stacked full-screen paintings animating
+   at once is the trap, and no tuning of it held. So the ceremony now
+   plays as ONE pre-rendered film (the Garvitisha doctrine: motion
+   lives in film; the page stays still). The live DOM cover remains
+   the poster the guest taps; the film fades in over it, plays once,
+   and the veil hands off exactly as the coded ceremony ends. Any
+   failure — no MP4 support, a load error, a rejected play() — falls
+   back to the hand-coded ceremony, which still lives below. */
+const filmEl = $('#entry-film');
+let filmFailed = false;
+function filmUsable() {
+  return !!(filmEl && !filmFailed && filmEl.networkState !== 3 && filmEl.canPlayType && filmEl.canPlayType('video/mp4'));
+}
+if (filmEl) {
+  filmEl.addEventListener('error', () => { filmFailed = true; }, true);
+  const srcEl = filmEl.querySelector('source');
+  if (srcEl) srcEl.addEventListener('error', () => { filmFailed = true; });
+  /* Preload only once the gate itself is open for business (the
+     preloader has lifted), then fetch on idle — the film is whole in
+     memory before the tap, so the tap is never dead air, and the
+     cover's own assets never compete with it. */
+  const kickPreload = () => {
+    const go = () => { if (!filmFailed) { filmEl.preload = 'auto'; filmEl.load(); } };
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 });
+    else setTimeout(go, 1500);
+  };
+  const gateWait = setInterval(() => {
+    const wrap = $('#preloader');
+    if (!wrap || wrap.classList.contains('done')) { clearInterval(gateWait); kickPreload(); }
+  }, 400);
+  setTimeout(() => clearInterval(gateWait), 20000);
+}
+function filmCeremony(hero, hadFocus) {
+  sfxSilk();
+  sfxDrone();      // the entry's sound bed, as in the coded ceremony
+  startMusic();    // the music starts on the tap itself
+  primeCoupleVideo();
+  hero.classList.add('film-on');
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || entryFinished) return;
+    fellBack = true; filmFailed = true;
+    hero.classList.remove('film-on');
+    try { filmEl.pause(); } catch (e) {}
+    codeCeremony(hero, hadFocus);
+  };
+  filmEl.addEventListener('ended', () => { if (!entryFinished) finishEntry(hero, hadFocus); }, { once: true });
+  filmEl.addEventListener('error', fallback);
+  const p = filmEl.play();
+  if (p && p.catch) p.catch(fallback);
+  /* Start watchdog: a play() promise can hang unsettled when the
+     fetch dies mid-flight (the promise never resolves, no error
+     lands) — if the film is not actually playing within 2.5 s of
+     the tap, the coded ceremony takes over. Nobody waits on a
+     frozen poster. */
+  let filmStarted = false;
+  filmEl.addEventListener('playing', () => { filmStarted = true; }, { once: true });
+  entryLater(() => { if (!filmStarted && !entryFinished) fallback(); }, 2500);
+  /* Watchdog (as in the coded ceremony): whatever has happened, the
+     guest is never trapped in the entry — by +26 s the veil hands off. */
+  entryLater(() => { if (!entryFinished) finishEntry(hero, hadFocus); }, 26000);
 }
 openBtn.addEventListener('click', () => {
   if (opened) return;

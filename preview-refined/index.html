@@ -392,7 +392,6 @@
        are gone; the photographs themselves never move — only the
        group's one crossfade carries the beat. -->
   <div class="entry-walk" id="entry-walk" aria-hidden="true">
-    <div class="walk-scene walk-scene--gate"><img data-src="assets/photos/walk-gate.webp" alt="" width="880" height="645"></div>
     <div class="walk-frames">
       <div class="wf-grid">
         <figure class="wf"><img data-src="assets/photos/frame-gate.webp" alt="" width="560"></figure>
@@ -415,6 +414,13 @@
     <p class="et-names"><span class="et-name">Manuj</span><span class="et-amp">&amp;</span><span class="et-name">Angel</span></p>
     <p class="et-venue">LOHAGARH FORT RESORT · JAIPUR</p>
   </div>
+  <!-- Entry film (8 Dec smoothness rebuild): the whole ceremony as ONE
+       pre-rendered film — the phone plays a video instead of animating
+       stacked full-screen paintings (the flutter/tearing trap). The
+       live DOM cover above stays the poster; the film fades in over it
+       on the tap. If the film cannot play, main.js falls back to the
+       hand-coded DOM ceremony below it. -->
+  <video id="entry-film" class="entry-film" muted playsinline preload="none" poster="assets/entry-film-poster.jpg" aria-hidden="true"><source src="assets/entry-film.mp4" type="video/mp4"></video>
 </section>
 
 <main id="page">

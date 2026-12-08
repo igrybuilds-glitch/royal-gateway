@@ -1619,9 +1619,12 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 #load-ring { fill: none; stroke: #b57f22; stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 339.3; stroke-dashoffset: 339.3; transition: stroke-dashoffset .3s ease; }
 
-/* ---------- Hero life: Ken Burns + breathing button glow ---------- */
-.lg-colour { animation: ken-burns 26s ease-in-out infinite alternate; will-change: scale; }
-@keyframes ken-burns { from { scale: 1; } to { scale: 1.045; } }
+/* ---------- Hero life (8 Dec smoothness rebuild): the gate painting
+   is STILL. Its old 26 s Ken Burns scale loop was a full-screen plate
+   in permanent motion — the first flutter a guest met, on the cover
+   itself. The sealed cover is a poster now; all ceremony motion lives
+   in the entry film. (The breathing seal glow is a small element and
+   stays.) ---------- */
 /* Stage-1 fix: pulse-ring animates opacity to 0 — it belongs ONLY on the
    ::after ring; on the button itself it made the guest's one CTA blink
    invisible every 1.6s (caught in beat screenshots). Stage 8: the CTA is
@@ -2047,7 +2050,7 @@ html.no-avif .side-mandala-in { background-image: url("assets/mandala-side.webp"
      as the guest scrolls through — the `translate` property composes with
      the drift animation, it does not fight it. */
   translate: calc(var(--fin-px, 0) * 10px) 0;
-  animation: desert-drift 46s ease-in-out infinite alternate; will-change: transform; }
+ } /* 8 Dec smoothness: the whole-plate desert-drift loop is retired — a 104%-wide plate in permanent motion repaints the finale forever. The caravan (a small strip) still travels; the scroll parallax var stays. */
 @keyframes desert-drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
 .finale .closing-section { z-index: 5; } /* Stage 32 · F3: was 3, below the lantern layer (4) — rising lanterns floated over the closing text and covered the final "N" of SAVE THIS INVITATION (t32-21). The section now sits above the lanterns: they pass behind the closing content (buttons stay clean) while remaining visible in the gaps and over the Aravalli footer. */
 .finale #lantern-layer { z-index: 4; }
@@ -3221,6 +3224,16 @@ body { background-color: #f2e8d3;
    from +2.5 s; the untie is done by ~5.1 s and the doors take
    their cue from it (codeCeremony: gates at 4.6 s). */
 #s1.ribbon-open .bow-knotstrip { animation-duration: 2.6s; animation-delay: 1.5s; }
+/* 8 Dec · THE VANISHING-BOW FIX: the retimed animations below carry
+   delays (the Garvitisha overlap), but their fill was forwards-only,
+   so during each delay the element wore its static end state —
+   off-screen, opacity 0. The bow VANISHED the instant the guest
+   tapped, sat empty for two seconds, then popped back to untie
+   (the owner's "ribbon double horha hai", 13:29 IST). Backwards fill
+   holds each element at its 0% keyframe (at rest, on the knot) until
+   its cue arrives. */
+#s1.ribbon-open .bow-knotstrip, #s1.ribbon-open .bow-half--l, #s1.ribbon-open .bow-half--r,
+#s1.ribbon-open .lg-band--l, #s1.ribbon-open .lg-band--r, #s1.ribbon-open .lg-swag { animation-fill-mode: backwards; }
 #s1.ribbon-open .bow-half--l { animation-duration: 2.8s; animation-delay: 2s; }
 #s1.ribbon-open .bow-half--r { animation-duration: 2.8s; animation-delay: 2.06s; }
 #s1.ribbon-open .lg-band--l { animation-duration: 2.6s; animation-delay: 2.5s; }
@@ -3320,12 +3333,9 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
    scale, no pan ever touches a plate. */
 .entry-walk { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
   transition: opacity .55s ease; background: #1a0f08; overflow: hidden; }
-#s1.walk-in .entry-walk { opacity: 1; }
-.walk-scene { position: absolute; inset: 0; }
-.walk-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.walk-scene--gate { transition: transform 5.6s cubic-bezier(.25,.6,.3,1), opacity 1.15s ease; }
-#s1.walk-pass .walk-scene--gate { transform: translateY(-1.8%); }
-#s1.walk-arrive .walk-scene--gate { opacity: 0; }
+#s1.walk-arrive .entry-walk { opacity: 1; }
+/* (the walk's gatehouse plate lived here — cut in the 8 Dec logic
+   pass: after the doors open there is no second gate picture.) */
 /* Entry frames (owner, 8 Dec 09:05 IST): the arrive beat no longer
    pans one wide courtyard photograph — FOUR real Lohagarh
    photographs stand together in golden frames, portrait, two
@@ -3519,3 +3529,84 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 /* off-screen sections rest (JS-driven; transform/opacity loops only —
    nothing here touches the entry ceremony) */
 .section.offscreen *, .section.offscreen *::before, .section.offscreen *::after { animation-play-state: paused !important; }
+
+/* ================================================================
+   8 Dec · SMOOTHNESS REBUILD + LOGIC PASS + PREMIUM FINISH
+   The ceremony is a film now (see .entry-film); what remains in CSS
+   serves the poster cover, the coded-ceremony fallback, and a
+   feather-weight finish on the page. Doctrine, unchanged: no scale
+   or drift ever touches a full-screen plate; loops live only on
+   small elements; off-screen sections rest (rule above).
+   ================================================================ */
+
+/* --- the pass-through (fallback ceremony): the guest steps through
+   the gate — the doorway light blooms wide and the warm wash rises.
+   Light only: no transform ever touches the paintings. --- */
+#s1.pass-through .doorway-glow { opacity: 1;
+  transform: translate(-50%, -50%) scale(1.65);
+  transition: opacity 3s ease, transform 3.4s var(--ease-expo); }
+#s1.pass-through .lg-warm { opacity: .5; transition: opacity 3s ease; }
+
+/* --- the framed photographs arrive in walking order: gatehouse,
+   tree-lined road, pool garden, palace — a gentle cascade of stills,
+   each settling as the guest's eye reaches it. The float-out keeps
+   its own single group motion (delay reset below wins). --- */
+.wf { opacity: 0; transform: translateY(16px); }
+#s1.walk-arrive .wf { opacity: 1; transform: none;
+  transition: opacity .85s ease, transform .85s cubic-bezier(.3,.7,.3,1); }
+#s1.walk-arrive .wf:nth-child(2) { transition-delay: .15s; }
+#s1.walk-arrive .wf:nth-child(3) { transition-delay: .3s; }
+#s1.walk-arrive .wf:nth-child(4) { transition-delay: .45s; }
+#s1.frames-out .wf-grid .wf:nth-child(n) {
+  transition: transform 2.2s cubic-bezier(.45,.04,.25,1), opacity 2s ease .1s;
+  transition-delay: 0s; }
+
+/* --- the entry film: a video, not a layer stack. It fades in over
+   the live cover on the tap; the cover's own UI dissolves as the
+   film's baked UI takes over (same seal, same plaque, same place). --- */
+.entry-film { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 9; opacity: 0; pointer-events: none;
+  background: #f7f0de; }
+#s1.film-on .entry-film { opacity: 1; transition: opacity .2s ease; }
+#s1.film-on .hero-ui, #s1.film-on .diya { opacity: 0 !important;
+  pointer-events: none !important; transition: opacity .3s ease; }
+
+/* --- title sheen (baked into the film; live in the fallback): as the
+   written names complete, one soft golden brightening passes over
+   them — a breath of light, once, then rest. --- */
+@keyframes et-glow {
+  0% { filter: brightness(1); }
+  45% { filter: brightness(1.22); }
+  100% { filter: brightness(1); } }
+#s1.title-in .et-names { animation: et-glow 2.6s ease 1.6s 1 both; }
+
+/* --- RSVP: a soft pulse of light around the one action that matters.
+   Box-shadow only, on a small element; the off-screen rest pauses it. --- */
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,150,46,0), 0 6px 18px rgba(90,50,0,.16); }
+  50% { box-shadow: 0 0 0 5px rgba(201,150,46,.15), 0 6px 22px rgba(90,50,0,.22); } }
+.rsvp-section .btn-submit { animation: btn-glow 3.4s ease-in-out infinite; }
+
+/* --- the closing monogram earns one small sparkle as it reveals,
+   twice, then rest — a star no bigger than a sequin. --- */
+.ma-mark--closing { position: relative; }
+.ma-mark--closing.in::after { content: ""; position: absolute;
+  top: -4px; right: -2px; width: 12px; height: 12px; opacity: 0;
+  background: radial-gradient(50% 50% at 50% 50%, #fff6cf 0%, rgba(233,199,102,.85) 38%, rgba(233,199,102,0) 72%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: mark-twinkle 1.6s ease-in-out 2 both; }
+@keyframes mark-twinkle {
+  0%, 100% { opacity: 0; transform: scale(.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+
+/* --- content photographs fade in over the section ground --- */
+#page img.lz { opacity: 0; }
+#page img.lz.in { opacity: 1; transition: opacity .8s ease; }
+
+/* --- reduced motion: every finish above rests --- */
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-section .btn-submit, #s1.title-in .et-names,
+  .ma-mark--closing.in::after { animation: none !important; }
+  #page img.lz { opacity: 1; transition: none; }
+  .wf { transition: none; }
+}
