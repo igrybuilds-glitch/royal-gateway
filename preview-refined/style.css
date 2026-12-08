@@ -557,7 +557,10 @@ html.foil-live #s2.ink-light #title-2 .name-caps {
 .lg-stage { position: absolute; inset: 0; overflow: hidden; background: var(--ivory);
   transition: transform 2s var(--ease-settle); }
 .lg-layer { position: absolute; inset: -3%; background-size: cover; background-repeat: no-repeat;
-  opacity: 0; will-change: transform, opacity, clip-path; }
+  opacity: 0; /* 8 Dec smoothness: will-change removed — a permanent
+     will-change on every full-screen hero layer forced the phone GPU to
+     keep a stack of huge textures alive; the beats promote themselves
+     while their transitions run. */ }
 /* Stage 2 · layered pointer parallax: the `translate` property composes
    with the beat `transform`s (no transition on it — JS lerps the
    --lg-px/--lg-py vars on the shared ticker). Far layers drift least
@@ -3435,3 +3438,84 @@ body.eco .v3-atmo i:nth-of-type(n+7) { display: none; }
 .wishes-card.rv, .btn-cal.rv, .caps-h.rv, .script-h.rv { transition-property: opacity, transform; }
 .tile.rv, .medallion.rv, .divider.rv, .date-card.rv,
 .tile.rv.in, .medallion.rv.in, .divider.rv.in, .date-card.rv.in { filter: none; }
+
+/* ================================================================
+   8 DEC FIX ROUND — owner's phone verdicts (13:25–13:31 IST)
+   (1) SINGLE RIBBON, NO DOUBLE: the untie keyframes are redefined
+       here (a later @keyframes wins). The seal no longer flies up —
+       it dissolves off the knot where it sits. The bow's loops and
+       tails no longer fly to the screen edges at full opacity and
+       hang there; they loosen WITH the bands, gliding toward the
+       sides while fading, gone well before the edges. The bands
+       glide out and fade on the way. When the untie ends, NOTHING
+       of the ribbon remains anywhere on screen.
+   (2) FRAMES FLOAT-OUT + PREMIUM HANDOFF: after their hold, the
+       four framed photographs float out as ONE group motion — each
+       toward its own corner — and vanish; a warm golden glow blooms
+       in the same beat and carries into the couple meet, which JS
+       starts under the float's second half. No cut, no dead frame.
+   (3) SMOOTHNESS: sections away from the viewport rest their loops
+       (JS toggles .offscreen; the entry hero is not a .section).
+   ================================================================ */
+@keyframes rg-seal-away {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  30% { transform: translate(-50%, -50%) scale(.965) rotate(2deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(.9) rotate(3deg); opacity: 0; }
+}
+@keyframes rg-knot {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  45% { transform: scale(.62) rotate(-7deg); opacity: .85; }
+  100% { transform: scale(.34) rotate(-12deg); opacity: 0; }
+}
+@keyframes rg-tail-l {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  55% { transform: translate(-13px, 22px) rotate(-9deg); opacity: .55; }
+  100% { transform: translate(-22px, 40px) rotate(-14deg); opacity: 0; }
+}
+@keyframes rg-tail-r {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  55% { transform: translate(13px, 22px) rotate(9deg); opacity: .55; }
+  100% { transform: translate(22px, 40px) rotate(14deg); opacity: 0; }
+}
+@keyframes rg-loop-l {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1; }
+  22% { transform: translate(4px, 3px) rotate(11deg) scale(.82, .8); opacity: 1; }
+  55% { transform: translate(-16vw, 8px) rotate(-9deg) scale(.6, .46); opacity: .55; }
+  78% { transform: translate(-30vw, 11px) rotate(-15deg) scale(.54, .42); opacity: 0; }
+  100% { transform: translate(-34vw, 12px) rotate(-18deg) scale(.5, .4); opacity: 0; }
+}
+@keyframes rg-loop-r {
+  0% { transform: translate(0, 1.5px) rotate(2deg) scale(1.06, 1.02); opacity: 1; }
+  22% { transform: translate(-4px, 3px) rotate(-10deg) scale(.86, .84); opacity: 1; }
+  55% { transform: translate(16vw, 8px) rotate(9deg) scale(.62, .48); opacity: .55; }
+  78% { transform: translate(30vw, 11px) rotate(15deg) scale(.56, .43); opacity: 0; }
+  100% { transform: translate(34vw, 12px) rotate(18deg) scale(.53, .42); opacity: 0; }
+}
+@keyframes rg-band-l {
+  0% { transform: translateX(0); opacity: 1; }
+  26% { transform: translateX(0); opacity: 1; }
+  70% { opacity: .45; }
+  100% { transform: translateX(-106%); opacity: 0; }
+}
+@keyframes rg-band-r {
+  0% { transform: translateX(0); opacity: 1; }
+  26% { transform: translateX(0); opacity: 1; }
+  70% { opacity: .45; }
+  100% { transform: translateX(106%); opacity: 0; }
+}
+/* the frames' golden after-glow: blooms as they leave, eases back as
+   the couple settle — the light itself carries one beat into the next */
+.walk-frames::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0; transition: opacity 2.4s ease;
+  background: radial-gradient(58% 44% at 50% 50%, rgba(255,216,144,.55), rgba(255,216,144,0) 70%); }
+#s1.frames-out .walk-frames::after { opacity: 1; }
+#s1.meet-in .walk-frames::after { opacity: .3; transition-duration: 1.6s; }
+/* the float-out: one choreographed group exit, four directions */
+#s1.frames-out .wf { transition: transform 2.2s cubic-bezier(.45,.04,.25,1), opacity 2s ease .1s; }
+#s1.frames-out .wf-grid .wf:nth-child(1) { transform: translate(-37vw, -27vh) rotate(-4deg); opacity: 0; }
+#s1.frames-out .wf-grid .wf:nth-child(2) { transform: translate(37vw, -27vh) rotate(4deg); opacity: 0; }
+#s1.frames-out .wf-grid .wf:nth-child(3) { transform: translate(-37vw, 27vh) rotate(3deg); opacity: 0; }
+#s1.frames-out .wf-grid .wf:nth-child(4) { transform: translate(37vw, 27vh) rotate(-3deg); opacity: 0; }
+/* off-screen sections rest (JS-driven; transform/opacity loops only —
+   nothing here touches the entry ceremony) */
+.section.offscreen *, .section.offscreen *::before, .section.offscreen *::after { animation-play-state: paused !important; }

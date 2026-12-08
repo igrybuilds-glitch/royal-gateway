@@ -1403,22 +1403,48 @@ function finishEntry(hero, hadFocus) {
 function coupleMeet(hero, hadFocus) {
   if (entryFinished || hero.classList.contains('meet-in')) return;
   hero.classList.add('meet-in');                    // the couple come toward each other (1.7 s glide)
+  /* 8 Dec fix: belt-and-braces — the meet layer's opacity is ALSO driven
+     inline, so the beat can never be swallowed by a stale cached
+     stylesheet or a compositor that drops a class-driven transition
+     (owner's phone, 13:25 IST: classes fired, the layers never showed). */
+  const meetEl = $('#entry-meet');
+  if (meetEl) { meetEl.style.transition = 'opacity .9s ease'; meetEl.style.opacity = '1'; }
   entryLater(() => hero.classList.add('meet-join'), 1750);   // they meet — one glow pulse
   entryLater(() => { hero.classList.add('title-in'); sfxSwell(); }, 2650); // THEN the title lands
   entryLater(() => finishEntry(hero, hadFocus), 5800);       // the title holds, then the veil
 }
 
 function beginWalk(hero, hadFocus) {
-  if (entryFinished) return;
+  if (entryFinished || hero.classList.contains('walk-in')) return;
   hero.classList.add('dolly-js');   // legacy hook only: rests the petal canvas + the gate painting's own drift during the entry — no transform is driven under it
   hero.classList.add('open');
   startDissolve();
   let met = false;
   const startMeet = () => { if (!met) { met = true; coupleMeet(hero, hadFocus); } };
   hero.classList.add('walk-in');                          // the real gatehouse fades up in the doorway
+  /* 8 Dec fix: inline opacity as well as the class (see coupleMeet) —
+     the walk layer MUST come up even if the class rule never lands. */
+  const walkEl = $('#entry-walk');
+  if (walkEl) { walkEl.style.transition = 'opacity .55s ease'; walkEl.style.opacity = '1'; }
   entryLater(() => hero.classList.add('walk-pass'), 200);    // the gate scene drifts a breath upward — we are through the gate
-  entryLater(() => hero.classList.add('walk-arrive'), 3100); // the four framed real photographs crossfade in as one still group
-  entryLater(startMeet, 6900);                            // the frames hold a full breath longer (8 Dec), then the journey arrives at the painted couple
+  entryLater(() => {                                        // the four framed real photographs crossfade in as one still group
+    hero.classList.add('walk-arrive');
+    const fr = walkEl && walkEl.querySelector('.walk-frames');
+    if (fr) { fr.style.transition = 'opacity 1.15s ease'; fr.style.opacity = '1'; }
+    const gs = walkEl && walkEl.querySelector('.walk-scene--gate');
+    if (gs) { gs.style.transition = 'opacity 1.15s ease'; gs.style.opacity = '0'; }
+  }, 3100);
+  /* 8 Dec · the frames' exit (owner 13:29 IST): after the group has been
+     seen, the four frames FLOAT out — each toward its own side — and
+     vanish; the painted couple emerge UNDER the second half of that
+     float, out of the same golden light. One continuous breath:
+     frames → glow → couple. No cut, no empty frame between beats. */
+  entryLater(() => hero.classList.add('frames-out'), 6900);  // the float-out begins (2.2 s, one group motion)
+  entryLater(startMeet, 8000);                               // the couple emerge as the frames leave
+  /* Watchdog (8 Dec): if the meet somehow has not begun by +11 s —
+     a dropped timer on a struggling phone — start it now. The
+     ceremony must always advance hands-free. */
+  entryLater(() => { if (!met && !entryFinished) startMeet(); }, 11000);
 }
 
 function codeCeremony(hero, hadFocus) {
@@ -1435,6 +1461,11 @@ function codeCeremony(hero, hadFocus) {
   entryLater(() => { lgSetBeat(3); sfxBloom(); }, 5600);         // the colour gate rises in the doorway, the pencil begins to melt
   entryLater(() => { beginWalk(hero, hadFocus); }, 6400);        // the guest walks inside — real-photo layers, no film
   entryLater(() => { lgSetBeat(4); }, 7300);                     // the alive gate — warm light blooms as the colour lands
+  /* Watchdog (8 Dec, owner's phone stall): if the walk has not begun
+     by +9.5 s, begin it now; and whatever has happened, the guest is
+     never trapped in the entry — by +26 s the veil hands off. */
+  entryLater(() => { if (!entryFinished && !hero.classList.contains('walk-in')) beginWalk(hero, hadFocus); }, 9500);
+  entryLater(() => { if (!entryFinished) finishEntry(hero, hadFocus); }, 26000);
 }
 
 function openGateway() {
@@ -1477,6 +1508,19 @@ openBtn.addEventListener('click', () => {
   if (heroEl) heroEl.addEventListener('click', () => {
     if (opened && !entryFinished && finishEntryFn && performance.now() - ceremonyStartedAt > 1200) finishEntryFn();
   });
+}
+
+/* Smoothness pass (8 Dec): sections far from the viewport rest their
+   decorative loops — CSS pauses animations inside .section.offscreen,
+   so a long page never runs a dozen loops the guest cannot see. The
+   entry hero is not a .section and is never touched by this. */
+{ const secs = $$('.section');
+  if (secs.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle('offscreen', !e.isIntersecting));
+    }, { rootMargin: '60% 0px' });
+    secs.forEach((s) => { s.classList.add('offscreen'); io.observe(s); });
+  }
 }
 
 /* Pass 10 · skip link: keyboard guests jump straight into the invitation.
