@@ -46,6 +46,10 @@
 <!-- Fixed layer 1: falling petals -->
 <canvas id="petals" aria-hidden="true"></canvas>
 
+<!-- Fixed layer 1b: living ground — sparse gold-dust motes drifting over the
+     section grounds (7 Dec, Garvitisha principle; JS at the end of main.js) -->
+<canvas id="motes" aria-hidden="true"></canvas>
+
 <!-- Fixed layer 2: side mandala medallions (one asset, mirrored; pale/full by scroll zone).
      Base layer is statically desaturated; the --full layer crossfades by opacity only. -->
 <div class="side-mandala side-mandala--left" aria-hidden="true"></div>
@@ -283,6 +287,16 @@
           </g></svg>
         </div>
       </div>
+      <!-- V3 prototype (7 Dec rescue) · Layer 3: one slow warm light drift
+           over the gate scene; Layer 4: four warm flecks — OPENING ONLY.
+           Pure CSS, transform/opacity, paused while the hero is off-screen
+           (animation gate), static under reduced motion. The ribbon + door
+           ceremony is untouched. -->
+      <div class="v3-light v3-light--hero" aria-hidden="true"></div>
+      <i class="v3-fleck" style="left:14%;top:13%;animation-duration:8.2s;animation-delay:-1.5s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:83%;top:10%;animation-duration:9.6s;animation-delay:-4s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:67%;top:21%;animation-duration:10.4s;animation-delay:-6.5s" aria-hidden="true"></i>
+      <i class="v3-fleck" style="left:27%;top:24%;animation-duration:8.8s;animation-delay:-8s" aria-hidden="true"></i>
     </div>
     <div class="hero-ui" id="hero-ui">
       <div class="guest-plate" id="guest-plate" hidden>
@@ -336,6 +350,50 @@
   </button>
   <div class="doorway-glow" id="doorway-glow" aria-hidden="true"></div>
   <div class="cream-wipe" id="cream-wipe"></div>
+  <!-- Entry V5 (owner, 7 Dec 23:46 IST: "Walk-in rakho, par film ki
+       jagah kuch aur socho" — the walk-in STAYS, the pre-rendered
+       glide FILM goes): once the sketch doors open, the guest walks
+       inside through REAL Lohagarh photographs arranged as depth
+       layers — the real gatehouse, its two stone bastions sweeping
+       past the frame edges as foreground, then the real courtyard
+       inside. Motion is layer translation + crossfades ONLY — no
+       frame-by-frame scaling of any plate (that tore on his phone,
+       twice). The layers are staged-loaded at the tap; the ribbon
+       and doors buy their loading time. Inside, the journey arrives
+       at the couple: the PAINTED Manuj and Angel come toward each
+       other, and only then does the title land. All of it automatic
+       after the one tap. (Correction, owner 23:44 IST: the real
+       couple photographs he supplied are for the S6 couple section
+       ONLY — never the entry; the meet is a painted beat.)
+       Entry V6 (owner, 7 Dec 23:58 IST: "unki ANIMATED ROYAL PHOTO
+       use kar"): the meet's painted pair is no longer the generic
+       demo portraits — it is THE COUPLE'S OWN royal painted
+       portraits, created from their real photographs (bride: her
+       pink-lehenga twirl photo; groom: the bottom solo panel of
+       his collage), faces kept recognisably theirs, hers in her own
+       lehenga, his re-dressed in a maroon-and-gold sherwani beside
+       his mirror-mosaic horse. The glide-together DOM motion is
+       their animation. The real photographs themselves still live
+       ONLY in the S6 placeholder cards. -->
+  <div class="entry-walk" id="entry-walk" aria-hidden="true">
+    <div class="walk-scene walk-scene--gate"><img data-src="assets/photos/walk-gate.webp" alt="" width="880" height="645"></div>
+    <div class="walk-pillar walk-pillar--l"><img data-src="assets/photos/walk-pillar-l.webp" alt="" width="200" height="732"></div>
+    <div class="walk-pillar walk-pillar--r"><img data-src="assets/photos/walk-pillar-r.webp" alt="" width="260" height="732"></div>
+    <div class="walk-scene walk-scene--court"><img data-src="assets/photos/walk-court.webp" alt="" width="880" height="586"></div>
+    <div class="walk-shade"></div>
+  </div>
+  <div class="entry-meet" id="entry-meet" aria-hidden="true">
+    <div class="em-back"></div>
+    <figure class="em-card em-card--groom"><img src="assets/couple-royal-groom.webp" alt="" width="680" height="850"></figure>
+    <figure class="em-card em-card--bride"><img src="assets/couple-royal-bride.webp" alt="" width="680" height="850"></figure>
+    <div class="em-glow"></div>
+  </div>
+  <div class="entry-title" id="entry-title" aria-hidden="true">
+    <div class="et-scrim"></div>
+    <p class="et-over">THE WEDDING CELEBRATION OF</p>
+    <p class="et-names"><span class="et-name">Manuj</span><span class="et-amp">&amp;</span><span class="et-name">Angel</span></p>
+    <p class="et-venue">LOHAGARH FORT RESORT · JAIPUR</p>
+  </div>
 </section>
 
 <main id="page">
@@ -351,6 +409,12 @@
          the caps names. All layers are scrubbed by the S2 ticker in main.js;
          arch/corridor/courtyard/couple are lazy-loaded during the S1 beats. -->
     <div class="s2-layer s2-gate" id="s2-gate"><div class="s2-plaque-chip" id="s2-plaque-chip" aria-hidden="true"><span>LOHAGARH</span></div></div>
+    <!-- Entry V4 perf: the gate's approach-light used to be a per-frame
+         CSS filter (brightness) on this 1920px plate — a full repaint of
+         the journey's largest layer on every scroll frame, a prime
+         phone-jank suspect. It is now a warm light pool whose OPACITY
+         the ticker drives (composited, no repaint). -->
+    <div class="s2-gatewarm" id="s2-gatewarm" aria-hidden="true"></div>
     <div class="s2-vignette" id="s2-vignette" aria-hidden="true"></div>
     <div class="s2-layer s2-arch" id="s2-arch"></div>
     <!-- Stage 11 · the Shahi Road beat: the camera leaves the gate and rides
@@ -397,6 +461,13 @@
     <!-- Stage 11 · soft ivory scrim behind the title block during the zoom
          (E4): the flagpole no longer bisects "Manuj & Angel". -->
     <div class="s2-titlescrim" id="s2-titlescrim" aria-hidden="true"></div>
+    <!-- V3 prototype · first scenes (owner, 7 Dec 22:29 IST — Garvitisha's
+         opening studied, principles borrowed, identity ours): a soft arch
+         frame over the whole journey, so the guest watches the Lohagarh
+         chain through the gateway's own opening — one continuous place,
+         not stacked cards. Pure CSS gradient, STATIC, no animation, no
+         asset; the ticker-driven layers beneath are untouched. -->
+    <div class="v3-archframe" aria-hidden="true"></div>
     <div class="title-block" id="title-block" tabindex="-1">
       <div class="title-state title-state--1" id="title-1">
         <p class="shubh">The Wedding Celebration of</p>
@@ -415,7 +486,11 @@
 </section>
 
 <!-- ================= S3 · DATE CARD ================= -->
-<section id="s3" class="section date-section painted">
+<section id="s3" class="section date-section painted v3-host">
+  <!-- V3 prototype · first scenes: Layer 2 static gatehouse contour +
+       Layer 3 light drift — the journey's world continues into the date
+       scene instead of resetting to a card on ivory. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-depth"></div><div class="v3-light"></div><i class="v3-mote" style="--mx:11%;--my:72%;--md:13s;--mdl:-3s"></i><i class="v3-mote" style="--mx:26%;--my:84%;--md:16s;--mdl:-9s"></i><i class="v3-mote" style="--mx:63%;--my:78%;--md:14s;--mdl:-6s"></i><i class="v3-mote" style="--mx:82%;--my:66%;--md:17s;--mdl:-11s"></i><i class="v3-mote" style="--mx:47%;--my:88%;--md:12s;--mdl:-1s"></i></div>
   <div class="date-card rv rv--l" style="--d:0ms" id="date-card">
     <span class="lotus lotus--tl"><img class="lotus-img" src="assets/lotus.webp" alt=""></span><span class="lotus lotus--tr"><img class="lotus-img" src="assets/lotus.webp" alt=""></span>
     <div class="date-panel">
@@ -433,6 +508,13 @@
 
 <!-- ================= S4 · INVITATION TEXT ================= -->
 <section id="s4" class="section painted">
+  <!-- Living ground rollout (owner, 7 Dec 22:50 IST): the Garvitisha
+       invitation scene dresses its film with foreground foliage corners
+       and drifting light — the same life, as small DOM loops on our
+       static painted ground: two swaying sprigs, one light drift,
+       four motes. Gate-paused off-screen; eco thins; reduced-motion
+       stills. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><svg class="v3-sprig v3-sprig--l" viewBox="0 0 120 90"><g fill="none" stroke="#7a8b5a" stroke-width="2.4" stroke-linecap="round"><path d="M6 86 C 30 60 62 44 112 40"/></g><g fill="#7a8b5a"><path d="M34 62 q -16 -2 -22 -16 q 16 0 22 16Z"/><path d="M58 52 q -14 -6 -16 -20 q 15 3 16 20Z"/><path d="M82 45 q -12 -8 -12 -22 q 14 5 12 22Z"/></g><g fill="#a63a4b"><circle cx="46" cy="57" r="3.4"/><circle cx="70" cy="48" r="3"/><circle cx="94" cy="42" r="2.6"/></g></svg><svg class="v3-sprig v3-sprig--r" viewBox="0 0 120 90"><g fill="none" stroke="#7a8b5a" stroke-width="2.4" stroke-linecap="round"><path d="M6 86 C 30 60 62 44 112 40"/></g><g fill="#7a8b5a"><path d="M34 62 q -16 -2 -22 -16 q 16 0 22 16Z"/><path d="M58 52 q -14 -6 -16 -20 q 15 3 16 20Z"/><path d="M82 45 q -12 -8 -12 -22 q 14 5 12 22Z"/></g><g fill="#a63a4b"><circle cx="46" cy="57" r="3.4"/><circle cx="70" cy="48" r="3"/><circle cx="94" cy="42" r="2.6"/></g></svg><i class="v3-mote" style="--mx:16%;--my:76%;--md:14s;--mdl:-5s"></i><i class="v3-mote" style="--mx:38%;--my:86%;--md:16s;--mdl:-10s"></i><i class="v3-mote" style="--mx:71%;--my:80%;--md:13s;--mdl:-2s"></i><i class="v3-mote" style="--mx:88%;--my:70%;--md:15s;--mdl:-7s"></i></div>
   <div class="invite-section">
   <div class="medallion medallion--teal rv rv--l" style="--d:0ms" aria-hidden="true"></div>
   <h2 class="script-h rv rv--r" style="--d:110ms">With the blessings of</h2>
@@ -448,6 +530,9 @@
 
 <!-- ================= S5 · SCRATCH CARD ================= -->
 <section id="s5" class="section scratch-section painted">
+  <!-- Living ground rollout: light drift + five motes — calm; the
+       scratch itself owns the guest's attention here. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><i class="v3-mote" style="--mx:13%;--my:80%;--md:15s;--mdl:-8s"></i><i class="v3-mote" style="--mx:31%;--my:68%;--md:12s;--mdl:-3s"></i><i class="v3-mote" style="--mx:55%;--my:85%;--md:17s;--mdl:-12s"></i><i class="v3-mote" style="--mx:76%;--my:74%;--md:13s;--mdl:-5s"></i><i class="v3-mote" style="--mx:90%;--my:86%;--md:16s;--mdl:-1s"></i></div>
   <div class="scratch-card rv rv--l">
     <h2 class="scratch-title">SAVE THE DATE</h2>
     <p class="scratch-sub"><span id="typewriter-2"></span><span class="caret caret--dark" id="caret-2">|</span></p>
@@ -477,7 +562,11 @@
 </section>
 
 <!-- ================= S6 · THE ROYAL COUPLE ================= -->
-<section id="s6" class="section couple-section painted">
+<section id="s6" class="section couple-section painted v3-host">
+  <!-- V3 prototype · first scenes: Layer 3 light drift ONLY — per V3 §3.4
+       the couple scene stays calm and luminous; no depth image behind
+       the couple, ever. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><i class="v3-mote" style="--mx:14%;--my:82%;--md:16s;--mdl:-6s"></i><i class="v3-mote" style="--mx:58%;--my:88%;--md:14s;--mdl:-2s"></i><i class="v3-mote" style="--mx:85%;--my:78%;--md:17s;--mdl:-10s"></i></div>
   <p class="overline rv" style="--d:0ms">With the blessings of our elders</p>
   <h2 class="caps-h rv" style="--d:105ms">THE ROYAL COUPLE</h2>
   <p class="divider divider--lines rv" style="--d:185ms">— ◆ —</p>
@@ -532,7 +621,12 @@
 </section>
 
 <!-- ================= S7 · OUR FAMILY (cards rendered from CONFIG) ================= -->
-<section id="s7" class="section family-section painted">
+<section id="s7" class="section family-section painted v3-host">
+  <!-- V3 prototype (7 Dec rescue) · the layered background system on ONE
+       content section: Layer 2 static subdued Lohagarh gatehouse contour
+       (never animated) + Layer 3 one slow light drift. No particles.
+       Rollout to other sections waits for the owner's verdict. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-depth"></div><div class="v3-light"></div><svg class="v3-sprig v3-sprig--l" viewBox="0 0 120 90"><g fill="none" stroke="#7a8b5a" stroke-width="2.4" stroke-linecap="round"><path d="M6 86 C 30 60 62 44 112 40"/></g><g fill="#7a8b5a"><path d="M34 62 q -16 -2 -22 -16 q 16 0 22 16Z"/><path d="M58 52 q -14 -6 -16 -20 q 15 3 16 20Z"/><path d="M82 45 q -12 -8 -12 -22 q 14 5 12 22Z"/></g><g fill="#a63a4b"><circle cx="46" cy="57" r="3.4"/><circle cx="70" cy="48" r="3"/><circle cx="94" cy="42" r="2.6"/></g></svg><i class="v3-mote" style="--mx:18%;--my:74%;--md:13s;--mdl:-4s"></i><i class="v3-mote" style="--mx:36%;--my:86%;--md:16s;--mdl:-9s"></i><i class="v3-mote" style="--mx:60%;--my:79%;--md:14s;--mdl:-1s"></i><i class="v3-mote" style="--mx:79%;--my:88%;--md:17s;--mdl:-12s"></i><i class="v3-mote" style="--mx:91%;--my:69%;--md:12s;--mdl:-6s"></i></div>
   <p class="overline rv" style="--d:0ms">With love and blessings</p>
   <h2 class="caps-h rv" style="--d:105ms">OUR FAMILY</h2>
   <p class="divider rv" style="--d:180ms">— ◆ —</p>
@@ -541,6 +635,10 @@
 
 <!-- ================= S8 · THE ROYAL FESTIVITIES (rows rendered from CONFIG) ================= -->
 <section id="s8" class="section fest-section painted">
+  <!-- Living ground rollout: the richest white section gets the full
+       set — drift, six motes, six twinkles (the celebration's first
+       stars). Still ≤13 tiny loops, gate-paused off-screen. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><i class="v3-mote" style="--mx:9%;--my:78%;--md:13s;--mdl:-2s"></i><i class="v3-mote" style="--mx:24%;--my:88%;--md:16s;--mdl:-8s"></i><i class="v3-mote" style="--mx:43%;--my:72%;--md:14s;--mdl:-5s"></i><i class="v3-mote" style="--mx:66%;--my:84%;--md:17s;--mdl:-11s"></i><i class="v3-mote" style="--mx:81%;--my:75%;--md:12s;--mdl:-1s"></i><i class="v3-mote" style="--mx:93%;--my:87%;--md:15s;--mdl:-7s"></i><i class="v3-twinkle" style="--mx:15%;--my:12%;--md:3.4s;--mdl:-1s"></i><i class="v3-twinkle" style="--mx:33%;--my:7%;--md:4.2s;--mdl:-2.6s"></i><i class="v3-twinkle" style="--mx:52%;--my:15%;--md:3s;--mdl:-.6s"></i><i class="v3-twinkle" style="--mx:70%;--my:9%;--md:4.6s;--mdl:-3.4s"></i><i class="v3-twinkle" style="--mx:86%;--my:14%;--md:3.8s;--mdl:-1.8s"></i><i class="v3-twinkle" style="--mx:95%;--my:6%;--md:3.2s;--mdl:-2.2s"></i></div>
   <p class="overline rv" style="--d:0ms">2 days of celebration</p>
   <h2 class="caps-h rv" style="--d:115ms">THE ROYAL FESTIVITIES</h2>
   <p class="divider divider--lines rv" style="--d:205ms">— ◆ —</p>
@@ -560,6 +658,9 @@
 
 <!-- ================= S10 · THE VENUE ================= -->
 <section id="s10" class="section venue-section painted">
+  <!-- Living ground rollout: drift + four motes + one slow shimmer
+       sweep across the ground (light moving over the courtyard). -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><div class="v3-shimmer"></div><i class="v3-mote" style="--mx:12%;--my:76%;--md:14s;--mdl:-3s"></i><i class="v3-mote" style="--mx:34%;--my:87%;--md:16s;--mdl:-9s"></i><i class="v3-mote" style="--mx:68%;--my:81%;--md:13s;--mdl:-6s"></i><i class="v3-mote" style="--mx:89%;--my:71%;--md:15s;--mdl:-12s"></i></div>
   <p class="overline rv" style="--d:0ms">Where hearts unite</p>
   <h2 class="caps-h rv" style="--d:130ms">THE VENUE</h2>
   <p class="divider divider--lines rv" style="--d:215ms">— ◆ —</p>
@@ -587,6 +688,9 @@
 
 <!-- ================= S11 · RSVP ================= -->
 <section id="s11" class="section rsvp-section painted">
+  <!-- Living ground rollout: the quietest set — drift + three motes.
+       The form owns this section (trade-off logged in the report). -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><i class="v3-mote" style="--mx:15%;--my:83%;--md:15s;--mdl:-4s"></i><i class="v3-mote" style="--mx:52%;--my:89%;--md:17s;--mdl:-10s"></i><i class="v3-mote" style="--mx:84%;--my:77%;--md:13s;--mdl:-7s"></i></div>
   <div class="rsvp-card rv rv--r">
     <span class="stud stud--tl"></span><span class="stud stud--tr"></span><span class="stud stud--bl"></span><span class="stud stud--br"></span>
     <div class="peacock-fan" id="peacock-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -644,6 +748,9 @@
 <div class="star-layer" aria-hidden="true"></div>
 <div id="lantern-layer" aria-hidden="true"></div>
 <section id="s13" class="closing-section">
+  <!-- Living ground rollout: the sunset ground gets its first stars —
+       eight twinkles + one drift over the closing. -->
+  <div class="v3-atmo" aria-hidden="true"><div class="v3-light"></div><i class="v3-twinkle" style="--mx:8%;--my:16%;--md:3.6s;--mdl:-1.2s"></i><i class="v3-twinkle" style="--mx:21%;--my:9%;--md:4.4s;--mdl:-3s"></i><i class="v3-twinkle" style="--mx:37%;--my:14%;--md:3.1s;--mdl:-.4s"></i><i class="v3-twinkle" style="--mx:49%;--my:6%;--md:4.8s;--mdl:-2.4s"></i><i class="v3-twinkle" style="--mx:63%;--my:12%;--md:3.4s;--mdl:-1.7s"></i><i class="v3-twinkle" style="--mx:76%;--my:8%;--md:4.1s;--mdl:-.9s"></i><i class="v3-twinkle" style="--mx:88%;--my:15%;--md:3.9s;--mdl:-2.9s"></i><i class="v3-twinkle" style="--mx:95%;--my:10%;--md:3.3s;--mdl:-1.5s"></i></div>
   <!-- Stage 16 · T11: a marigold toran across the closing's top band, so the
        finale opens dressed, not on empty cream. Hand-drawn, decorative. -->
   <svg class="closing-toran" viewBox="0 0 600 44" aria-hidden="true"><path d="M6,8 Q75,24 150,8 Q225,20 300,8 Q375,28 450,8 Q525,22 594,8" fill="none" stroke="#b8860b" stroke-width="2"/> <!-- Stage 20 · T10: sage-green wire read as a vine — gold thread now --><path d="M20,16 Q90,30 160,16 Q230,26 300,16 Q370,34 440,16 Q510,28 580,16" fill="none" stroke="#c9962e" stroke-width="1.5" opacity=".8"/> <!-- Stage 20 · T10: second strand gold too --><g fill="#e8912d"><circle cx="33" cy="18" r="6"/><circle cx="26" cy="23" r="4"/><circle cx="40" cy="23" r="4"/><circle cx="119" cy="18" r="6"/><circle cx="112" cy="23" r="4"/><circle cx="126" cy="23" r="4"/><circle cx="182" cy="18" r="6.5"/><circle cx="175" cy="23" r="4"/><circle cx="189" cy="23" r="4"/><circle cx="270" cy="18" r="6"/><circle cx="263" cy="23" r="4"/><circle cx="277" cy="23" r="4"/><circle cx="332" cy="18" r="6"/><circle cx="325" cy="23" r="4"/><circle cx="339" cy="23" r="4"/><circle cx="419" cy="18" r="5.5"/><circle cx="412" cy="23" r="4"/><circle cx="426" cy="23" r="4"/><circle cx="483" cy="18" r="6"/><circle cx="476" cy="23" r="4"/><circle cx="490" cy="23" r="4"/><circle cx="568" cy="18" r="6"/><circle cx="561" cy="23" r="4"/><circle cx="575" cy="23" r="4"/></g><g fill="#f2a541"><circle cx="33" cy="15" r="3.5"/><circle cx="119" cy="15" r="3.5"/><circle cx="182" cy="15" r="3.5"/><circle cx="270" cy="15" r="3.5"/><circle cx="332" cy="15" r="3.5"/><circle cx="419" cy="15" r="3.5"/><circle cx="483" cy="15" r="3.5"/><circle cx="568" cy="15" r="3.5"/></g><g fill="#c9962e"><circle cx="72" cy="12" r="3"/><circle cx="153" cy="12" r="3"/><circle cx="221" cy="12" r="3"/><circle cx="304" cy="12" r="3"/><circle cx="371" cy="12" r="3"/><circle cx="454" cy="12" r="3"/><circle cx="521" cy="12" r="3"/></g><g fill="#7a8b5a"><path d="M33,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M150,24 q8,10 2,18 q-8,-8 -2,-18 Z"/><path d="M270,24 q-9,10 -2,18 q9,-8 2,-18 Z"/><path d="M375,24 q8,10 2,18 q-8,-8 -2,-18 Z"/><path d="M483,24 q-9,10 -2,18 q9,-8 2,-18 Z"/></g><g stroke="#b8860b" stroke-width="2" fill="none"> <!-- Stage 20 · T10: the hanging-bud stems were faint enough to read as stray dots --><path d="M114,30 L114,36"/><path d="M300,30 L300,36"/><path d="M474,30 L474,36"/></g><g fill="#e8912d"><circle cx="114" cy="38" r="2.5"/><circle cx="300" cy="38" r="2.5"/><circle cx="474" cy="38" r="2.5"/></g></svg>
