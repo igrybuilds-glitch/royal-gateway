@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>The Royal Gateway — Manuj &amp; Angel</title>
+<meta name="description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manuj & Angel — The Royal Gateway">
+<meta property="og:description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta property="og:image" content="https://igrybuilds-glitch.github.io/royal-gateway/preview-v9/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manuj & Angel — The Royal Gateway, Lohagarh Fort Resort, Jaipur">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manuj & Angel — The Royal Gateway">
+<meta name="twitter:description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta name="twitter:image" content="https://igrybuilds-glitch.github.io/royal-gateway/preview-v9/assets/og-cover.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/GreatVibes.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Cinzel.woff2">
+<link rel="preload" as="image" href="assets/scenes/scene-gate-poster.webp">
+<link rel="stylesheet" href="style.css?v=rgv9">
+<script>document.documentElement.className += ' js';</script>
+<noscript><style>#entry{display:none}body.locked{overflow:auto;height:auto}.scene-video{display:none}</style></noscript>
+</head>
+<body class="locked">
+
+<!-- scene crossfade layer: holds the outgoing scene's film while the
+     incoming scene fades in beneath it — a true video crossfade -->
+<video id="xfade" muted loop playsinline preload="none" aria-hidden="true"></video>
+
+<!-- ══════════════ ENTRY CEREMONY ══════════════ -->
+<div id="entry" role="dialog" aria-label="Invitation opening">
+
+  <!-- the living gate scene (cover backdrop) -->
+  <div class="stage stage-gate">
+    <video class="entry-video" id="gate-video" autoplay muted loop playsinline preload="auto"
+           poster="assets/scenes/scene-gate-poster.webp" src="assets/scenes/scene-gate.mp4"
+           aria-hidden="true"></video>
+    <div class="gate-shade"></div>
+  </div>
+
+  <!-- inside the fort: the golden hall (revealed by the doors) -->
+  <div class="stage stage-arch">
+    <video class="entry-video" id="arch-video" muted loop playsinline preload="none"
+           poster="assets/scenes/scene-arch-poster.webp" data-src="assets/scenes/scene-arch.mp4"
+           aria-hidden="true"></video>
+    <div class="arch-shade"></div>
+    <p class="fort-caption"><span>Lohagarh Fort Resort</span>Kukas · Jaipur</p>
+  </div>
+
+  <!-- the title settles over the golden hall (V9: no photographs
+       appear anywhere in the entry — the owner's order) -->
+  <div class="stage stage-meet">
+    <p class="meet-names">Manuj <span>&amp;</span> Angel</p>
+    <p class="meet-title">The Royal Gateway</p>
+    <p class="meet-sub"><span class="meet-date">25 January 2027</span><span class="meet-venue">Lohagarh Fort Resort · Jaipur</span></p>
+  </div>
+
+  <!-- doors -->
+  <div class="door door-l" aria-hidden="true"><span class="door-arch"></span></div>
+  <div class="door door-r" aria-hidden="true"><span class="door-arch"></span></div>
+
+  <!-- cover content -->
+  <div class="cover-content">
+    <svg class="monogram" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#B3892E" stroke-width="1"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#B3892E" stroke-width="0.6" opacity="0.65"/>
+      <path class="gem" d="M60 6 l4 6 -4 6 -4 -6 Z" fill="#B3892E"/>
+      <path d="M60 102 l4 6 -4 6 -4 -6 Z" fill="#B3892E"/>
+      <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#173F3C">M&amp;A</text>
+    </svg>
+    <p class="eyebrow">The Wedding Celebration of</p>
+    <h1 class="cover-names">Manuj <span>&amp;</span> Angel</h1>
+    <p class="cover-venue">Lohagarh Fort Resort · Jaipur</p>
+    <p class="cover-date">24 — 25 January 2027</p>
+    <p class="cover-for">An invitation for you</p>
+  </div>
+
+  <!-- the single ribbon, with the wax seal on its knot -->
+  <div id="ribbon">
+    <span class="tail tail-l"></span>
+    <span class="tail tail-r"></span>
+    <span class="knot" aria-hidden="true">
+      <span class="loop loop-l"></span><span class="loop loop-r"></span>
+    </span>
+    <span class="ribbon-text">Tap to Open</span>
+    <button id="seal" type="button" aria-label="Tap to open the invitation">
+      <span class="seal-disc">M&amp;A</span>
+    </button>
+  </div>
+
+  <button id="skip" type="button">Skip&nbsp;›</button>
+</div>
+
+<main id="page">
+
+  <!-- ══════ HERO — the gate scene continues ══════ -->
+  <section class="section hero" id="hero">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-gate-poster.webp" data-src="assets/scenes/scene-gate.mp4"></video>
+      <div class="scene-veil veil-hero"></div>
+    </div></div>
+    <div class="inner reveal">
+      <svg class="monogram sm" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#B3892E" stroke-width="1"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#B3892E" stroke-width="0.6" opacity="0.65"/>
+        <path class="gem" d="M60 6 l4 6 -4 6 -4 -6 Z" fill="#B3892E"/>
+        <path d="M60 102 l4 6 -4 6 -4 -6 Z" fill="#B3892E"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#173F3C">M&amp;A</text>
+      </svg>
+      <p class="eyebrow">The Wedding Celebration of</p>
+      <h2 class="hero-names">Manuj <span class="amp">&amp;</span> Angel</h2>
+      <div class="rule"><i></i><b>◆</b><i></i></div>
+      <p class="hero-date">Monday, 25 January 2027</p>
+      <p class="hero-venue">Lohagarh Fort Resort · NH-8 Kukas, Jaipur</p>
+      <p class="scroll-cue" aria-hidden="true">Scroll<br><span>⌄</span></p>
+    </div>
+  </section>
+
+  <!-- ══════ BLESSINGS — the quiet corridor ══════ -->
+  <section class="section" id="blessings">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-corridor-poster.webp" data-src="assets/scenes/scene-corridor.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner reveal">
+      <div class="panel">
+        <p class="hindi-display">शुभ मुहूर्त</p>
+        <p class="section-lede">With the blessings of our elders,<br>and the love of everyone who raised us,</p>
+        <div class="blessing-parents">
+          <p><span class="p-label">The Groom's Parents</span>
+            <span class="p-names hindi-names">Mrs. Hema &amp; Mr. Ramesh Arora</span></p>
+          <p><span class="p-label">The Bride's Parents</span>
+            <span class="p-names hindi-names">Mrs. Kamini &amp; Mr. Rohit Rajput</span></p>
+        </div>
+        <p class="section-lede soft">request the honour of your gracious presence<br>as their children begin forever.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ THE ROYAL COUPLE — the golden hall, deepened ══════ -->
+  <section class="section deep" id="couple">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-arch-poster.webp" data-src="assets/scenes/scene-arch.mp4"></video>
+      <div class="scene-veil veil-deep"></div>
+    </div></div>
+    <div class="inner">
+      <p class="eyebrow gold reveal">The Royal Couple</p>
+      <div class="rule reveal"><i></i><b>◆</b><i></i></div>
+      <div class="couple-cards">
+        <article class="person reveal">
+          <figure class="arch-photo"><img src="assets/groom-real.webp" alt="Manuj Arora" loading="lazy"></figure>
+          <p class="person-role">The Groom</p>
+          <h3 class="person-name">Manuj Arora</h3>
+          <p class="person-line">Son of Mrs. Hema &amp; Mr. Ramesh Arora</p>
+        </article>
+        <article class="person reveal">
+          <figure class="arch-photo"><img src="assets/bride-real.webp" alt="Angel Rajput" loading="lazy"></figure>
+          <p class="person-role">The Bride</p>
+          <h3 class="person-name">Angel Rajput</h3>
+          <p class="person-line">Daughter of Mrs. Kamini &amp; Mr. Rohit Rajput</p>
+        </article>
+      </div>
+      <figure class="couple-film reveal">
+        <video id="couple-video" muted loop playsinline preload="none"
+               poster="assets/flow-couple-poster.webp" data-src="assets/flow-couple.mp4"
+               aria-label="Manuj and Angel — a short film"></video>
+        <figcaption>…and in that laughter, forever began</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══════ OUR FAMILY — the garden terrace ══════ -->
+  <section class="section" id="family">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-garden-poster.webp" data-src="assets/scenes/scene-garden.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner reveal">
+      <p class="eyebrow panel-eyebrow">With Love &amp; Blessings</p>
+      <h2 class="section-title panel-title">Our Family</h2>
+      <div class="rule"><i></i><b>◆</b><i></i></div>
+      <div class="family-cards">
+        <div class="family-card">
+          <p class="family-name">The Arora Family</p>
+          <p class="family-members">Mrs. Hema &amp; Mr. Ramesh Arora<br>request your presence for their son</p>
+          <p class="family-child">Manuj</p>
+        </div>
+        <div class="family-card">
+          <p class="family-name">The Rajput Family</p>
+          <p class="family-members">Mrs. Kamini &amp; Mr. Rohit Rajput<br>request your presence for their daughter</p>
+          <p class="family-child">Angel</p>
+        </div>
+      </div>
+      <div class="panel slim">
+        <p class="blessings-line">With the blessings of the <strong>Arora &amp; Rajput Family</strong></p>
+        <p class="blessings-line soft">Special request from — <strong>All Nears &amp; Dears, Relatives &amp; Friends</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ THE ROYAL FESTIVITIES — three painted worlds, one per event,
+       each graded to its hour; the words rest on the paintings ══════ -->
+  <section class="section" id="sangeet">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-road-dusk-poster.webp" data-src="assets/scenes/scene-road-dusk.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <div class="fest-head">
+        <p class="eyebrow reveal">Two Days of Celebration</p>
+        <h2 class="section-title reveal">The Royal Festivities</h2>
+        <div class="rule reveal"><i></i><b>◆</b><i></i></div>
+      </div>
+      <article class="on-scene reveal">
+        <p class="event-kicker">An Evening of Music &amp; Dance</p>
+        <h3 class="event-name">Sangeet</h3>
+        <p class="event-when">Sunday, 24 January 2027 · 6:00 PM</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sangeet%20—%20Manuj%20%26%20Angel&amp;dates=20270124T123000Z/20270124T153000Z&amp;details=The%20Royal%20Gateway%20—%20Sangeet&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="haldi">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-garden-morning-poster.webp" data-src="assets/scenes/scene-garden-morning.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <article class="on-scene reveal">
+        <p class="event-kicker">A Morning of Turmeric &amp; Blessings</p>
+        <h3 class="event-name">Haldi</h3>
+        <p class="event-when">Monday, 25 January 2027 · 10:30 AM</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi%20—%20Manuj%20%26%20Angel&amp;dates=20270125T050000Z/20270125T070000Z&amp;details=The%20Royal%20Gateway%20—%20Haldi&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section deep" id="pheras">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-arch-night-poster.webp" data-src="assets/scenes/scene-arch-night.mp4"></video>
+      <div class="scene-veil veil-deep"></div>
+    </div></div>
+    <div class="inner">
+      <article class="on-scene deep reveal">
+        <p class="event-kicker">The Wedding Ceremony</p>
+        <h3 class="event-name">The Royal Pheras</h3>
+        <p class="event-when">Monday, 25 January 2027 · 7:00 PM</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Royal%20Pheras%20—%20Manuj%20%26%20Angel&amp;dates=20270125T133000Z/20270125T163000Z&amp;details=The%20Royal%20Gateway%20—%20Wedding%20Ceremony&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════ THE VENUE — the estate from above ══════ -->
+  <section class="section" id="venue">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-aerial-poster.webp" data-src="assets/scenes/scene-aerial.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <p class="eyebrow panel-eyebrow reveal">Where Hearts Unite</p>
+      <h2 class="section-title panel-title reveal">The Venue</h2>
+      <div class="rule reveal"><i></i><b>◆</b><i></i></div>
+      <figure class="venue-wide reveal">
+        <img src="assets/photos/venue-pool.webp" alt="The pool and bridge at Lohagarh Fort Resort" loading="lazy">
+      </figure>
+      <div class="venue-row">
+        <figure class="venue-half reveal"><img src="assets/photos/frame-palace.webp" alt="The palace facade at Lohagarh Fort Resort" loading="lazy"></figure>
+        <figure class="venue-half reveal"><img src="assets/photos/venue-courtyard.webp" alt="A courtyard at Lohagarh Fort Resort" loading="lazy"></figure>
+      </div>
+      <div class="venue-facts panel slim reveal">
+        <p class="venue-name">Lohagarh Fort Resort</p>
+        <p class="venue-addr">NH-8, Kukas, Jaipur</p>
+        <p class="venue-when">Monday, 25 January 2027 · 7:00 PM</p>
+        <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ RSVP — the gatehouse approach ══════ -->
+  <section class="section" id="rsvp">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-approach-poster.webp" data-src="assets/scenes/scene-approach.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner reveal">
+      <div class="panel">
+        <p class="eyebrow">Will You Join Us?</p>
+        <h2 class="section-title">Kindly Reply</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede">We are only a call away — for timings, travel,<br>or anything at all.</p>
+        <p class="rsvp-name">Parth Goyal</p>
+        <p class="rsvp-number">+91 75971 10008</p>
+        <div class="rsvp-actions">
+          <a class="btn solid" href="tel:+917597110008">Call</a>
+          <a class="btn ghost" href="https://wa.me/917597110008" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ COUNTDOWN — LAST SECTION, the palace at sunset ══════ -->
+  <section class="section deep" id="countdown">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             poster="assets/scenes/scene-sunset-poster.webp" data-src="assets/scenes/scene-sunset.mp4"></video>
+      <div class="scene-veil veil-dusk"></div>
+    </div></div>
+    <div class="inner reveal">
+      <p class="eyebrow gold">Counting Down to Forever</p>
+      <div class="tiles" role="timer" aria-label="Countdown to the wedding">
+        <div class="tile"><span id="cd-d">00</span><small>Days</small></div>
+        <div class="tile"><span id="cd-h">00</span><small>Hours</small></div>
+        <div class="tile"><span id="cd-m">00</span><small>Minutes</small></div>
+        <div class="tile"><span id="cd-s">00</span><small>Seconds</small></div>
+      </div>
+      <p class="cd-date">Until the Pheras · 25 January 2027 · 7:00 PM</p>
+      <div class="rule"><i></i><b>◆</b><i></i></div>
+      <p class="closing-names">Manuj <span>&amp;</span> Angel</p>
+      <p class="closing-line">With the blessings of the Arora &amp; Rajput Family</p>
+      <p class="closing-line soft">All Nears &amp; Dears, Relatives &amp; Friends</p>
+      <button id="relive" class="btn ghost light" type="button">↺&nbsp; Relive the Opening</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="main.js?v=rgv9"></script>
+</body>
+</html>
