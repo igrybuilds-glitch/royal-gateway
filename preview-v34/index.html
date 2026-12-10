@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>The Royal Gateway — Manuj &amp; Angel</title>
+<meta name="description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manuj & Angel — The Royal Gateway">
+<meta property="og:description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta property="og:image" content="https://igrybuilds-glitch.github.io/royal-gateway/preview-v34/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manuj & Angel — The Royal Gateway, Lohagarh Fort Resort, Jaipur">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manuj & Angel — The Royal Gateway">
+<meta name="twitter:description" content="Together with their families, Manuj & Angel solicit your gracious presence & blessings at Lohagarh Fort Resort, Kukas, Jaipur.">
+<meta name="twitter:image" content="https://igrybuilds-glitch.github.io/royal-gateway/preview-v34/assets/og-cover.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/CormorantGaramond.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Cinzel.woff2">
+<link rel="preload" as="image" href="assets/scenes/scene-gate-poster.webp">
+<link rel="preload" as="image" href="assets/painting.webp">
+<link rel="stylesheet" href="style.css?v=rgv34">
+<script>document.documentElement.className += ' js locked';</script>
+<noscript><style>#entry{display:none}body.locked{overflow:auto;height:auto}.scene-video{display:none}.foil{display:none}</style></noscript>
+</head>
+<body class="locked">
+
+<!-- ══════════════ V25 · THE LIVING BACKGROUND — the real Lohagarh, painted and alive ══════════════
+     One signature idea: a printed royal folio, come alive.
+     Thirteen plates, one binder: folio numerals on hairline
+     champagne rules, museum-label marginalia, one plate
+     keyline on every framed scene, and the golden thread —
+     the pathway of the earlier builds made literal as the
+     folio's binding thread down the page's edge. The entry
+     is the frontispiece: V20's painting, unchanged in its
+     ceremony, wearing the folio's plate furniture. -->
+
+<!-- ivory veil handoff -->
+<div id="veil" aria-hidden="true"></div>
+
+<!-- golden thread + bead -->
+<div id="thread" aria-hidden="true"></div>
+<div id="thread-bead" aria-hidden="true"></div>
+<canvas id="bloom" aria-hidden="true"></canvas>
+
+<div id="entry" role="dialog" aria-label="Invitation opening">
+
+  <!-- the painting: the film's own first frame, so the first
+       paint is the finished cover, never a loader -->
+  <div class="stage stage-painting">
+    <img class="painting-img" src="assets/painting.webp" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="paint-shade" aria-hidden="true"></div>
+  </div>
+
+  <!-- the iris: the film clipped to a circle at the guest's
+       fingertip, the circle growing until the living fort fills
+       the screen; the clip lives on the film itself, and a rim
+       of light rides its edge -->
+  <div class="iris" id="iris" aria-hidden="true">
+    <video id="wake-film" muted playsinline preload="auto" width="720" height="1280"
+           poster="assets/painting.webp" aria-hidden="true"
+           data-webm="assets/wake-film.webm" data-mp4="assets/wake-film.mp4"></video>
+    <div class="iris-rim" id="iris-rim"></div>
+  </div>
+
+  <!-- the light the touch releases: two rings, then gone -->
+  <div class="touch-light" id="touch-light" aria-hidden="true"><i></i><i></i></div>
+
+  <!-- the gallery frame -->
+  <div class="paint-frame" aria-hidden="true"></div>
+
+  <!-- the plaque at the painting's head -->
+  <div class="paint-top">
+    <svg class="paint-mono" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#A88A53" stroke-width="1"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#A88A53" stroke-width="0.6" opacity="0.65"/>
+      <path class="gem" d="M60 6 l4 6 -4 6 -4 -6 Z" fill="#A88A53"/>
+      <path d="M60 102 l4 6 -4 6 -4 -6 Z" fill="#A88A53"/>
+      <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#0B2926">M&amp;A</text>
+    </svg>
+    <p class="paint-eyebrow">The Wedding Celebration of</p>
+  </div>
+
+  <!-- the words at the painting's foot -->
+  <div class="paint-overlay">
+    <p class="paint-names">Manuj <span>&amp;</span> Angel</p>
+    <div class="paint-rule"><i></i><b>◆</b><i></i></div>
+    <p class="paint-sub">24 – 25 January 2027 · Lohagarh Fort Resort · Kukas, Jaipur</p>
+    <p class="paint-cta"><span class="cta-ring" aria-hidden="true"></span>Touch &amp; Hold — the Painting Wakes</p>
+  </div>
+
+  <!-- the frontispiece label, in the folio's margin voice -->
+  <p class="paint-folio">Frontispiece · The Gate at Lohagarh</p>
+
+  <!-- the names settle over the film's final frame -->
+  <div class="stage stage-meet">
+    <p class="meet-eyebrow">The Wedding Celebration of</p>
+    <p class="meet-names">Manuj <span>&amp;</span> Angel</p>
+    <p class="meet-sub"><span class="meet-date">24 – 25 January 2027</span><span class="meet-venue">Lohagarh Fort Resort · Kukas, Jaipur</span></p>
+  </div>
+
+  <button id="skip" type="button">Skip Intro&nbsp;›</button>
+</div>
+
+<main id="page">
+
+  <!-- ══════ PLATE I · HERO — monogram + names over the living gate ══════ -->
+  <section class="section hero" id="hero">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-gate-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-gate.mp4"></video>
+      <div class="scene-veil veil-hero"></div>
+    </div></div>
+    <div class="inner reveal">
+      <p class="folio-no"><span>Plate Nº I</span></p>
+      <svg class="monogram" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#A88A53" stroke-width="1"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#A88A53" stroke-width="0.6" opacity="0.65"/>
+        <path class="gem" d="M60 6 l4 6 -4 6 -4 -6 Z" fill="#A88A53"/>
+        <path d="M60 102 l4 6 -4 6 -4 -6 Z" fill="#A88A53"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#173F3C">M&amp;A</text>
+      </svg>
+      <p class="eyebrow">The Wedding Celebration of</p>
+      <h1 class="hero-names">Manuj <span class="amp">&amp;</span> Angel</h1>
+      <div class="rule"><i></i><b>◆</b><i></i></div>
+      <p class="hero-venue">Lohagarh Fort Resort<br>NH-8 Kukas, Jaipur</p>
+      <p class="hero-date">24 – 25 January 2027</p>
+      <p class="hero-story">Manuj weds Angel.</p>
+      <p class="marginalia">Painted at Lohagarh — Mukhya Dwar to Kumher Dwar</p>
+      <p class="scroll-cue" aria-hidden="true">Scroll<br><span>⌄</span></p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE II · SCRATCH — the engraved plate ══════ -->
+  <section class="section" id="scratch">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-approach-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-approach.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº II</span></p>
+        <p class="eyebrow">Save the Dates</p>
+        <h2 class="section-title">Scratch to Unveil the Dates</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+      </div>
+      <div class="scratch-plaque reveal" id="scratch-plaque">
+        <div class="scratch-under">
+          <p class="scratch-days">24 – 25</p>
+          <p class="scratch-month">January 2027</p>
+          <p class="scratch-place">Lohagarh Fort Resort · Jaipur</p>
+        </div>
+        <canvas class="foil" id="foil" tabindex="0" role="button"
+                aria-label="Scratch to unveil the dates. Press Enter to reveal."></canvas>
+        <canvas id="grains" aria-hidden="true"></canvas>
+        <div class="petal-curtain" aria-hidden="true">
+          <img src="assets/petal-fall-a.png" alt="" style="--px:16%;--py:12%;--pr:-32deg;--dir:-1;--dl:.00s">
+          <img src="assets/petal-fall-b.png" alt="" style="--px:44%;--py:7%;--pr:24deg;--dir:-1;--dl:.05s">
+          <img src="assets/petal-fall-c.png" alt="" style="--px:70%;--py:11%;--pr:-14deg;--dir:1;--dl:.02s">
+          <img src="assets/petal-fall-a.png" alt="" style="--px:28%;--py:32%;--pr:48deg;--dir:-1;--dl:.08s">
+          <img src="assets/petal-fall-b.png" alt="" style="--px:58%;--py:30%;--pr:-52deg;--dir:1;--dl:.06s">
+          <img src="assets/petal-fall-c.png" alt="" style="--px:12%;--py:52%;--pr:18deg;--dir:-1;--dl:.11s">
+          <img src="assets/petal-fall-a.png" alt="" style="--px:42%;--py:52%;--pr:-38deg;--dir:1;--dl:.09s">
+          <img src="assets/petal-fall-b.png" alt="" style="--px:72%;--py:50%;--pr:36deg;--dir:1;--dl:.13s">
+          <img src="assets/petal-fall-c.png" alt="" style="--px:24%;--py:72%;--pr:-22deg;--dir:-1;--dl:.15s">
+          <img src="assets/petal-fall-a.png" alt="" style="--px:54%;--py:74%;--pr:28deg;--dir:1;--dl:.17s">
+          <img src="assets/petal-fall-b.png" alt="" style="--px:36%;--py:88%;--pr:-44deg;--dir:-1;--dl:.19s">
+          <img src="assets/petal-fall-c.png" alt="" style="--px:64%;--py:89%;--pr:16deg;--dir:1;--dl:.21s">
+        </div>
+        <div class="foil-sheen" aria-hidden="true"></div>
+      </div>
+      <p class="scratch-hint" id="scratch-hint">Gently scratch the gold to reveal</p>
+      <button class="btn ghost" id="scratch-tap" type="button">Tap to Reveal</button>
+      <p class="scratch-dates">24 – 25 January 2027 · Lohagarh Fort Resort · Jaipur</p>
+      <p class="marginalia">Engraved beneath gold leaf — the dates of the celebration</p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE III · THE INVITATION — the printed card ══════ -->
+  <section class="section" id="invitation">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-corridor-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-corridor.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="jaali" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº III</span></p>
+        <p class="eyebrow">The Invitation</p>
+      </div>
+      <div class="folio-card reveal">
+        <div class="invite-lines">
+          <p class="invite-line reveal" style="--d:.05s"><span class="hindi-display sm">शुभ विवाह</span></p>
+          <p class="invite-line reveal" style="--d:.15s">With the blessings of</p>
+          <p class="invite-line parents reveal" style="--d:.3s">Mrs. Kamini &amp; Mr. Rohit Rajput</p>
+          <p class="invite-line reveal" style="--d:.45s">Solicit your gracious presence &amp; Blessings</p>
+          <p class="invite-line soft reveal" style="--d:.6s">on the auspicious occasion of the wedding of their daughter</p>
+          <p class="invite-name reveal" style="--d:.8s">Angel</p>
+          <p class="invite-line with reveal" style="--d:1s">with</p>
+          <p class="invite-name reveal" style="--d:1.15s">Manuj</p>
+          <p class="invite-line reveal" style="--d:1.35s">Son of</p>
+          <p class="invite-line parents reveal" style="--d:1.5s">Mrs. Hema &amp; Mr. Ramesh Arora</p>
+        </div>
+      </div>
+      <p class="marginalia">The wording of the card, as it was printed</p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE IV · THE BARAAT — the procession, in miniature ══════ -->
+  <section class="section baraat" id="baraat">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-road-dusk-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-road-dusk.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº IV</span></p>
+        <p class="eyebrow">The Journey</p>
+        <h2 class="section-title">The Royal Arrival</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede">Elephants, horses and the beat of the dhol — the procession winds up the Shahi Road to the fort gate.</p>
+      </div>
+      <!-- V22 · THE PROCESSION PASS — the frieze hangs still until
+           the guest summons it: one tap and the baraat passes,
+           once, slowly, across the panorama; the next tap sends
+           it back. A procession's meaning is that it passes. -->
+      <button type="button" class="arrival-frame reveal" id="frieze-btn"
+              aria-label="The royal procession in miniature. Tap, and the procession passes.">
+        <img class="arrival-frieze" src="assets/frieze.webp" width="2200" height="570"
+             alt="The royal procession in miniature — two heralds with long trumpets, the caparisoned elephant, dhol players, the rider on his horse and the flower bearer">
+      </button>
+      <div class="dhol-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="frieze-hint" id="frieze-hint">Tap the frame — the procession passes</p>
+      <p class="marginalia">Herald, elephant, horse and dhol — up the Shahi Road to Mukhya Dwar</p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE V · THE ROYAL COUPLE ══════ -->
+  <section class="section deep" id="couple">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-arch-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-arch.mp4"></video>
+      <div class="scene-veil veil-deep"></div>
+    </div></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no light"><span>Plate Nº V</span></p>
+        <p class="eyebrow gold">The Royal Couple</p>
+        <h2 class="section-title">And in That Laughter, Forever Began</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+      </div>
+      <!-- the owner's film is the plate's centrepiece, above
+           the two real photographs — muted, looping -->
+      <figure class="couple-film reveal">
+        <video id="couple-video" muted loop playsinline preload="none"
+               data-poster="assets/gate-film-couple-poster.webp" data-src="assets/gate-film.mp4"
+               aria-label="Manuj and Angel — the gateway film"></video>
+        <figcaption class="marginalia light">The gateway film — the couple at Lohagarh</figcaption>
+      </figure>
+      <div class="couple-cards">
+        <article class="person reveal">
+          <figure class="arch-photo"><img src="assets/groom-real.webp" alt="Manuj Arora" loading="lazy"></figure>
+          <p class="person-role">The Groom</p>
+          <h3 class="person-name">Manuj Arora</h3>
+          <p class="person-line">Son of Mrs. Hema &amp; Mr. Ramesh Arora</p>
+        </article>
+        <article class="person reveal">
+          <figure class="arch-photo"><img src="assets/bride-real.webp" alt="Angel Rajput" loading="lazy"></figure>
+          <p class="person-role">The Bride</p>
+          <h3 class="person-name">Angel Rajput</h3>
+          <p class="person-line">Daughter of Mrs. Kamini &amp; Mr. Rohit Rajput</p>
+        </article>
+      </div>
+      <!-- ══════ PHOOL VARSHA — the guest showers the couple with
+           marigolds: one pre-rendered film, played once at a tap,
+           through the gate hall of this plate's own world. The
+           couple's photographs sit directly above, so the shower
+           belongs to them. Nothing is sent or recorded — a
+           blessing performed here, like lighting a diya. ══════ -->
+      <div class="bless-beat reveal">
+        <p class="eyebrow gold">A Blessing, From You</p>
+        <p class="bless-line">At a wedding, those who love the couple shower them with marigolds. From wherever you are — this one is yours to give.</p>
+        <figure class="bless-frame">
+          <video id="bless-video" muted playsinline preload="none" width="720" height="960"
+                 data-poster="assets/bless-poster.webp" data-src="assets/bless-film.mp4"
+                 aria-label="Marigold petals drifting through the Lohagarh gate hall"></video>
+        </figure>
+        <button id="bless-btn" type="button" class="btn solid">Shower Your Blessings</button>
+        <p class="bless-done" id="bless-done" aria-hidden="true">For Manuj &amp; Angel — with love.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PLATES VI–VIII · THE ROYAL FESTIVITIES — one painted
+       world per event, poetic title first, graded to its hour ══════ -->
+  <section class="section" id="sangeet">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-sunset-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-sunset.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="toran" aria-hidden="true">
+      <span class="strand" style="--i:0"></span><span class="strand" style="--i:1"></span>
+      <span class="strand" style="--i:2"></span><span class="strand" style="--i:3"></span>
+      <span class="strand" style="--i:4"></span><span class="strand" style="--i:5"></span>
+      <span class="strand" style="--i:6"></span><span class="strand" style="--i:7"></span>
+      <span class="strand" style="--i:8"></span>
+    </div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº VI</span></p>
+        <p class="eyebrow">Two Days of Celebration</p>
+        <h2 class="section-title">The Royal Festivities</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+      </div>
+      <article class="on-scene reveal">
+        <h3 class="event-poetic">The Night of Melody</h3>
+        <p class="event-name">Sangeet Ceremony</p>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="event-date">24 <span>|</span> January <span>|</span> 27</p>
+        <p class="event-when">6:00 pm onwards</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sangeet%20Ceremony%20—%20Manuj%20%26%20Angel&amp;dates=20270124T180000/20270124T180000&amp;ctz=Asia/Kolkata&amp;details=The%20Royal%20Arrival%20—%20Sangeet%20Ceremony%2C%20The%20Royal%20Gateway&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+      <p class="marginalia">The first evening — music, until the fort sleeps</p>
+    </div>
+  </section>
+
+  <section class="section" id="haldi">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-garden-morning-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-garden-morning.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <p class="folio-no reveal"><span>Plate Nº VII</span></p>
+      <article class="on-scene reveal">
+        <h3 class="event-poetic">The Golden Morning</h3>
+        <p class="event-name">Haldi Ceremony</p>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="event-date">25 <span>|</span> January <span>|</span> 27</p>
+        <p class="event-when">10:30 am onwards</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi%20Ceremony%20—%20Manuj%20%26%20Angel&amp;dates=20270125T103000/20270125T103000&amp;ctz=Asia/Kolkata&amp;details=The%20Royal%20Arrival%20—%20Haldi%20Ceremony%2C%20The%20Royal%20Gateway&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+      <!-- V22 · STIR THE POND — the pond no longer blooms on its
+           own; the guest touches the water and the lotuses open -->
+      <p class="pond-hint" id="pond-hint">Touch the water</p>
+      <button class="pond" id="pond" type="button" aria-label="The lotus pond. Touch the water, and the lotuses open.">
+        <svg class="fountain" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60 Q32 30 12 36"/><path d="M60 60 Q60 24 60 10"/><path d="M60 60 Q88 30 108 36"/></svg>
+        <span class="ripple ripple--a"></span><span class="ripple ripple--b"></span><span class="ripple ripple--c"></span>
+        <svg class="lotus lotus--a" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
+        <svg class="lotus lotus--b" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
+        <svg class="lotus lotus--c" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="section deep" id="pheras">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-arch-night-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-arch-night.mp4"></video>
+      <div class="scene-veil veil-deep"></div>
+      <div class="stars" aria-hidden="true"></div>
+    </div></div>
+    <div class="pheras-glow" aria-hidden="true"></div>
+    <div class="inner">
+      <p class="folio-no light reveal"><span>Plate Nº VIII</span></p>
+      <article class="on-scene deep reveal">
+        <h3 class="event-poetic">The Royal Pheras</h3>
+        <p class="event-name">Wedding Ceremony</p>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="event-date">25 <span>|</span> January <span>|</span> 27</p>
+        <p class="event-when">7:00 pm onwards</p>
+        <p class="event-where">Lohagarh Fort Resort, Kukas, Jaipur</p>
+        <div class="event-actions">
+          <a class="btn solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Royal%20Pheras%20—%20Manuj%20%26%20Angel&amp;dates=20270125T190000/20270125T190000&amp;ctz=Asia/Kolkata&amp;details=The%20Royal%20Arrival%20—%20Wedding%20Ceremony%2C%20The%20Royal%20Gateway&amp;location=Lohagarh%20Fort%20Resort%2C%20NH-8%20Kukas%2C%20Jaipur">Add to Calendar</a>
+          <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+        </div>
+      </article>
+      <p class="diya-hint" id="diya-hint">Tap each diya to light the mandap</p>
+      <div class="diya-row" id="diya-row">
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE IX · BLESSINGS — the honour-roll ══════ -->
+  <section class="section" id="blessings">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-garden-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-garden.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="jaali" aria-hidden="true"></div>
+    <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº IX</span></p>
+        <p class="eyebrow">Blessings</p>
+        <h2 class="section-title">With Love &amp; Blessings</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede">With love, awaiting your gracious presence</p>
+      </div>
+      <div class="folio-card reveal">
+        <div class="family-cards">
+          <div class="family-card">
+            <p class="family-name">The Arora Family</p>
+            <p class="family-members">Mrs. Hema &amp; Mr. Ramesh Arora<br>request your presence for their son</p>
+            <p class="family-child">Manuj</p>
+          </div>
+          <div class="family-card">
+            <p class="family-name">The Rajput Family</p>
+            <p class="family-members">Mrs. Kamini &amp; Mr. Rohit Rajput<br>request your presence for their daughter</p>
+            <p class="family-child">Angel</p>
+          </div>
+        </div>
+        <div class="card-rule" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+        <p class="blessings-line">With the blessings of the <strong>Arora &amp; Rajput Family</strong>.</p>
+        <p class="blessings-line soft">Special request from — <strong>all our near and dear ones, relatives and friends</strong>.</p>
+      </div>
+      <!-- V23 · THE COUPLE, SEATED — the jhula that hung empty in
+           V22 now carries Manuj & Angel beneath both families'
+           blessings. Only the owner's supplied real photographs,
+           cropped and framed; faces and natural colours untouched.
+           The emerald seat cushion crossing at the waist is what
+           seats them; the bearers flank the swing as before. -->
+      <div class="seated reveal">
+        <img loading="lazy" class="seated-bearer" src="assets/bearer.webp" alt="" aria-hidden="true">
+        <div class="seated-swing">
+          <div class="seated-bar" aria-hidden="true"></div>
+          <span class="seated-rope seated-rope--l" aria-hidden="true"></span>
+          <span class="seated-rope seated-rope--r" aria-hidden="true"></span>
+          <figure class="seated-plate">
+            <img loading="lazy" src="assets/seated-plate.webp" width="1200" height="900"
+                 alt="Manuj and Angel, seated together beneath the blessings of both families">
+            <span class="seated-mullion" aria-hidden="true"></span>
+            <figcaption class="seated-cushion">
+              <span class="seated-names">Manuj <i>&amp;</i> Angel</span>
+            </figcaption>
+          </figure>
+        </div>
+        <img loading="lazy" class="seated-bearer seated-bearer--r" src="assets/bearer.webp" alt="" aria-hidden="true">
+      </div>
+      <p class="marginalia">Manuj &amp; Angel, seated beneath both families' blessings</p>
+      <p class="jhula-hint" id="jhula-hint">Press &amp; hold the jhula — let blessings rain</p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE X · RSVP — the gatehouse approach ══════ -->
+  <section class="section" id="rsvp">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-aerial-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-aerial.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº X</span></p>
+      </div>
+      <div class="panel reveal">
+        <p class="eyebrow">RSVP</p>
+        <h2 class="section-title">Kindly Reply</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede">We are only a call away — for timings, travel,<br>or anything at all.</p>
+        <p class="rsvp-name">Parth Goyal</p>
+        <p class="rsvp-number">+91 75971 10008</p>
+        <div class="rsvp-actions">
+          <a class="btn solid" href="tel:+917597110008">Call</a>
+          <a class="btn ghost" href="https://wa.me/917597110008?text=Namaste%20Parth%20ji%2C%20I%20joyfully%20accept%20the%20invitation%20to%20the%20wedding%20celebrations%20of%20Manuj%20%26%20Angel%20(24%E2%80%9325%20January%202027)%20at%20Lohagarh%20Fort%20Resort%2C%20Kukas%2C%20Jaipur." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════ PLATE XI · THE GUEST'S LEAF — V23's new plate. A bound
+       folio's last leaves are where guests inscribe it. Every plate
+       before this one is the families speaking; here the guest
+       leaves a mark that lasts: their name and a one-line blessing,
+       typeset live onto an ivory leaf in the folio's own faces,
+       theirs to keep as an image. Nothing is sent or recorded. ══════ -->
+  <section class="section" id="leaf">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-corridor-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-corridor.mp4"></video>
+      <div class="scene-veil veil-light"></div>
+    </div></div>
+    <div class="jaali" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no"><span>Plate Nº XI</span></p>
+        <p class="eyebrow">The Guest's Leaf</p>
+        <h2 class="section-title">Leave Your Blessing</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede">Every folio keeps a leaf for its guests. Write yours — it is typeset as you write, and the leaf is yours to keep.</p>
+      </div>
+      <div class="leaf-card reveal" id="leaf-card">
+        <p class="leaf-eyebrow">For Manuj &amp; Angel</p>
+        <p class="leaf-blessing" id="leaf-blessing">Wishing you a lifetime of laughter, love and royal beginnings.</p>
+        <div class="card-rule" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+        <p class="leaf-sign" id="leaf-sign">With love</p>
+        <p class="leaf-foot">24 – 25 January 2027 · Lohagarh Fort Resort, Jaipur</p>
+      </div>
+      <form class="leaf-form reveal" id="leaf-form">
+        <label class="leaf-label" for="leaf-line">Your blessing</label>
+        <input class="leaf-input" id="leaf-line" type="text" maxlength="90" autocomplete="off"
+               placeholder="Wishing you a lifetime of laughter…">
+        <label class="leaf-label" for="leaf-name">Your name</label>
+        <input class="leaf-input" id="leaf-name" type="text" maxlength="40" autocomplete="name"
+               placeholder="With love, …">
+        <button class="btn solid" id="leaf-keep" type="submit">Keep This Leaf</button>
+        <p class="leaf-note">Nothing is sent or recorded — the leaf is made here, for you.</p>
+      </form>
+      <p class="marginalia">The guest's leaf, bound into the folio</p>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE XII · FINDING THE FORT — the guest's own arrival.
+       The baraat showed the procession arriving; this is the
+       road every guest travels. One pre-rendered film: the fort
+       from above, and the golden thread — the pathway that has
+       led through the whole invitation — draws the road from
+       the Aravalli hills to the celebration lawn. ══════ -->
+  <section class="section deep route-sec" id="route">
+    <div class="jaali" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="folio-head reveal">
+        <p class="folio-no light"><span>Plate Nº XII</span></p>
+        <p class="eyebrow gold">The Journey There</p>
+        <h2 class="section-title">Finding the Fort</h2>
+        <div class="rule"><i></i><b>◆</b><i></i></div>
+        <p class="section-lede route-lede">From Jaipur, the highway runs past Kukas to a white gate beneath the Aravalli hills. Follow the golden thread — it ends at the gate.</p>
+      </div>
+      <figure class="route-frame reveal">
+        <video id="route-video" muted loop playsinline preload="none" width="720" height="1280"
+               data-poster="assets/route-poster.webp" data-src="assets/route-film.mp4"
+               aria-label="The golden thread draws the road from the Aravalli hills to Lohagarh Fort"></video>
+      </figure>
+      <p class="route-venue reveal">Lohagarh Fort Resort · NH-8 Kukas, Jaipur</p>
+      <div class="event-actions reveal">
+        <a class="btn ghost light" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PLATE XIII · COUNTDOWN + COLOPHON — LAST SECTION ══════ -->
+  <section class="section deep" id="countdown">
+    <div class="scene" aria-hidden="true"><div class="scene-pin">
+      <video class="scene-video" muted loop playsinline preload="none"
+             data-poster="assets/scenes/scene-sunset-poster.webp" width="900" height="1600" data-src="assets/scenes/scene-sunset.mp4"></video>
+      <div class="scene-veil veil-dusk"></div>
+    </div></div>
+    <div class="inner reveal">
+      <p class="folio-no light"><span>Plate Nº XIII</span></p>
+      <p class="eyebrow gold">Counting Down to</p>
+      <p class="cd-forever">Forever</p>
+      <div class="tiles" role="timer" aria-label="Countdown to the wedding">
+        <div class="tile"><span id="cd-d">00</span><small>Days</small></div>
+        <div class="tile"><span id="cd-h">00</span><small>Hours</small></div>
+        <div class="tile"><span id="cd-m">00</span><small>Minutes</small></div>
+        <div class="tile"><span id="cd-s">00</span><small>Seconds</small></div>
+      </div>
+      <p class="cd-date" id="cd-date">Until the Pheras · 25 January 2027 · 7:00 PM</p>
+      <p class="cd-passed" id="cd-passed" hidden>The celebration has begun —<br>Manuj &amp; Angel are married.</p>
+      <div class="rule"><i></i><b>◆</b><i></i></div>
+      <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+      <svg class="monogram sm monogram--light" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#D7BD82" stroke-width="1"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#D7BD82" stroke-width="0.6" opacity="0.65"/>
+        <path class="gem" d="M60 6 l4 6 -4 6 -4 -6 Z" fill="#D7BD82"/>
+        <path d="M60 102 l4 6 -4 6 -4 -6 Z" fill="#D7BD82"/>
+        <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#F8E8C6">M&amp;A</text>
+      </svg>
+      <p class="closing-names">Manuj <span>&amp;</span> Angel</p>
+      <p class="closing-line">With the blessings of the Arora &amp; Rajput Family.</p>
+      <p class="closing-line soft">All our near and dear ones, relatives and friends.</p>
+      <div class="foot-repeat">
+        <p class="foot-line">Manuj &amp; Angel · 24 – 25 January 2027</p>
+        <p class="foot-line">Lohagarh Fort Resort, NH-8 Kukas, Jaipur</p>
+        <p class="foot-line">RSVP — Parth Goyal · <a href="tel:+917597110008">+91 75971 10008</a></p>
+      </div>
+      <!-- V22 · PRESS THE SEAL — the invitation arrived sealed;
+           it closes sealed. Press and hold the M&A seal: the ring
+           fills with the press, the seal stamps, and the families'
+           closing line is impressed beneath it. The bookend of
+           the opening, as an act. -->
+      <div class="seal-press">
+        <button type="button" id="sealpress-btn" aria-label="Press and hold to seal the invitation">
+          <svg class="sealpress-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="sealpress-track" cx="60" cy="60" r="57" fill="none" stroke-width="1.5"/>
+            <circle class="sealpress-ring" id="sealpress-ring" cx="60" cy="60" r="57" fill="none" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#A88A53" stroke-width="0.8" opacity="0.7"/>
+            <path d="M60 13 l3.4 5 -3.4 5 -3.4 -5 Z" fill="#A88A53"/>
+            <path d="M60 97 l3.4 5 -3.4 5 -3.4 -5 Z" fill="#A88A53"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Cinzel, serif" font-size="25" letter-spacing="1" fill="#F8E8C6">M&amp;A</text>
+          </svg>
+        </button>
+        <p class="sealpress-hint" id="sealpress-hint">Press &amp; Hold — Seal the Invitation</p>
+        <p class="sealpress-line" id="sealpress-line" aria-hidden="true">Sealed with love — until we meet at the gate.</p>
+      </div>
+      <button id="relive" class="btn ghost light" type="button">↺&nbsp; Relive the Opening</button>
+    </div>
+  </section>
+
+</main>
+
+<audio id="music" loop preload="none" playsinline>
+  <source src="assets/music.m4a" type="audio/mp4">
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+<button id="music-btn" type="button" aria-label="Mute the music" aria-pressed="false">
+  <svg class="mb-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.8 2.8 0 1 1-1.6-2.55V5.2c0-.5.34-.94.83-1.07l8-2.1A1.1 1.1 0 0 1 18 3.1v12.4a2.8 2.8 0 1 1-1.6-2.55V6.1l-6.4 1.68v10.72Z"/></svg>
+  <svg class="mb-slash" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+
+<script src="main.js?v=rgv25"></script>
+</body>
+</html>
