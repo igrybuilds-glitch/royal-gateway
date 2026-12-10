@@ -1,0 +1,1092 @@
+/* ════════════════════════════════════════════════════════════════
+   THE ROYAL GATEWAY — Redesign V12 · the 1000x elevation of V11
+   Owner's order (9 Dec ~14:00 IST): "improve it by 1000x." The
+   blueprint structure, entry sequence and section order are V11's
+   EXACTLY — this pass is quality only: every scene re-rendered at
+   900×1600 with a foreground petal depth layer, a third flock and
+   wider lantern glow; the entry crafts (silk bow, satin band, wax
+   seal) rebuilt to read photographed-real — sheen sweeps, wax
+   grain, bevelled seal; typography refined (gold-leaf treatments,
+   staggered event cadence); the scratch foil is a true crumpled
+   gold texture with sand grains and a petal shower; the countdown
+   tiles hang as plaques on gold chains. Smoothness stays the gate:
+   one motion at a time, no new heavy layers.
+   ────────────────────────────────────────────────────────────────
+   THE ROYAL GATEWAY — Redesign V11 · the Garvitisha blueprint
+   Owner's order (9 Dec ~11:51 IST): V10 rejected — "first make this
+   one same" (garvitisha.in/invite). V11 follows that reference's
+   structure, entry sequence, section flow and living-background
+   experience as closely as possible, with OUR content and OUR
+   artwork throughout (blueprint: GARVITISHA-BLUEPRINT.md). The
+   sealed doors return: one gold satin band, our photographed silk
+   bow, the maroon M&A wax seal ON the knot — seal slides 3.2 s,
+   untie at +1.5 s, doors slide apart, ivory-veil handoff. Page
+   flow: hero → scratch-the-dates → invitation wording → couple →
+   three painted event worlds (poetic title first) → blessings
+   honour-roll → RSVP → countdown LAST + footer repeat. Grand
+   scale throughout — nothing small, nothing cramped.
+   ────────────────────────────────────────────────────────────────
+   THE ROYAL GATEWAY — Redesign V8 · the grand entry
+   V7 entire, except the entry ceremony's first beats, rebuilt for
+   SCALE after the owner's verdict (9 Dec): the cover type, the
+   monogram, the ribbon and the seal all read too small. The ribbon
+   is now a wide silk band with gold edging and visible folds, the
+   knot is a real bow, the wax seal is half again as large and the
+   "Tap to Open" sits on the band's face, clear of the seal. Every
+   section after the doors is V7, byte for byte.
+   ────────────────────────────────────────────────────────────────
+   THE ROYAL GATEWAY — Redesign V6 · the living night, deepened
+   V4's concept, sequence and content, raised again: a TRUE video
+   crossfade between scenes (the outgoing film fades over the incoming
+   one, V4's colour-dissolve bleed retired as the primary seam), a
+   deeper night Pheras (six diyas, wider lantern halos), the Haldi
+   morning as a full floral carnival, the Sangeet calm zone baked
+   into the painting itself, and one more breath in the entry.
+   Palette: ivory, emerald ink, one gold, deep maroon. No pink.
+   Motion tokens: 180 / 340 / 560 / 900 / 1400 ms · two easings only.
+   ────────────────────────────────────────────────────────────────
+   THE ROYAL GATEWAY — Redesign V17 · the sealed doors, restored
+   Owner's verdict on V16 (10 Dec ~07:56 IST): "not good" — the
+   entry. V17 rebuilds ONLY the entrance: V16's emerald chamber +
+   authored-SVG ribbon is retired; the Garvitisha-faithful cover
+   of the accepted V11 base returns, raised to the Royal Arrival
+   tokens — the gatehouse band is now a LIVING FILM (the gate
+   painting itself, swaying), the doors and the wax seal are
+   emerald, "Tap to Open" is printed on the band, the untie is
+   staggered (knot loosens → left loop → right loop → band), and
+   the ivory veil hands over to the hero. Everything from the
+   hero down is V16, byte for byte.
+   ════════════════════════════════════════════════════════════════ */
+@font-face{font-family:Cinzel;src:url(assets/fonts/Cinzel.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Jost;src:url(assets/fonts/Jost.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/CormorantGaramond-Italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url(assets/fonts/GreatVibes.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Rozha One";src:url(assets/fonts/RozhaOne.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(assets/fonts/TiroDevanagariHindi.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tiro Devanagari Hindi";src:url(assets/fonts/TiroDevanagariHindi-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-400-devanagari.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-600-devanagari.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/NotoSerifDevanagari-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --ivory:#FAF6EE; --paper:#FFFDF8;
+  /* V16 colour architecture (Master Directive Phase 1): deep emerald
+     and dark forest green carry the design; warm ivory rests the eye;
+     champagne + antique gold are ACCENTS only; maroon survives solely
+     as a muted rose undertone where it flatters the real photography */
+  --emerald-950:#061A15; --emerald-900:#0B2926; --emerald-800:#123B31; --emerald-700:#1C4A3C;
+  --ink:#14332C; --ink-deep:#0B2926; --ink-soft:#46645B;
+  --gold:#A88A53; --gold-soft:#D9BC7A; --gold-text:#77602F;
+  --maroon:#7E3542; --maroon-deep:#5E2430;
+  --hair:rgba(179,137,46,.45);
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+  /* scene-matched grounds, re-matched to the emerald-graded films:
+     each section rests on the average tone of its own painting, so a
+     seam or a not-yet-playing film never flashes off-palette */
+  --tone-gate:#E7DCC0; --tone-corridor:#E3D7BA; --tone-arch:#DCC79B;
+  --tone-garden:#DCE0C2; --tone-road:#E6D8B4; --tone-aerial:#D8DCC6;
+  --tone-approach:#E7DCC0; --tone-sunset:#E3CDA3;
+  --tone-dusk:#DCC08D; --tone-morning:#E6E7C9; --tone-night:#14231C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+html{background:var(--tone-gate)}
+body{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  background:var(--tone-gate); color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.locked{overflow:hidden;height:100dvh}
+html.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+
+/* ── shared type ── */
+.eyebrow{font-family:Cinzel,serif;font-size:11px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-text)}
+.eyebrow.gold{color:var(--gold-soft)}
+.section-title{font-family:Cinzel,serif;font-weight:600;font-size:clamp(28px,7.6vw,38px);letter-spacing:.07em;margin-top:14px;color:var(--ink);text-wrap:balance}
+.deep .section-title{color:#F5EEDC}
+.section-lede{font-size:clamp(19px,5.2vw,22px);line-height:1.6;font-weight:500;color:var(--ink-soft);margin-top:22px}
+.section-lede.soft{opacity:.85}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 4px;color:var(--gold)}
+.rule i{display:block;width:56px;height:1px;background:var(--hair)}
+.rule b{font-size:9px;font-weight:400}
+.monogram{width:124px;height:124px;filter:drop-shadow(0 2px 10px rgba(250,246,238,.85));animation:crestFloat 7s ease-in-out infinite alternate}
+@keyframes crestFloat{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.monogram.sm{width:88px;height:88px}
+/* one quiet twinkle on the monogram's crown diamond — nothing more */
+.monogram .gem{transform-box:fill-box;transform-origin:center;animation:gemTwinkle 3.6s ease-in-out infinite}
+@keyframes gemTwinkle{0%,100%{transform:scale(.84);opacity:.6}50%{transform:scale(1.14);opacity:1}}
+
+/* ── sections on living scenes ── */
+.section{position:relative;padding:clamp(76px,13vh,118px) 22px;overflow:clip;background:var(--tone-gate)}
+/* the sticky pin is clamped to the section's content box, so a top
+   padding would strand a band of bare ground above every scene. The
+   top spacing moves into the content block instead: the painting now
+   leads from the section's very first pixel, the words keep their air. */
+.section:not(.hero){padding-top:0}
+.section:not(.hero) .inner{padding-top:clamp(76px,13vh,118px)}
+#hero{background:var(--tone-gate)}
+#scratch{background:var(--tone-approach)}
+#invitation{background:var(--tone-corridor)}
+#couple{background:var(--tone-arch)}
+#sangeet{background:var(--tone-dusk)}
+#haldi{background:var(--tone-morning)}
+#pheras{background:var(--tone-night)}
+#blessings{background:var(--tone-garden)}
+#rsvp{background:var(--tone-approach)}
+#countdown{background:var(--tone-sunset)}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none;background:inherit}
+.scene-pin{background:inherit}
+.scene-pin{position:sticky;top:0;height:100svh;overflow:hidden}
+/* scenes bleed into each other: V5's true video crossfade (the #xfade
+   layer, driven from main.js) is the seam now; this colour dissolve
+   remains underneath as a safety net, so a seam never flashes even if
+   the crossfade layer is ever paused */
+.scene-pin::before{content:"";position:absolute;left:0;right:0;top:0;height:22vh;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--bleed,rgba(0,0,0,0)),rgba(0,0,0,0))}
+#scratch{--bleed:rgba(231,220,192,.88)}
+#invitation{--bleed:rgba(227,215,186,.88)}
+#couple{--bleed:rgba(220,199,155,.88)}
+#sangeet{--bleed:rgba(220,192,141,.88)}
+#haldi{--bleed:rgba(230,231,201,.88)}
+#pheras{--bleed:rgba(220,199,155,.85)}
+#blessings{--bleed:rgba(20,35,28,.85)}
+#rsvp{--bleed:rgba(220,224,204,.88)}
+#countdown{--bleed:rgba(227,205,163,.88)}
+.scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* twinkling stars over the night sky of the Pheras painting — two
+   dot fields breathing against each other, the one ambient layer
+   the blueprint rations to a night card */
+.stars{position:absolute;left:0;right:0;top:0;height:54%;z-index:1;pointer-events:none}
+.stars::before,.stars::after{content:"";position:absolute;inset:0;background-repeat:no-repeat}
+.stars::before{background-image:
+  radial-gradient(2px 2px at 12% 24%,rgba(255,248,224,.95) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.5px 1.5px at 29% 10%,rgba(255,248,224,.9) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(2.2px 2.2px at 47% 30%,rgba(255,248,224,.95) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.4px 1.4px at 63% 14%,rgba(255,248,224,.85) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.8px 1.8px at 78% 34%,rgba(255,248,224,.9) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.5px 1.5px at 90% 16%,rgba(255,248,224,.9) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.3px 1.3px at 38% 44%,rgba(255,248,224,.8) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.6px 1.6px at 70% 52%,rgba(255,248,224,.85) 50%,rgba(255,248,224,0) 52%);
+  animation:starTwinkle 3.8s ease-in-out infinite alternate}
+.stars::after{background-image:
+  radial-gradient(1.5px 1.5px at 20% 40%,rgba(255,248,224,.9) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(2px 2px at 41% 18%,rgba(255,248,224,.95) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.4px 1.4px at 56% 40%,rgba(255,248,224,.85) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.9px 1.9px at 84% 8%,rgba(255,248,224,.95) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.3px 1.3px at 8% 58%,rgba(255,248,224,.8) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.6px 1.6px at 95% 46%,rgba(255,248,224,.85) 50%,rgba(255,248,224,0) 52%),
+  radial-gradient(1.4px 1.4px at 52% 60%,rgba(255,248,224,.8) 50%,rgba(255,248,224,0) 52%);
+  animation:starTwinkle 5.3s ease-in-out -2.2s infinite alternate-reverse}
+@keyframes starTwinkle{from{opacity:.30}to{opacity:1}}
+/* the crossfade layer: a fixed full-viewport film that holds the
+   OUTGOING scene while the incoming scene plays beneath it, then
+   dissolves away. It sits above every scene pin (z 0) and below every
+   word (z 2), never intercepts a tap, and stays out of the entry
+   (z 50) entirely. V5 retires the colour-dissolve bleed as the seam:
+   the bleed gradient remains only as a safety net underneath. */
+#xfade{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0}
+#xfade.fading{transition:opacity 1.8s var(--ease-inout)}
+.scene-veil{position:absolute;inset:0}
+.veil-light{background:linear-gradient(180deg,rgba(250,246,238,.58),rgba(250,246,238,.32) 22%,rgba(250,246,238,.30) 45%,rgba(250,246,238,.34) 72%,rgba(250,246,238,.60))}
+.veil-hero{background:radial-gradient(95% 62% at 50% 42%,rgba(250,246,238,.52),rgba(250,246,238,.16) 58%,rgba(250,246,238,0) 80%),linear-gradient(180deg,rgba(250,246,238,.20),rgba(250,246,238,0) 40%,rgba(250,246,238,0) 70%,rgba(250,246,238,.30))}
+.veil-deep{background:linear-gradient(180deg,rgba(9,34,31,.80),rgba(9,34,31,.68) 50%,rgba(9,34,31,.84))}
+.veil-dusk{background:linear-gradient(180deg,rgba(24,10,14,.42),rgba(24,10,14,.30) 45%,rgba(24,10,14,.55))}
+.section .inner{position:relative;z-index:2;max-width:660px;margin:0 auto;text-align:center}
+
+/* translucent ivory panels where text needs quiet — V12 gives them
+   a double gold frame and small diamond corner ornaments, so the
+   panel reads as a plaque laid on the painting, not a web card */
+.panel{position:relative;background:rgba(255,253,248,.86);border:1px solid var(--hair);border-radius:18px;padding:44px 28px 40px;box-shadow:0 16px 40px rgba(23,40,38,.16),inset 0 0 0 1px rgba(255,253,248,.7),inset 0 0 0 5px rgba(250,246,238,.5),inset 0 0 0 6px rgba(179,137,46,.35)}
+.panel::before,.panel::after{content:"◆";position:absolute;font-size:8px;color:var(--gold);line-height:1}
+.panel::before{top:9px;left:11px}
+.panel::after{bottom:9px;right:11px}
+.panel.slim{padding:30px 24px 26px;margin-top:26px}
+.panel-eyebrow{display:inline-block;background:rgba(255,253,248,.82);border:1px solid var(--hair);border-radius:999px;padding:8px 16px 7px}
+.panel-title{display:inline-block;background:rgba(255,253,248,.82);border:1px solid var(--hair);border-radius:14px;padding:10px 22px 12px}
+
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center}
+.hero-names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(54px,14.5vw,84px);line-height:1.08;letter-spacing:.015em;color:var(--ink-deep);margin-top:18px;text-shadow:0 2px 22px rgba(250,246,238,.9),0 0 44px rgba(250,246,238,.75)}
+.hero-names .amp{color:var(--gold);font-size:.72em;vertical-align:.08em}
+.hero-venue{font-family:Cinzel,serif;font-size:clamp(14.5px,4.2vw,18px);font-weight:600;letter-spacing:.22em;margin-top:18px;color:var(--ink);text-transform:uppercase}
+.hero-story{font-family:"Great Vibes",cursive;font-size:clamp(30px,8.4vw,38px);color:#77602F;margin-top:14px}
+.scroll-cue{margin-top:44px;font-family:Cinzel,serif;font-size:10px;letter-spacing:.3em;color:var(--gold-text);line-height:1.5}
+.scroll-cue span{font-size:16px;letter-spacing:0}
+
+/* reveals — one small rise, then still */
+html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-soft),transform .9s var(--ease-soft)}
+html.js .reveal.revealed{opacity:1;transform:none}
+/* V12: inside an event block the words arrive in the reference's
+   cadence — poetic title, name, rule, date, time, place, actions —
+   each a breath after the last, never all at once */
+html.js .on-scene>*{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease-soft),transform .8s var(--ease-soft)}
+html.js .on-scene.revealed>*{opacity:1;transform:none}
+html.js .on-scene.revealed>*:nth-child(2){transition-delay:.14s}
+html.js .on-scene.revealed>*:nth-child(3){transition-delay:.28s}
+html.js .on-scene.revealed>*:nth-child(4){transition-delay:.42s}
+html.js .on-scene.revealed>*:nth-child(5){transition-delay:.56s}
+html.js .on-scene.revealed>*:nth-child(6){transition-delay:.68s}
+html.js .on-scene.revealed>*:nth-child(7){transition-delay:.82s}
+
+/* scratch — an oval of gold foil in a painted frame; beneath it the
+   dates wait. A reveal, never a gate (blueprint §2.3). */
+.scratch-plaque{position:relative;width:min(86vw,340px);aspect-ratio:4/4.6;margin:38px auto 0;border-radius:50%/46%;padding:6px;background:linear-gradient(160deg,var(--gold-soft),var(--gold) 55%,#8A6420);box-shadow:0 20px 44px rgba(23,40,38,.28),inset 0 2px 3px rgba(255,248,220,.8),inset 0 -3px 6px rgba(87,58,10,.55)}
+/* the sand grains scratched off the foil drift and fade on this
+   layer, above the foil, never intercepting the finger */
+#grains{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%/46%;pointer-events:none;z-index:3}
+/* the petal shower that greets the revealed dates */
+.fall-petal{position:absolute;top:-4%;z-index:4;pointer-events:none;opacity:0;animation:petalFall 3.4s var(--ease-soft) forwards}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,-6%,0) rotate(0deg)}12%{opacity:.95}88%{opacity:.9}100%{opacity:0;transform:translate3d(var(--sway,20px),62vh,0) rotate(var(--spin,240deg))}}
+.scratch-under{position:absolute;inset:6px;border-radius:50%/46%;background:radial-gradient(90% 70% at 50% 40%,#FFFDF8,#F6ECD4);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 22px;text-align:center}
+.scratch-days{font-family:Cinzel,serif;font-weight:700;font-size:clamp(52px,15vw,64px);color:var(--emerald-900);letter-spacing:.02em;line-height:1}
+.scratch-month{font-family:Cinzel,serif;font-size:clamp(17px,5vw,21px);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-top:14px}
+.scratch-place{font-style:italic;font-size:17.5px;color:var(--ink-soft);margin-top:12px;line-height:1.45}
+.foil{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%/46%;touch-action:none;cursor:pointer;transition:opacity .8s var(--ease-soft)}
+.foil:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.scratch-plaque.done .foil{opacity:0;pointer-events:none}
+.scratch-plaque.done .scratch-days{animation:dateGlow 1.6s var(--ease-soft) 1 both}
+@keyframes dateGlow{0%{text-shadow:0 0 0 rgba(179,137,46,0)}35%{text-shadow:0 0 34px rgba(179,137,46,.85)}100%{text-shadow:0 0 12px rgba(179,137,46,.35)}}
+.scratch-hint{font-style:italic;font-size:18.5px;color:var(--ink-soft);margin-top:24px;animation:hintBreath 3.2s ease-in-out infinite}
+@keyframes hintBreath{0%,100%{opacity:.65}50%{opacity:1}}
+.scratch-plaque.done~.scratch-hint{animation:none;opacity:0;transition:opacity .5s var(--ease-soft)}
+#scratch-tap{margin-top:16px}
+.scratch-plaque.done~#scratch-tap{display:none}
+
+/* the invitation — the printed-card wording, line by line over the
+   corridor painting; each line arrives in reading order (delays set
+   inline via --d), the two names at full display size */
+.hindi-display{font-family:"Rozha One",serif;font-size:clamp(42px,11.5vw,56px);color:var(--ink);line-height:1.25}
+.hindi-display.sm{font-size:clamp(30px,8.6vw,38px);color:var(--maroon)}
+.invite-lines{padding:10px 4px}
+.invite-line{font-size:clamp(20px,5.6vw,24px);line-height:1.55;color:var(--ink);margin-top:14px;text-shadow:0 1px 12px rgba(250,246,238,.75)}
+.invite-line.soft{color:var(--ink-soft);font-style:italic}
+.invite-line.parents{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(23px,6.4vw,28px);color:var(--ink);margin-top:10px}
+.invite-line.with{font-family:"Great Vibes",cursive;font-size:clamp(32px,9vw,40px);color:var(--gold-text);margin-top:8px}
+.invite-name{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(64px,17.5vw,88px);line-height:1.1;color:var(--maroon);margin-top:8px;text-shadow:0 2px 20px rgba(250,246,238,.9)}
+/* once the name has arrived, a single gold sheen crosses it —
+   the same gesture as the entry title, then stillness */
+html.js .invite-name.revealed{background:linear-gradient(100deg,var(--maroon) 30%,#9A2A42 44%,#D9A05A 50%,#9A2A42 56%,var(--maroon) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameSheen 3.2s var(--ease-soft) .5s 1 both}
+@keyframes nameSheen{from{background-position:110% 0}to{background-position:-110% 0}}
+html.js .invite-lines .reveal{transition-delay:var(--d,0s)}
+
+/* couple */
+.couple-cards{display:grid;gap:38px;margin-top:36px}
+@media(min-width:620px){.couple-cards{grid-template-columns:1fr 1fr;gap:26px}}
+.person{text-align:center}
+.arch-photo{border-radius:999px 999px 12px 12px;padding:5px;background:linear-gradient(165deg,var(--gold-soft),var(--gold) 55%,#8A6420);box-shadow:0 18px 38px rgba(0,0,0,.35)}
+.arch-photo img{border-radius:994px 994px 8px 8px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.person-role{font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:20px}
+.person-name{font-family:Cinzel,serif;font-weight:600;font-size:clamp(21px,5.8vw,25px);letter-spacing:.06em;color:#F5EEDC;margin-top:8px}
+.person-line{font-family:"Tiro Devanagari Hindi",serif;font-size:16.5px;color:rgba(245,238,220,.82);margin-top:7px;line-height:1.5}
+.couple-film{margin:46px auto 0;max-width:400px}
+.couple-film video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#071B19;box-shadow:0 18px 42px rgba(0,0,0,.4)}
+.couple-film figcaption{font-style:italic;font-size:19px;color:rgba(245,238,220,.88);margin-top:16px}
+
+/* family */
+.family-cards{display:grid;gap:18px;margin-top:34px}
+@media(min-width:620px){.family-cards{grid-template-columns:1fr 1fr}}
+.family-card{background:rgba(255,253,248,.92);border:1px solid var(--hair);border-radius:14px;padding:30px 20px 26px;box-shadow:0 12px 28px rgba(23,63,60,.12),inset 0 0 0 4px rgba(250,246,238,.55),inset 0 0 0 5px rgba(179,137,46,.30)}
+.family-name{font-family:Cinzel,serif;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-text)}
+.family-members{font-size:18.5px;line-height:1.55;color:var(--ink-soft);margin-top:14px}
+.family-child{font-family:"Great Vibes",cursive;font-size:36px;color:var(--maroon);margin-top:8px}
+.blessings-line{font-family:"Noto Serif Devanagari",serif;font-size:clamp(18px,5vw,21px);color:var(--ink);line-height:1.55}
+.blessings-line.soft{margin-top:10px;color:var(--ink-soft);font-size:clamp(16.5px,4.6vw,19px)}
+.panel .blessings-line:first-child{margin-top:0}
+
+/* events — each in its own painted world, graded to its hour, the words
+   resting directly on the painting (owner direction, 8 Dec 22:18 IST,
+   from the reference): no cards; legibility comes from the scene's calm
+   zones and one soft pool of light — or of shade, at night — behind the
+   words. No border, no box, nothing that reads as a panel. */
+.on-scene{position:relative;padding:40px 24px 36px}
+.on-scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(96% 82% at 50% 46%,rgba(250,246,238,.92),rgba(250,246,238,.58) 48%,rgba(250,246,238,0) 72%)}
+/* V5: the Sangeet road now carries its calm zone inside the painting
+   itself (baked into the plate), so the pool thins to a whisper —
+   the road shows through everywhere, the words still rest easy */
+#sangeet .on-scene::before{background:radial-gradient(96% 82% at 50% 46%,rgba(250,246,238,.78),rgba(250,246,238,.42) 48%,rgba(250,246,238,0) 72%)}
+.on-scene>*{position:relative}
+.on-scene.deep::before{background:radial-gradient(96% 82% at 50% 46%,rgba(13,22,20,.80),rgba(13,22,20,.50) 48%,rgba(13,22,20,0) 72%)}
+.fest-head .eyebrow{text-shadow:0 1px 10px rgba(250,246,238,.9)}
+.fest-head .section-title{text-shadow:0 2px 16px rgba(250,246,238,.95),0 0 34px rgba(250,246,238,.8)}
+/* each event opens with its POETIC TITLE at display size, then the
+   plain ceremony name, a rule, the date set with pipes, the time —
+   the reference's exact cadence (blueprint §2.5) */
+.event-poetic{font-family:Cinzel,serif;font-weight:600;font-size:clamp(34px,9.6vw,46px);letter-spacing:.06em;color:var(--ink);line-height:1.25;text-wrap:balance}
+.event-name{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(23px,6.4vw,28px);color:var(--ink-soft);margin-top:10px}
+.event-date{font-family:Cinzel,serif;font-size:clamp(19px,5.6vw,24px);font-weight:600;letter-spacing:.14em;margin-top:6px;color:var(--ink)}
+.event-date span{color:var(--gold);font-weight:400;margin:0 4px}
+.event-when{font-family:Cinzel,serif;font-size:clamp(14.5px,4.2vw,17px);font-weight:600;letter-spacing:.12em;margin-top:12px;color:var(--ink)}
+.event-where{font-style:italic;font-size:18.5px;color:var(--ink-soft);margin-top:8px}
+.event-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.on-scene .event-poetic,.on-scene .event-name,.on-scene .event-date,.on-scene .event-when,.on-scene .event-where{text-shadow:0 1px 12px rgba(250,246,238,.65)}
+.on-scene.deep .event-poetic{color:var(--gold-soft)}
+.on-scene.deep .event-name{color:rgba(245,238,220,.85)}
+.on-scene.deep .event-date{color:#F5EEDC}
+.on-scene.deep .event-when{color:#F5EEDC}
+.on-scene.deep .event-where{color:rgba(245,238,220,.78)}
+.on-scene.deep .event-poetic,.on-scene.deep .event-name,.on-scene.deep .event-date,.on-scene.deep .event-when,.on-scene.deep .event-where{text-shadow:0 1px 12px rgba(10,16,14,.55)}
+
+/* buttons */
+.btn{display:inline-block;font-family:Cinzel,serif;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:999px;transition:opacity .18s var(--ease-soft)}
+.btn:active{opacity:.75}
+.btn.solid{background:var(--emerald-900);color:#F5EEDC;box-shadow:0 8px 20px rgba(11,41,38,.30)}
+.btn.ghost{border:1px solid var(--gold);color:var(--gold-text);background:rgba(255,253,248,.55)}
+.on-scene.deep .btn.ghost{color:var(--gold-soft);background:rgba(11,20,18,.30);border-color:rgba(217,188,122,.65)}
+.btn.ghost.light{color:#F5EEDC;border-color:rgba(217,188,122,.65);background:rgba(11,20,18,.35)}
+
+/* rsvp */
+.rsvp-name{font-family:"Great Vibes",cursive;font-size:clamp(40px,10.5vw,48px);color:var(--maroon);margin-top:26px}
+.rsvp-number{font-family:Cinzel,serif;font-size:clamp(17px,5vw,20px);letter-spacing:.16em;color:var(--ink);margin-top:8px}
+.rsvp-actions{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+/* the one invitation to act gets a slow, warm pulse — same rhythm family
+   as the seal, never louder than a breath */
+#rsvp .btn.solid{animation:rsvpPulse 2.8s ease-in-out infinite}
+@keyframes rsvpPulse{0%,100%{box-shadow:0 8px 20px rgba(11,41,38,.30)}50%{box-shadow:0 8px 24px rgba(11,41,38,.32),0 0 0 7px rgba(179,137,46,.15)}}
+
+/* countdown — last */
+.cd-forever{font-family:"Great Vibes",cursive;font-size:clamp(62px,17vw,84px);line-height:1.1;margin-top:8px;background:linear-gradient(100deg,#D9BC7A 10%,#F8EFDA 42%,#FFF7E0 50%,#F8EFDA 58%,#D9BC7A 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 16px rgba(20,8,10,.5))}
+.tiles{display:flex;gap:10px;justify-content:center;margin-top:58px}
+/* V12: the four units hang as plaques on gold chains (the
+   reference's hanging plaques), each swaying almost imperceptibly
+   on its own rhythm — one quiet motion in the whole section */
+.tile{position:relative;flex:1;max-width:86px;border:1px solid rgba(217,188,122,.6);border-radius:12px;padding:16px 4px 12px;background:linear-gradient(170deg,rgba(18,59,49,.78),rgba(6,20,16,.62) 55%,rgba(11,41,38,.72));box-shadow:0 12px 28px rgba(4,12,9,.38),inset 0 1px 0 rgba(248,239,218,.22),inset 0 0 0 3px rgba(6,20,16,.28),inset 0 0 0 4px rgba(217,188,122,.28);transform-origin:50% -26px;animation:plaqueSway 5.6s ease-in-out infinite alternate}
+.tile::before{content:"";position:absolute;left:50%;top:-27px;width:10px;height:27px;transform:translateX(-50%);background-image:radial-gradient(circle at 50% 50%,rgba(242,220,156,.95) 0 1.6px,rgba(179,137,46,.9) 2.6px,rgba(0,0,0,0) 3.6px);background-size:10px 7px;background-repeat:repeat-y}
+.tile:nth-child(2){animation-duration:6.3s;animation-delay:-1.7s}
+.tile:nth-child(3){animation-duration:5.9s;animation-delay:-3.1s}
+.tile:nth-child(4){animation-duration:6.6s;animation-delay:-2.3s}
+@keyframes plaqueSway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.tile span{display:block;font-family:Cinzel,serif;font-weight:600;font-size:clamp(26px,8vw,34px);color:#F8EFDA;font-variant-numeric:tabular-nums}
+.tile small{display:block;font-family:Cinzel,serif;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-soft);margin-top:6px}
+.cd-date{font-style:italic;font-size:18.5px;color:rgba(248,239,218,.88);margin-top:22px;text-shadow:0 1px 12px rgba(20,8,10,.5)}
+.closing-names{font-family:"Great Vibes",cursive;font-size:clamp(42px,11vw,52px);color:#F8EFDA;margin-top:26px;text-shadow:0 2px 18px rgba(20,8,10,.45)}
+.closing-names span{color:var(--gold-soft)}
+.closing-line{font-family:"Noto Serif Devanagari",serif;font-size:17.5px;color:rgba(248,239,218,.92);margin-top:14px;line-height:1.55}
+.closing-line.soft{color:rgba(248,239,218,.68);margin-top:6px}
+#relive{margin-top:32px}
+#countdown .eyebrow.gold{text-shadow:0 1px 10px rgba(20,8,10,.5)}
+/* the footer repeat — names, dates, venue, RSVP contact, as the
+   reference closes (blueprint §2.8) */
+.foot-repeat{margin-top:34px;border-top:1px solid rgba(217,188,122,.4);padding-top:22px}
+.foot-line{font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.18em;color:rgba(248,239,218,.85);margin-top:8px;text-transform:uppercase}
+.foot-line a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(217,188,122,.5)}
+
+/* ════════════════ ENTRY CEREMONY — V19 · THE LIVING SKETCH ════════════════
+   The ribbon is retired. The entry is the owner's own couple
+   film, enhanced (denoised, graded to the emerald/champagne
+   tokens, the close-up slowed through motion interpolation).
+   Its first frame — Lohagarh's gate as a pencil sketch on ivory
+   paper — is the cover. One tap and the drawing comes alive:
+   colour floods the sketch, the fort gates swing open, the
+   camera walks through the arch into the courtyard and finds
+   Manuj & Angel; the names settle over the film's final frame,
+   and the ivory veil hands over to the hero. One film, one
+   motion — everything else on the cover is still. */
+#entry{position:fixed;inset:0;z-index:50;overflow:hidden;background:#F1EAD9;transition:opacity 1.25s var(--ease-soft),visibility 1.25s}
+#entry.done{opacity:0;visibility:hidden;pointer-events:none}
+.stage{position:absolute;inset:0}
+.entry-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* the film stage — the poster is the film's own first frame, so
+   the first paint is the finished cover, never a loader */
+.stage-arrival{z-index:1;background:#F1EAD9 url(assets/entry-poster.webp) 50% 50%/cover no-repeat}
+.stage-arrival video{background:transparent}
+/* a whisper of paper shade at the foot of the sketch, so the ink
+   sits on the drawing like a caption on a plate */
+.arrival-paper{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 92% at 50% 38%,rgba(255,255,255,0) 52%,rgba(122,98,42,.16));transition:opacity .8s var(--ease-soft)}
+#entry.opened .arrival-paper{opacity:0}
+
+/* the ink overlay — monogram, names and the invitation to tap,
+   set in deep emerald ink on the sketch's own paper, low on the
+   page so the drawn gate keeps the centre */
+.ink-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px calc(10.5dvh + env(safe-area-inset-bottom));text-align:center;transition:opacity .85s var(--ease-soft),transform .85s var(--ease-soft)}
+#entry.opened .ink-overlay{opacity:0;transform:translateY(12px);pointer-events:none}
+.ink-mono{width:62px;height:62px;margin-bottom:13px;opacity:0;transform:translateY(8px);transition:opacity .9s var(--ease-soft) .05s,transform .9s var(--ease-soft) .05s}
+.ink-eyebrow{font-family:Cinzel,serif;font-size:10.5px;font-weight:600;letter-spacing:.33em;text-transform:uppercase;color:var(--gold-text);opacity:0;transform:translateY(9px);transition:opacity .9s var(--ease-soft) .2s,transform .9s var(--ease-soft) .2s}
+.ink-names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(44px,12.5vw,60px);line-height:1.04;letter-spacing:.01em;color:var(--ink-deep);opacity:0;transform:translateY(11px);transition:opacity 1s var(--ease-soft) .35s,transform 1s var(--ease-soft) .35s}
+.ink-names span{color:var(--gold);font-size:.62em;vertical-align:.14em}
+.ink-sub{font-family:Cinzel,serif;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:11px;opacity:0;transform:translateY(9px);transition:opacity .9s var(--ease-soft) .55s,transform .9s var(--ease-soft) .55s}
+.ink-cta{margin-top:27px;font-family:Cinzel,serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-deep);background:rgba(250,246,238,.68);border:1px solid rgba(168,138,83,.8);border-radius:999px;padding:14px 32px 14px 35px;box-shadow:0 12px 32px rgba(96,74,20,.20),inset 0 1px 0 rgba(255,255,255,.65);opacity:0;transform:translateY(9px);transition:opacity .9s var(--ease-soft) .75s,transform .9s var(--ease-soft) .75s}
+#entry.is-ready .ink-mono,#entry.is-ready .ink-eyebrow,#entry.is-ready .ink-names,#entry.is-ready .ink-sub,#entry.is-ready .ink-cta{opacity:1;transform:none}
+#entry.is-ready .ink-cta{animation:ctaPulse 2.8s ease-in-out 1.6s infinite}
+#entry.opened .ink-cta{animation:none}
+@keyframes ctaPulse{
+  0%,100%{transform:scale(1);box-shadow:0 12px 32px rgba(96,74,20,.20),inset 0 1px 0 rgba(255,255,255,.65)}
+  50%{transform:scale(1.035);box-shadow:0 16px 40px rgba(96,74,20,.30),inset 0 1px 0 rgba(255,255,255,.65)}
+}
+
+/* the names settle over the film's final frame — the couple's
+   close-up — on a breath of ivory light, exactly as they settled
+   over the golden hall in V17, so the handoff reads as one
+   continuous arrival */
+.stage-meet{z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 62% at 50% 44%,rgba(250,246,238,.93),rgba(250,246,238,.72) 55%,rgba(250,246,238,0) 78%);opacity:0;pointer-events:none;transition:opacity 1.25s var(--ease-soft) .45s}
+#entry.s-meet .stage-meet{opacity:1}
+.meet-eyebrow{font-family:Cinzel,serif;font-size:12px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-text);opacity:0;transform:translateY(10px);transition:opacity .9s var(--ease-soft) .55s,transform .9s var(--ease-soft) .55s}
+#entry.s-meet .meet-eyebrow{opacity:1;transform:none}
+.meet-names{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(46px,12.5vw,58px);letter-spacing:.01em;color:var(--ink-deep);opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease-soft) 1.15s,transform 1s var(--ease-soft) 1.15s}
+.meet-names span{color:var(--gold);font-size:.62em;vertical-align:.14em}
+#entry.s-meet .meet-names{opacity:1;transform:none}
+.meet-sub{text-align:center;margin-top:11px;opacity:0;transition:opacity .9s var(--ease-soft) 1.5s}
+#entry.s-meet .meet-sub{opacity:1}
+.meet-date{display:block;font-family:Cinzel,serif;font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.meet-venue{display:block;font-family:Cinzel,serif;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:7px}
+
+/* the ivory veil: covers the handoff from the entry to the hero —
+   cover, swap beneath, lift */
+#veil{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(90% 75% at 50% 44%,#FFFDF9,#F0DCCF);transform:scale(1.04)}
+#veil.cover{opacity:1;transform:scale(1);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.16,1,.3,1)}
+#veil.lift{opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 1.3s ease}
+
+/* skip */
+#skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:10;font-family:Cinzel,serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#F5EEDC;background:rgba(11,41,38,.55);border:1px solid rgba(217,188,122,.5);padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease-soft)}
+#skip.show{opacity:1;pointer-events:auto}
+#entry.done #skip{opacity:0;pointer-events:none}
+
+/* wide screens: the invitation lives in a centred column, like a card */
+@media(min-width:600px){
+  body{background:#081C16}
+  #page,#entry{max-width:480px;margin:0 auto}
+  #entry{left:50%;right:auto;width:480px;transform:translateX(-50%)}
+  .section{box-shadow:0 0 60px rgba(60,40,10,.18)}
+}
+
+/* short screens: the sealed doors compact as one assembly — the
+   painted band thins, the doors rise, the seal shrinks a touch,
+   so nothing crowds */
+@media (max-height:740px){
+  .gate-header{height:12dvh}
+  .gate-doors{top:12dvh}
+  #seal-btn{width:118px;height:118px}
+  .seal-letters{font-size:32px}
+  .bow{width:min(66vw,280px)}
+}
+
+/* reduced motion: no choreography, posters instead of films */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .seal-hint,.scratch-hint,.monogram .gem,#rsvp .btn.solid,.seal-disc,#seal-btn::before,.tile,.band::after,.bow-half img,.monogram,.stars::before,.stars::after,.fall-petal{animation:none}
+  #entry.s-title .meet-title{animation:none;color:var(--gold-text)}
+  html.js .invite-name.revealed{animation:none;color:var(--maroon);background:none}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  html.js .on-scene>*{opacity:1;transform:none;transition:none}
+}
+
+/* ════════════════ V13 — THE SHOWPIECE ENTRY ════════════════
+   The new creative layer over V12's ceremony (the owner's order,
+   9 Dec ~16:12 IST: the V12 entry was "basic sa" — make it
+   khatarnak, 10–15x, new effects, and use his film). The cover
+   lives: diyas ignite one by one along the foot of the gate,
+   golden dust motes drift upward, a soft light breathes behind
+   the seal. The doors part in a burst of golden rays and petals.
+   The reveal is the owner's film itself. Every effect is
+   transform/opacity CSS or the pre-rendered film — no JS
+   particle loops anywhere. */
+
+/* the film stage — full-screen, above every entry layer except
+   the skip button (z 10); it never takes a tap */
+.stage-film{z-index:8;opacity:0;pointer-events:none;transition:opacity .9s var(--ease-soft)}
+.stage-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#14100B}
+#entry.s-film .stage-film{opacity:1}
+/* the film-out crossfade: the whole entry, film on top, dissolves
+   into the hero waiting beneath it */
+#entry.film-out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.5s var(--ease-soft),visibility 1.5s}
+
+/* golden light rays bursting from the centre seam as the doors
+   part — a conic fan, masked to a soft disc, one breath long */
+.door-rays{position:absolute;left:50%;top:56%;width:150vmax;height:150vmax;z-index:3;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.55) rotate(-4deg);
+  background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.32) 0deg 5deg,rgba(255,220,140,0) 5deg 13deg);
+  -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 62%);
+  mask-image:radial-gradient(circle,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 62%)}
+#entry.s-doors .door-rays{animation:raysBurst 2.8s var(--ease-soft) .15s both}
+@keyframes raysBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-4deg)}
+  22%{opacity:.85}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}
+}
+
+/* the petal burst — twelve petals thrown outward from the seam,
+   each on its own trajectory (--tx/--ty/--rot set in the markup),
+   arcing out, then settling down as they fade */
+.petal-burst{position:absolute;left:50%;top:56%;z-index:6;pointer-events:none}
+.petal-burst img{position:absolute;left:-11px;top:-11px;width:22px;opacity:0;will-change:transform,opacity}
+#entry.s-doors .petal-burst img{animation:petalBurst 2.9s var(--ease-soft) var(--dl,0s) both}
+@keyframes petalBurst{
+  0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.6)}
+  14%{opacity:1}
+  55%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(1)}
+  100%{opacity:0;transform:translate(calc(var(--tx)*1.25),calc(var(--ty)*1.25 + 120px)) rotate(calc(var(--rot)*1.7)) scale(.92)}
+}
+
+/* diyas along the foot of the gate — the bowls are still
+   gradients; only the flames move. Each flame ignites in turn
+   once the entry is ready, then flickers on its own period */
+.cover-diyas{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:space-between;padding:0 7vw;pointer-events:none;transition:opacity .6s var(--ease-soft)}
+#entry.opened .cover-diyas{opacity:0}
+.diya{position:relative;width:30px;height:13px;border-radius:50%;
+  background:radial-gradient(60% 90% at 50% 30%,#A87F27,#6E4E12 70%,#4A340B);
+  box-shadow:inset 0 -3px 5px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,230,160,.35),0 3px 6px rgba(20,8,2,.35)}
+.diya i{position:absolute;left:50%;bottom:8px;width:9px;height:16px;opacity:0;
+  transform:translateX(-50%) scale(0);transform-origin:50% 100%;
+  background:radial-gradient(50% 62% at 50% 68%,#FFF6C8 0%,#FFD76A 42%,#FF9A2E 72%,rgba(255,122,26,0) 100%);
+  border-radius:50% 50% 50% 50%/62% 62% 38% 38%;filter:blur(.4px)}
+#entry.is-ready .diya i{animation:diyaIgnite .7s var(--ease-soft) forwards,diyaFlicker 1.9s ease-in-out infinite}
+#entry.is-ready .diya:nth-child(4) i{animation-delay:.2s,.95s}
+#entry.is-ready .diya:nth-child(3) i{animation-delay:.5s,1.25s}
+#entry.is-ready .diya:nth-child(5) i{animation-delay:.8s,1.55s}
+#entry.is-ready .diya:nth-child(2) i{animation-delay:1.1s,1.85s}
+#entry.is-ready .diya:nth-child(6) i{animation-delay:1.4s,2.15s}
+#entry.is-ready .diya:nth-child(1) i{animation-delay:1.7s,2.45s}
+#entry.is-ready .diya:nth-child(7) i{animation-delay:2s,2.75s}
+@keyframes diyaIgnite{
+  0%{opacity:0;transform:translateX(-50%) scale(0)}
+  60%{opacity:1;transform:translateX(-50%) scale(1.25)}
+  100%{opacity:1;transform:translateX(-50%) scale(1)}
+}
+@keyframes diyaFlicker{
+  0%,100%{transform:translateX(-50%) scale(1) rotate(-2deg)}
+  30%{transform:translateX(-51%) scale(1.07,1.13) rotate(2deg)}
+  55%{transform:translateX(-49%) scale(.94,.9) rotate(-3deg)}
+  78%{transform:translateX(-50%) scale(1.04,1.1) rotate(1deg)}
+}
+
+/* golden dust motes rising through the cover light — nine motes,
+   each on its own slow column (--x/--d/--dl/--sw in the markup) */
+.cover-motes{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;transition:opacity .8s var(--ease-soft)}
+#entry.opened .cover-motes{opacity:0}
+.cover-motes span{position:absolute;left:var(--x);bottom:-4%;width:5px;height:5px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFEFC0 0%,rgba(255,205,105,.75) 45%,rgba(255,205,105,0) 75%);
+  animation:moteRise var(--d) linear var(--dl) infinite}
+@keyframes moteRise{
+  0%{opacity:0;transform:translate(0,0)}
+  12%{opacity:.85}
+  55%{opacity:.6;transform:translate(var(--sw),-46dvh)}
+  88%{opacity:.35}
+  100%{opacity:0;transform:translate(calc(var(--sw)*-.6),-88dvh)}
+}
+
+/* a soft light breathing behind the seal — slower and wider than
+   the seal's own 2.6 s halo, so the knot feels lit from within */
+.seal-breath{position:absolute;left:49.4%;top:51.9%;width:300px;height:300px;z-index:6;pointer-events:none;border-radius:50%;opacity:0;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,226,150,.5) 0%,rgba(242,220,156,.22) 42%,rgba(242,220,156,0) 68%)}
+#entry.is-ready .seal-breath{animation:sealBreath 5.2s ease-in-out infinite}
+#entry.opened .seal-breath{animation:none;opacity:0;transition:opacity .5s var(--ease-soft)}
+@keyframes sealBreath{
+  0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.92)}
+  50%{opacity:.75;transform:translate(-50%,-50%) scale(1.08)}
+}
+
+/* a small flock crosses the hero sky, low and unhurried */
+.hero-birds{position:absolute;top:9%;left:0;width:120px;height:36px;z-index:2;pointer-events:none;opacity:0;animation:birdCross 34s linear 2.5s infinite}
+.hero-birds svg{position:absolute;fill:rgba(23,63,60,.55);animation:birdBob 1.7s ease-in-out infinite alternate}
+.hero-birds svg:nth-child(1){left:0;top:9px;width:30px}
+.hero-birds svg:nth-child(2){left:34px;top:0;width:22px;animation-delay:-.5s}
+.hero-birds svg:nth-child(3){left:58px;top:14px;width:25px;animation-delay:-1.1s}
+.hero-birds svg:nth-child(4){left:84px;top:4px;width:19px;animation-delay:-.8s}
+.hero-birds svg:nth-child(5){left:100px;top:16px;width:16px;animation-delay:-1.4s}
+@keyframes birdCross{
+  0%{opacity:0;transform:translate(-18vw,0)}
+  6%{opacity:.8}
+  50%{transform:translate(46vw,-3.5vh)}
+  94%{opacity:.8}
+  100%{opacity:0;transform:translate(112vw,-7vh)}
+}
+@keyframes birdBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+
+/* V13: the gateway film in the couple section — a taller frame
+   than the old 4/5 film, centred on the couple */
+#couple .couple-film{margin:36px auto 0}
+#couple .couple-film video{aspect-ratio:3/4;object-position:50% 40%}
+
+/* V13 reduced motion: every new effect rests */
+@media (prefers-reduced-motion: reduce){
+  .cover-motes span,.diya i,.seal-breath,.hero-birds,.hero-birds svg,.door-rays,.petal-burst img{animation:none}
+  .door-rays,.petal-burst img{opacity:0}
+}
+
+/* ════════════════ V14 — the untie FILM + the living beats ════════════════
+   The untie is a pre-rendered film composited from this cover's own
+   layers (seal lifts and turns away, the knot's loops collapse, the
+   band glides out). No CSS bow animation remains in the main path;
+   the V13 CSS untie survives only as the film's error fallback. */
+
+/* ── the untie film stage (between the doors and the couple film) ── */
+.stage-untie{z-index:9;opacity:0;transition:opacity .35s ease}
+.stage-untie.show{opacity:1}
+.stage-untie.gone{opacity:0}
+.stage-untie video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* while the film plays, the DOM ribbon/seal step aside beneath it —
+   the film's first frame IS this cover, so nothing jumps */
+#entry.s-untie-film .ribbon,
+#entry.s-untie-film #seal-btn{opacity:0;transition:opacity .3s ease}
+
+/* ── THE BARAAT — a 280svh scroll journey; the procession crosses
+   the sticky stage as you scroll, heralds standing at both sides ── */
+.section.baraat{min-height:280svh;overflow:visible}
+/* V15: the baraat scene pin is the standard sticky pin again —
+   the V14 absolute override + JS pin driver are retired */
+.baraat-stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:2;margin:0 -22px}
+.baraat-copy{position:absolute;top:11%;left:0;right:0;text-align:center;padding:0 24px;z-index:3}
+.baraat-herald{position:absolute;bottom:13%;height:min(36svh,330px);width:auto;z-index:2;
+  filter:drop-shadow(0 10px 18px rgba(20,4,8,.45))}
+.baraat-herald--l{left:2%}
+.baraat-herald--r{right:2%;transform:scaleX(-1)}
+.proc-track{position:absolute;left:0;bottom:8%;width:240%;height:190px;z-index:2;will-change:transform}
+.proc-track img{position:absolute;bottom:0;width:auto}
+.proc-elephant{left:5%;height:172px;animation:procBob 2.6s ease-in-out infinite alternate}
+.proc-horse{left:27%;height:142px;animation:procBob 2.1s ease-in-out -.6s infinite alternate}
+.proc-dhol{height:118px}
+.proc-dhol--a{left:43%;animation:procBob 1.7s ease-in-out -.3s infinite alternate}
+.proc-bearer{left:55%;height:152px;animation:procBob 2.9s ease-in-out -1.2s infinite alternate}
+.proc-dhol--b{left:70%;animation:procBob 1.7s ease-in-out -.9s infinite alternate}
+@keyframes procBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+
+/* ── Sangeet: hanging marigold toran, swaying from the top ── */
+.toran{position:absolute;top:0;left:0;right:0;height:180px;z-index:2;
+  display:flex;justify-content:space-evenly;pointer-events:none}
+.strand{width:10px;height:104px;border-radius:0 0 6px 6px;opacity:.92;
+  background:radial-gradient(circle at 50% 4px,#E8862D 3.8px,#C9A24B 4.8px,transparent 5.8px) 50% 0/10px 13px repeat-y;
+  transform-origin:top center;animation:strandSway 6.5s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i)*-.7s)}
+.strand:nth-child(3n){height:138px}
+.strand:nth-child(4n){height:84px}
+@keyframes strandSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+
+/* ── Haldi: the lotus pond — ripples, a fountain, lotuses blooming ── */
+.pond{position:relative;height:118px;margin-top:30px}
+.pond::before{content:"";position:absolute;left:4%;right:4%;bottom:0;height:52px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,rgba(64,145,132,.42),rgba(23,78,74,.6) 70%);
+  box-shadow:inset 0 6px 14px rgba(255,255,255,.18)}
+.pond::after{content:"";position:absolute;left:10%;right:10%;bottom:20px;height:10px;border-radius:50%;
+  background:linear-gradient(90deg,transparent,rgba(255,244,200,.35),transparent);
+  background-size:200% 100%;animation:pondShimmer 7s linear infinite}
+@keyframes pondShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.fountain{position:absolute;left:50%;bottom:26px;width:104px;transform:translateX(-50%)}
+.fountain path{fill:none;stroke:rgba(214,238,230,.85);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:7 9;animation:fountainFlow 1.6s linear infinite}
+@keyframes fountainFlow{to{stroke-dashoffset:-16}}
+.ripple{position:absolute;bottom:16px;width:56px;height:15px;border-radius:50%;
+  border:1.5px solid rgba(233,201,139,.55);animation:rippleGrow 5.5s linear infinite}
+.ripple--a{left:calc(18% - 28px)} .ripple--b{left:calc(50% - 28px);animation-delay:1.8s}
+.ripple--c{left:calc(79% - 28px);animation-delay:3.4s}
+@keyframes rippleGrow{0%{transform:scale(.35);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.lotus{position:absolute;bottom:22px;width:66px;overflow:visible}
+.lotus--a{left:calc(18% - 33px)} .lotus--b{left:calc(50% - 42px);width:84px;bottom:20px}
+.lotus--c{left:calc(79% - 33px)}
+.lotus-bloom{transform-box:fill-box;transform-origin:50% 92%;transform:scale(.3);opacity:.35;
+  transition:transform 2.4s cubic-bezier(.22,.9,.3,1),opacity 1.8s ease}
+.lotus--b .lotus-bloom{transition-delay:.35s} .lotus--c .lotus-bloom{transition-delay:.7s}
+.pond.bloom .lotus-bloom{transform:scale(1);opacity:1}
+.lp--c{fill:#F3E3C2}.lp--l,.lp--r{fill:#E7CF9E}.lleaf{fill:#2E6B57}
+
+/* ── Couple: doves released over the golden hall ── */
+.doves{position:absolute;inset:0;z-index:3;pointer-events:none}
+.dove{position:absolute;left:50%;top:36%;width:34px;opacity:0;fill:#FBF6EC;
+  filter:drop-shadow(0 2px 5px rgba(43,10,16,.35))}
+#couple.released .dove{animation:doveFly 5.2s ease-out forwards;animation-delay:calc(var(--di)*.38s)}
+@keyframes doveFly{0%{transform:translate(0,0) rotate(0deg) scale(.7);opacity:0}
+  14%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--dr)) scale(1.05);opacity:0}}
+
+/* ── Pheras: fireflies + the diya row whose flames grow on scroll ── */
+.fireflies{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fireflies span{position:absolute;left:var(--fx);top:var(--fy);width:5px;height:5px;border-radius:50%;
+  background:#FFE9A8;box-shadow:0 0 9px 2px rgba(255,214,120,.55);opacity:0;
+  animation:firefly var(--fd) ease-in-out var(--fdl) infinite}
+@keyframes firefly{0%,100%{transform:translate(0,0);opacity:0}15%{opacity:.95}
+  50%{transform:translate(14px,-20px);opacity:.45}70%{opacity:.9}}
+.diya-row{display:flex;gap:16px;justify-content:center;margin-top:26px}
+.diya--row{--flame-s:.6}
+.diya--row i{animation:diyaGrow 1.8s ease-in-out infinite alternate}
+@keyframes diyaGrow{from{transform:translateX(-50%) scale(calc(var(--flame-s)*.9))}
+  to{transform:translateX(-50%) scale(calc(var(--flame-s)*1.1)) translateY(-1px)}}
+
+/* ── Blessings: the peacock opens its fan; the jhula swings ── */
+.peacock{width:min(62vw,238px);margin:0 auto 4px}
+.peacock svg{width:100%;height:auto;overflow:visible}
+.fan{transform-box:view-box;transform-origin:120px 168px}
+.peacock.open .fan{animation:fanSway 9s ease-in-out 3.2s infinite alternate}
+@keyframes fanSway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.feather{transform-box:view-box;transform-origin:120px 168px;
+  transform:rotate(0deg) scaleY(.42);opacity:.55;
+  transition:transform 2.8s cubic-bezier(.22,.9,.3,1),opacity 2s ease;transition-delay:var(--dl)}
+.peacock.open .feather{transform:rotate(var(--a)) scaleY(1);opacity:1}
+.fshaft{fill:none;stroke:#8A6A24;stroke-width:1.6}
+.feye-o{fill:#2E8C7A}.feye-i{fill:#1D4E89;stroke:#C9A24B;stroke-width:1.4}
+.pbody ellipse,.pbody circle{fill:#14655A}
+.pneck{fill:none;stroke:#14655A;stroke-width:7;stroke-linecap:round}
+.pcrest{fill:none;stroke:#C9A24B;stroke-width:2;stroke-linecap:round}
+.pdot{fill:#C9A24B}
+.jhula-wrap{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:32px}
+.jhula-bearer{height:146px;width:auto;filter:drop-shadow(0 8px 12px rgba(20,4,8,.35))}
+.jhula-bearer--r{transform:scaleX(-1)}
+.jhula{width:148px}
+.jhula-bar{position:relative;height:9px;border-radius:5px;
+  background:linear-gradient(90deg,#8A6A24,#C9A24B,#8A6A24)}
+.jhula-bar::after{content:"";position:absolute;inset:-4px 0 auto;height:8px;
+  background:radial-gradient(circle at 50% 50%,#E8862D 3px,#C9A24B 4px,transparent 5px) 0 0/18px 8px repeat-x}
+.jhula-swing{position:relative;height:116px;transform-origin:50% 0;
+  animation:jhulaSwing 7.5s ease-in-out infinite alternate}
+@keyframes jhulaSwing{from{transform:rotate(-2.1deg)}to{transform:rotate(2.1deg)}}
+.rope{position:absolute;top:0;width:3px;height:92px;
+  background:repeating-linear-gradient(#7A5A20 0 6px,#A37F33 6px 12px)}
+.rope--l{left:15px}.rope--r{right:15px}
+.jhula-seat{position:absolute;bottom:6px;left:0;right:0;height:13px;border-radius:6px;
+  background:linear-gradient(#8A5A2B,#6E4423)}
+.jhula-cushion{display:block;height:10px;margin:-9px 12px 0;border-radius:6px;
+  background:radial-gradient(ellipse at 50% 30%,#8E2438,#5E1220)}
+.jhula-flowers{display:block;height:7px;margin-top:3px;
+  background:radial-gradient(circle at 50% 50%,#E8862D 2.4px,transparent 3.4px) 4px 0/16px 7px repeat-x}
+
+/* ── Scratch: the foil gains a sheen sweep + a glow on reveal ── */
+.foil-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:3;
+  mix-blend-mode:soft-light;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,244,214,.55) 48%,transparent 62%);
+  background-size:250% 100%;animation:foilSheen 5.5s ease-in-out infinite}
+@keyframes foilSheen{0%,18%{background-position:125% 0}58%,100%{background-position:-45% 0}}
+.scratch-plaque.done .foil-sheen{opacity:0;transition:opacity .8s ease}
+.scratch-plaque.done{animation:plaqueGlow 1.8s ease-out 1}
+@keyframes plaqueGlow{0%{filter:brightness(1)}30%{filter:brightness(1.16)}100%{filter:brightness(1)}}
+
+
+/* ════════════════ V15 — the 1000x pass ════════════════
+   Colour rescued in the films themselves; the scroll is native
+   again (html scrolls, sticky pins, no JS pin driver); and three
+   new signature moments: the hero calligraphy writes itself, the
+   Pheras diyas light at a guest's tap, and a curtain of petals
+   sweeps aside as the scratch dates appear. */
+
+/* ── hero calligraphy: "Manuj weds Angel" in gold script, revealed
+   by a handwriting wipe (mask edge sweeping word by word) once the
+   entry has handed over to the hero ── */
+.calligraphy{font-family:"Great Vibes",cursive;font-size:clamp(34px,9.6vw,46px);
+  line-height:1.25;margin-top:10px;color:transparent;
+  background:linear-gradient(100deg,#8A6420 10%,#A88A53 38%,#E9CE8C 50%,#A88A53 62%,#8A6420 90%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 10px rgba(250,246,238,.85))}
+.calligraphy .wipe{display:inline-block;padding:0 .06em;
+  -webkit-mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);
+  mask-image:linear-gradient(90deg,#000 42%,rgba(0,0,0,0) 58%);
+  -webkit-mask-size:280% 100%;mask-size:280% 100%;
+  -webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  animation:wipeWrite 1.5s var(--ease-soft) forwards;animation-delay:var(--wd,0s);animation-play-state:paused}
+.calligraphy .wipe--weds{font-size:.82em}
+body.entered .calligraphy .wipe{animation-play-state:running}
+@keyframes wipeWrite{from{-webkit-mask-position:100% 0;mask-position:100% 0}
+  to{-webkit-mask-position:0% 0;mask-position:0% 0}}
+
+/* ── scratch: a curtain of petals lies on the foil; when the dates
+   are revealed the petals sweep aside to the edges and fade ── */
+.petal-curtain{position:absolute;inset:6px;border-radius:50%/46%;z-index:4;pointer-events:none}
+.petal-curtain img{position:absolute;left:var(--px);top:var(--py);width:clamp(30px,9vw,46px);
+  transform:translate(-50%,-50%) rotate(var(--pr));opacity:.96;
+  filter:drop-shadow(0 2px 3px rgba(87,58,10,.35))}
+.scratch-plaque.done .petal-curtain img{animation:curtainSweep 1.7s var(--ease-soft) forwards;animation-delay:var(--dl,0s)}
+@keyframes curtainSweep{
+  18%{opacity:.96}
+  100%{transform:translate(calc(-50% + var(--dir)*185px),calc(-50% - 150px)) rotate(calc(var(--pr) + var(--dir)*150deg)) scale(.9);opacity:0}}
+.scratch-plaque.done .petal-curtain{visibility:hidden;transition:visibility 0s 2.1s}
+
+/* ── Pheras: the mandap glow grows with every diya the guest lights ── */
+.pheras-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:radial-gradient(90% 62% at 50% 68%,rgba(255,176,84,.34),rgba(255,140,50,.14) 55%,rgba(255,140,50,0) 78%);
+  transition:opacity 1.4s var(--ease-soft)}
+#pheras{--lit:0}
+#pheras .pheras-glow{opacity:var(--lit)}
+.diya-hint{font-family:Cinzel,serif;font-size:11px;font-weight:600;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold-soft);margin-top:30px;transition:opacity .6s ease}
+.diya-row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.diya-tap{padding:8px 4px 4px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.diya-tap:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.diya--tap{width:34px;height:15px;filter:brightness(.72) saturate(.85);transition:filter .5s ease}
+.diya--tap i{width:10px;height:18px;bottom:9px;opacity:0;transform:translateX(-50%) scale(.25)}
+.diya-tap.lit .diya--tap{filter:brightness(1.08)}
+.diya-tap.lit .diya--tap i{animation:diyaFlare .85s var(--ease-soft) forwards,diyaFlicker 1.9s ease-in-out .85s infinite}
+.diya-tap.lit .diya--tap::after{content:"";position:absolute;left:50%;bottom:2px;width:52px;height:30px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,190,90,.5),rgba(255,160,60,0) 70%)}
+@keyframes diyaFlare{
+  0%{opacity:0;transform:translateX(-50%) scale(.25)}
+  45%{opacity:1;transform:translateX(-50%) scale(1.45,1.6)}
+  100%{opacity:1;transform:translateX(-50%) scale(1)}}
+
+/* V15 reduced motion: the new moments rest, already complete */
+@media (prefers-reduced-motion: reduce){
+  .calligraphy .wipe{animation:none;-webkit-mask-image:none;mask-image:none}
+  .petal-curtain{display:none}
+  .diya-tap.lit .diya--tap i{animation:none;opacity:1;transform:translateX(-50%) scale(1)}
+  .pheras-glow{transition:none}
+}
+
+
+/* V15 smoothness: a section the guest is nowhere near does not
+   animate — the IO in main.js toggles .in-view; every decorative
+   loop below rests until its section approaches */
+main section:not(.in-view) .fireflies span,
+main section:not(.in-view) .stars::before,
+main section:not(.in-view) .stars::after,
+main section:not(.in-view) .strand,
+main section:not(.in-view) .jhula-swing,
+main section:not(.in-view) .foil-sheen,
+main section:not(.in-view) .peacock.open .fan,
+main section:not(.in-view) .hero-birds,
+main section:not(.in-view) .hero-birds svg,
+main section:not(.in-view) .monogram,
+main section:not(.in-view) .monogram .gem,
+main section:not(.in-view) .proc-track img,
+main section:not(.in-view) .ripple,
+main section:not(.in-view) .fountain path{animation-play-state:paused}
+
+
+/* V15 ceremony economy: once a film covers the cover, everything
+   beneath it stops moving — the compositor gets one moving
+   layer, not a stack of them */
+#entry.s-untie-film .cover-motes span,
+#entry.s-untie-film .cover-diyas .diya i,
+#entry.s-untie-film .seal-breath,
+#entry.s-untie-film .band::after{animation-play-state:paused}
+#entry.s-film .gate-wrap,
+#entry.s-film .ribbon,
+#entry.s-film #seal-btn,
+#entry.s-film .cover-motes,
+#entry.s-film .cover-diyas,
+#entry.s-film .seal-breath,
+#entry.s-film .cover-wash,
+#entry.s-film .seal-hint,
+#entry.s-film .stage-meet{visibility:hidden}
+
+/* ── short screens: the beats shrink with the stage ── */
+@media (max-height:740px){
+  .baraat-herald{height:min(30svh,250px)}
+  .proc-track{height:150px}.proc-elephant{height:138px}.proc-horse{height:114px}
+  .proc-bearer{height:122px}.proc-dhol{height:96px}
+  .peacock{width:min(52vw,196px)}
+  .jhula-bearer{height:118px}
+}
+
+/* ── reduced motion: every V14 beat rests, visible ── */
+@media (prefers-reduced-motion: reduce){
+  .strand,.pond::after,.fountain path,.ripple,.jhula-swing,.peacock.open .fan,
+  .proc-track img,.fireflies span,.diya--row i,.foil-sheen{animation:none!important}
+  .feather{transition:none;transform:rotate(var(--a)) scaleY(1);opacity:1}
+  #couple .dove{display:none}
+  .fireflies span{opacity:.7}
+  .lotus-bloom{transform:scale(1);opacity:1;transition:none}
+}
+
+/* ============ REDESIGN V16 — THE ROYAL ARRIVAL ============
+   Exact colour architecture: emerald #073B32 · deep forest #062B26 ·
+   near-black green #031D19 · warm ivory #F5F0E6 · champagne #D7BD82 ·
+   antique gold #A88A53 · soft highlights #F8E8C6.
+   The released ribbon becomes the golden pathway through the site. */
+:root{
+  --emerald:#073B32; --forest:#062B26; --near-black:#031D19;
+  --champagne:#D7BD82; --antique:#A88A53; --highlight:#F8E8C6;
+  --emerald-950:#031D19; --emerald-900:#062B26; --emerald-800:#073B32; --emerald-700:#0E4A3E;
+  --ivory:#F5F0E6; --paper:#FBF8F0;
+  --gold:#A88A53; --gold-soft:#D7BD82; --gold-text:#77602F;
+  --ink:#123B31; --ink-deep:#062B26; --ink-soft:#46645B;
+  --hair:rgba(168,138,83,.55);
+}
+/* — legible sans (Jost) for schedules, details, controls — */
+.btn,.event-date,.event-when,.rsvp-number,.foot-line,.cd-date,.meet-date,.meet-venue,
+.diya-hint,.scratch-hint,.event-where,.tile small{font-family:"Jost",sans-serif}
+.event-where{font-style:normal;font-size:15.5px;letter-spacing:.03em}
+.btn{letter-spacing:.14em}
+
+/* ================= THE EMERALD CHAMBER (entry room) =================
+   V17: the chamber is RETIRED — its two overrides of the shared
+   entry layers are neutralised below (the gates are the cover
+   now, visible from the first frame); the remaining chamber
+   rules style elements that no longer exist in the markup. */
+#entry{background:var(--tone-gate)}
+.gate-wrap{z-index:2;opacity:1}
+.room-bg{position:absolute;inset:0;z-index:2;overflow:hidden;
+  background:
+    radial-gradient(120% 62% at 50% 6%,rgba(215,189,130,.13),transparent 55%),
+    radial-gradient(90% 55% at 50% 88%,rgba(7,59,50,.55),transparent 70%),
+    linear-gradient(180deg,#07302A 0%,#062B26 46%,#031D19 100%);
+  transition:opacity 1.15s var(--ease-soft) .4s}
+.room-bg::before{content:"";position:absolute;inset:0;opacity:.34;
+  background-image:radial-gradient(circle at 50% 42%,rgba(215,189,130,.20) 1.1px,transparent 1.9px),radial-gradient(circle at 50% 42%,rgba(215,189,130,.12) 1.1px,transparent 1.9px);
+  background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 44%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(90% 70% at 50% 44%,#000 30%,transparent 78%)}
+.room-glow{position:absolute;left:50%;top:42%;width:135vw;height:135vw;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(248,232,198,.17),rgba(215,189,130,.06) 42%,transparent 68%);
+  animation:roomBreath 9s ease-in-out infinite alternate}
+@keyframes roomBreath{from{opacity:.75}to{opacity:1}}
+.room-skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:31dvh;opacity:.88}
+#entry.s-push .room-bg{opacity:0}
+.cover-diyas{z-index:8}
+#entry.s-push .cover-diyas{opacity:0;transition:opacity .8s var(--ease-soft)}
+
+/* — the physical invitation on its pedestal — */
+.entry-room{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px 20px calc(16px + env(safe-area-inset-bottom,0px));
+  transition:transform 1.7s var(--ease-inout),opacity 1.1s var(--ease-soft) .5s}
+#entry.s-push .entry-room{transform:scale(1.1);opacity:0;pointer-events:none}
+.card-wrap{position:relative;order:1;filter:drop-shadow(0 30px 42px rgba(0,0,0,.55))}
+.inv-card{position:relative;width:min(79vw,296px);aspect-ratio:300/440;border-radius:10px;overflow:visible;
+  background:
+    radial-gradient(120% 60% at 50% 0%,rgba(248,232,198,.10),transparent 55%),
+    linear-gradient(155deg,#0D4636,#073B32 46%,#052A23 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(215,189,130,.55),
+    inset 0 0 0 5px rgba(7,59,50,.9),
+    inset 0 0 0 6px rgba(215,189,130,.38),
+    inset 0 2px 7px rgba(248,232,198,.16),
+    inset 0 -16px 30px rgba(0,0,0,.42)}
+.inv-card::before{content:"";position:absolute;inset:0;border-radius:10px;opacity:.16;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.74 0 0 0 0 0.51 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 24px;z-index:1}
+.card-om{font-family:"Tiro Devanagari Hindi",serif;font-size:15px;letter-spacing:.14em;color:var(--champagne)}
+.card-mono{width:94px;height:94px;margin-top:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)) drop-shadow(0 -1px 0 rgba(248,232,198,.22))}
+.card-names{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:29px;line-height:1.16;color:#F5F0E6;margin-top:13px}
+.card-names span{color:var(--champagne);font-size:.64em;vertical-align:.14em}
+.card-rule{display:flex;align-items:center;gap:8px;margin-top:13px;color:var(--champagne)}
+.card-rule i{width:38px;height:1px;background:linear-gradient(90deg,transparent,rgba(215,189,130,.85))}
+.card-rule i:last-child{background:linear-gradient(90deg,rgba(215,189,130,.85),transparent)}
+.card-rule b{font-size:7px}
+.card-date{font-family:"Jost",sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--champagne);margin-top:13px}
+.card-venue{font-family:"Jost",sans-serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;line-height:1.75;color:rgba(245,240,230,.62);margin-top:7px}
+/* the embossed seal, hidden beneath the knot until the ribbon releases */
+.card-seal{position:absolute;left:50%;top:50.45%;transform:translate(-50%,-50%) scale(.78);width:78px;height:78px;border-radius:50%;z-index:2;
+  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 36% 30%,#F8E8C6,#D7BD82 52%,#A88A53 88%,#8A6D3C);
+  box-shadow:0 7px 17px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,252,238,.85),inset 0 -4px 8px rgba(90,70,25,.55);
+  transition:opacity .9s var(--ease-soft),transform .9s var(--ease-soft)}
+.card-seal-ring{position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(122,98,52,.65);box-shadow:inset 0 1px 2px rgba(90,70,25,.5)}
+.card-seal-letters{font-family:"Cinzel",serif;font-weight:700;font-size:21px;letter-spacing:1px;color:#3D2E10;text-shadow:0 1px 1px rgba(255,248,220,.6)}
+.card-seal-letters em{font-style:normal;font-size:13px;vertical-align:.18em}
+#entry.s-seal .card-seal{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* pedestal */
+.card-pedestal{position:relative;order:2;width:min(90vw,344px);margin-top:-4px;display:flex;flex-direction:column;align-items:center}
+.card-pedestal::after{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:112%;height:26px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%)}
+.ped-top{display:block;width:100%;height:10px;border-radius:3px;
+  background:linear-gradient(90deg,#23281F,#4C4B40 30%,#6E6C5C 50%,#4C4B40 70%,#23281F);
+  box-shadow:0 1px 0 rgba(248,232,198,.28),0 3px 8px rgba(0,0,0,.45)}
+.ped-body{display:block;width:76%;height:26px;
+  background:linear-gradient(180deg,#1B201B,#0D120E);
+  clip-path:polygon(0 0,100% 0,91% 100%,9% 100%)}
+/* invitation-awaits text + the reliable button */
+.entry-awaits{order:3;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21.5px;color:rgba(245,240,230,.94);
+  margin-top:30px;text-shadow:0 2px 14px rgba(0,0,0,.55);transition:opacity .45s var(--ease-soft)}
+#open-btn{order:4;margin-top:15px;font-family:"Jost",sans-serif;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:#F8E8C6;background:linear-gradient(160deg,rgba(215,189,130,.17),rgba(215,189,130,.05));
+  border:1px solid rgba(215,189,130,.78);padding:15px 30px 14px;border-radius:999px;cursor:pointer;
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(248,232,198,.35);
+  transition:opacity .45s var(--ease-soft),transform .25s var(--ease-soft)}
+#open-btn:active{transform:scale(.97)}
+#entry.opened .entry-awaits,#entry.opened #open-btn{opacity:0;pointer-events:none}
+
+/* ================= THE SILK RIBBON (authored SVG geometry) ================= */
+.ribbon-svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;filter:drop-shadow(0 9px 11px rgba(0,0,0,.38))}
+.ribbon-svg g{transform-box:fill-box}
+.rb-knot{transition:transform .5s var(--ease-soft)}
+.rb-loop{transition:transform .5s var(--ease-soft)}
+.rb-loop--l{transform-origin:88% 88%;animation:ribbonSway 7.5s ease-in-out infinite alternate}
+.rb-loop--r{transform-origin:12% 88%;animation:ribbonSway 7.5s ease-in-out -3.7s infinite alternate}
+@keyframes ribbonSway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.rb-sheen{animation:sheenSlide 8.5s var(--ease-inout) infinite}
+@keyframes sheenSlide{0%{transform:translateX(0)}36%{transform:translateX(440px)}100%{transform:translateX(440px)}}
+/* tension: the knot tightens, loops draw in */
+#entry.opened .rb-loop{animation:none}
+#entry.s-tension .rb-knot{transform:scale(.92)}
+#entry.s-tension .rb-loop--l{transform:rotate(-2.5deg) scale(1.04)}
+#entry.s-tension .rb-loop--r{transform:rotate(2.5deg) scale(1.04)}
+#entry.s-tension .rb-tail--l{transform:translateY(-3px)}
+#entry.s-tension .rb-tail--r{transform:translateY(-3px)}
+.rb-tail{transition:transform .5s var(--ease-soft)}
+.rb-tail--l{transform-origin:85% 0}
+.rb-tail--r{transform-origin:15% 0}
+/* release: loops relax one before the other, tails slide away, knot shrinks last —
+   every piece physically travels; nothing fades in place */
+#entry.s-release .rb-loop--l{animation:rbLoopOutL 1.2s var(--ease-inout) .05s forwards}
+#entry.s-release .rb-loop--r{animation:rbLoopOutR 1.2s var(--ease-inout) .55s forwards}
+@keyframes rbLoopOutL{0%{transform:rotate(-2.5deg) scale(1.04);opacity:1}32%{transform:rotate(-7deg) translate(-5px,5px);opacity:1}100%{transform:rotate(-21deg) translate(-36px,44px);opacity:0}}
+@keyframes rbLoopOutR{0%{transform:rotate(2.5deg) scale(1.04);opacity:1}32%{transform:rotate(7deg) translate(5px,5px);opacity:1}100%{transform:rotate(21deg) translate(36px,44px);opacity:0}}
+#entry.s-release .rb-tail--l{animation:rbTailOutL 1s var(--ease-inout) .9s forwards}
+#entry.s-release .rb-tail--r{animation:rbTailOutR 1s var(--ease-inout) 1.05s forwards}
+@keyframes rbTailOutL{from{transform:translateY(-3px);opacity:1}to{transform:translate(-18px,56px) rotate(-7deg);opacity:0}}
+@keyframes rbTailOutR{from{transform:translateY(-3px);opacity:1}to{transform:translate(18px,56px) rotate(7deg);opacity:0}}
+#entry.s-release .rb-band--l{animation:rbBandOutL 1.3s var(--ease-inout) 1.2s forwards}
+#entry.s-release .rb-band--r{animation:rbBandOutR 1.3s var(--ease-inout) 1.2s forwards}
+.rb-band{transform-box:fill-box}
+@keyframes rbBandOutL{from{transform:none;opacity:1}to{transform:translate(-118%,10px);opacity:0}}
+@keyframes rbBandOutR{from{transform:none;opacity:1}to{transform:translate(118%,10px);opacity:0}}
+#entry.s-release .rb-knot{animation:rbKnotOut .7s var(--ease-inout) 1.4s forwards}
+@keyframes rbKnotOut{from{transform:scale(.92);opacity:1}to{transform:scale(.5) rotate(-9deg);opacity:0}}
+#entry.s-release .rb-sheen-g{opacity:0;transition:opacity .4s}
+
+/* ================= GATEWAY REVEAL — the ribbon becomes the pathway ================= */
+.stage-gateway{z-index:4;opacity:0;transition:opacity .7s var(--ease-soft)}
+#entry.s-gateway .stage-gateway{opacity:1}
+#entry.s-doors .stage-gateway{opacity:0;transition-duration:1.3s}
+.gw-glow{position:absolute;left:50%;top:54%;width:125vw;height:125vw;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(248,232,198,.17),transparent 62%);opacity:0;transition:opacity 1.5s var(--ease-soft)}
+#entry.s-gateway .gw-glow{opacity:1}
+.gateway-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);width:min(88vw,342px);height:auto;overflow:visible}
+.gw-path{fill:none;stroke:#D7BD82;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;
+  filter:drop-shadow(0 0 6px rgba(215,189,130,.55))}
+.gw-path--inner{stroke-width:1.3;opacity:.75}
+.gw-flow{fill:none;stroke:#F8E8C6;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;
+  filter:drop-shadow(0 0 8px rgba(248,232,198,.85))}
+.gw-dot{fill:#F8E8C6;opacity:0}
+#entry.s-gateway .gw-path{animation:gwDraw 1.5s var(--ease-inout) .1s forwards}
+#entry.s-gateway .gw-path--inner{animation:gwDraw 1.5s var(--ease-inout) .35s forwards}
+#entry.s-gateway .gw-flow{animation:gwDraw 1.35s var(--ease-inout) .55s forwards}
+#entry.s-gateway .gw-dot{animation:gwDot .6s ease .25s forwards}
+@keyframes gwDraw{to{stroke-dashoffset:0}}
+@keyframes gwDot{to{opacity:1}}
+
+/* ================= GOLDEN PATHWAY motif in the sections ================= */
+.pathway{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:2;margin:2px auto 10px;color:var(--gold)}
+.pathway i{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--hair))}
+.pathway i:last-child{background:linear-gradient(90deg,var(--hair),transparent)}
+.pathway b{font-size:8px;line-height:1}
+
+/* — light through the jaali, one quiet layer on two sections — */
+.jaali{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.5;
+  background-image:radial-gradient(circle at 50% 42%,rgba(168,138,83,.15) 1.1px,transparent 1.9px),radial-gradient(circle at 50% 42%,rgba(168,138,83,.09) 1.1px,transparent 1.9px);
+  background-size:30px 30px,30px 30px;background-position:0 0,15px 15px}
+#invitation .jaali{-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
+
+/* — hero date + scratch fallback line + countdown passed state — */
+.hero-date{font-family:"Jost",sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-top:11px}
+.scratch-dates{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-text);margin-top:16px;line-height:1.9}
+.cd-passed{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:#F8E8C6;margin-top:22px;line-height:1.55}
+.monogram--light{margin:20px auto 2px}
+
+/* — retired V15 ceremony selectors, neutralised (markup removed) — */
+#entry .door-rays,#entry .petal-burst,#entry .cover-motes{display:none!important}
+
+/* — short screens: the card composition still fits whole — */
+@media (max-height:740px){
+  .inv-card{width:min(70vw,254px)}
+  .card-mono{width:74px;height:74px;margin-top:10px}
+  .card-names{font-size:25px;margin-top:9px}
+  .card-face{padding:22px 20px}
+  .entry-awaits{margin-top:20px;font-size:19px}
+  #open-btn{margin-top:11px;padding:13px 26px 12px}
+  .card-seal{width:66px;height:66px}
+  .card-seal-letters{font-size:18px}
+}
+
+/* — reduced motion: fades only, every layer still reachable — */
+@media (prefers-reduced-motion:reduce){
+  .rb-loop,.rb-sheen,.room-glow,.jaali{animation:none!important}
+  .gw-path,.gw-flow{stroke-dashoffset:0}
+  .gw-dot{opacity:1}
+  .entry-room,.gate-wrap,.room-bg{transition-duration:.01s}
+}
+
+/* — visible focus, keyboard guests (directive §8) — */
+:focus-visible{outline:2px solid var(--antique);outline-offset:3px;border-radius:4px}
+#entry :focus-visible{outline-color:var(--champagne)}
