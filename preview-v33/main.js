@@ -424,7 +424,7 @@
       ctx.scale(dpr, dpr);
       var W = r.width, H = r.height;
       /* the foil is painted from a real crumpled-gold texture
-         (assets/foil-texture.webp) under a whisper of gradient
+         (../preview-v32/assets/foil-texture.webp) under a whisper of gradient
          for tonal unity; until the texture lands — or if it
          fails — the gradient alone carries the foil, and the
          texture repaints only while the foil is unscratched */
@@ -475,9 +475,9 @@
         ctx.fillText('✦  ✦  ✦', W / 2, H / 2 + 5);
       }
       texImg.onload = function () { texReady = true; if (!scratched && !done) paintFoil(); };
-      texImg.src = 'assets/foil-texture.webp';
+      texImg.src = '../preview-v32/assets/foil-texture.webp';
       lotusImg.onload = function () { lotusReady = true; if (!scratched && !done) paintFoil(); };
-      lotusImg.src = 'assets/lotus.webp';
+      lotusImg.src = '../preview-v32/assets/lotus.webp';
       paintFoil();
       /* sand grains: as the brush lifts the foil, grains of it
          shake loose on the layer above, coloured from the foil
@@ -663,7 +663,7 @@
       /* posters are manager-lazy in the motion path; here the
          framed films show their stills directly */
       if (routeVideo && routeVideo.dataset.poster) routeVideo.poster = routeVideo.dataset.poster;
-      blessVideo.poster = 'assets/bless-settled.webp';
+      blessVideo.poster = '../preview-v32/assets/bless-settled.webp';
     }
     function complete() {
       blessActive = false;
