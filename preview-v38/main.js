@@ -614,12 +614,13 @@
     var hint = document.getElementById('frieze-hint');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      if (reduced) return;   /* stillness is the reduced-motion reading */
-      var passed = btn.classList.toggle('passed');
+      var live = document.getElementById('baraat-live');
+      var lit = live && live.classList.toggle('lit');
       if (navigator.vibrate) navigator.vibrate(6);
-      if (hint) hint.textContent = passed
-        ? 'Tap again — it returns'
-        : 'Tap the frame — the procession passes';
+      btn.textContent = lit ? 'The Road Is Lit' : 'Welcome the Baraat';
+      if (hint) hint.textContent = lit
+        ? 'Nine lamps lit — the baraat is home'
+        : 'Tap — the lamps light their road home';
     });
   })();
 

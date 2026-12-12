@@ -92,6 +92,7 @@
     <svg class="brush-stroke" viewBox="0 0 300 22" aria-hidden="true"><path d="M4 14 C60 6 130 18 196 10 C238 5 272 12 296 8 C272 16 210 20 150 18 C92 16 34 19 4 14 Z" fill="#D7BD82" opacity=".9"/></svg>
     <div class="paint-rule"><i></i><b>◆</b><i></i></div>
     <p class="paint-sub">24 – 25 January 2027 · Lohagarh Fort Resort · Kukas, Jaipur</p>
+    <div class="welcome-diyas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="paint-cta"><span class="cta-ring" aria-hidden="true"></span>Touch &amp; Hold — the Painting Wakes</p>
   </div>
 
@@ -235,13 +236,17 @@
            the guest summons it: one tap and the baraat passes,
            once, slowly, across the panorama; the next tap sends
            it back. A procession's meaning is that it passes. -->
-      <button type="button" class="arrival-frame reveal" id="frieze-btn"
-              aria-label="The royal procession in miniature. Tap, and the procession passes.">
-        <img loading="lazy" decoding="async" class="arrival-frieze" src="../preview-v35/assets/frieze.webp" width="2200" height="570"
-             alt="The royal procession in miniature — two heralds with long trumpets, the caparisoned elephant, dhol players, the rider on his horse and the flower bearer">
-      </button>
-      <div class="dhol-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="frieze-hint" id="frieze-hint">Tap the frame — the procession passes</p>
+      <div class="baraat-live reveal" id="baraat-live">
+        <div class="baraat-arch" aria-hidden="true">
+          <img loading="lazy" decoding="async" class="baraat-pano" src="../preview-v35/assets/frieze.webp" width="2200" height="570"
+               alt="">
+          <div class="baraat-shade"></div>
+          <div class="baraat-trail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="baraat-caption">The baraat reaches the gate</p>
+        </div>
+        <button type="button" id="frieze-btn" class="btn solid">Welcome the Baraat</button>
+        <p class="frieze-hint" id="frieze-hint">Tap — the lamps light their road home</p>
+      </div>
       <p class="marginalia">Herald, elephant, horse and dhol — up the Shahi Road to Mukhya Dwar</p>
     </div>
   </section>
