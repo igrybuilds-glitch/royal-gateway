@@ -124,9 +124,9 @@ h2 em{font-style:italic;color:var(--gold)}
 <body class="locked">
 <div class="bg"></div>
 <div id="entry">
-  <div class="for">Ek khaas din, ek khaas insaan</div>
+  <div class="for">Happy Birthday</div>
   <h1>Dinu<em>.</em></h1>
-  <p>Kuch cheezein boli nahi jaati.<br>Isliye yeh banaya hai.</p>
+  
   <button class="ring" id="openBtn">Kholo</button>
 </div>
 <main>
@@ -134,48 +134,34 @@ h2 em{font-style:italic;color:var(--gold)}
     <div class="date reveal">13 December · Happy Birthday</div>
     <div class="frame reveal" id="frame"><div class="ph" id="ph"><img src="photos/dinu-1.jpg" alt="Dinu"></div></div>
     <h2 class="reveal">Best brother.<br><em>Bahut khaas.</em></h2>
-    <p class="sub reveal">Aaj ka din tumhara hai, Dinu. Neeche jo kuch hai, sab sirf tumhare liye hai.</p>
+    <div class="photo2 reveal" style="margin-top:36px"><img src="photos/dinu-2.jpg" alt="Dinu"></div>
     <div class="scrollcue reveal">Neeche<span></span></div>
   </section>
   <section id="cake">
-    <div class="label reveal">Pehle cake</div><div class="rule reveal"></div>
-    <h2 class="reveal">Ek wish maango,<br><em>candles bujhao.</em></h2>
+    <div class="label reveal">Cake</div><div class="rule reveal"></div>
+    <h2 class="reveal">Wish maango.<br><em>Candles bujhao.</em></h2>
     <div class="cakewrap reveal">
       <div class="candles" id="candles"></div>
       <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
       <div class="plate"></div>
     </div>
-    <p id="cakeMsg">Har candle par tap karo. Aakhri candle par apni wish maang lena.</p>
+    <p id="cakeMsg">Har candle par tap karo.</p>
     <button id="relight">Phir se jalao</button>
-  </section>
-  <section id="letter">
-    <div class="label reveal">Ek khat</div><div class="rule reveal"></div>
-    <h2 class="reveal">Jo kabhi<br><em>bola nahi.</em></h2>
-    <div class="photo2 reveal"><img src="photos/dinu-2.jpg" alt="Dinu"></div>
-    <div class="lines">
-      <button class="line">Dinu, kuch rishte khoon se bante hain. Kuch dil se. Tum dono se bane ho.</button>
-      <button class="line">Zindagi mein log aate hain, jaate hain. Tum hamesha khade rahe — bina bole, bina jataye.</button>
-      <button class="line">Agar mujhe phir se chunna pade, <em>tab bhi tumhe hi chunta.</em> Har baar.</button>
-      <button class="line">Tum sirf bhai nahi ho. Tum meri taakat ho, mera garv ho.</button>
-      <button class="line">Happy birthday. Bas itna hi kehna tha — <em>tum bahut khaas ho.</em></button>
-    </div>
-    <p class="hint" id="lineHint">Har line par tap karke padho</p>
-    <div class="sign" id="sign">— Tumhara bhai, Manmohan</div>
   </section>
   <section id="duaa">
     <div class="label reveal">Duaayein</div><div class="rule reveal"></div>
-    <h2 class="reveal">Har saal ke liye,<br><em>yeh chaar.</em></h2>
+    <h2 class="reveal"><em>Duaayein.</em></h2>
     <div class="cards">
-      <button class="card reveal"><span class="t">Sehat <i>+</i></span><span class="b">Tum hamesha sehatmand raho. Bimari tumse door rahe, aur tumhari muskurahat kabhi kam na ho.</span></button>
-      <button class="card reveal"><span class="t">Kamyabi <i>+</i></span><span class="b">Jo sapna dekho, woh poora ho. Mehnat tumhari hai, dua meri — manzil pakki hai.</span></button>
-      <button class="card reveal"><span class="t">Sukoon <i>+</i></span><span class="b">Dil mein sukoon rahe, chahe duniya kitni bhi tez bhaage. Tum apni raah par shaanti se chalo.</span></button>
-      <button class="card reveal"><span class="t">Hum saath <i>+</i></span><span class="b">Hum hamesha saath rahein. Har khushi mein, har mushkil mein — bhai bhai ke saath.</span></button>
+      <button class="card reveal"><span class="t">Sehat <i>+</i></span><span class="b">Hamesha sehatmand raho.</span></button>
+      <button class="card reveal"><span class="t">Kamyabi <i>+</i></span><span class="b">Har sapna poora ho.</span></button>
+      <button class="card reveal"><span class="t">Sukoon <i>+</i></span><span class="b">Dil mein hamesha sukoon rahe.</span></button>
+      <button class="card reveal"><span class="t">Hum saath <i>+</i></span><span class="b">Hum hamesha saath rahein.</span></button>
     </div>
   </section>
   <section id="finale">
-    <div class="label reveal">Aakhri baat</div><div class="rule reveal"></div>
+    <div class="label reveal">Dinu</div><div class="rule reveal"></div>
     <div class="big reveal">Happy Birthday,<br><em>Dinu.</em></div>
-    <p class="reveal">Button ko dabaa kar rakho — aur apni wish ko roshni ban jaane do.</p>
+    
     <button id="holdBtn"><span id="holdFill"></span><span class="txt">Dabaa kar<br>rakho</span></button>
     <div class="end" id="endLine">Best brother. Bahut khaas. Hamesha.</div>
   </section>
@@ -218,14 +204,14 @@ for(let i=0;i<5;i++){
     b.classList.add('out');lit--;vib(30);
     const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+8,10);
     if(lit>0)$('#cakeMsg').textContent=wishes[4-lit]+' Aur '+lit+' candle baaki.';
-    else{$('#cakeMsg').innerHTML='Wish maang li?<br>Ab woh poori hogi. Happy birthday, Dinu.';
+    else{$('#cakeMsg').innerHTML='Happy birthday, Dinu.';
       $('#relight').classList.add('show');sparks(innerWidth/2,innerHeight*.42,40);vib([40,60,40]);}
   });
   cw.appendChild(b);
 }
 $('#relight').addEventListener('click',()=>{
   $$('.candle').forEach(c=>c.classList.remove('out'));lit=5;
-  $('#cakeMsg').textContent='Phir se. Ek aur wish, ek aur saal.';
+  $('#cakeMsg').textContent='Ek aur wish.';
   $('#relight').classList.remove('show');
 });
 let read=0;const lines=$$('.line');
