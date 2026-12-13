@@ -308,7 +308,7 @@ if(!reduced){
   $$('.card').forEach(c=>c.addEventListener('click',e=>{if(c.classList.contains('open'))sparks(e.clientX,e.clientY,14)}));
   // hero gentle auto-tilt when idle (phone-friendly)
   let idle=0;setInterval(()=>{if(document.hidden)return;idle+=.55;
-    if(!frame.matches(':hover'))ph.style.transform='rotateY('+(Math.sin(idle)*4.5)+'deg) rotateX('+(Math.cos(idle*.8)*3)+'deg)';},90);
+    if(!frame.matches(':hover'))ph.style.transform='rotateY('+(Math.sin(idle)*2.2)+'deg) rotateX('+(Math.cos(idle*.8)*1.6)+'deg)';},90);
 }
 </script>
 </body>
