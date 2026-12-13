@@ -2181,3 +2181,17 @@ body{background:#031D19}
 #scratch .scratch-plaque{box-shadow:0 26px 60px rgba(2,10,36,.55),0 0 44px rgba(248,201,107,.30)}
 .v47-paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.v47-lake *,.v47-living *{animation:none!important}}
+/* V47 fix pass: contrast + living visibility */
+#entry .v42-cover{z-index:5}
+#entry .v47-water{height:17%}
+#entry .v47-diya{bottom:22%}
+#entry .v42-venue{color:#FFF3D6!important;text-shadow:0 2px 14px rgba(0,0,0,.95)}
+#hero .inner{background:rgba(250,245,231,.70)}
+#hero .hero-venue,#hero .hero-date{color:#173F3C!important;font-weight:700}
+#hero .hero-story{color:#8A5A12!important}
+#hero .eyebrow{color:#7A5A1E!important;font-weight:700}
+#hero .marginalia{color:#4A3B22!important}
+#scratch .veil-light{background:linear-gradient(180deg,rgba(16,24,80,.48),rgba(30,26,90,.26) 46%,rgba(6,34,48,.62))!important}
+#scratch .scratch-plaque{max-width:302px;margin-left:auto;margin-right:auto}
+#scratch .v47-petal{width:19px;height:24px}
+#scratch .v47-star{width:5px;height:5px}
