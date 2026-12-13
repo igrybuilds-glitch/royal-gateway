@@ -153,49 +153,85 @@ h2,.label{text-shadow:0 0 22px rgba(215,189,130,.22)}
 .trail{position:fixed;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#d7bd82);pointer-events:none;z-index:25;box-shadow:0 0 12px rgba(215,189,130,.9)}
 @media (prefers-reduced-motion:reduce){.aurora{display:none}#progress{display:none}}
 
+@media (min-width:900px){section{max-width:640px;padding:88px 40px}#entry h1{font-size:104px}.frame{width:380px}#letter .photo2{width:340px}}
+
+/* HERO LIVING SCENE — animated background behind section 2 */
+#hero{position:relative;overflow:hidden;max-width:none;width:100%}
+#hero>*:not(.scene){position:relative;z-index:2}
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0d1638 0%,#1a2450 38%,#3a2f55 68%,#6b4a3a 100%)}
+.scene .sun{position:absolute;left:50%;bottom:16%;width:340px;height:340px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.95) 0%,rgba(244,201,93,.55) 32%,rgba(215,140,80,.18) 58%,transparent 72%);animation:sunBreathe 7s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes sunBreathe{from{transform:translateX(-50%) translateY(14px) scale(.96);opacity:.82}to{transform:translateX(-50%) translateY(-16px) scale(1.06);opacity:1}}
+.scene .rays{position:absolute;left:50%;bottom:8%;width:900px;height:900px;transform:translateX(-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,230,170,.07) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 62%);mask:radial-gradient(circle,#000 0%,transparent 62%);animation:raysSpin 70s linear infinite;will-change:transform}
+@keyframes raysSpin{to{transform:translateX(-50%) rotate(360deg)}}
+.scene .cloud{position:absolute;width:340px;height:90px;border-radius:50%;filter:blur(18px);opacity:.5;will-change:transform}
+.scene .cloud.c1{top:12%;left:-12%;background:radial-gradient(ellipse,rgba(190,200,255,.55),transparent 70%);animation:cloudDrift 34s ease-in-out infinite alternate}
+.scene .cloud.c2{top:26%;right:-14%;width:420px;background:radial-gradient(ellipse,rgba(255,214,170,.45),transparent 70%);animation:cloudDrift2 44s ease-in-out infinite alternate}
+.scene .cloud.c3{top:52%;left:-18%;width:460px;background:radial-gradient(ellipse,rgba(215,189,130,.34),transparent 70%);animation:cloudDrift 52s ease-in-out infinite alternate-reverse}
+@keyframes cloudDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(120px,18px,0)}}
+@keyframes cloudDrift2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-140px,-14px,0)}}
+.scene .hills{position:absolute;left:0;right:0;bottom:-4px;width:100%;height:34%;animation:hillsSway 12s ease-in-out infinite alternate;will-change:transform}
+@keyframes hillsSway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.scene .mist{position:absolute;left:-20%;right:-20%;bottom:12%;height:120px;background:linear-gradient(180deg,transparent,rgba(245,239,227,.14),transparent);filter:blur(8px);animation:mistMove 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes mistMove{from{transform:translate3d(-40px,0,0);opacity:.55}to{transform:translate3d(40px,-10px,0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 </style>
 </head>
 <body class="locked">
 <div class="bg"></div>
 <div id="entry">
-  <div class="for">Happy Birthday</div>
+  <div class="for">Ek khaas din, ek khaas insaan</div>
   <h1>Dinu<em>.</em></h1>
-  
+  <p>Kuch cheezein boli nahi jaati.<br>Isliye yeh banaya hai.</p>
   <button class="ring" id="openBtn">Kholo</button>
 </div>
 <main>
   <section id="hero">
+    <div class="scene" aria-hidden="true"><div class="sun"></div><div class="rays"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="mist"></div><svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0,220 C240,120 420,260 720,180 C1020,100 1200,240 1440,160 L1440,320 L0,320 Z" fill="rgba(10,14,34,.72)"/><path d="M0,270 C260,190 520,300 820,230 C1100,165 1280,280 1440,225 L1440,320 L0,320 Z" fill="rgba(7,10,26,.92)"/></svg></div>
     <div class="date reveal">13 December · Happy Birthday</div>
     <div class="frame reveal" id="frame"><div class="ph" id="ph"><img src="photos/dinu-1.jpg" alt="Dinu"></div></div>
     <h2 class="reveal">Best brother.<br><em>Bahut khaas.</em></h2>
-    <div class="photo2 reveal" style="margin-top:36px"><img src="photos/dinu-2.jpg" alt="Dinu"></div>
+    <p class="sub reveal">Aaj ka din tumhara hai, Dinu. Neeche jo kuch hai, sab sirf tumhare liye hai.</p>
     <div class="scrollcue reveal">Neeche<span></span></div>
   </section>
   <section id="cake">
-    <div class="label reveal">Cake</div><div class="rule reveal"></div>
-    <h2 class="reveal">Wish maango.<br><em>Candles bujhao.</em></h2>
+    <div class="label reveal">Pehle cake</div><div class="rule reveal"></div>
+    <h2 class="reveal">Ek wish maango,<br><em>candles bujhao.</em></h2>
     <div class="cakewrap reveal">
       <div class="candles" id="candles"></div>
       <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
       <div class="plate"></div>
     </div>
-    <p id="cakeMsg">Har candle par tap karo.</p>
+    <p id="cakeMsg">Har candle par tap karo. Aakhri candle par apni wish maang lena.</p>
     <button id="relight">Phir se jalao</button>
+  </section>
+  <section id="letter">
+    <div class="label reveal">Ek khat</div><div class="rule reveal"></div>
+    <h2 class="reveal">Jo kabhi<br><em>bola nahi.</em></h2>
+    <div class="photo2 reveal"><img src="photos/dinu-2.jpg" alt="Dinu"></div>
+    <div class="lines">
+      <button class="line">Dinu, kuch rishte khoon se bante hain. Kuch dil se. Tum dono se bane ho.</button>
+      <button class="line">Zindagi mein log aate hain, jaate hain. Tum hamesha khade rahe — bina bole, bina jataye.</button>
+      <button class="line">Agar mujhe phir se chunna pade, <em>tab bhi tumhe hi chunta.</em> Har baar.</button>
+      <button class="line">Tum sirf bhai nahi ho. Tum meri taakat ho, mera garv ho.</button>
+      <button class="line">Happy birthday. Bas itna hi kehna tha — <em>tum bahut khaas ho.</em></button>
+    </div>
+    <p class="hint" id="lineHint">Har line par tap karke padho</p>
+    <div class="sign" id="sign">— Tumhara bhai, Manmohan</div>
   </section>
   <section id="duaa">
     <div class="label reveal">Duaayein</div><div class="rule reveal"></div>
-    <h2 class="reveal"><em>Duaayein.</em></h2>
+    <h2 class="reveal">Har saal ke liye,<br><em>yeh chaar.</em></h2>
     <div class="cards">
-      <button class="card reveal"><span class="t">Sehat <i>+</i></span><span class="b">Hamesha sehatmand raho.</span></button>
-      <button class="card reveal"><span class="t">Kamyabi <i>+</i></span><span class="b">Har sapna poora ho.</span></button>
-      <button class="card reveal"><span class="t">Sukoon <i>+</i></span><span class="b">Dil mein hamesha sukoon rahe.</span></button>
-      <button class="card reveal"><span class="t">Hum saath <i>+</i></span><span class="b">Hum hamesha saath rahein.</span></button>
+      <button class="card reveal"><span class="t">Sehat <i>+</i></span><span class="b">Tum hamesha sehatmand raho. Bimari tumse door rahe, aur tumhari muskurahat kabhi kam na ho.</span></button>
+      <button class="card reveal"><span class="t">Kamyabi <i>+</i></span><span class="b">Jo sapna dekho, woh poora ho. Mehnat tumhari hai, dua meri — manzil pakki hai.</span></button>
+      <button class="card reveal"><span class="t">Sukoon <i>+</i></span><span class="b">Dil mein sukoon rahe, chahe duniya kitni bhi tez bhaage. Tum apni raah par shaanti se chalo.</span></button>
+      <button class="card reveal"><span class="t">Hum saath <i>+</i></span><span class="b">Hum hamesha saath rahein. Har khushi mein, har mushkil mein — bhai bhai ke saath.</span></button>
     </div>
   </section>
   <section id="finale">
-    <div class="label reveal">Dinu</div><div class="rule reveal"></div>
+    <div class="label reveal">Aakhri baat</div><div class="rule reveal"></div>
     <div class="big reveal">Happy Birthday,<br><em>Dinu.</em></div>
-    
+    <p class="reveal">Button ko dabaa kar rakho — aur apni wish ko roshni ban jaane do.</p>
     <button id="holdBtn"><span id="holdFill"></span><span class="txt">Dabaa kar<br>rakho</span></button>
     <div class="end" id="endLine">Best brother. Bahut khaas. Hamesha.</div>
   </section>
@@ -238,14 +274,14 @@ for(let i=0;i<5;i++){
     b.classList.add('out');lit--;vib(30);
     const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+8,10);
     if(lit>0)$('#cakeMsg').textContent=wishes[4-lit]+' Aur '+lit+' candle baaki.';
-    else{$('#cakeMsg').innerHTML='Happy birthday, Dinu.';
+    else{$('#cakeMsg').innerHTML='Wish maang li?<br>Ab woh poori hogi. Happy birthday, Dinu.';
       $('#relight').classList.add('show');sparks(innerWidth/2,innerHeight*.42,40);vib([40,60,40]);}
   });
   cw.appendChild(b);
 }
 $('#relight').addEventListener('click',()=>{
   $$('.candle').forEach(c=>c.classList.remove('out'));lit=5;
-  $('#cakeMsg').textContent='Ek aur wish.';
+  $('#cakeMsg').textContent='Phir se. Ek aur wish, ek aur saal.';
   $('#relight').classList.remove('show');
 });
 let read=0;const lines=$$('.line');
