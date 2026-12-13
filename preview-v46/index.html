@@ -758,5 +758,12 @@ var e=document.getElementById('entry');if(e)e.addEventListener('pointerdown',fun
 #scratch .inner{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){#scratch .scene-video,#scratch::after{animation:none}}
 </style>
+
+<script id="v46-second-video">
+(function(){var sec=document.getElementById('scratch');if(!sec)return;var v=sec.querySelector('.scene-video');if(!v)return;
+function wake(){if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.load()}var pr=v.play();if(pr)pr.catch(function(){})}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)wake();else v.pause()})},{threshold:.12}).observe(sec)}else wake();
+})();
+</script>
 </body>
 </html>
