@@ -727,5 +727,20 @@ document.addEventListener('visibilitychange',function(){run=!document.hidden});
 var e=document.getElementById('entry');if(e)e.addEventListener('pointerdown',function(){burst=46;var f=document.getElementById('v46-flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')},{once:false});
 })();
 </script>
+
+<style id="v46-desktop">
+@media(min-width:900px){
+ html{background:#031d19}
+ body{background:#031d19!important}
+ body::before{content:"";position:fixed;inset:-40px;z-index:0;background:url(../preview-v35/assets/painting.webp) center/cover no-repeat;filter:blur(28px) brightness(.45) saturate(1.15);transform:scale(1.08)}
+ body::after{content:"MANUJ  ✦  ANGEL";position:fixed;top:50%;left:4vw;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;letter-spacing:.55em;font-family:Cinzel,serif;font-size:13px;color:rgba(215,189,130,.55);z-index:1}
+ #page{position:relative;z-index:2;max-width:600px!important;margin:0 auto;box-shadow:0 0 0 1px rgba(215,189,130,.45),0 0 90px rgba(0,0,0,.75),0 0 160px rgba(7,59,50,.8)}
+ #entry{left:50%!important;right:auto!important;width:600px!important;max-width:600px!important;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(215,189,130,.5),0 0 110px rgba(0,0,0,.85)}
+ .section .inner{max-width:540px}
+ #thread{left:calc(50% - 300px)!important}
+ #v46-sparks{z-index:61}
+}
+@media(min-width:1500px){#page,#entry{max-width:640px!important}#entry{width:640px!important}}
+</style>
 </body>
 </html>
