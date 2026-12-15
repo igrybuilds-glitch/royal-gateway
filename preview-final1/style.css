@@ -933,3 +933,60 @@ html.js .reveal.revealed>*:nth-child(2){transition-delay:.15s}html.js .reveal.re
 @media (prefers-reduced-motion:reduce){.entry-logo-shine,.logo-shine{animation:none}html.js .reveal>*{opacity:1;transform:none;transition:none}}
 .entry-logo-wrap{top:3%;width:min(34vw,140px)}
 .paint-top{top:19%!important}
+
+/* ═══ REA5 (16 Dec, local candidate) — verified-defect fixes only ═══
+   Pass3 visual: entry logo grand + halo, hero venue un-clipped,
+   sangeet single heading + dusk film, closing arch filled.
+   Pass4 motion: no fullscreen light-breath repaint, logo halo is
+   opacity-only (no animated filter), blessings swing stilled,
+   foil sheen rationed. Film inside painting stays the only life. */
+.paint-top{top:calc(20px + env(safe-area-inset-top))!important}
+.entry-logo-wrap{top:10.5%;width:min(46vw,196px);overflow:visible;border-radius:0}
+.entry-logo-wrap::before{content:"";position:absolute;inset:-16%;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(248,232,198,.85),rgba(215,189,130,.38) 55%,rgba(215,189,130,0) 72%);
+  animation:logoHalo 4.6s ease-in-out infinite}
+@keyframes logoHalo{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+.entry-logo-shine{animation:logoBreathe 4.6s ease-in-out infinite;filter:drop-shadow(0 4px 14px rgba(122,85,20,.35))}
+@keyframes logoBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+#hero .inner{background:radial-gradient(125% 110% at 50% 42%,rgba(255,253,248,.66),rgba(250,246,238,.44) 62%,rgba(250,246,238,.16) 88%,rgba(250,246,238,.03))}
+.hero-venue{font-size:clamp(11px,3.4vw,15px);letter-spacing:.10em}
+.event-poetic{font-size:clamp(30px,8.6vw,42px)}
+.event-where{display:inline-block;padding:6px 16px;border-radius:999px;background:rgba(250,246,238,.66);box-shadow:0 4px 18px rgba(87,58,10,.14)}
+.on-scene.deep .event-where{background:rgba(6,29,25,.55);box-shadow:none}
+#sangeet .on-scene::before{background:radial-gradient(88% 76% at 50% 46%,rgba(250,246,238,.86),rgba(250,246,238,.48) 48%,rgba(250,246,238,0) 74%)}
+#countdown .inner{background:radial-gradient(105% 92% at 50% 40%,rgba(6,43,38,.52),rgba(6,43,38,.26) 58%,rgba(6,43,38,0) 82%);border-radius:36px;padding-left:10px;padding-right:10px}
+#countdown .eyebrow{color:#F8E8C6;text-shadow:0 1px 12px rgba(0,0,0,.65)}
+.closing-arch{width:min(64vw,258px);padding:10px 6px 2px}
+.closing-logo{width:138%;max-width:none;margin-left:-19%}
+.scene-pin::after{animation:none;opacity:.5}
+.seated-swing{animation:none}
+.foil-sheen{animation-iteration-count:3}
+.scratch-plaque.done .foil-sheen{display:none}
+.scratch-logo{width:132px}
+html.js .reveal>*{filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.entry-logo-wrap::before,.entry-logo-shine{animation:none}}
+/* REA5b eyeball: logo source has wide transparent padding — scale
+   the mark itself up inside its wrap/arch; countdown wash edgeless */
+.entry-logo-wrap{top:8%}
+.entry-logo-shine{width:142%;max-width:none;margin-left:-21%;margin-top:-14%}
+.closing-logo{width:162%;margin-left:-31%}
+.closing-arch{padding-top:2px}
+#countdown .inner{background:radial-gradient(100% 88% at 50% 38%,rgba(6,43,38,.44),rgba(6,43,38,.18) 55%,rgba(6,43,38,0) 78%);border-radius:0}
+/* REA5c eyeball: halo softer, arch bottom tightened, wash fainter */
+.entry-logo-wrap::before{inset:-7%;background:radial-gradient(circle,rgba(248,232,198,.50),rgba(215,189,130,.20) 55%,rgba(215,189,130,0) 72%)}
+.closing-logo{margin-bottom:-15%}
+#countdown .inner{background:radial-gradient(96% 84% at 50% 36%,rgba(6,43,38,.32),rgba(6,43,38,.12) 55%,rgba(6,43,38,0) 76%)}
+
+/* FINALFIX1 — Garvitisha technique, no stutter, scratch works */
+.scene-video{animation:none!important;filter:none!important;will-change:auto;transform:translateZ(0)}
+.scene-pin::after{animation:none!important;opacity:.5}
+.veil-light{background:linear-gradient(180deg,rgba(250,246,238,.26),rgba(250,246,238,.06) 30%,rgba(250,246,238,.04) 55%,rgba(250,246,238,.10) 78%,rgba(250,246,238,.30))}
+.veil-hero{background:radial-gradient(95% 58% at 50% 42%,rgba(250,246,238,.42),rgba(250,246,238,.10) 58%,rgba(250,246,238,0) 82%),linear-gradient(180deg,rgba(250,246,238,.06),transparent 42%,transparent 72%,rgba(250,246,238,.18))}
+.veil-deep{background:linear-gradient(180deg,rgba(6,43,38,.42),rgba(6,43,38,.24) 50%,rgba(6,43,38,.48))}
+#scratch-plaque{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#foil{touch-action:none;z-index:2}
+#grains,.foil-sheen{pointer-events:none!important}
+html.js .reveal>*{filter:blur(4px)}
+.entry-logo-wrap::before{opacity:.55}
+#scratch-plaque.done #foil{opacity:0!important;pointer-events:none!important;transition:opacity .9s ease}
+#scratch-plaque.done .foil-sheen{display:none!important}

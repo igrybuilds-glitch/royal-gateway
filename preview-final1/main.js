@@ -96,6 +96,13 @@
         if (e.intersectionRatio > 0 && e.target.dataset.poster && !e.target.getAttribute('poster')) {
           e.target.poster = e.target.dataset.poster;
         }
+        /* REA5: warm the approaching film's bytes (poster already
+           up) so the single decoder never waits on the network at
+           the seam; only the winner ever plays. */
+        if (e.intersectionRatio > 0 && document.body.classList.contains('entered')) {
+          e.target.preload = 'auto';
+          ensureSrc(e.target);
+        }
       });
       manageAll();
     }, { rootMargin: '30% 0px 30% 0px', threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
@@ -219,13 +226,13 @@
     if (finished || handedOff) return;
     handedOff = true;
     add('s-meet');
-    later(2400, veilFinish);
+    later(1200, veilFinish);
   }
   function ignite(x, y) {
-    if (started || finished || !ready) return;
+    if (finished || !ready) return; if (started) { veilFinish(); return; }
     started = true;
     entry.classList.add('opened');
-    if (navigator.vibrate) navigator.vibrate(10);
+    if (navigator.vibrate) { try{navigator.vibrate(10);}catch(err){} }
     if (reduced) {
       /* no film, no iris: the painting itself holds while the
          names settle over it, then the veil hands over */
@@ -260,7 +267,7 @@
     later(300, function () {
       if (finished) return;
       if (wakeFilm) {
-        var p = wakeFilm.play();
+        try{wakeFilm.playbackRate=1.25;}catch(e){} var p = wakeFilm.play();
         if (p && p.catch) p.catch(function () { later(700, arrivalHandoff); });
       } else {
         later(700, arrivalHandoff);
@@ -269,8 +276,8 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { iris.classList.add('open'); });
     });
-    later(9800, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
-    later(16000, finish);          /* watchdog: never stalls */
+    later(7500, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
+    later(11000, finish);          /* watchdog: never stalls */
   }
   if (wakeFilm) {
     wakeFilm.addEventListener('ended', arrivalHandoff);
@@ -468,7 +475,7 @@
         for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
       }
       function stamp(x, y) {
-        var rad = Math.max(22, W * 0.085);
+        var rad = Math.max(30, W * 0.11);
         var grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
         grad.addColorStop(0, 'rgba(0,0,0,1)');
         grad.addColorStop(.7, 'rgba(0,0,0,.85)');
@@ -489,14 +496,14 @@
           }
         scratched = true;
         spawnGrains(x, y);
-        if (total && hit / total >= 0.45) complete();
+        if (total && hit / total >= 0.35) complete();
       }
       function pos(e) {
         var b = canvas.getBoundingClientRect();
         return { x: e.clientX - b.left, y: e.clientY - b.top };
       }
       canvas.addEventListener('pointerdown', function (e) {
-        if (done) return;
+        e.preventDefault(); if (done) return;
         drawing = true;
         canvas.setPointerCapture(e.pointerId);
         var p = pos(e); lastP = p; stamp(p.x, p.y);
@@ -507,7 +514,7 @@
         if (lastP) stampLine(lastP.x, lastP.y, p.x, p.y); else stamp(p.x, p.y);
         lastP = p;
         var now = Date.now();
-        if (navigator.vibrate && now - lastVibe > 90) { navigator.vibrate(6); lastVibe = now; }
+        if (navigator.vibrate && now - lastVibe > 90) { try{navigator.vibrate(6);}catch(err){} lastVibe = now; }
       });
       ['pointerup', 'pointercancel'].forEach(function (t) {
         canvas.addEventListener(t, function () { drawing = false; lastP = null; });
@@ -517,7 +524,7 @@
       var sio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { build(); sio.disconnect(); } });
       }, { rootMargin: '60% 0px 60% 0px' });
-      sio.observe(plaque);
+      sio.observe(plaque); var _st=setInterval(function(){if(document.body.classList.contains('entered')){build();clearInterval(_st);}},400); plaque.addEventListener('pointerdown',function(){build();},{once:true});
     } else { build(); }
   })();
 
