@@ -858,3 +858,64 @@ main section:not(.in-view) .scene-pin::after{animation-play-state:paused}
 html.js:not(.fonts-ready) .reveal{transition:none}
 .scratch-plaque{width:min(80vw,340px)}
 .scratch-dates{display:inline-block;padding:8px 20px;border-radius:18px;background:rgba(250,246,238,.86);box-shadow:0 10px 26px rgba(6,43,38,.18)}
+
+/* ════════════════ FINAL4 — ending redesign (Manmohan verdict:
+   end downgrade, not Garvitisha-level). Root cause: countdown
+   section was taller than the screen, so logo/foot/seal fell
+   off the living painting onto flat beige ground, and the old
+   M&A seal duplicated the client AM logo. Fix: countdown fits
+   ONE screen (pendulum plaques), closing is its own grand
+   living-painting slide with AM logo arch reveal. Static paint
+   + transform/opacity only; one film per slide, IO-gated. */
+/* countdown: one screen, deep ground never beige */
+#countdown{background:linear-gradient(180deg,#3A2A1A,#062B26 78%,#031D19);padding-bottom:56px}
+#countdown .inner{padding-top:clamp(72px,11vh,104px)}
+#countdown .tiles{margin-top:44px}
+.cd-forever{font-size:clamp(58px,15.5vw,80px)}
+.cd-date{white-space:nowrap;font-size:clamp(11px,3.2vw,14px);letter-spacing:.06em;margin-top:26px}
+.cd-cue{margin-top:34px;color:var(--champagne)}
+/* pendulum settle on reveal, then gentle sway (REA apply #10) */
+html.js #countdown.reveal .tile{animation:none}
+html.js #countdown .inner.revealed .tile,html.js #countdown.revealed .tile{animation:plaqueSettle 2.6s var(--ease-soft) both,plaqueSway 5.8s ease-in-out 2.6s infinite alternate}
+@keyframes plaqueSettle{0%{transform:rotate(-7deg)}38%{transform:rotate(4.5deg)}62%{transform:rotate(-2.4deg)}82%{transform:rotate(1.2deg)}100%{transform:rotate(0)}}
+.tile:nth-child(2){animation-delay:.12s,.12s}.tile:nth-child(3){animation-delay:.24s,.24s}.tile:nth-child(4){animation-delay:.36s,.36s}
+/* closing: grand arch reveal over night painting */
+#closing{background:#031D19;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#closing .inner{padding-top:clamp(72px,11vh,104px)}
+#closing{--bleed:rgba(6,43,38,.9)}
+.veil-closing{background:radial-gradient(92% 58% at 50% 40%,rgba(3,29,25,.28),rgba(3,29,25,.62) 72%,rgba(3,29,25,.86)),linear-gradient(180deg,rgba(3,29,25,.55),transparent 34%,transparent 62%,rgba(3,29,25,.82))}
+.closing-arch{position:relative;width:min(72vw,300px);margin:30px auto 0;padding:26px 22px 18px;
+  border-radius:170px 170px 22px 22px;
+  background:radial-gradient(105% 88% at 50% 34%,rgba(255,253,248,.96),rgba(247,236,203,.92) 62%,rgba(233,216,166,.88));
+  border:1px solid rgba(215,189,130,.85);
+  box-shadow:0 34px 80px rgba(0,0,0,.5),0 0 90px rgba(215,189,130,.28),inset 0 0 0 6px rgba(255,253,248,.5),inset 0 0 0 7px rgba(168,138,83,.4)}
+.closing-arch::before{content:"◆";position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:#E9D8A6;font-size:17px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+html.js #closing .closing-arch{opacity:0;transform:translateY(26px) scale(.965);transition:opacity 1.2s var(--ease-soft) .25s,transform 1.2s var(--ease-soft) .25s}
+html.js #closing .inner.revealed .closing-arch{opacity:1;transform:none}
+.closing-logo{width:min(56vw,238px)}
+#closing .closing-names{margin-top:30px;font-size:clamp(46px,12vw,58px);background:none;padding:0}
+.closing-warm{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(21px,5.8vw,25px);line-height:1.55;color:rgba(248,239,218,.94);margin-top:16px;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+#closing .foot-repeat{margin-top:36px;padding:22px 12px 20px;border:1px solid rgba(215,189,130,.42);border-radius:18px;background:radial-gradient(115% 130% at 50% 38%,rgba(6,43,38,.66),rgba(3,29,25,.52) 72%,rgba(3,29,25,.34))}
+#closing .foot-line{margin-top:9px}
+#closing .foot-line:first-child{margin-top:0;color:var(--champagne);letter-spacing:.26em}
+#closing #relive{margin-top:30px}
+/* blessings + RSVP: kill dead empty card space */
+.blessings-card{padding:clamp(30px,7vw,42px) clamp(20px,6vw,40px)}
+#blessings .inner{padding-top:clamp(64px,10vh,96px)}
+.seated{margin-top:34px}
+#rsvp .inner{padding-top:clamp(64px,10vh,96px)}
+#rsvp .panel{padding:clamp(30px,7vw,42px) 24px 34px}
+.rsvp-name{margin-top:20px}
+/* hero panel: softer, painting breathes (was boxy) */
+#hero .inner{border-color:rgba(168,138,83,.16);box-shadow:0 24px 60px rgba(6,43,38,.14),inset 0 0 0 5px rgba(255,253,248,.22),inset 0 0 0 6px rgba(168,138,83,.12);
+  background:radial-gradient(125% 110% at 50% 42%,rgba(255,253,248,.80),rgba(250,246,238,.58) 62%,rgba(250,246,238,.24) 88%,rgba(250,246,238,.06))}
+/* couple head: clear of painted sign, readable */
+#couple .inner{padding-top:clamp(72px,11vh,104px)}
+#couple .folio-head{background:radial-gradient(95% 110% at 50% 42%,rgba(6,43,38,.62),rgba(6,43,38,0) 80%)}
+@media (prefers-reduced-motion:reduce){html.js #closing .closing-arch{opacity:1;transform:none;transition:none}.tile{animation:none!important}}
+/* FINAL4b eyeball: logo fills arch, countdown cue on-screen */
+.closing-arch{width:min(66vw,268px);padding:14px 10px 6px}
+.closing-logo{width:124%;max-width:none;margin-left:-12%}
+#countdown .inner{padding-top:clamp(56px,8vh,84px)}
+#countdown .tiles{margin-top:38px}
+.cd-cue{margin-top:26px}
