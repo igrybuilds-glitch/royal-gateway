@@ -781,3 +781,5 @@ main section:not(.in-view) .seated-swing{animation-play-state:paused}
 #pheras .scene-video{filter:saturate(1.38) contrast(1.16) brightness(.96)}
 img{image-rendering:auto}
 @media (prefers-reduced-motion:reduce){.live i{animation:none!important}}
+
+.paint-sub{white-space:normal!important;font-size:clamp(10px,3vw,13px);letter-spacing:.1em;line-height:1.5;padding:0 18px}
