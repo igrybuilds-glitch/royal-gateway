@@ -711,7 +711,6 @@ main section:not(.in-view) .seated-swing{animation-play-state:paused}
 .client-logo{display:block;margin:0 auto;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}.entry-logo{width:min(46vw,210px)}.hero-logo{width:min(58vw,260px)}.closing-logo{width:min(52vw,230px)}
 
 /* client final: 6 slides */
-#hero,#haldi,#pheras,#blessings{display:none!important}
 .scene-video{filter:saturate(1.25) contrast(1.08)}
 
 /* living background: slow running motion everywhere */
