@@ -990,3 +990,8 @@ html.js .reveal>*{filter:blur(4px)}
 .entry-logo-wrap::before{opacity:.55}
 #scratch-plaque.done #foil{opacity:0!important;pointer-events:none!important;transition:opacity .9s ease}
 #scratch-plaque.done .foil-sheen{display:none!important}
+
+/* FINALFIX2 text cascade GPU smooth */
+html.js .reveal>*{filter:blur(3px);transform:translate3d(0,14px,0);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1),filter .9s cubic-bezier(.22,.61,.21,1)}
+html.js .reveal.revealed>*{filter:blur(0);transform:translate3d(0,0,0)}
+html.js .reveal.revealed>*:nth-child(2){transition-delay:.12s}html.js .reveal.revealed>*:nth-child(3){transition-delay:.24s}html.js .reveal.revealed>*:nth-child(4){transition-delay:.36s}html.js .reveal.revealed>*:nth-child(5){transition-delay:.48s}html.js .reveal.revealed>*:nth-child(6){transition-delay:.6s}html.js .reveal.revealed>*:nth-child(7){transition-delay:.72s}
