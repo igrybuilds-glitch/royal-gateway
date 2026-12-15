@@ -467,7 +467,7 @@
         var nx = (gx + .5) / COLS - .5, ny = (gy + .5) / ROWS - .5;
         if (nx * nx + ny * ny <= .25) total++;
       }
-      var drawing = false, lastVibe = 0, lastP = null;
+      var drawing = false, lastVibe = 0, lastP = null; var startP=null, lockedDir=null;
       function stampLine(x0, y0, x1, y1) {
         var dx = x1 - x0, dy = y1 - y0, dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 8) { stamp(x1, y1); return; }
@@ -506,11 +506,12 @@
         e.preventDefault(); if (done) return;
         drawing = true;
         canvas.setPointerCapture(e.pointerId);
-        var p = pos(e); lastP = p; stamp(p.x, p.y);
+        var p = pos(e); lastP = p; startP = p; lockedDir = null; stamp(p.x, p.y);
       });
       canvas.addEventListener('pointermove', function (e) {
         if (!drawing || done) return;
         var p = pos(e);
+        if (!lockedDir && startP && Math.hypot(p.x-startP.x,p.y-startP.y)>14){ lockedDir = Math.abs(p.y-startP.y)>Math.abs(p.x-startP.x)*1.4 ? 'scroll' : 'scratch'; if(lockedDir==='scroll'){drawing=false;try{canvas.releasePointerCapture(e.pointerId);}catch(err){} return;} }
         if (lastP) stampLine(lastP.x, lastP.y, p.x, p.y); else stamp(p.x, p.y);
         lastP = p;
         var now = Date.now();

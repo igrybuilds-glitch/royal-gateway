@@ -1012,3 +1012,22 @@ html.locked body.entered{overflow-y:auto!important}
 #countdown .scene-veil{background:linear-gradient(180deg,rgba(92,32,64,.30),rgba(255,183,140,.10) 55%,rgba(64,20,48,.36))}
 #invitation .scene-veil{background:linear-gradient(180deg,rgba(250,246,238,.34),rgba(250,246,238,.10) 55%,rgba(250,246,238,.30))}
 .event-title{font-size:clamp(34px,10vw,52px)!important;line-height:1.08}
+
+/* fresh2: Lohagarh Lights Ignite + Royal Gate continuity */
+.hero-names,.closing-names{animation:nameDraw 2.2s ease both}
+@keyframes nameDraw{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.scene-veil{animation:lightBreath 7s ease-in-out infinite alternate}
+@keyframes lightBreath{from{opacity:.92}to{opacity:1}}
+#sangeet .event-poetic{animation:inkCross 12.3s ease-in-out infinite}
+@keyframes inkCross{0%,42%,100%{color:#F8E8C6}58%,72%{color:#7A4A16}}
+.tile span{transition:transform .35s ease}
+.tile.flip span{transform:rotateX(72deg)}
+#music-toggle{overflow:hidden}
+#music-toggle::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:8px;background:repeating-linear-gradient(90deg,#D7BD82 0 2px,transparent 2px 5px);transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.scratch-plaque{border-radius:46% 46% 28px 28px/38% 38% 28px 28px}
+.scratch-plaque.done{box-shadow:0 0 0 2px #D7BD82,0 0 44px rgba(255,205,90,.75),0 30px 70px rgba(7,59,50,.42)}
+.closing-arch{filter:drop-shadow(0 0 34px rgba(255,205,90,.55))}
+.closing-logo{animation:logoGrand 4.6s ease-in-out infinite}
+@keyframes logoGrand{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){.hero-names,.closing-names,.scene-veil,#sangeet .event-poetic,#music-toggle::after,.closing-logo{animation:none!important}}
