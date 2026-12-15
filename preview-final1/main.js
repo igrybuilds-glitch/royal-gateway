@@ -267,7 +267,7 @@
     later(300, function () {
       if (finished) return;
       if (wakeFilm) {
-        try{wakeFilm.playbackRate=1.25;}catch(e){} var p = wakeFilm.play();
+        try{wakeFilm.playbackRate=1;}catch(e){} var p = wakeFilm.play();
         if (p && p.catch) p.catch(function () { later(700, arrivalHandoff); });
       } else {
         later(700, arrivalHandoff);
@@ -276,7 +276,7 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { iris.classList.add('open'); });
     });
-    later(7500, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
+    later(9500, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
     later(11000, finish);          /* watchdog: never stalls */
   }
   if (wakeFilm) {
