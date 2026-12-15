@@ -921,13 +921,13 @@ html.js #closing .inner.revealed .closing-arch{opacity:1;transform:none}
 .cd-cue{margin-top:26px}
 /* final5: Garvitisha-type logo shine first, elegant text reveal, day-night films */
 .entry-logo-wrap{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:min(44vw,190px);z-index:5;overflow:hidden;border-radius:50%}
-.entry-logo-shine{width:100%;display:block;animation:logoPulse 2.6s ease-in-out infinite}
-.logo-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.75) 50%,transparent 70%);transform:translateX(-120%);animation:logoShine 2.6s ease-in-out infinite}
+.entry-logo-shine{width:100%;display:block;animation:logoPulse 4.6s ease-in-out infinite}
+.logo-shine{display:none}
 @keyframes logoShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @keyframes logoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(215,189,130,.35))}50%{transform:scale(1.04);filter:drop-shadow(0 0 22px rgba(215,189,130,.85))}}
 .paint-story{font-family:var(--serif,serif);font-style:italic;letter-spacing:.08em}
-html.js .reveal>*{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
-html.js .reveal.revealed>*{opacity:1;transform:none}
+html.js .reveal>*{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+html.js .reveal.revealed>*{opacity:1;transform:none;filter:blur(0)}
 html.js .reveal.revealed>*:nth-child(2){transition-delay:.15s}html.js .reveal.revealed>*:nth-child(3){transition-delay:.3s}html.js .reveal.revealed>*:nth-child(4){transition-delay:.45s}html.js .reveal.revealed>*:nth-child(5){transition-delay:.6s}html.js .reveal.revealed>*:nth-child(6){transition-delay:.75s}
 #closing{background:linear-gradient(180deg,#062b25,#031d19)}
 @media (prefers-reduced-motion:reduce){.entry-logo-shine,.logo-shine{animation:none}html.js .reveal>*{opacity:1;transform:none;transition:none}}
