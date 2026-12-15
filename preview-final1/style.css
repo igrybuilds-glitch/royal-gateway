@@ -707,3 +707,5 @@ main section:not(.in-view) .seated-swing{animation-play-state:paused}
 .scratch-plaque{box-shadow:0 24px 60px rgba(7,59,50,.35),inset 0 0 0 1px rgba(215,189,130,.8);border-radius:22px}
 .paint-sub,.meet-sub,.scratch-place,.event-where{white-space:nowrap}
 .paint-sub{font-size:clamp(10px,3.2vw,14px);letter-spacing:.12em}
+
+.client-logo{display:block;margin:0 auto;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}.entry-logo{width:min(46vw,210px)}.hero-logo{width:min(58vw,260px)}.closing-logo{width:min(52vw,230px)}
