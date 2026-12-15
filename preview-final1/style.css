@@ -717,3 +717,20 @@ main section:not(.in-view) .seated-swing{animation-play-state:paused}
 @keyframes livingBg{0%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.09) translateY(-1.2%)}100%{transform:scale(1.02) translateY(0)}}
 .scene-video{animation:livingBg 22s ease-in-out infinite;will-change:transform}
 @media (prefers-reduced-motion:reduce){.scene-video{animation:none}}
+
+/* V52/V53 vivid living backgrounds */
+.scene-veil{opacity:.28!important}
+.scene-video{filter:saturate(1.32) contrast(1.1) brightness(1.04)}
+#sangeet .scene-video{height:128%;top:-14%}
+#countdown .scene-video{height:124%;top:-7%}
+
+.scratch-plaque,.scratch-hint,#scratch-tap,.scratch-dates{display:none!important}
+
+.meet-sub{flex-wrap:wrap;justify-content:center;text-align:center;white-space:normal!important;padding:0 16px}
+.paint-sub{flex-wrap:wrap;justify-content:center}
+
+#scratch .hero-venue{white-space:normal!important;font-size:15px;letter-spacing:.14em;text-align:center;padding:0 18px}
+#scratch .hero-date{text-align:center}
+/* tap-flower */
+.tap-flower{position:fixed;width:14px;height:18px;margin:-9px 0 0 -7px;border-radius:80% 4px 80% 4px;pointer-events:none;z-index:9999;background:linear-gradient(160deg,#F6C453,#EFA63C 60%,#D9822B);box-shadow:0 2px 6px rgba(87,58,10,.35);animation:tapFlower 1.4s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes tapFlower{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1)}}

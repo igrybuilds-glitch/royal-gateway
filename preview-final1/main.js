@@ -804,3 +804,6 @@
     location.reload();
   });
 })();
+
+/* tap-flower V52 style */
+document.addEventListener('pointerdown',e=>{for(let i=0;i<8;i++){const f=document.createElement('i');f.className='tap-flower';f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';const a=Math.random()*6.28,d=40+Math.random()*70;f.style.setProperty('--dx',Math.cos(a)*d+'px');f.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');f.style.setProperty('--rot',(Math.random()*260-130)+'deg');document.body.appendChild(f);setTimeout(()=>f.remove(),1500);}});
