@@ -813,3 +813,11 @@ document.addEventListener('pointerdown',e=>{for(let i=0;i<8;i++){const f=documen
 function start(){if(started||!a)return;started=true;a.volume=.55;a.play().catch(function(){started=false;});}
 document.addEventListener('pointerdown',start,{once:false});
 if(b)b.addEventListener('click',function(e){e.stopPropagation();if(!a)return;if(a.paused){a.play().catch(function(){});b.classList.remove('muted');b.setAttribute('aria-label','Mute music');}else{a.pause();b.classList.add('muted');b.setAttribute('aria-label','Play music');}});})();
+
+/* live-elements: diya/petals/smoke/sparks/birds per slide */
+(function(){var conf={hero:['bird','petal','spark'],scratch:['spark','petal'],invitation:['petal','spark'],couple:['petal','spark'],sangeet:['spark','petal','flame'],haldi:['petal','spark'],pheras:['flame','smoke','spark'],blessings:['flame','petal'],rsvp:['spark','petal'],countdown:['spark','flame']};
+Object.keys(conf).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var L=document.createElement('div');L.className='live';L.setAttribute('aria-hidden','true');
+conf[id].forEach(function(kind){var n=kind==='petal'?7:kind==='spark'?9:kind==='flame'?4:kind==='smoke'?3:2;
+for(var i=0;i<n;i++){var e=document.createElement('i');e.className=kind;e.style.left=(4+((i*37)%92))+'%';if(kind==='petal'||kind==='spark')e.style.top=((i*23)%70)+'%';
+e.style.animationDuration=(kind==='petal'?11+i*1.7:kind==='flame'?1.3+i*.22:kind==='smoke'?6+i*1.4:kind==='bird'?24+i*6:2.4+i*.5)+'s';
+e.style.animationDelay=(-i*1.9)+'s';L.appendChild(e);}});sec.appendChild(L);});})();

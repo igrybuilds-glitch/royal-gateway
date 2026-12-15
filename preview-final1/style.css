@@ -752,3 +752,32 @@ main section:not(.in-view) .seated-swing{animation-play-state:paused}
 .scratch-plaque::before{content:"◆";position:absolute;top:-19px;left:50%;transform:translateX(-50%);z-index:5;color:#B98A2F;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.3);background:radial-gradient(circle,#FFF8DC 0 34%,transparent 36%);padding:2px 8px}
 .scratch-plaque::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(185,138,47,.75);border-radius:40px 40px 32px 32px;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 1px rgba(255,248,220,.5)}
 .foil{filter:saturate(1.15) brightness(1.05)}
+
+/* readability: text never dissolves into background */
+.section-title,.eyebrow,.hero-names,.hero-venue,.hero-date,.event-name,.event-when,.event-where,.person-name,.person-line,.closing-line{text-shadow:0 1px 14px rgba(250,246,238,.95),0 0 34px rgba(250,246,238,.8)}
+.deep .section-title,.deep .eyebrow,.deep .person-name,.deep .person-line,.deep .closing-line{text-shadow:0 2px 16px rgba(0,0,0,.55),0 0 30px rgba(0,0,0,.35)}
+.eyebrow{color:#7A5514}
+.deep .eyebrow{color:#E9D8A6}
+.folio-head{padding:10px 14px;border-radius:18px;background:radial-gradient(90% 100% at 50% 50%,rgba(250,246,238,.55),rgba(250,246,238,0) 78%)}
+.deep .folio-head{background:radial-gradient(90% 100% at 50% 50%,rgba(7,59,50,.42),rgba(7,59,50,0) 78%)}
+
+/* real living elements per slide */
+.section{overflow:hidden}
+.section .inner{position:relative;z-index:3}
+@keyframes petalFall{0%{transform:translateY(-6vh) rotate(0)}100%{transform:translateY(108vh) rotate(340deg)}}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-2deg);opacity:.92}50%{transform:scale(1.14,1.28) rotate(2.5deg);opacity:1}}
+@keyframes smoke{0%{transform:translateY(0) scale(.7);opacity:0}35%{opacity:.34}100%{transform:translateY(-46vh) translateX(4vw) scale(1.7);opacity:0}}
+@keyframes shimmer{0%,100%{opacity:.12}50%{opacity:.5}}
+@keyframes birdFly{0%{transform:translate(-12vw,0)}100%{transform:translate(112vw,-7vh)}}
+.live{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.live i{position:absolute;display:block}
+.live .petal{top:-4vh;width:13px;height:17px;border-radius:80% 4px 80% 4px;background:linear-gradient(160deg,#F8D47C,#EFA63C);animation:petalFall linear infinite;opacity:.9}
+.live .flame{bottom:7vh;width:15px;height:27px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#FFF3B0,#F6C453 46%,#E07B24 78%,transparent 82%);filter:blur(.4px);transform-origin:50% 92%;animation:flame 1.5s ease-in-out infinite}
+.live .smoke{bottom:12vh;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(245,240,230,.75),transparent 68%);filter:blur(7px);animation:smoke 7s ease-in infinite}
+.live .spark{width:5px;height:5px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 12px 3px rgba(246,196,83,.75);animation:shimmer 2.8s ease-in-out infinite}
+.live .bird{top:12vh;left:0;width:20px;height:8px;border-top:3px solid rgba(7,59,50,.72);border-radius:50%;animation:birdFly 26s linear infinite}
+#sangeet .scene-video{filter:saturate(1.45) contrast(1.12) hue-rotate(-8deg) brightness(1.03)}
+#haldi .scene-video{filter:saturate(1.5) contrast(1.08) brightness(1.14) sepia(.28)}
+#pheras .scene-video{filter:saturate(1.38) contrast(1.16) brightness(.96)}
+img{image-rendering:auto}
+@media (prefers-reduced-motion:reduce){.live i{animation:none!important}}
