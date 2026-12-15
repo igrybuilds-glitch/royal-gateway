@@ -401,7 +401,7 @@
         ctx.fillStyle = 'rgba(87,58,10,.55)';
         ctx.font = '600 13px Cinzel, serif';
         ctx.textAlign = 'center';
-        ctx.fillText('✦  ✦  ✦', W / 2, H / 2 + 5);
+        ctx.font='700 17px Cinzel, serif';ctx.fillStyle='rgba(70,45,5,.72)';ctx.fillText('✦  SCRATCH HERE  ✦', W/2, H/2+6);ctx.font='italic 600 15px Cormorant Garamond, serif';ctx.fillText('dates hidden beneath the gold', W/2, H/2+32);
       }
       texImg.onload = function () { texReady = true; if (!scratched && !done) paintFoil(); };
       texImg.src = 'assets/foil-texture.webp';
@@ -807,3 +807,9 @@
 
 /* tap-flower V52 style */
 document.addEventListener('pointerdown',e=>{for(let i=0;i<8;i++){const f=document.createElement('i');f.className='tap-flower';f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';const a=Math.random()*6.28,d=40+Math.random()*70;f.style.setProperty('--dx',Math.cos(a)*d+'px');f.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');f.style.setProperty('--rot',(Math.random()*260-130)+'deg');document.body.appendChild(f);setTimeout(()=>f.remove(),1500);}});
+
+/* background music — starts on entry tap */
+(function(){var a=document.getElementById('bg-music'),b=document.getElementById('music-toggle'),started=false;
+function start(){if(started||!a)return;started=true;a.volume=.55;a.play().catch(function(){started=false;});}
+document.addEventListener('pointerdown',start,{once:false});
+if(b)b.addEventListener('click',function(e){e.stopPropagation();if(!a)return;if(a.paused){a.play().catch(function(){});b.classList.remove('muted');b.setAttribute('aria-label','Mute music');}else{a.pause();b.classList.add('muted');b.setAttribute('aria-label','Play music');}});})();
