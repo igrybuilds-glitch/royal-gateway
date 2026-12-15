@@ -1031,3 +1031,11 @@ html.locked body.entered{overflow-y:auto!important}
 .closing-logo{animation:logoGrand 4.6s ease-in-out infinite}
 @keyframes logoGrand{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @media (prefers-reduced-motion:reduce){.hero-names,.closing-names,.scene-veil,#sangeet .event-poetic,#music-toggle::after,.closing-logo{animation:none!important}}
+
+/* pura1 final: visible text, modern vivid, peak smoothness */
+.event-poetic,.event-name,.event-date,.event-when{color:#173F35!important;text-shadow:0 1px 0 rgba(255,252,240,.95),0 2px 18px rgba(255,252,240,.85)!important}
+#pheras .event-poetic,#pheras .event-name,#pheras .event-date,#pheras .event-when{color:#FFF7E2!important;text-shadow:0 2px 18px rgba(0,0,0,.65)!important}
+.hero-names,.closing-names,.paint-names{color:#123E34!important}
+#closing .closing-names{color:#FFF3D6!important}
+.eyebrow{font-weight:700;letter-spacing:.22em}
+.scene-video{will-change:auto}
