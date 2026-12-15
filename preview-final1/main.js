@@ -821,3 +821,6 @@ function start(){if(started||!a)return;started=true;a.volume=0;a.play().then(fun
 document.addEventListener('pointerup',start);document.addEventListener('click',start);
 if(b)b.addEventListener('click',function(e){e.stopPropagation();if(!a)return;if(a.paused){a.play().catch(function(){});b.classList.remove('muted');b.setAttribute('aria-label','Mute music');}else{a.pause();b.classList.add('muted');b.setAttribute('aria-label','Play music');}});})();
 
+
+/* SCROLLFIX failsafe: never leave page locked after entry */
+(function(){var n=0;var iv=setInterval(function(){n++;var e=document.getElementById('entry');if(document.body.classList.contains('entered')||!e||n>40){document.body.classList.remove('locked');document.documentElement.classList.remove('locked');if(n>40||!e)clearInterval(iv);}},500);})();

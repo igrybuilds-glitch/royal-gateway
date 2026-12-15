@@ -995,3 +995,20 @@ html.js .reveal>*{filter:blur(4px)}
 html.js .reveal>*{filter:blur(3px);transform:translate3d(0,14px,0);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1),filter .9s cubic-bezier(.22,.61,.21,1)}
 html.js .reveal.revealed>*{filter:blur(0);transform:translate3d(0,0,0)}
 html.js .reveal.revealed>*:nth-child(2){transition-delay:.12s}html.js .reveal.revealed>*:nth-child(3){transition-delay:.24s}html.js .reveal.revealed>*:nth-child(4){transition-delay:.36s}html.js .reveal.revealed>*:nth-child(5){transition-delay:.48s}html.js .reveal.revealed>*:nth-child(6){transition-delay:.6s}html.js .reveal.revealed>*:nth-child(7){transition-delay:.72s}
+
+/* SCROLLFIX — scratch must never trap page scroll */
+#scratch-plaque,#foil,.foil{touch-action:pan-y!important}
+#scratch-plaque.done{touch-action:pan-y!important}
+body.entered,html.entered{overflow-y:auto!important}
+body.entered.locked{overflow-y:auto!important;height:auto!important}
+html.locked body.entered{overflow-y:auto!important}
+#entry.done{pointer-events:none!important}
+
+/* REALCHANGE1 visibly distinct slides */
+#sangeet .scene-veil{background:linear-gradient(180deg,rgba(16,24,72,.38),rgba(88,36,92,.18) 55%,rgba(16,24,72,.42))}
+#haldi .scene-veil{background:linear-gradient(180deg,rgba(255,196,64,.20),rgba(255,240,200,.05) 55%,rgba(214,144,32,.22))}
+#pheras .scene-veil{background:linear-gradient(180deg,rgba(64,16,8,.36),rgba(120,48,16,.14) 55%,rgba(40,10,6,.42))}
+#blessings .scene-veil{background:linear-gradient(180deg,rgba(7,59,50,.30),rgba(7,59,50,.08) 55%,rgba(7,59,50,.34))}
+#countdown .scene-veil{background:linear-gradient(180deg,rgba(92,32,64,.30),rgba(255,183,140,.10) 55%,rgba(64,20,48,.36))}
+#invitation .scene-veil{background:linear-gradient(180deg,rgba(250,246,238,.34),rgba(250,246,238,.10) 55%,rgba(250,246,238,.30))}
+.event-title{font-size:clamp(34px,10vw,52px)!important;line-height:1.08}
