@@ -783,3 +783,78 @@ img{image-rendering:auto}
 @media (prefers-reduced-motion:reduce){.live i{animation:none!important}}
 
 .paint-sub{white-space:normal!important;font-size:clamp(10px,3vw,13px);letter-spacing:.1em;line-height:1.5;padding:0 18px}
+
+/* FINAL2 — Garvitisha technique, ours: one living painted film per
+   slide, text directly on painting, micro-life rationed to zero
+   fake overlays. Smoothness peak: no fullscreen filter, no CSS
+   transform loop on video, one decoder (JS), offscreen paused. */
+.live,.toran,.stars,.jaali,.petal-curtain,.tap-flower,.pond,.pond-hint,.diya-row,.diya-hint,.pheras-glow{display:none!important}
+.scene-video{animation:none!important;filter:none!important;will-change:auto;transform:translateZ(0);backface-visibility:hidden}
+.scene-veil{opacity:1!important}
+.veil-light{background:linear-gradient(180deg,rgba(250,246,238,.34),rgba(250,246,238,.10) 30%,rgba(250,246,238,.08) 55%,rgba(250,246,238,.16) 78%,rgba(250,246,238,.38))}
+.veil-hero{background:radial-gradient(95% 60% at 50% 44%,rgba(250,246,238,.55),rgba(250,246,238,.14) 58%,rgba(250,246,238,0) 82%),linear-gradient(180deg,rgba(250,246,238,.10),transparent 42%,transparent 72%,rgba(250,246,238,.22))}
+.veil-deep{background:linear-gradient(180deg,rgba(6,43,38,.52),rgba(6,43,38,.34) 50%,rgba(6,43,38,.58))}
+.veil-dusk{background:linear-gradient(180deg,rgba(24,10,14,.30),rgba(24,10,14,.16) 45%,rgba(24,10,14,.42))}
+#countdown .scene-veil{background:linear-gradient(180deg,rgba(6,43,38,.44),rgba(6,43,38,.18) 30%,rgba(6,43,38,.06) 52%,rgba(3,29,25,.50))}
+/* elegant light only: one slow warm wash per slide, opacity only */
+.scene-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 45% at 50% 18%,rgba(255,236,190,.20),transparent 70%);animation:lightBreath 9s ease-in-out infinite alternate}
+@keyframes lightBreath{from{opacity:.45}to{opacity:1}}
+main section:not(.in-view) .scene-pin::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.scene-pin::after{animation:none}}
+/* readability without heavy shadows */
+.section-title,.eyebrow,.hero-names,.hero-venue,.hero-date,.event-name,.event-when,.event-where{text-shadow:0 1px 10px rgba(250,246,238,.9)}
+.deep .section-title,.deep .eyebrow,.deep .person-name,.deep .person-line{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+
+/* FINAL3 — five verified defect fixes (390px proof-final2):
+   1 entry venue one line, 2 hero ivory veil panel + no repeat line,
+   3 scratch duplicate caption removed, 4 blessings agreed text only,
+   5 countdown no repeated/clipped blessings, clear of music button.
+   Static paint only — no new animation, no image-quality change. */
+/* 1 · entry: date on its own line, venue NEVER split */
+.paint-sub{white-space:normal!important;padding:0 6px;line-height:1.55}
+.paint-date{display:block;font-size:clamp(10.5px,3vw,13px);letter-spacing:.18em}
+.paint-venue{display:block;white-space:nowrap;font-size:clamp(10px,2.9vw,13px);letter-spacing:.07em;margin-top:5px}
+.meet-venue{white-space:nowrap;font-size:clamp(9px,2.6vw,11px);letter-spacing:.13em}
+.hero-venue{white-space:nowrap;font-size:clamp(14px,4vw,19px);letter-spacing:.16em;line-height:1.65}
+.event-where{white-space:nowrap;font-size:clamp(11px,3.2vw,14px);letter-spacing:.08em}
+.scratch-place{white-space:nowrap;font-size:clamp(14.5px,4.2vw,17.5px)}
+/* 2 · hero: soft ivory veil panel behind the whole text block */
+.veil-hero{background:radial-gradient(95% 62% at 50% 44%,rgba(250,246,238,.72),rgba(250,246,238,.30) 58%,rgba(250,246,238,0) 84%),linear-gradient(180deg,rgba(250,246,238,.18),transparent 42%,transparent 72%,rgba(250,246,238,.30))}
+#hero .inner{width:min(94vw,560px);padding:34px 16px 26px;border-radius:30px;
+  background:radial-gradient(120% 105% at 50% 42%,rgba(255,253,248,.88),rgba(250,246,238,.74) 62%,rgba(250,246,238,.42) 88%,rgba(250,246,238,.18));
+  border:1px solid rgba(168,138,83,.38);
+  box-shadow:0 24px 60px rgba(6,43,38,.22),inset 0 0 0 5px rgba(255,253,248,.35),inset 0 0 0 6px rgba(168,138,83,.22)}
+#hero .hero-names{font-size:clamp(44px,13vw,80px);margin-top:14px;white-space:nowrap}
+#hero .eyebrow{background:transparent;box-shadow:none}
+#hero .scroll-cue{margin-top:26px}
+/* 3 · scratch: caption gone, button sits clear below the frame */
+#scratch-tap{margin-top:28px}
+.scratch-dates{line-height:1.8}
+.scratch-dates span{display:block}
+.scratch-venue{white-space:nowrap;font-size:clamp(10px,2.9vw,11px);letter-spacing:.14em}
+/* 4 · blessings: agreed two lines only, prominent */
+.blessings-card{margin-top:10px;padding:clamp(40px,10vw,54px) clamp(20px,6vw,42px)}
+.blessings-line{font-size:clamp(21px,5.8vw,26px);line-height:1.6}
+.blessings-line strong{font-size:1.12em}
+.blessings-line.soft{margin-top:16px;font-size:clamp(17px,4.8vw,20px)}
+/* 5 · countdown: nothing clipped or under the music button */
+#countdown{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+#countdown .inner{padding-left:4px;padding-right:4px}
+.closing-names{display:inline-block;padding:2px 22px;border-radius:999px;
+  background:radial-gradient(90% 100% at 50% 50%,rgba(6,43,38,.46),rgba(6,43,38,0) 78%);
+  text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.foot-line{line-height:1.7;overflow-wrap:break-word}
+.foot-line:nth-child(2){white-space:nowrap;font-size:clamp(9.5px,2.8vw,12px);letter-spacing:.09em}
+/* FINAL3b eyeball refinements */
+#hero .eyebrow{white-space:nowrap;font-size:clamp(10px,2.9vw,12px);letter-spacing:.30em;padding:0}
+#hero .inner{background:radial-gradient(120% 105% at 50% 42%,rgba(255,253,248,.84),rgba(250,246,238,.68) 62%,rgba(250,246,238,.36) 88%,rgba(250,246,238,.14));border-color:rgba(168,138,83,.28)}
+#scratch .inner{padding-top:clamp(64px,10vh,96px)}
+.scratch-plaque{width:min(82vw,340px);margin-top:28px}
+#scratch-tap{margin-top:24px}
+.scratch-dates{margin-top:14px;color:#7A5514;text-shadow:0 1px 10px rgba(250,246,238,.95)}
+.foot-repeat{padding:20px 10px 18px;border-radius:18px;background:radial-gradient(110% 120% at 50% 40%,rgba(6,43,38,.62),rgba(6,43,38,.38) 70%,rgba(6,43,38,.14));border-top-color:rgba(215,189,130,.55)}
+.foot-line{color:rgba(248,239,218,.96);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+#countdown .sealpress-hint{color:#8A6420;text-shadow:0 1px 8px rgba(250,246,238,.8)}
+html.js:not(.fonts-ready) .reveal{transition:none}
+.scratch-plaque{width:min(80vw,340px)}
+.scratch-dates{display:inline-block;padding:8px 20px;border-radius:18px;background:rgba(250,246,238,.86);box-shadow:0 10px 26px rgba(6,43,38,.18)}

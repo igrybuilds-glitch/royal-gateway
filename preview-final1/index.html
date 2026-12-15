@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Cinzel.woff2">
 <link rel="preload" as="image" href="assets/scenes/scene-gate-poster.webp">
 <link rel="preload" as="image" href="assets/painting.webp">
-<link rel="stylesheet" href="style.css?v=final1">
+<link rel="stylesheet" href="style.css?v=final3">
 <script>document.documentElement.className += ' js locked';</script>
 <noscript><style>#entry{display:none}body.locked{overflow:auto;height:auto}.scene-video{display:none}.foil{display:none}</style></noscript>
 </head>
@@ -81,7 +81,7 @@
   <div class="paint-overlay">
     <p class="paint-names">Manuj <span>&amp;</span> Angel</p>
     <div class="paint-rule"><i></i><b>◆</b><i></i></div>
-    <p class="paint-sub">24 – 25 January 2027 · Lohagarh Fort Resort · Kukas, Jaipur</p>
+    <p class="paint-sub"><span class="paint-date">24 – 25 January 2027</span><span class="paint-venue">Lohagarh Fort Resort · Kukas, Jaipur</span></p>
     <p class="paint-cta"><span class="cta-ring" aria-hidden="true"></span>Tap to Open</p>
   </div>
 
@@ -112,7 +112,6 @@
       <div class="rule"><i></i><b>◆</b><i></i></div>
       <p class="hero-venue">Lohagarh Fort Resort<br>Kukas, Jaipur</p>
       <p class="hero-date">24 – 25 January 2027</p>
-      <p class="hero-story">Manuj weds Angel.</p>
       <p class="scroll-cue" aria-hidden="true">Scroll<br><span>⌄</span></p>
     </div>
   </section>
@@ -141,25 +140,10 @@
         <canvas class="foil" id="foil" tabindex="0" role="button"
                 aria-label="Scratch to unveil the dates. Press Enter to reveal."></canvas>
         <canvas id="grains" aria-hidden="true"></canvas>
-        <div class="petal-curtain" aria-hidden="true">
-          <img src="assets/petal-fall-a.png" alt="" style="--px:16%;--py:12%;--pr:-32deg;--dir:-1;--dl:.00s">
-          <img src="assets/petal-fall-b.png" alt="" style="--px:44%;--py:7%;--pr:24deg;--dir:-1;--dl:.05s">
-          <img src="assets/petal-fall-c.png" alt="" style="--px:70%;--py:11%;--pr:-14deg;--dir:1;--dl:.02s">
-          <img src="assets/petal-fall-a.png" alt="" style="--px:28%;--py:32%;--pr:48deg;--dir:-1;--dl:.08s">
-          <img src="assets/petal-fall-b.png" alt="" style="--px:58%;--py:30%;--pr:-52deg;--dir:1;--dl:.06s">
-          <img src="assets/petal-fall-c.png" alt="" style="--px:12%;--py:52%;--pr:18deg;--dir:-1;--dl:.11s">
-          <img src="assets/petal-fall-a.png" alt="" style="--px:42%;--py:52%;--pr:-38deg;--dir:1;--dl:.09s">
-          <img src="assets/petal-fall-b.png" alt="" style="--px:72%;--py:50%;--pr:36deg;--dir:1;--dl:.13s">
-          <img src="assets/petal-fall-c.png" alt="" style="--px:24%;--py:72%;--pr:-22deg;--dir:-1;--dl:.15s">
-          <img src="assets/petal-fall-a.png" alt="" style="--px:54%;--py:74%;--pr:28deg;--dir:1;--dl:.17s">
-          <img src="assets/petal-fall-b.png" alt="" style="--px:36%;--py:88%;--pr:-44deg;--dir:-1;--dl:.19s">
-          <img src="assets/petal-fall-c.png" alt="" style="--px:64%;--py:89%;--pr:16deg;--dir:1;--dl:.21s">
-        </div>
         <div class="foil-sheen" aria-hidden="true"></div>
       </div>
-      <p class="scratch-hint" id="scratch-hint">Scratch the gold — dates are hidden beneath</p>
       <button class="btn ghost" id="scratch-tap" type="button">Tap to Reveal</button>
-      <p class="scratch-dates">24 – 25 January 2027 · Lohagarh Fort Resort · Jaipur</p>
+      <p class="scratch-dates"><span>24 – 25 January 2027</span><span class="scratch-venue">Lohagarh Fort Resort · Jaipur</span></p>
     </div>
   </section>
 
@@ -170,8 +154,7 @@
              data-poster="assets/scenes/scene-corridor-poster.webp" data-src="assets/scenes/scene-corridor.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
-    <div class="jaali" aria-hidden="true"></div>
-    <div class="inner">
+        <div class="inner">
       <div class="folio-head reveal">
         <p class="eyebrow">The Invitation</p>
       </div>
@@ -239,13 +222,6 @@
              data-poster="assets/scenes/scene-road-dusk-poster.webp" data-src="assets/scenes/scene-road-dusk.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
-    <div class="toran" aria-hidden="true">
-      <span class="strand" style="--i:0"></span><span class="strand" style="--i:1"></span>
-      <span class="strand" style="--i:2"></span><span class="strand" style="--i:3"></span>
-      <span class="strand" style="--i:4"></span><span class="strand" style="--i:5"></span>
-      <span class="strand" style="--i:6"></span><span class="strand" style="--i:7"></span>
-      <span class="strand" style="--i:8"></span>
-    </div>
     <div class="inner">
       <div class="folio-head reveal">
         <p class="eyebrow">Two Days of Celebration</p>
@@ -288,14 +264,6 @@
       </article>
       <!-- V22 · STIR THE POND — the pond no longer blooms on its
            own; the guest touches the water and the lotuses open -->
-      <p class="pond-hint" id="pond-hint">Touch the water</p>
-      <button class="pond" id="pond" type="button" aria-label="The lotus pond. Touch the water, and the lotuses open.">
-        <svg class="fountain" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60 Q32 30 12 36"/><path d="M60 60 Q60 24 60 10"/><path d="M60 60 Q88 30 108 36"/></svg>
-        <span class="ripple ripple--a"></span><span class="ripple ripple--b"></span><span class="ripple ripple--c"></span>
-        <svg class="lotus lotus--a" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
-        <svg class="lotus lotus--b" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
-        <svg class="lotus lotus--c" viewBox="0 0 60 42" aria-hidden="true"><g class="lotus-bloom"><path class="lp lp--c" d="M30 4 C37 13 37 25 30 34 C23 25 23 13 30 4 Z"/><path class="lp lp--l" d="M27 10 C18 12 11 20 10 30 C19 31 26 24 27 10 Z"/><path class="lp lp--r" d="M33 10 C42 12 49 20 50 30 C41 31 34 24 33 10 Z"/><ellipse class="lleaf" cx="14" cy="37" rx="13" ry="4"/><ellipse class="lleaf" cx="46" cy="37" rx="13" ry="4"/></g></svg>
-      </button>
     </div>
   </section>
 
@@ -304,8 +272,7 @@
       <video class="scene-video" muted loop playsinline preload="none"
              data-poster="assets/scenes/scene-arch-night-poster.webp" data-src="assets/scenes/scene-arch-night.mp4"></video>
       <div class="scene-veil veil-deep"></div>
-      <div class="stars" aria-hidden="true"></div>
-    </div></div>
+          </div></div>
     <div class="pheras-glow" aria-hidden="true"></div>
     <div class="inner">
       <article class="on-scene deep reveal">
@@ -320,16 +287,6 @@
           <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Resort+Kukas+Jaipur">Directions</a>
         </div>
       </article>
-      <p class="diya-hint" id="diya-hint">Tap each diya to light the mandap</p>
-      <div class="diya-row" id="diya-row">
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-        <button type="button" class="diya-tap" aria-label="Light a diya"><span class="diya diya--tap"><i></i></span></button>
-      </div>
     </div>
   </section>
 
@@ -340,28 +297,9 @@
              data-poster="assets/scenes/scene-garden-poster.webp" data-src="assets/scenes/scene-garden.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
-    <div class="jaali" aria-hidden="true"></div>
-    <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+        <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
     <div class="inner">
-      <div class="folio-head reveal">
-        <p class="eyebrow">Blessings</p>
-        <h2 class="section-title">With Love &amp; Blessings</h2>
-        <div class="rule"><i></i><b>◆</b><i></i></div>
-              </div>
-      <div class="folio-card reveal">
-        <div class="family-cards">
-          <div class="family-card">
-            <p class="family-name">The Arora Family</p>
-            <p class="family-members">Mrs. Hema &amp; Mr. Ramesh Arora<br>request your presence for their son</p>
-            <p class="family-child">Manuj</p>
-          </div>
-          <div class="family-card">
-            <p class="family-name">The Rajput Family</p>
-            <p class="family-members">Mrs. Kamini &amp; Mr. Rohit Rajput<br>request your presence for their daughter</p>
-            <p class="family-child">Angel</p>
-          </div>
-        </div>
-        <div class="card-rule" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+      <div class="folio-card reveal blessings-card">
         <p class="blessings-line">Blessings From<br><strong>Arora &amp; Rajput Family</strong></p>
         <p class="blessings-line soft">All Nears &amp; Dears, Relatives &amp; Friends</p>
       </div>
@@ -443,8 +381,6 @@
       <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
       <img class="client-logo closing-logo" src="assets/client-logo-am.webp" alt="Angel and Manuj logo">
       <p class="closing-names">Manuj <span>&amp;</span> Angel</p>
-      <p class="closing-line">Blessings From Arora &amp; Rajput Family</p>
-      <p class="closing-line soft">All Nears &amp; Dears, Relatives &amp; Friends</p>
       <div class="foot-repeat">
         <p class="foot-line">Manuj &amp; Angel · 24 – 25 January 2027</p>
         <p class="foot-line">Lohagarh Fort Resort, NH-8 Kukas, Jaipur</p>
@@ -475,7 +411,7 @@
 
 </main>
 
-<script src="main.js?v=final1"></script>
+<script src="main.js?v=final3"></script>
 <audio id="bg-music" src="assets/music-loop.mp3" loop preload="auto"></audio>
 <button id="music-toggle" type="button" aria-label="Mute music">♪</button>
 </body>

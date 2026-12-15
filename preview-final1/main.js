@@ -17,6 +17,7 @@
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(document.fonts&&document.fonts.ready){var _fg=setTimeout(function(){document.documentElement.classList.add('fonts-ready');},1500);document.fonts.ready.then(function(){clearTimeout(_fg);document.documentElement.classList.add('fonts-ready');});}else{document.documentElement.classList.add('fonts-ready');}
   var entry = document.getElementById('entry');
 
   /* ── scene film manager (V15/V21 priority): lazy src, and
@@ -35,6 +36,7 @@
   var ratios = new WeakMap();
   var activeVideo = null;
   function playSafe(v) {
+    try{v.playbackRate=0.7;}catch(e){}
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
@@ -96,7 +98,7 @@
         }
       });
       manageAll();
-    }, { threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
+    }, { rootMargin: '30% 0px 30% 0px', threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
     sceneVideos.forEach(function (v) { vio.observe(v); });
     document.addEventListener('visibilitychange', manageAll);
   }
@@ -805,19 +807,10 @@
   });
 })();
 
-/* tap-flower V52 style */
-document.addEventListener('pointerdown',e=>{for(let i=0;i<8;i++){const f=document.createElement('i');f.className='tap-flower';f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';const a=Math.random()*6.28,d=40+Math.random()*70;f.style.setProperty('--dx',Math.cos(a)*d+'px');f.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');f.style.setProperty('--rot',(Math.random()*260-130)+'deg');document.body.appendChild(f);setTimeout(()=>f.remove(),1500);}});
 
 /* background music — starts on entry tap */
 (function(){var a=document.getElementById('bg-music'),b=document.getElementById('music-toggle'),started=false;
-function start(){if(started||!a)return;started=true;a.volume=.55;a.play().catch(function(){started=false;});}
-document.addEventListener('pointerdown',start,{once:false});
+function start(){if(started||!a)return;started=true;a.volume=0;a.play().then(function(){var t0=performance.now();(function fade(){var k=Math.min(1,(performance.now()-t0)/800);a.volume=.55*k;if(k<1)requestAnimationFrame(fade);})();}).catch(function(){started=false;});}
+document.addEventListener('pointerup',start);document.addEventListener('click',start);
 if(b)b.addEventListener('click',function(e){e.stopPropagation();if(!a)return;if(a.paused){a.play().catch(function(){});b.classList.remove('muted');b.setAttribute('aria-label','Mute music');}else{a.pause();b.classList.add('muted');b.setAttribute('aria-label','Play music');}});})();
 
-/* live-elements: diya/petals/smoke/sparks/birds per slide */
-(function(){var conf={hero:['bird','petal','spark'],scratch:['spark','petal'],invitation:['petal','spark'],couple:['petal','spark'],sangeet:['spark','petal','flame'],haldi:['petal','spark'],pheras:['flame','smoke','spark'],blessings:['flame','petal'],rsvp:['spark','petal'],countdown:['spark','flame']};
-Object.keys(conf).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var L=document.createElement('div');L.className='live';L.setAttribute('aria-hidden','true');
-conf[id].forEach(function(kind){var n=kind==='petal'?7:kind==='spark'?9:kind==='flame'?4:kind==='smoke'?3:2;
-for(var i=0;i<n;i++){var e=document.createElement('i');e.className=kind;e.style.left=(4+((i*37)%92))+'%';if(kind==='petal'||kind==='spark')e.style.top=((i*23)%70)+'%';
-e.style.animationDuration=(kind==='petal'?11+i*1.7:kind==='flame'?1.3+i*.22:kind==='smoke'?6+i*1.4:kind==='bird'?24+i*6:2.4+i*.5)+'s';
-e.style.animationDelay=(-i*1.9)+'s';L.appendChild(e);}});sec.appendChild(L);});})();
