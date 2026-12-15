@@ -36,7 +36,7 @@
   var ratios = new WeakMap();
   var activeVideo = null;
   function playSafe(v) {
-    try{v.playbackRate=0.7;}catch(e){}
+    try{v.playbackRate=1;}catch(e){}
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }
