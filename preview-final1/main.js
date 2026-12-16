@@ -226,7 +226,8 @@
     if (finished || handedOff) return;
     handedOff = true;
     add('s-meet');
-    later(1200, veilFinish);
+    add('logo-final'); /* entry khatam: logo visible + chamak */
+    later(2000, veilFinish);
   }
   function ignite(x, y) {
     if (finished || !ready) return; if (started) { veilFinish(); return; }
@@ -276,8 +277,8 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { iris.classList.add('open'); });
     });
-    later(9500, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
-    later(11000, finish);          /* watchdog: never stalls */
+    later(8800, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
+    later(12500, finish);          /* watchdog: never stalls */
   }
   if (wakeFilm) {
     wakeFilm.addEventListener('ended', arrivalHandoff);
@@ -293,8 +294,8 @@
   if (document.fonts && document.fonts.ready) {
     var fontsDone = false;
     document.fonts.ready.then(function () { fontsDone = true; setReady(); });
-    setTimeout(function () { if (fontsDone) setReady(); }, 1600);
-    setTimeout(setReady, 2500);
+    setTimeout(function () { if (fontsDone) setReady(); }, 700);
+    setTimeout(setReady, 1000);
   } else {
     setTimeout(setReady, 600);
   }

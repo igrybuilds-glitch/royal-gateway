@@ -1048,3 +1048,17 @@ html.locked body.entered{overflow-y:auto!important}
 .couple-back img{width:100%;max-width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:90px 90px 14px 14px;border:2px solid rgba(215,189,130,.85);box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .couple-back figure:nth-child(2) img{max-width:190px}
 .couple-back figcaption{font-family:var(--serif,serif);letter-spacing:.08em;margin-top:6px}
+
+/* ENTRYFLOW1 — pehli video fix, logo atka nahi, end par chamak */
+.painting-img{animation:none!important}
+.entry-logo-wrap{z-index:6;transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+#entry.opened .entry-logo-wrap{opacity:0;transform:translate(-50%,-22px) scale(.93)}
+#entry.opened .paint-top,#entry.opened .paint-overlay{opacity:0}
+#entry.logo-final .entry-logo-wrap{opacity:1;transform:translate(-50%,0) scale(1);top:6.5%}
+#entry.logo-final .entry-logo-wrap::before{opacity:1;inset:-22%}
+#entry.logo-final .entry-logo-shine{animation:logoChamak 1.9s cubic-bezier(.22,.61,.21,1) both}
+@keyframes logoChamak{0%{transform:scale(.9);opacity:0;filter:brightness(1) drop-shadow(0 4px 14px rgba(122,85,20,.35))}42%{transform:scale(1.06);opacity:1;filter:brightness(1.42) drop-shadow(0 0 34px rgba(255,205,90,.95))}100%{transform:scale(1);opacity:1;filter:brightness(1.14) drop-shadow(0 0 22px rgba(255,205,90,.65))}}
+#entry.logo-final .paint-overlay{opacity:1;transform:none}
+#entry.logo-final .paint-cta{display:none}
+#entry.logo-final .paint-names{color:#FFFDF4!important;text-shadow:0 2px 26px rgba(31,22,4,.65)}
+@media (prefers-reduced-motion:reduce){#entry.logo-final .entry-logo-shine{animation:none}}
