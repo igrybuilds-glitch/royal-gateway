@@ -1164,3 +1164,8 @@ html.locked body.entered{overflow-y:auto!important}
 /* SCRATCH-SCROLL-FINAL native vertical scroll, horizontal scratch */
 #scratch-plaque,#foil,.foil{touch-action:pan-y!important}
 html{scroll-behavior:auto}
+
+/* SMOOTH-ENTRY opacity fade, no clip-path repaint */
+.iris video{clip-path:none!important;-webkit-clip-path:none!important;opacity:0;transition:opacity .9s cubic-bezier(.22,.61,.21,1)!important;will-change:opacity}
+#entry.opened .iris video{opacity:1}
+.iris-rim{display:none!important}

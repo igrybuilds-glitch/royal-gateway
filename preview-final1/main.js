@@ -265,7 +265,7 @@
     /* one motion at a time: the iris opens first, on the still
        painting (the poster's frame is identical); the film
        begins a breath later, inside the opening window */
-    later(300, function () {
+    later(60, function () {
       if (finished) return;
       if (wakeFilm) {
         try{wakeFilm.playbackRate=1;}catch(e){} var p = wakeFilm.play();
