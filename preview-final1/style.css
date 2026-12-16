@@ -1382,3 +1382,27 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 @keyframes sparklePulse{0%,100%{transform:scale(.4);opacity:0}45%{transform:scale(1.5);opacity:1}}
 #entry.opened .entry-petals,#entry.opened .entry-sparkles{display:none}
 @media (prefers-reduced-motion:reduce){.entry-petals,.entry-sparkles,#entry:not(.opened) .paint-names,#entry:not(.opened) .paint-cta{animation:none!important}.entry-petals,.entry-sparkles{display:none}}
+
+/* CORR20 super premium Tap to Open — transform/opacity only, smooth, lag nahi */
+/* golden royal frame, dheere chamakta hua */
+.paint-frame{box-shadow:inset 0 0 0 1px rgba(215,189,130,.55),inset 0 0 42px rgba(255,214,140,.20),inset 0 0 120px rgba(120,72,10,.28)!important}
+#entry:not(.opened) .paint-frame{animation:frameGlow20 4.6s ease-in-out infinite alternate}
+@keyframes frameGlow20{from{opacity:.82}to{opacity:1}}
+/* upar-neeche cinematic golden vignette, text saaf padhe */
+.paint-shade{background:linear-gradient(180deg,rgba(43,26,4,.34),transparent 30%,transparent 62%,rgba(43,26,4,.46))!important}
+/* naam golden shimmer */
+#entry:not(.opened) .paint-names{background:linear-gradient(100deg,#fff6df 20%,#ffe9b0 38%,#fffdf4 50%,#f3d488 62%,#fff6df 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:namesShimmer20 5.2s ease-in-out infinite}
+@keyframes namesShimmer20{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+#entry:not(.opened) .paint-eyebrow{letter-spacing:.34em!important;text-shadow:0 2px 16px rgba(60,38,4,.8)}
+/* CTA super premium: ivory-gold, ring pulse tez */
+#entry:not(.opened) .paint-cta{background:linear-gradient(180deg,#fffaf0,#f7ead0)!important;border:1px solid rgba(190,150,80,.9)!important}
+.cta-ring{border-color:#b98f3e!important}
+.cta-ring::after{animation-duration:2s!important;border-color:rgba(214,178,106,.8)!important}
+/* light sweep aur petals/sparkles thode aur jeevant */
+.stage-painting::after{animation-duration:5.6s}
+.entry-petals i{width:15px;height:20px}
+.entry-sparkles i{width:7px;height:7px}
+@media (prefers-reduced-motion:reduce){#entry:not(.opened) .paint-frame,#entry:not(.opened) .paint-names{animation:none!important}}
+/* watermark sparkle frame se bahar */
+.painting-img{transform:scale(1.13)!important}
+#wake-film{transform:scale(1.13)}

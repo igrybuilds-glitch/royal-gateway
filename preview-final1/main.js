@@ -325,8 +325,8 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { iris.classList.add('open'); });
     });
-    later(8800, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
-    later(12500, finish);          /* watchdog: never stalls */
+    later(9600, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
+    later(14000, finish);          /* watchdog: never stalls */
   }
   if (wakeFilm) {
     wakeFilm.addEventListener('ended', arrivalHandoff);
