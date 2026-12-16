@@ -43,6 +43,39 @@
   function ensureSrc(v) {
     if (v && !v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
   }
+  /* corr8 preload: warm approaching films (poster + bytes) well
+     before their slide arrives; warming never plays, so exactly
+     one visible film still decodes. */
+  function warmVideo(v) {
+    if (!v || reduced) return;
+    if (v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster;
+    if (!v.getAttribute('src') && v.dataset.src) {
+      v.preload = 'auto';
+      v.src = v.dataset.src;
+      try { v.load(); } catch (e) {}
+    }
+  }
+  var warmChainStarted = false;
+  function startWarmChain() {
+    if (warmChainStarted || reduced) return;
+    warmChainStarted = true;
+    var conn = navigator.connection || {};
+    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+    var queue = sceneVideos.filter(function (v) { return v.dataset && v.dataset.src; }).slice(0, 4);
+    var i = 0;
+    function next() {
+      if (i >= queue.length) return;
+      var v = queue[i++];
+      var done = function () { setTimeout(next, 900); };
+      if (window.fetch) {
+        fetch(v.dataset.src, { priority: 'low' }).then(function (r) { return r.blob(); })
+          .then(function () { warmVideo(v); done(); })
+          .catch(function () { warmVideo(v); done(); });
+      } else { warmVideo(v); done(); }
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(next, { timeout: 4000 });
+    else setTimeout(next, 2500);
+  }
   function manageAll() {
     if (document.hidden) {
       sceneVideos.forEach(function (v) { v.pause(); });
@@ -58,6 +91,7 @@
       activeVideo = null;
       return;
     }
+    startWarmChain();
     /* while the blessing film plays, it holds the single decoder */
     if (blessActive && blessVideo) {
       sceneVideos.forEach(function (v) { if (v !== blessVideo) v.pause(); });
@@ -104,6 +138,12 @@
       manageAll();
     }, { rootMargin: '12% 0px 12% 0px', threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
     sceneVideos.forEach(function (v) { vio.observe(v); });
+    /* warm two screens ahead so the next slide's film is already
+       buffered (poster instant, no black/freeze at the seam) */
+    var warmIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) warmVideo(e.target); });
+    }, { rootMargin: '200% 0px 200% 0px' });
+    sceneVideos.forEach(function (v) { warmIO.observe(v); });
     document.addEventListener('visibilitychange', manageAll);
   }
   /* section visibility: decorative CSS loops rest off-screen */
