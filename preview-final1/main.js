@@ -224,9 +224,10 @@
     handedOff = true;
     add('s-meet');
     add('logo-final'); /* entry khatam: logo visible + chamak */
-    var lw = entry.querySelector('.entry-logo-wrap'), ov = entry.querySelector('.paint-overlay');
+    var lw = entry.querySelector('.entry-logo-wrap'), ov = entry.querySelector('.paint-overlay'), pt = entry.querySelector('.paint-top');
     if (lw) { lw.style.removeProperty('display'); lw.style.removeProperty('opacity'); lw.style.removeProperty('visibility'); }
     if (ov) { ov.style.removeProperty('display'); ov.style.removeProperty('opacity'); ov.style.removeProperty('visibility'); }
+    if (pt) { pt.style.removeProperty('display'); pt.style.removeProperty('opacity'); pt.style.removeProperty('visibility'); }
     later(2000, veilFinish);
   }
   function hideEntryText() {

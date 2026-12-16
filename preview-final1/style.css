@@ -1235,3 +1235,67 @@ html{scroll-behavior:auto}
 main section.in-view .scene-video{will-change:transform}
 main section:not(.in-view) .scene-video{animation-play-state:paused}
 main section:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 100svh}
+
+/* ═══ CORRECTION1 (16 Dec, Manmohan phone review) ═══
+   Logo chhota, background + couple faces visible; entry text ek
+   flow me: The Wedding Celebration of Angel & Manuj, phir story;
+   har slide text bina zoom readable; koi word line me split nahi. */
+/* 1+2+3 entry: small logo top, text flow below it, faces clear */
+.entry-logo-wrap{top:4.5%!important;width:min(38vw,150px)!important}
+#entry.logo-final .entry-logo-wrap{top:4.5%!important;width:min(38vw,150px)!important;display:block!important;opacity:1!important;visibility:visible!important}
+.paint-top{top:calc(4.5% + min(38vw,150px)*1.10 + 10px)!important;gap:6px!important;padding:14px 18px 16px;
+  background:radial-gradient(92% 100% at 50% 50%,rgba(20,10,2,.50),rgba(20,10,2,.26) 62%,rgba(20,10,2,0) 86%)}
+.paint-top .paint-names{font-size:clamp(38px,10.5vw,52px)!important;white-space:nowrap;line-height:1.08;margin:2px 0}
+.paint-eyebrow{font-size:12px!important;letter-spacing:.16em!important}
+.paint-story{font-size:17px!important}
+#entry.opened:not(.logo-final) .paint-top{display:none!important;opacity:0!important;visibility:hidden!important}
+#entry.opened.logo-final .paint-top{display:flex!important;opacity:1!important;visibility:visible!important}
+#entry.logo-final .paint-overlay{display:none!important}
+/* 5 hero eyebrow readable pill */
+#hero .eyebrow{font-size:12.5px!important;letter-spacing:.30em!important;color:#FFE9B8!important;
+  background:rgba(6,43,38,.74)!important;padding:8px 16px 8px calc(16px + .30em)!important;border-radius:999px!important;
+  border:1px solid rgba(255,233,184,.40)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important;text-shadow:none!important}
+#hero .scroll-cue{display:inline-block;background:rgba(6,43,38,.62);padding:6px 14px;border-radius:999px;color:#FFE9B8!important}
+/* 5+8 event panels readable, no split words anywhere */
+h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important}
+.on-scene{background:radial-gradient(105% 100% at 50% 46%,rgba(250,246,238,.94),rgba(250,246,238,.84) 62%,rgba(250,246,238,.58));
+  border:1px solid rgba(168,138,83,.38);border-radius:28px;box-shadow:0 24px 60px rgba(6,43,38,.20)}
+.on-scene.deep{background:radial-gradient(105% 100% at 50% 46%,rgba(10,24,20,.88),rgba(10,24,20,.76) 62%,rgba(10,24,20,.52));
+  border-color:rgba(215,189,130,.42)}
+.event-poetic{font-size:clamp(30px,8.4vw,42px)!important;line-height:1.22!important}
+.event-name{font-size:clamp(19px,5.2vw,23px)!important;font-weight:600}
+.event-date{font-size:clamp(20px,5.6vw,25px)!important;font-weight:700}
+.event-when{font-size:clamp(16px,4.4vw,19px)!important;font-weight:700;letter-spacing:.10em}
+.eyebrow{font-size:12px!important}
+/* 7 sangeet starlit night: dark panel, ivory text, no colour-cycle */
+#sangeet .on-scene{background:radial-gradient(105% 100% at 50% 46%,rgba(8,16,38,.88),rgba(8,16,38,.74) 62%,rgba(8,16,38,.50));
+  border-color:rgba(215,189,130,.45)}
+#sangeet .event-poetic{animation:none!important;color:#F8E8C6!important;text-shadow:0 2px 18px rgba(0,0,0,.70)!important}
+#sangeet .event-name,#sangeet .event-date,#sangeet .event-when{color:#FFF8E8!important;text-shadow:0 2px 14px rgba(0,0,0,.70)!important}
+#sangeet .scene-veil{background:linear-gradient(180deg,rgba(8,14,44,.30),transparent 42%,transparent 62%,rgba(8,14,44,.42))!important;animation:none!important}
+/* 6 main invitation card: Isha wording, fits, venue one line */
+.invite-line{font-size:clamp(18px,5vw,21px)!important;line-height:1.5!important;margin-top:12px!important}
+.invite-line.soft{font-size:clamp(17px,4.8vw,20px)!important;margin-top:0!important}
+.invite-line.parents-line{font-weight:700;white-space:nowrap;font-size:clamp(16.5px,4.6vw,20px)!important}
+.invite-name{font-size:clamp(54px,14.5vw,72px)!important;line-height:1.08!important;margin-top:6px!important}
+.invite-line.with{font-size:clamp(28px,7.6vw,34px)!important;margin-top:4px!important}
+.invite-line.venue-one-line{white-space:nowrap;font-size:clamp(19px,5.4vw,25px)!important;font-weight:700;margin-top:8px!important}
+#invitation .eyebrow{font-size:12.5px!important;color:#123E34!important;background:rgba(250,246,238,.88);padding:7px 14px;border-radius:999px}
+.couple-back figcaption{font-size:16px;font-weight:700;color:#123E34;background:rgba(250,246,238,.85);border-radius:999px;padding:3px 10px;display:inline-block}
+/* readability sweep: scratch, blessings, rsvp, countdown, closing */
+.scratch-hint{font-size:16.5px!important;font-weight:600}
+.section-title{font-size:clamp(32px,8.8vw,44px)!important}
+.blessings-line{font-size:clamp(21px,5.8vw,26px)!important}
+.rsvp-name{font-size:clamp(26px,7vw,32px)!important}
+.rsvp-number{font-size:clamp(19px,5.2vw,23px)!important;font-weight:700}
+.cd-date{font-size:clamp(13px,3.6vw,16px)!important;font-weight:700}
+.closing-logo{width:132%!important;margin-left:-16%!important}
+.closing-names{white-space:nowrap;font-size:clamp(42px,11vw,56px)!important}
+
+/* CORRECTION1b eyeball round 2 */
+.invite-line.parents-line{font-size:clamp(14.5px,4.05vw,17.5px)!important;letter-spacing:0!important}
+#invitation .eyebrow{display:inline-block!important}
+#sangeet .on-scene::before{display:none!important}
+#countdown .eyebrow{display:inline-block;background:rgba(6,43,38,.66);padding:7px 14px 7px calc(14px + .22em);border-radius:999px;border:1px solid rgba(255,233,184,.35)}
+/* CORRECTION1c entry-final text neeche, couple faces poori clear */
+#entry.opened.logo-final .paint-top{top:auto!important;bottom:calc(7dvh + env(safe-area-inset-bottom))!important}
