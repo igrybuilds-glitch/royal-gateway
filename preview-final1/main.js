@@ -863,11 +863,14 @@
 })();
 
 
-/* background music — starts on entry tap, loud enough */
-(function(){var a=document.getElementById('bg-music'),b=document.getElementById('music-toggle'),started=false;
-function start(){if(started||!a)return;started=true;a.muted=false;a.volume=0;var pr=a.play();if(pr)pr.then(function(){var t0=performance.now();(function fade(){var k=Math.min(1,(performance.now()-t0)/900);a.volume=.85*k;if(k<1)requestAnimationFrame(fade);})();if(b){b.classList.remove('muted');b.setAttribute('aria-label','Mute music');}}).catch(function(){started=false;});}
-document.addEventListener('pointerdown',start,true);document.addEventListener('touchstart',start,{passive:true,capture:true});document.addEventListener('click',start,true);
-if(b)b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();if(!a)return;if(a.paused){started=false;start();}else{a.pause();started=false;b.classList.add('muted');b.setAttribute('aria-label','Play music');}});})();
+/* MUSICFIX1 — Isha & Garvitisha music: play on first tap, retry every gesture until playing, direct volume (no fade that can stall at 0) */
+(function(){var a=document.getElementById('bg-music'),b=document.getElementById('music-toggle'),userPaused=false;
+function sync(){if(!b||!a)return;var playing=!a.paused&&!a.ended;b.classList.toggle('muted',!playing);b.setAttribute('aria-label',playing?'Mute music':'Play music');}
+function start(){if(!a||userPaused||!a.paused)return;a.muted=false;a.volume=0.9;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});sync();}
+['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,start,true);});
+if(a){a.addEventListener('playing',sync);a.addEventListener('pause',sync);}
+if(b)b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();if(!a)return;if(a.paused){userPaused=false;start();}else{userPaused=true;a.pause();sync();}});
+sync();})();
 
 
 /* SCROLLFIX failsafe: never leave page locked after entry */
