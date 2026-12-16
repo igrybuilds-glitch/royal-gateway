@@ -1069,3 +1069,54 @@ html.locked body.entered{overflow-y:auto!important}
 .section:not(.hero) .inner{padding-top:clamp(44px,7vh,68px)!important}
 #scratch .inner,#blessings .inner,#rsvp .inner{padding-top:clamp(40px,6vh,60px)!important}
 #countdown .inner,#closing .inner,#couple .inner{padding-top:clamp(44px,7vh,68px)!important}
+
+/* SCRATCHFIX2 — smooth + creative scratch */
+#scratch-plaque{--sp:0;touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible}
+#foil{touch-action:none!important;z-index:2;cursor:grab}
+#foil:active{cursor:grabbing}
+#grains{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:inherit;z-index:3}
+.foil-sheen{z-index:3;border-radius:inherit}
+/* dates wait soft beneath the gold, sharpen as the foil lifts */
+.scratch-under>*{opacity:.5;filter:blur(2.5px);transform:translateY(8px) scale(.985);
+  transition:opacity .9s cubic-bezier(.22,.61,.21,1),filter .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+#scratch-plaque.done .scratch-under>*{opacity:1;filter:blur(0);transform:none}
+#scratch-plaque.done .scratch-logo{transition-delay:.05s}
+#scratch-plaque.done .scratch-days{transition-delay:.18s}
+#scratch-plaque.done .scratch-month{transition-delay:.32s}
+#scratch-plaque.done .scratch-place{transition-delay:.44s}
+#scratch-plaque.done #foil{opacity:0!important;pointer-events:none!important;transition:opacity .85s ease}
+/* gold progress line fills as you scratch */
+.scratch-progress{position:absolute;left:16%;right:16%;bottom:14px;height:3px;border-radius:99px;
+  background:rgba(84,58,8,.22);z-index:4;pointer-events:none;overflow:hidden;
+  transition:opacity .5s ease}
+.scratch-progress i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#B98A2F,#F2D98C,#B98A2F);
+  transform:scaleX(var(--sp,0));transform-origin:left;transition:transform .18s ease-out}
+#scratch-plaque.done .scratch-progress{opacity:0}
+/* marigold petals burst once on reveal */
+.scratch-petals{position:absolute;inset:0;z-index:5;pointer-events:none}
+.scratch-petals i{position:absolute;left:50%;top:52%;width:13px;height:19px;opacity:0;
+  border-radius:80% 4px 80% 4px;
+  background:radial-gradient(circle at 35% 30%,#FFD873,#F39C1F 62%,#D97706);
+  box-shadow:0 2px 6px rgba(122,85,20,.35)}
+#scratch-plaque.done .scratch-petals i{animation:petalBurst 1.5s cubic-bezier(.17,.67,.3,1) both}
+.scratch-petals i:nth-child(1){--px:-118px;--py:-128px;--pr:-140deg}
+.scratch-petals i:nth-child(2){--px:-64px;--py:-158px;--pr:-70deg;animation-delay:.05s}
+.scratch-petals i:nth-child(3){--px:8px;--py:-172px;--pr:20deg;animation-delay:.1s}
+.scratch-petals i:nth-child(4){--px:78px;--py:-148px;--pr:95deg;animation-delay:.04s}
+.scratch-petals i:nth-child(5){--px:126px;--py:-102px;--pr:160deg;animation-delay:.12s}
+.scratch-petals i:nth-child(6){--px:-138px;--py:-34px;--pr:-190deg;animation-delay:.08s}
+.scratch-petals i:nth-child(7){--px:142px;--py:-22px;--pr:210deg;animation-delay:.14s}
+.scratch-petals i:nth-child(8){--px:-92px;--py:44px;--pr:-250deg;animation-delay:.16s}
+.scratch-petals i:nth-child(9){--px:98px;--py:52px;--pr:260deg;animation-delay:.18s}
+@keyframes petalBurst{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py) + 74px)) scale(1) rotate(var(--pr))}}
+.scratch-hint{margin-top:22px}
+#scratch-plaque.done~.scratch-hint{opacity:0;transition:opacity .5s ease}
+@media (prefers-reduced-motion:reduce){
+  .scratch-under>*{opacity:1;filter:none;transform:none;transition:none}
+  #scratch-plaque.done .scratch-petals i{animation:none}
+  .foil-sheen{animation:none}
+}

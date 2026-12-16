@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Cinzel.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/GreatVibes.woff2">
 <link rel="preload" as="image" href="assets/entry-gate-poster.webp">
-<link rel="stylesheet" href="style.css?v=gapfix1">
+<link rel="stylesheet" href="style.css?v=scratchfix2">
 <script>document.documentElement.className += ' js locked';</script>
 <noscript><style>#entry{display:none}body.locked{overflow:auto;height:auto}.scene-video{display:none}.foil{display:none}</style></noscript>
 </head>
@@ -131,7 +131,10 @@
                 aria-label="Scratch to unveil the dates. Press Enter to reveal."></canvas>
         <canvas id="grains" aria-hidden="true"></canvas>
         <div class="foil-sheen" aria-hidden="true"></div>
+        <div class="scratch-progress" aria-hidden="true"><i></i></div>
+        <div class="scratch-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
+      <p class="scratch-hint">Ungli ghumao — dates gold ke neeche hain</p>
       <button class="btn ghost" id="scratch-tap" type="button">Tap to Reveal</button>
       
     </div>
@@ -326,7 +329,7 @@
 
 </main>
 
-<script src="main.js?v=gapfix1"></script>
+<script src="main.js?v=scratchfix2"></script>
 <audio id="bg-music" src="assets/music-loop.mp3" loop preload="none"></audio>
 <button id="music-toggle" type="button" aria-label="Mute music">♪</button>
 </body>

@@ -330,204 +330,264 @@
     revealEls.forEach(function (el) { el.classList.add('revealed'); });
   }
 
-  /* ── scratch to unveil the dates ──
-     An oval of gold foil over the dates. A soft round brush erases
-     it; coverage is tracked on a coarse grid over the oval, and at
-     45% the reveal completes itself — the foil fades and the dates
-     glow in. A tap button and Enter/Space do the same for anyone
-     who cannot scratch. A reveal, never a gate: the invitation
-     below is never locked behind it. */
+  /* ── scratch to unveil the dates — SCRATCHFIX2 ──
+     Smooth: pre-rendered brush sprite (no per-stamp gradients),
+     coalesced pointer points batched per frame, direction-lock
+     (vertical = page scroll with momentum, else scratch), gold
+     progress line, petal burst + staggered blur-fade on reveal. */
   (function scratch() {
     var plaque = document.getElementById('scratch-plaque');
     var canvas = document.getElementById('foil');
     var tapBtn = document.getElementById('scratch-tap');
     if (!plaque || !canvas) return;
     var done = false, built = false, scratched = false;
+    var ctx = null, W = 0, H = 0, dpr = 1, brush = null, brushR = 34;
+    var COLS = 24, ROWS = 28, cells = null, hit = 0;
     function complete() {
       if (done) return;
       done = true;
-      plaque.classList.add('done');   /* the petal curtain sweeps aside (CSS) */
+      plaque.style.setProperty('--sp', '1');
+      plaque.classList.add('done');
+      if (navigator.vibrate) { try { navigator.vibrate([8, 40, 14]); } catch (e) {} }
     }
-    tapBtn.addEventListener('click', complete);
+    if (tapBtn) tapBtn.addEventListener('click', complete);
     canvas.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); complete(); }
     });
+    canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    function makeBrush() {
+      brushR = Math.max(30, Math.min(42, W * 0.115));
+      var s = Math.ceil(brushR * 2 * dpr);
+      brush = document.createElement('canvas'); brush.width = s; brush.height = s;
+      var b = brush.getContext('2d');
+      var g = b.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(.62, 'rgba(0,0,0,.96)');
+      g.addColorStop(.85, 'rgba(0,0,0,.55)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      b.fillStyle = g; b.fillRect(0, 0, s, s);
+    }
+    function paintFoil(texImg, lotusImg) {
+      ctx.globalCompositeOperation = 'source-over';
+      var g = ctx.createLinearGradient(0, 0, W * .7, H);
+      g.addColorStop(0, '#C9A24E'); g.addColorStop(.3, '#EFD98F');
+      g.addColorStop(.52, '#F9EDBE'); g.addColorStop(.74, '#DDBE77');
+      g.addColorStop(1, '#B3892E');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (texImg) {
+        ctx.save(); ctx.globalAlpha = .5;
+        var sc = Math.max(W / texImg.naturalWidth, H / texImg.naturalHeight);
+        ctx.drawImage(texImg, (W - texImg.naturalWidth * sc) / 2, (H - texImg.naturalHeight * sc) / 2,
+                      texImg.naturalWidth * sc, texImg.naturalHeight * sc);
+        ctx.restore();
+        ctx.fillStyle = 'rgba(233,201,120,.22)'; ctx.fillRect(0, 0, W, H);
+      }
+      /* engraved jaali diamonds pressed into the gold */
+      ctx.save();
+      ctx.strokeStyle = 'rgba(122,85,20,.16)'; ctx.lineWidth = 1;
+      var step = 26;
+      ctx.beginPath();
+      for (var x = -H; x < W + H; x += step) {
+        ctx.moveTo(x, 0); ctx.lineTo(x + H, H);
+        ctx.moveTo(x + H, 0); ctx.lineTo(x, H);
+      }
+      ctx.stroke();
+      /* inner engraved arch line */
+      ctx.strokeStyle = 'rgba(122,85,20,.4)'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(12, 12, W - 24, H - 24, [W * .42, W * .42, 18, 18]);
+      else ctx.rect(12, 12, W - 24, H - 24);
+      ctx.stroke();
+      ctx.restore();
+      if (lotusImg) {
+        ctx.save(); ctx.globalAlpha = .14;
+        var lw = W * .54, lh = lw * lotusImg.naturalHeight / Math.max(1, lotusImg.naturalWidth);
+        ctx.drawImage(lotusImg, (W - lw) / 2, (H - lh) / 2 - 34, lw, lh);
+        ctx.restore();
+      }
+      for (var i = 0; i < 800; i++) {
+        ctx.fillStyle = Math.random() < .5 ? 'rgba(255,248,220,.15)' : 'rgba(124,90,20,.13)';
+        ctx.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5);
+      }
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(84,58,8,.78)';
+      ctx.font = '700 16px Cinzel, serif';
+      ctx.fillText('✦  SCRATCH HERE  ✦', W / 2, H / 2 + 26);
+      ctx.font = 'italic 600 15.5px "Cormorant Garamond", serif';
+      ctx.fillStyle = 'rgba(84,58,8,.66)';
+      ctx.fillText('dates hidden beneath the gold', W / 2, H / 2 + 50);
+      /* little finger-arc cue above the words */
+      ctx.save();
+      ctx.strokeStyle = 'rgba(84,58,8,.55)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(W / 2, H / 2 - 18, 17, Math.PI * .15, Math.PI * .95); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + 15, H / 2 - 24); ctx.lineTo(W / 2 + 21, H / 2 - 13); ctx.lineTo(W / 2 + 9, H / 2 - 12);
+      ctx.stroke(); ctx.restore();
+    }
+    /* gold grains, capped + short-lived */
+    var gCan = document.getElementById('grains');
+    var gtx = gCan ? gCan.getContext('2d') : null;
+    var grains = [], grainRun = false, lastG = 0, lastSpawn = 0;
+    var GOLD = ['#F6E7B4', '#EAD28C', '#D7BD82', '#FFF8DC'];
+    function spawnGrains(x, y) {
+      if (!gtx || reduced) return;
+      var now = Date.now();
+      if (now - lastSpawn < 55 || grains.length > 80) return;
+      lastSpawn = now;
+      for (var i = 0; i < 3; i++) grains.push({
+        x: (x + Math.random() * 30 - 15) * dpr, y: (y + Math.random() * 30 - 15) * dpr,
+        vx: (Math.random() * 26 - 13) * dpr, vy: (-Math.random() * 18 - 3) * dpr,
+        r: (Math.random() * 1.5 + .7) * dpr, a: 1,
+        c: GOLD[(Math.random() * GOLD.length) | 0]
+      });
+      if (!grainRun) { grainRun = true; lastG = 0; requestAnimationFrame(grainTick); }
+    }
+    function grainTick(ts) {
+      if (!gtx) { grainRun = false; return; }
+      var dt = Math.min(.04, lastG ? (ts - lastG) / 1000 : .016); lastG = ts;
+      gtx.clearRect(0, 0, gCan.width, gCan.height);
+      grains = grains.filter(function (gr) { return gr.a > .03; });
+      for (var i = 0; i < grains.length; i++) {
+        var gr = grains[i];
+        gr.vy += 140 * gr.r * dt; gr.x += gr.vx * dt; gr.y += gr.vy * dt; gr.a -= dt * .6;
+        gtx.globalAlpha = Math.max(0, gr.a); gtx.fillStyle = gr.c;
+        gtx.beginPath(); gtx.arc(gr.x, gr.y, gr.r, 0, 7); gtx.fill();
+      }
+      gtx.globalAlpha = 1;
+      if (grains.length) requestAnimationFrame(grainTick);
+      else { grainRun = false; gtx.clearRect(0, 0, gCan.width, gCan.height); }
+    }
     function build() {
       if (built || done) return;
+      var r = canvas.getBoundingClientRect();
+      if (r.width < 40) return;
       built = true;
-      var r = plaque.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(r.width * dpr);
-      canvas.height = Math.round(r.height * dpr);
-      var ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      var W = r.width, H = r.height;
-      /* the foil is painted from a real crumpled-gold texture
-         (assets/foil-texture.webp) under a whisper of gradient
-         for tonal unity; until the texture lands — or if it
-         fails — the gradient alone carries the foil, and the
-         texture repaints only while the foil is unscratched */
-      var texImg = new Image(), texReady = false;
-      var lotusImg = new Image(), lotusReady = false;
-      function paintFoil() {
-        ctx.globalCompositeOperation = 'source-over';
-        if (texReady) {
-          var tw = texImg.naturalWidth, th = texImg.naturalHeight;
-          var sc = Math.max(W / tw, H / th);
-          ctx.drawImage(texImg, (W - tw * sc) / 2, (H - th * sc) / 2, tw * sc, th * sc);
-          ctx.fillStyle = 'rgba(216,182,102,.16)';
-          ctx.fillRect(0, 0, W, H);
-        } else {
-          var g = ctx.createLinearGradient(0, 0, W, H);
-          g.addColorStop(0, '#B08D4F'); g.addColorStop(.32, '#EAD28C');
-          g.addColorStop(.52, '#F6E7B4'); g.addColorStop(.74, '#D7BD82');
-          g.addColorStop(1, '#B3892E');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 0, W, H);
-        }
-        /* hammered-gold blotches — the foil is beaten metal,
-           not a flat gradient */
-        for (var b = 0; b < 34; b++) {
-          var bx = Math.random() * W, by = Math.random() * H, br = 14 + Math.random() * 42;
-          var bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-          bg.addColorStop(0, Math.random() < .5 ? 'rgba(255,246,214,.13)' : 'rgba(110,76,16,.12)');
-          bg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = bg;
-          ctx.beginPath(); ctx.arc(bx, by, br, 0, 7); ctx.fill();
-        }
-        /* a lotus watermark pressed into the gold */
-        if (lotusReady) {
-          ctx.save();
-          ctx.globalAlpha = 0.15;
-          var lw = W * 0.52, lh = lw * (lotusImg.naturalHeight / Math.max(1, lotusImg.naturalWidth));
-          ctx.drawImage(lotusImg, (W - lw) / 2, (H - lh) / 2, lw, lh);
-          ctx.restore();
-        }
-        /* foil speckle — a few thousand quiet grains */
-        for (var i = 0; i < 2600; i++) {
-          ctx.fillStyle = Math.random() < .5 ? 'rgba(255,248,220,.16)' : 'rgba(124,90,20,.14)';
-          ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
-        }
-        ctx.fillStyle = 'rgba(87,58,10,.55)';
-        ctx.font = '600 13px Cinzel, serif';
-        ctx.textAlign = 'center';
-        ctx.font='700 17px Cinzel, serif';ctx.fillStyle='rgba(70,45,5,.72)';ctx.fillText('✦  SCRATCH HERE  ✦', W/2, H/2+6);ctx.font='italic 600 15px Cormorant Garamond, serif';ctx.fillText('dates hidden beneath the gold', W/2, H/2+32);
-      }
-      texImg.onload = function () { texReady = true; if (!scratched && !done) paintFoil(); };
-      texImg.src = 'assets/foil-texture.webp';
-      lotusImg.onload = function () { lotusReady = true; if (!scratched && !done) paintFoil(); };
-      lotusImg.src = 'assets/lotus.webp';
-      paintFoil();
-      /* sand grains: as the brush lifts the foil, grains of it
-         shake loose on the layer above, coloured from the foil
-         itself — capped, short-lived, and the loop sleeps
-         whenever no grains are alive */
-      var gCan = document.getElementById('grains');
-      var gtx = gCan ? gCan.getContext('2d') : null;
-      var grains = [], grainRun = false, lastG = 0, lastSpawn = 0;
-      var GOLD = ['#F6E7B4', '#EAD28C', '#D7BD82', '#A88A53', '#FFF8DC'];
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (gCan) { gCan.width = canvas.width; gCan.height = canvas.height; }
-      function spawnGrains(x, y) {
-        if (!gtx || reduced) return;
-        var now = Date.now();
-        if (now - lastSpawn < 40) return;
-        lastSpawn = now;
-        for (var i = 0; i < 4; i++) {
-          if (grains.length > 140) break;
-          grains.push({
-            x: (x + (Math.random() * 36 - 18)) * dpr,
-            y: (y + (Math.random() * 36 - 18)) * dpr,
-            vx: (Math.random() * 30 - 15) * dpr,
-            vy: (-Math.random() * 22 - 4) * dpr,
-            r: (Math.random() * 1.7 + 0.7) * dpr,
-            a: 1, c: GOLD[Math.floor(Math.random() * GOLD.length)]
-          });
-        }
-        if (!grainRun) { grainRun = true; lastG = 0; requestAnimationFrame(grainTick); }
-      }
-      function grainTick(ts) {
-        if (!gtx) { grainRun = false; return; }
-        var dt = Math.min(0.05, lastG ? (ts - lastG) / 1000 : 0.016);
-        lastG = ts;
-        gtx.clearRect(0, 0, gCan.width, gCan.height);
-        grains = grains.filter(function (gr) { return gr.a > 0.02; });
-        grains.forEach(function (gr) {
-          gr.vy += 150 * gr.r * dt; gr.x += gr.vx * dt; gr.y += gr.vy * dt; gr.a -= dt * 0.55;
-          gtx.globalAlpha = Math.max(0, gr.a);
-          gtx.fillStyle = gr.c;
-          gtx.beginPath(); gtx.arc(gr.x, gr.y, gr.r, 0, 7); gtx.fill();
-        });
-        gtx.globalAlpha = 1;
-        if (grains.length) requestAnimationFrame(grainTick);
-        else { grainRun = false; gtx.clearRect(0, 0, gCan.width, gCan.height); }
-      }
-      if (reduced) { complete(); return; }
-      /* coverage grid over the oval */
-      var COLS = 26, ROWS = 30, cells = {}, total = 0, hit = 0;
-      for (var gy = 0; gy < ROWS; gy++) for (var gx = 0; gx < COLS; gx++) {
-        var nx = (gx + .5) / COLS - .5, ny = (gy + .5) / ROWS - .5;
-        if (nx * nx + ny * ny <= .25) total++;
-      }
-      var drawing = false, lastVibe = 0, lastP = null; var startP=null, lockedDir=null;
-      function stampLine(x0, y0, x1, y1) {
-        var dx = x1 - x0, dy = y1 - y0, dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 8) { stamp(x1, y1); return; }
-        var n = Math.floor(dist / 8);
-        for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
-      }
-      function stamp(x, y) {
-        var rad = Math.max(30, W * 0.11);
-        var grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
-        grad.addColorStop(0, 'rgba(0,0,0,1)');
-        grad.addColorStop(.7, 'rgba(0,0,0,.85)');
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
-        ctx.globalCompositeOperation = 'source-over';
-        var gx0 = Math.floor((x - rad) / W * COLS), gx1 = Math.floor((x + rad) / W * COLS);
-        var gy0 = Math.floor((y - rad) / H * ROWS), gy1 = Math.floor((y + rad) / H * ROWS);
-        for (var gy2 = Math.max(0, gy0); gy2 <= Math.min(ROWS - 1, gy1); gy2++)
-          for (var gx2 = Math.max(0, gx0); gx2 <= Math.min(COLS - 1, gx1); gx2++) {
-            var key = gx2 + ':' + gy2;
-            if (!cells[key]) {
-              var nx = (gx2 + .5) / COLS - .5, ny = (gy2 + .5) / ROWS - .5;
-              if (nx * nx + ny * ny <= .25) { cells[key] = 1; hit++; }
-            }
-          }
-        scratched = true;
-        spawnGrains(x, y);
-        if (total && hit / total >= 0.35) complete();
-      }
-      function pos(e) {
-        var b = canvas.getBoundingClientRect();
-        return { x: e.clientX - b.left, y: e.clientY - b.top };
-      }
-      canvas.addEventListener('pointerdown', function (e) {
-        e.preventDefault(); if (done) return;
-        drawing = true;
-        canvas.setPointerCapture(e.pointerId);
-        var p = pos(e); lastP = p; startP = p; lockedDir = null; stamp(p.x, p.y);
-      });
-      canvas.addEventListener('pointermove', function (e) {
-        if (!drawing || done) return;
-        var p = pos(e);
-        if (!lockedDir && startP && Math.hypot(p.x-startP.x,p.y-startP.y)>14){ lockedDir = Math.abs(p.y-startP.y)>Math.abs(p.x-startP.x)*1.4 ? 'scroll' : 'scratch'; if(lockedDir==='scroll'){drawing=false;try{canvas.releasePointerCapture(e.pointerId);}catch(err){} return;} }
-        if (lastP) stampLine(lastP.x, lastP.y, p.x, p.y); else stamp(p.x, p.y);
-        lastP = p;
-        var now = Date.now();
-        if (navigator.vibrate && now - lastVibe > 90) { try{navigator.vibrate(6);}catch(err){} lastVibe = now; }
-      });
-      ['pointerup', 'pointercancel'].forEach(function (t) {
-        canvas.addEventListener(t, function () { drawing = false; lastP = null; });
-      });
+      cells = new Uint8Array(COLS * ROWS); hit = 0;
+      makeBrush();
+      paintFoil(null, null);
+      var tex = new Image(), lot = new Image(), texOk = null, lotOk = null;
+      function maybeRepaint() { if (!scratched && !done && (texOk || lotOk)) paintFoil(texOk, lotOk); }
+      tex.onload = function () { texOk = tex; maybeRepaint(); };
+      tex.src = 'assets/foil-texture.webp';
+      lot.onload = function () { lotOk = lot; maybeRepaint(); };
+      lot.src = 'assets/lotus.webp';
+      if (reduced) complete();
     }
+    var progQueued = false;
+    function stamp(x, y) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(brush, x - brushR, y - brushR, brushR * 2, brushR * 2);
+      ctx.globalCompositeOperation = 'source-over';
+      var gx0 = Math.max(0, Math.floor((x - brushR * .8) / W * COLS));
+      var gx1 = Math.min(COLS - 1, Math.floor((x + brushR * .8) / W * COLS));
+      var gy0 = Math.max(0, Math.floor((y - brushR * .8) / H * ROWS));
+      var gy1 = Math.min(ROWS - 1, Math.floor((y + brushR * .8) / H * ROWS));
+      for (var gy = gy0; gy <= gy1; gy++) for (var gx = gx0; gx <= gx1; gx++) {
+        var k = gy * COLS + gx;
+        if (!cells[k]) { cells[k] = 1; hit++; }
+      }
+      scratched = true;
+      spawnGrains(x, y);
+      if (!progQueued) {
+        progQueued = true;
+        requestAnimationFrame(function () {
+          progQueued = false;
+          plaque.style.setProperty('--sp', Math.min(1, hit / (COLS * ROWS) / .38).toFixed(3));
+        });
+      }
+      if (hit / (COLS * ROWS) >= .38) complete();
+    }
+    function stampLine(x0, y0, x1, y1) {
+      var dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
+      var n = Math.max(1, Math.floor(dist / 9));
+      for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
+    }
+    /* pointer flow with direction-lock */
+    var mode = null, startP = null, lastP = null, buffered = [], velY = 0, lastT = 0, lastVibe = 0;
+    function pos(e) {
+      var b = canvas.getBoundingClientRect();
+      return { x: e.clientX - b.left, y: e.clientY - b.top };
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      if (done) return;
+      build(); if (!built) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      startP = lastP = pos(e); buffered = [startP];
+      mode = (e.pointerType === 'mouse') ? 'scratch' : null;
+      velY = 0; lastT = performance.now();
+      if (mode === 'scratch') stamp(startP.x, startP.y);
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!startP || done) return;
+      var pts = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+      for (var i = 0; i < pts.length; i++) {
+        var p = pos(pts[i]);
+        if (!mode) {
+          buffered.push(p);
+          var dx = p.x - startP.x, dy = p.y - startP.y;
+          if (Math.hypot(dx, dy) < 11) { lastP = p; continue; }
+          if (Math.abs(dy) > Math.abs(dx) * 1.25) {
+            mode = 'scroll';
+            window.scrollBy(0, -dy);
+          } else {
+            mode = 'scratch';
+            for (var j = 1; j < buffered.length; j++)
+              stampLine(buffered[j - 1].x, buffered[j - 1].y, buffered[j].x, buffered[j].y);
+            buffered = [];
+          }
+          lastP = p; continue;
+        }
+        if (mode === 'scroll') {
+          var now = performance.now(), dt = Math.max(1, now - lastT); lastT = now;
+          var sdy = p.y - lastP.y;
+          window.scrollBy(0, -sdy);
+          velY = velY * .7 + (-sdy / dt * 16) * .3;
+        } else {
+          stampLine(lastP.x, lastP.y, p.x, p.y);
+          var t2 = Date.now();
+          if (navigator.vibrate && t2 - lastVibe > 110) { try { navigator.vibrate(5); } catch (err) {} lastVibe = t2; }
+        }
+        lastP = p;
+      }
+    });
+    function endPointer() {
+      if (mode === null && startP && !done) stamp(startP.x, startP.y); /* plain tap */
+      if (mode === 'scroll' && Math.abs(velY) > 2 && !reduced) {
+        var v = velY;
+        (function fling() {
+          v *= .94;
+          if (Math.abs(v) < .6) return;
+          window.scrollBy(0, v);
+          requestAnimationFrame(fling);
+        })();
+      }
+      mode = null; startP = lastP = null; buffered = [];
+    }
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    var rzT = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rzT);
+      rzT = setTimeout(function () { if (!scratched && !done) { built = false; build(); } }, 250);
+    });
     if ('IntersectionObserver' in window) {
       var sio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { build(); sio.disconnect(); } });
       }, { rootMargin: '60% 0px 60% 0px' });
-      sio.observe(plaque); var _st=setInterval(function(){if(document.body.classList.contains('entered')){build();clearInterval(_st);}},400); plaque.addEventListener('pointerdown',function(){build();},{once:true});
-    } else { build(); }
+      sio.observe(plaque);
+    } else build();
+    var _st = setInterval(function () {
+      if (document.body.classList.contains('entered')) { build(); clearInterval(_st); }
+    }, 400);
+    setTimeout(function () { clearInterval(_st); }, 20000);
   })();
 
   /* ── V22 · THE PROCESSION PASS — the frieze hangs still until
