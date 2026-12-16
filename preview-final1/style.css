@@ -1227,3 +1227,11 @@ html{scroll-behavior:auto}
 #entry.logo-final .paint-overlay{display:block!important;opacity:1!important;visibility:visible!important}
 #entry.logo-final .paint-cta{display:none!important}
 .scene-video{will-change:auto}
+
+/* LAG1 starting smoothness — design same, sirf render load kam:
+   off-screen scene films par compositor layer/animation nahi,
+   neeche wale sections initial layout/paint se bahar */
+.scene-video{will-change:auto}
+main section.in-view .scene-video{will-change:transform}
+main section:not(.in-view) .scene-video{animation-play-state:paused}
+main section:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 100svh}

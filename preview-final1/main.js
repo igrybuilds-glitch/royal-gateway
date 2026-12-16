@@ -17,7 +17,7 @@
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(document.fonts&&document.fonts.ready){var _fg=setTimeout(function(){document.documentElement.classList.add('fonts-ready');},1500);document.fonts.ready.then(function(){clearTimeout(_fg);document.documentElement.classList.add('fonts-ready');});}else{document.documentElement.classList.add('fonts-ready');}
+  if(document.fonts&&document.fonts.ready){var _fg=setTimeout(function(){document.documentElement.classList.add('fonts-ready');},500);document.fonts.ready.then(function(){clearTimeout(_fg);document.documentElement.classList.add('fonts-ready');});}else{document.documentElement.classList.add('fonts-ready');}
   var entry = document.getElementById('entry');
 
   /* ── scene film manager (V15/V21 priority): lazy src, and
@@ -272,7 +272,7 @@
     /* one motion at a time: the iris opens first, on the still
        painting (the poster's frame is identical); the film
        begins a breath later, inside the opening window */
-    later(60, function () {
+    later(0, function () {
       if (finished) return;
       if (wakeFilm) {
         try{wakeFilm.playbackRate=1;}catch(e){} var p = wakeFilm.play();
@@ -302,7 +302,7 @@
     var fontsDone = false;
     document.fonts.ready.then(function () { fontsDone = true; setReady(); });
     setTimeout(function () { if (fontsDone) setReady(); }, 700);
-    setTimeout(setReady, 1000);
+    setTimeout(setReady, 350);
   } else {
     setTimeout(setReady, 600);
   }
@@ -323,7 +323,7 @@
     if (!started) started = true;
     finish();
   });
-  warmFilm();
+  if('requestIdleCallback' in window){requestIdleCallback(warmFilm,{timeout:600});}else{setTimeout(warmFilm,150);}
   /* ── section reveals: one small rise, then still ── */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
