@@ -1062,3 +1062,10 @@ html.locked body.entered{overflow-y:auto!important}
 #entry.logo-final .paint-cta{display:none}
 #entry.logo-final .paint-names{color:#FFFDF4!important;text-shadow:0 2px 26px rgba(31,22,4,.65)}
 @media (prefers-reduced-motion:reduce){#entry.logo-final .entry-logo-shine{animation:none}}
+
+/* gapfix1: slides ke beech bada gap smartly kam */
+.section{padding:clamp(44px,7vh,68px) 22px!important}
+.section:not(.hero){padding-top:0!important}
+.section:not(.hero) .inner{padding-top:clamp(44px,7vh,68px)!important}
+#scratch .inner,#blessings .inner,#rsvp .inner{padding-top:clamp(40px,6vh,60px)!important}
+#countdown .inner,#closing .inner,#couple .inner{padding-top:clamp(44px,7vh,68px)!important}
