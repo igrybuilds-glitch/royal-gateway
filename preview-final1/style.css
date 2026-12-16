@@ -1322,3 +1322,13 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 .paint-cta{font-size:13px!important;font-weight:800!important;letter-spacing:.22em!important;padding:15px 30px!important;background:rgba(250,246,238,.96)!important;color:#0B352C!important;border:1px solid rgba(168,138,83,.65)!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
 #venue .event-poetic{font-size:clamp(21px,5.9vw,30px)!important}
 .cd-date{font-size:12.5px!important;padding:8px 12px;white-space:nowrap}
+
+/* CORRECTION5 Manmohan 14:28 */
+.entry-logo-wrap{left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0 auto!important;display:flex!important;justify-content:center!important;align-items:center!important}
+#entry.logo-final .entry-logo-wrap{left:50%!important;transform:translateX(-50%)!important}
+.entry-logo-shine{margin:0 auto!important;object-fit:contain!important;object-position:center center!important}
+.haldi-heading{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+.haldi-heading span{display:block;white-space:nowrap}
+.pheras-heading{font-size:clamp(40px,11vw,54px)!important;text-align:center!important;white-space:nowrap}
+.pheras-sub{font-size:clamp(16px,4.4vw,19px)!important;letter-spacing:.18em!important;text-align:center!important}
+.scratch-hint,#scratch-tap{display:none!important}
