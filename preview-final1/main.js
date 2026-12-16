@@ -419,12 +419,12 @@
         ctx.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5);
       }
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(84,58,8,.78)';
-      ctx.font = '700 16px Cinzel, serif';
+      ctx.fillStyle = 'rgba(62,40,4,.95)';
+      ctx.font = '700 19px Cinzel, serif';
       ctx.fillText('✦  SCRATCH HERE  ✦', W / 2, H / 2 + 26);
-      ctx.font = 'italic 600 15.5px "Cormorant Garamond", serif';
-      ctx.fillStyle = 'rgba(84,58,8,.66)';
-      ctx.fillText('dates hidden beneath the gold', W / 2, H / 2 + 50);
+      ctx.font = 'italic 700 18px "Cormorant Garamond", serif';
+      ctx.fillStyle = 'rgba(62,40,4,.92)';
+      ctx.fillText('The dates are hidden beneath the gold', W / 2, H / 2 + 50);
       /* little finger-arc cue above the words */
       ctx.save();
       ctx.strokeStyle = 'rgba(84,58,8,.55)'; ctx.lineWidth = 2; ctx.lineCap = 'round';

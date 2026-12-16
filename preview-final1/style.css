@@ -1303,3 +1303,22 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 /* CORRECTION2 */
 #hero .hero-names{background:radial-gradient(90% 100% at 50% 50%,rgba(250,246,238,.88),rgba(250,246,238,.55) 65%,rgba(250,246,238,0) 92%);padding:10px 22px;border-radius:999px}
 .paint-story{display:none!important}
+
+/* CORRECTION3 text audit: contrast + placement, no merge */
+#hero .hero-names{color:#0B352C!important;text-shadow:none!important}
+#hero .hero-names .amp{color:#8A5A12!important}
+.paint-eyebrow{color:#FFF3D6!important;text-shadow:0 2px 14px rgba(0,0,0,.75)!important}
+#venue .event-poetic{white-space:nowrap;font-size:clamp(24px,6.8vw,34px)!important;letter-spacing:.03em}
+.rsvp-name{letter-spacing:.03em;word-spacing:.22em}
+.closing-names{color:#FFF8E8!important;text-shadow:0 3px 22px rgba(0,0,0,.75)!important}
+.closing-names span{color:#E9C87E!important}
+.closing-warm{color:#FFF3D6!important;font-weight:600}
+.cd-date{display:inline-block;background:rgba(6,43,38,.72);padding:8px 16px;border-radius:999px;color:#FFF3D6!important}
+.blessings-line.soft{line-height:1.55}
+/* CORRECTION3 watermark hide: Flow/Veo sparkle bottom-right frame se bahar */
+.scene-video{width:114%!important;height:114%!important;left:-7%!important;top:-7%!important;max-width:none!important}
+#wake-film{transform:scale(1.12);transform-origin:50% 38%}
+/* Entry Tap to Open polish, design same */
+.paint-cta{font-size:13px!important;font-weight:800!important;letter-spacing:.22em!important;padding:15px 30px!important;background:rgba(250,246,238,.96)!important;color:#0B352C!important;border:1px solid rgba(168,138,83,.65)!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
+#venue .event-poetic{font-size:clamp(21px,5.9vw,30px)!important}
+.cd-date{font-size:12.5px!important;padding:8px 12px;white-space:nowrap}
