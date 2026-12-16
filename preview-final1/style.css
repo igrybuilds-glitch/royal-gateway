@@ -1160,3 +1160,7 @@ html.locked body.entered{overflow-y:auto!important}
 .hero-petals i:nth-child(9){left:14%;animation-delay:9.4s;transform:scale(.6)}.hero-petals i:nth-child(10){left:66%;animation-delay:10.1s}
 @keyframes heroPetal{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(26px,52vh,0) rotate(210deg)}100%{transform:translate3d(-14px,108vh,0) rotate(420deg)}}
 @media (prefers-reduced-motion:reduce){.hero-petals{display:none}}
+
+/* SCRATCH-SCROLL-FINAL native vertical scroll, horizontal scratch */
+#scratch-plaque,#foil,.foil{touch-action:pan-y!important}
+html{scroll-behavior:auto}

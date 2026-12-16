@@ -518,8 +518,7 @@
     canvas.addEventListener('pointerdown', function (e) {
       if (done) return;
       build(); if (!built) return;
-      e.preventDefault();
-      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.pointerType==='mouse'){e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(err){}}
       startP = lastP = pos(e); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
       mode = (e.pointerType === 'mouse') ? 'scratch' : null;
       velY = 0; lastT = performance.now();
@@ -534,9 +533,8 @@
           buffered.push(p);
           var dx = pts[i].clientX - startC.x, dy = pts[i].clientY - startC.y;
           if (Math.hypot(dx, dy) < 11) { lastP = p; continue; }
-          if (Math.abs(dy) > Math.abs(dx) * 1.25) {
-            mode = 'scroll';
-            window.scrollBy(0, -dy);
+          if (Math.abs(dy) > Math.abs(dx) * 1.1) {
+            mode = 'scroll'; /* native pan-y scroll takes over */
           } else {
             mode = 'scratch';
             for (var j = 1; j < buffered.length; j++)
@@ -546,10 +544,7 @@
           lastP = p; lastC = {x:pts[i].clientX,y:pts[i].clientY}; continue;
         }
         if (mode === 'scroll') {
-          var now = performance.now(), dt = Math.max(1, now - lastT); lastT = now;
-          var sdy = pts[i].clientY - lastC.y;
-          window.scrollBy(0, -sdy);
-          velY = velY * .7 + (-sdy / dt * 16) * .3;
+          /* do nothing: browser native scroll */
         } else {
           stampLine(lastP.x, lastP.y, p.x, p.y);
           var t2 = Date.now();
@@ -560,15 +555,6 @@
     });
     function endPointer() {
       if (mode === null && startP && !done) stamp(startP.x, startP.y); /* plain tap */
-      if (mode === 'scroll' && Math.abs(velY) > 2 && !reduced) {
-        var v = velY;
-        (function fling() {
-          v *= .94;
-          if (Math.abs(v) < .6) return;
-          window.scrollBy(0, v);
-          requestAnimationFrame(fling);
-        })();
-      }
       mode = null; startP = lastP = null; startC = lastC = null; buffered = [];
     }
     canvas.addEventListener('pointerup', endPointer);
