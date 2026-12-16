@@ -1212,3 +1212,6 @@ html{scroll-behavior:auto}
 /* ENTRYFONT4 no dim transition on entry words */
 .paint-top{opacity:1!important;z-index:8!important}
 .paint-eyebrow,.paint-story,.paint-names,.paint-cta{transition:none!important;opacity:1!important;transform:none!important}
+/* ENTRYFONT5 — tap ke baad entry video par koi text nahi: paint-top/overlay fade out, sirf logo-final par names wapas */
+#entry.opened .paint-top{opacity:0!important;transition:opacity .7s cubic-bezier(.22,.61,.21,1)!important}
+#entry.opened:not(.logo-final) .paint-overlay{opacity:0!important;transition:opacity .7s cubic-bezier(.22,.61,.21,1)!important}
