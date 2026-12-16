@@ -1299,3 +1299,7 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 #countdown .eyebrow{display:inline-block;background:rgba(6,43,38,.66);padding:7px 14px 7px calc(14px + .22em);border-radius:999px;border:1px solid rgba(255,233,184,.35)}
 /* CORRECTION1c entry-final text neeche, couple faces poori clear */
 #entry.opened.logo-final .paint-top{top:auto!important;bottom:calc(7dvh + env(safe-area-inset-bottom))!important}
+
+/* CORRECTION2 */
+#hero .hero-names{background:radial-gradient(90% 100% at 50% 50%,rgba(250,246,238,.88),rgba(250,246,238,.55) 65%,rgba(250,246,238,0) 92%);padding:10px 22px;border-radius:999px}
+.paint-story{display:none!important}
