@@ -1219,3 +1219,11 @@ html{scroll-behavior:auto}
 /* ENTRYFONT6 — hard hide: opened state me paint-top display none, cache-proof */
 #entry.opened .paint-top{display:none!important;opacity:0!important;visibility:hidden!important}
 #entry.opened:not(.logo-final) .paint-overlay{opacity:0!important;visibility:hidden!important}
+
+/* FAST1 entry text hard-hide + smooth */
+#entry.opened .paint-top,#entry.opened .entry-logo-wrap{display:none!important;opacity:0!important;visibility:hidden!important}
+#entry.opened:not(.logo-final) .paint-overlay{display:none!important;opacity:0!important;visibility:hidden!important}
+#entry.logo-final .entry-logo-wrap{display:block!important;opacity:1!important;visibility:visible!important}
+#entry.logo-final .paint-overlay{display:block!important;opacity:1!important;visibility:visible!important}
+#entry.logo-final .paint-cta{display:none!important}
+.scene-video{will-change:auto}

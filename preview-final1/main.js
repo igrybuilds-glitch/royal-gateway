@@ -99,13 +99,10 @@
         /* REA5: warm the approaching film's bytes (poster already
            up) so the single decoder never waits on the network at
            the seam; only the winner ever plays. */
-        if (e.intersectionRatio > 0 && document.body.classList.contains('entered')) {
-          e.target.preload = 'auto';
-          ensureSrc(e.target);
-        }
+        /* fast1: sirf winner film load hota hai (manageAll), approaching films network nahi khaate */
       });
       manageAll();
-    }, { rootMargin: '30% 0px 30% 0px', threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
+    }, { rootMargin: '12% 0px 12% 0px', threshold: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1] });
     sceneVideos.forEach(function (v) { vio.observe(v); });
     document.addEventListener('visibilitychange', manageAll);
   }
@@ -227,11 +224,21 @@
     handedOff = true;
     add('s-meet');
     add('logo-final'); /* entry khatam: logo visible + chamak */
+    var lw = entry.querySelector('.entry-logo-wrap'), ov = entry.querySelector('.paint-overlay');
+    if (lw) { lw.style.removeProperty('display'); lw.style.removeProperty('opacity'); lw.style.removeProperty('visibility'); }
+    if (ov) { ov.style.removeProperty('display'); ov.style.removeProperty('opacity'); ov.style.removeProperty('visibility'); }
     later(2000, veilFinish);
   }
+  function hideEntryText() {
+    ['.paint-top', '.paint-overlay', '.entry-logo-wrap'].forEach(function (sel) {
+      var el = entry.querySelector(sel);
+      if (el) { el.style.setProperty('display', 'none', 'important'); el.style.setProperty('opacity', '0', 'important'); el.style.setProperty('visibility', 'hidden', 'important'); }
+    });
+  }
   function ignite(x, y) {
-    if (finished || !ready) return; if (started) { veilFinish(); return; }
+    if (finished) return; if (started) { veilFinish(); return; }
     started = true;
+    hideEntryText();
     entry.classList.add('opened');
     if (navigator.vibrate) { try{navigator.vibrate(10);}catch(err){} }
     if (reduced) {
