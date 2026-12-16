@@ -1137,3 +1137,26 @@ html.locked body.entered{overflow-y:auto!important}
   transform:translate(-50%,-50%) rotate(45deg);
   background:linear-gradient(135deg,#F8E8C6,#D7BD82 55%,#A88A53);
   border:1px solid #062B26;box-shadow:0 0 0 3px rgba(215,189,130,.35),0 0 18px rgba(255,205,90,.65)}
+
+/* WEDDING1 — first slide wedding feel + entry logo big centre */
+.entry-logo-wrap{top:5.5%!important;left:50%!important;transform:translateX(-50%)!important;width:min(72vw,300px)!important;overflow:visible!important}
+.entry-logo-shine{width:100%!important;max-width:none!important;margin:0!important;display:block}
+#entry.logo-final .entry-logo-wrap{top:5%!important;width:min(76vw,320px)!important}
+.paint-top{top:calc(5.5% + min(72vw,300px)*1.02)!important}
+#hero{align-items:flex-end!important}
+#hero .inner{width:min(96vw,600px)!important;padding:0 18px 11svh!important;background:none!important;border:0!important;box-shadow:none!important;text-align:center}
+.veil-hero{background:linear-gradient(180deg,rgba(40,20,4,.10),transparent 34%,transparent 48%,rgba(43,18,4,.38) 72%,rgba(24,10,2,.72))!important;animation:none!important}
+#hero .eyebrow{color:#F8E8C6!important;background:none!important;box-shadow:none!important;letter-spacing:.42em!important;text-shadow:0 2px 14px rgba(0,0,0,.65)!important}
+#hero .hero-names{font-family:"Great Vibes",cursive!important;font-weight:400!important;font-size:clamp(64px,17vw,104px)!important;line-height:1.05!important;color:#FFF8E8!important;text-shadow:0 3px 24px rgba(43,18,4,.75),0 0 46px rgba(255,190,80,.35)!important;margin-top:8px!important}
+#hero .hero-names .amp{color:#E9C87E!important;font-size:.62em}
+#hero .hero-venue{color:#FFF3D6!important;text-shadow:0 2px 16px rgba(0,0,0,.8)!important}
+#hero .scroll-cue{color:#F8E8C6!important;margin-top:20px!important}
+.hero-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-petals i{position:absolute;top:-4%;width:14px;height:10px;border-radius:80% 0 80% 0;background:radial-gradient(circle at 35% 35%,#FFE3A3,#F5A623 70%);opacity:.85;animation:heroPetal 11s linear infinite}
+.hero-petals i:nth-child(1){left:8%;animation-delay:0s}.hero-petals i:nth-child(2){left:20%;animation-delay:2.4s;transform:scale(.7)}
+.hero-petals i:nth-child(3){left:34%;animation-delay:5s}.hero-petals i:nth-child(4){left:48%;animation-delay:1.2s;transform:scale(.8)}
+.hero-petals i:nth-child(5){left:60%;animation-delay:6.8s}.hero-petals i:nth-child(6){left:72%;animation-delay:3.6s;transform:scale(.65)}
+.hero-petals i:nth-child(7){left:84%;animation-delay:8.2s}.hero-petals i:nth-child(8){left:92%;animation-delay:4.7s;transform:scale(.75)}
+.hero-petals i:nth-child(9){left:14%;animation-delay:9.4s;transform:scale(.6)}.hero-petals i:nth-child(10){left:66%;animation-delay:10.1s}
+@keyframes heroPetal{0%{transform:translate3d(0,-5vh,0) rotate(0)}50%{transform:translate3d(26px,52vh,0) rotate(210deg)}100%{transform:translate3d(-14px,108vh,0) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){.hero-petals{display:none}}
