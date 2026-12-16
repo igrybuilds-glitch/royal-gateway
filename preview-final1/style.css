@@ -1317,7 +1317,7 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 .blessings-line.soft{line-height:1.55}
 /* CORRECTION3 watermark hide: Flow/Veo sparkle bottom-right frame se bahar */
 .scene-video{width:114%!important;height:114%!important;left:-7%!important;top:-7%!important;max-width:none!important}
-#wake-film{transform:scale(1.12);transform-origin:50% 38%}
+#wake-film{transform:scale(1)}
 /* Entry Tap to Open polish, design same */
 .paint-cta{font-size:13px!important;font-weight:800!important;letter-spacing:.22em!important;padding:15px 30px!important;background:rgba(250,246,238,.96)!important;color:#0B352C!important;border:1px solid rgba(168,138,83,.65)!important;box-shadow:0 14px 34px rgba(0,0,0,.38)!important}
 #venue .event-poetic{font-size:clamp(21px,5.9vw,30px)!important}
