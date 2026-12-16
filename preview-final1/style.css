@@ -1215,3 +1215,7 @@ html{scroll-behavior:auto}
 /* ENTRYFONT5 — tap ke baad entry video par koi text nahi: paint-top/overlay fade out, sirf logo-final par names wapas */
 #entry.opened .paint-top{opacity:0!important;transition:opacity .7s cubic-bezier(.22,.61,.21,1)!important}
 #entry.opened:not(.logo-final) .paint-overlay{opacity:0!important;transition:opacity .7s cubic-bezier(.22,.61,.21,1)!important}
+
+/* ENTRYFONT6 — hard hide: opened state me paint-top display none, cache-proof */
+#entry.opened .paint-top{display:none!important;opacity:0!important;visibility:hidden!important}
+#entry.opened:not(.logo-final) .paint-overlay{opacity:0!important;visibility:hidden!important}
