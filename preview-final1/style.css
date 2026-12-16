@@ -1039,3 +1039,12 @@ html.locked body.entered{overflow-y:auto!important}
 #closing .closing-names{color:#FFF3D6!important}
 .eyebrow{font-weight:700;letter-spacing:.22em}
 .scene-video{will-change:auto}
+
+/* real Lohagarh entry, animated background, no video */
+.painting-img{animation:lohagarhDrift 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes lohagarhDrift{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.12) translateY(-1.5%)}}
+.couple-back{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:22px auto 0;max-width:520px}
+.couple-back figure{margin:0;text-align:center}
+.couple-back img{width:100%;max-width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:90px 90px 14px 14px;border:2px solid rgba(215,189,130,.85);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.couple-back figure:nth-child(2) img{max-width:190px}
+.couple-back figcaption{font-family:var(--serif,serif);letter-spacing:.08em;margin-top:6px}
