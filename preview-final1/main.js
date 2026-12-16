@@ -510,7 +510,7 @@
       for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
     }
     /* pointer flow with direction-lock */
-    var mode = null, startP = null, lastP = null, buffered = [], velY = 0, lastT = 0, lastVibe = 0;
+    var mode = null, startP = null, lastP = null, buffered = [], velY = 0, lastT = 0, lastVibe = 0, startC = null, lastC = null;
     function pos(e) {
       var b = canvas.getBoundingClientRect();
       return { x: e.clientX - b.left, y: e.clientY - b.top };
@@ -520,7 +520,7 @@
       build(); if (!built) return;
       e.preventDefault();
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-      startP = lastP = pos(e); buffered = [startP];
+      startP = lastP = pos(e); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
       mode = (e.pointerType === 'mouse') ? 'scratch' : null;
       velY = 0; lastT = performance.now();
       if (mode === 'scratch') stamp(startP.x, startP.y);
@@ -532,7 +532,7 @@
         var p = pos(pts[i]);
         if (!mode) {
           buffered.push(p);
-          var dx = p.x - startP.x, dy = p.y - startP.y;
+          var dx = pts[i].clientX - startC.x, dy = pts[i].clientY - startC.y;
           if (Math.hypot(dx, dy) < 11) { lastP = p; continue; }
           if (Math.abs(dy) > Math.abs(dx) * 1.25) {
             mode = 'scroll';
@@ -543,11 +543,11 @@
               stampLine(buffered[j - 1].x, buffered[j - 1].y, buffered[j].x, buffered[j].y);
             buffered = [];
           }
-          lastP = p; continue;
+          lastP = p; lastC = {x:pts[i].clientX,y:pts[i].clientY}; continue;
         }
         if (mode === 'scroll') {
           var now = performance.now(), dt = Math.max(1, now - lastT); lastT = now;
-          var sdy = p.y - lastP.y;
+          var sdy = pts[i].clientY - lastC.y;
           window.scrollBy(0, -sdy);
           velY = velY * .7 + (-sdy / dt * 16) * .3;
         } else {
@@ -555,7 +555,7 @@
           var t2 = Date.now();
           if (navigator.vibrate && t2 - lastVibe > 110) { try { navigator.vibrate(5); } catch (err) {} lastVibe = t2; }
         }
-        lastP = p;
+        lastP = p; lastC = {x:pts[i].clientX,y:pts[i].clientY};
       }
     });
     function endPointer() {
@@ -569,7 +569,7 @@
           requestAnimationFrame(fling);
         })();
       }
-      mode = null; startP = lastP = null; buffered = [];
+      mode = null; startP = lastP = null; startC = lastC = null; buffered = [];
     }
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
