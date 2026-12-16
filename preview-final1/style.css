@@ -1359,3 +1359,26 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 @keyframes ctaFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 #entry.opened .stage-painting::after,#entry.opened .paint-shade::after,#entry.opened .logo-shine{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){.stage-painting::after,.paint-shade::after,.logo-shine,#entry:not(.opened) .entry-logo-wrap::before,#entry:not(.opened) .paint-names,#entry:not(.opened) .paint-overlay{animation:none!important}}
+
+/* CORR19 Tap to Open effects aur premium/visible — transform/opacity only */
+.stage-painting::after{background:linear-gradient(105deg,transparent 38%,rgba(255,214,130,.28) 48%,rgba(255,242,205,.46) 53%,rgba(255,214,130,.22) 58%,transparent 68%);animation-duration:6.2s}
+.paint-shade::after{background:radial-gradient(55% 62% at 50% 78%,rgba(255,196,96,.52),rgba(255,196,96,0) 72%)}
+.logo-shine{background:linear-gradient(115deg,transparent 32%,rgba(255,240,196,.85) 50%,transparent 68%);animation-duration:4.8s}
+#entry:not(.opened) .paint-names{animation:namesGlow19 3.8s ease-in-out infinite alternate}
+@keyframes namesGlow19{from{text-shadow:0 2px 18px rgba(60,38,4,.6)}to{text-shadow:0 2px 28px rgba(150,100,20,.85),0 0 44px rgba(255,216,140,.65)}}
+#entry:not(.opened) .paint-cta{animation:ctaGlow19 3.4s ease-in-out infinite alternate}
+@keyframes ctaGlow19{from{box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 rgba(255,214,140,0)}to{box-shadow:0 16px 38px rgba(0,0,0,.4),0 0 34px rgba(255,214,140,.75)}}
+.entry-petals,.entry-sparkles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.entry-petals i{position:absolute;top:-4%;width:13px;height:17px;border-radius:80% 0 80% 0;background:radial-gradient(circle at 35% 35%,#ffe3ec,#f7a8bc 70%);opacity:0;will-change:transform,opacity;animation:petalFall 9s linear infinite}
+.entry-petals i:nth-child(1){left:8%;animation-delay:0s}.entry-petals i:nth-child(2){left:20%;animation-delay:2.4s;transform:scale(.8)}
+.entry-petals i:nth-child(3){left:34%;animation-delay:4.8s}.entry-petals i:nth-child(4){left:48%;animation-delay:1.2s;transform:scale(.7)}
+.entry-petals i:nth-child(5){left:62%;animation-delay:3.6s}.entry-petals i:nth-child(6){left:74%;animation-delay:6s;transform:scale(.85)}
+.entry-petals i:nth-child(7){left:86%;animation-delay:1.8s}.entry-petals i:nth-child(8){left:94%;animation-delay:5.4s;transform:scale(.75)}
+@keyframes petalFall{0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}12%{opacity:.9}55%{transform:translate3d(-4vw,52vh,0) rotate(210deg);opacity:.85}100%{transform:translate3d(3vw,108vh,0) rotate(400deg);opacity:0}}
+.entry-sparkles i{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff8dc,#ffd97a 60%,transparent 72%);opacity:0;will-change:transform,opacity;animation:sparklePulse 3.6s ease-in-out infinite}
+.entry-sparkles i:nth-child(1){left:16%;top:26%}.entry-sparkles i:nth-child(2){left:82%;top:22%;animation-delay:.9s}
+.entry-sparkles i:nth-child(3){left:24%;top:58%;animation-delay:1.7s}.entry-sparkles i:nth-child(4){left:76%;top:54%;animation-delay:2.5s}
+.entry-sparkles i:nth-child(5){left:50%;top:14%;animation-delay:1.3s}.entry-sparkles i:nth-child(6){left:64%;top:72%;animation-delay:3s}
+@keyframes sparklePulse{0%,100%{transform:scale(.4);opacity:0}45%{transform:scale(1.5);opacity:1}}
+#entry.opened .entry-petals,#entry.opened .entry-sparkles{display:none}
+@media (prefers-reduced-motion:reduce){.entry-petals,.entry-sparkles,#entry:not(.opened) .paint-names,#entry:not(.opened) .paint-cta{animation:none!important}.entry-petals,.entry-sparkles{display:none}}
