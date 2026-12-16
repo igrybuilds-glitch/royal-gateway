@@ -1406,3 +1406,17 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 /* watermark sparkle frame se bahar */
 .painting-img{transform:scale(1.13)!important}
 #wake-film{transform:scale(1.13)}
+
+/* CORR21 entry polish: end logo bride ke upar nahi, video-time premium effects */
+#entry.logo-final .entry-logo-wrap{top:2.6%!important;width:min(23vw,88px)!important;left:50%!important;transform:translateX(-50%)!important}
+#entry.logo-final .entry-logo-wrap::before{inset:-18%!important;opacity:.9!important}
+#entry.opened.logo-final .paint-top{bottom:calc(3.2dvh + env(safe-area-inset-bottom))!important;padding:8px 20px 10px!important;animation:namesRise21 1.1s cubic-bezier(.22,.61,.21,1) both}
+#entry.logo-final .paint-names{font-size:clamp(32px,9vw,44px)!important;background:linear-gradient(100deg,#fff6df 20%,#ffe9b0 38%,#fffdf4 50%,#f3d488 62%,#fff6df 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:namesShimmer20 5.2s ease-in-out infinite}
+#entry.logo-final .paint-eyebrow{font-size:10.5px!important}
+@keyframes namesRise21{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+/* video chalte time bhi halki petals/sparkles/golden roshni — transform/opacity only */
+#entry.opened .entry-petals{display:block!important;opacity:.55}
+#entry.opened .entry-sparkles{display:block!important;opacity:.8}
+#entry.opened .paint-frame{animation:frameGlow20 4.6s ease-in-out infinite alternate}
+#entry.opened .stage-painting::after{animation:gateSweep 9s cubic-bezier(.4,0,.2,1) 2s infinite;opacity:.5}
+@media (prefers-reduced-motion:reduce){#entry.opened .entry-petals,#entry.opened .entry-sparkles{display:none!important}#entry.opened.logo-final .paint-top{animation:none!important}}
