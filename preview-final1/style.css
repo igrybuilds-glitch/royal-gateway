@@ -1439,3 +1439,14 @@ main section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 #entry .paint-names,#entry .paint-cta{animation:none!important}
 .iris video{opacity:0}
 #entry.opened .iris video{opacity:1}
+
+/* CORR25 entry lag ONLY: cover par koi animated effect nahi jab tak tap na ho;
+   video decode akela kaam kare. Text/logo/music/design same. */
+.stage-painting::after,.paint-shade::after,.logo-shine{display:none!important;animation:none!important}
+#entry .entry-logo-wrap::before{animation:none!important}
+#entry .entry-logo-shine{animation:none!important;filter:none!important}
+#entry .paint-names,#entry .paint-cta,#entry .paint-overlay,#entry .paint-frame{animation:none!important}
+.cta-ring::after{animation:none!important}
+#wake-film{transform:translateZ(0);backface-visibility:hidden}
+.painting-img{transform:none!important}
+#entry.logo-final .entry-logo-shine{animation:none!important;filter:none!important}
