@@ -47,7 +47,7 @@
      before their slide arrives; warming never plays, so exactly
      one visible film still decodes. */
   function warmVideo(v) {
-    if (!v || reduced) return;
+    if (!v || reduced || !document.body.classList.contains('entered')) return;
     if (v.dataset.poster && !v.getAttribute('poster')) v.poster = v.dataset.poster;
     if (!v.getAttribute('src') && v.dataset.src) {
       v.preload = 'auto';
@@ -61,7 +61,7 @@
     warmChainStarted = true;
     var conn = navigator.connection || {};
     if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
-    var queue = sceneVideos.filter(function (v) { return v.dataset && v.dataset.src; }).slice(0, 4);
+    var queue = sceneVideos.filter(function (v) { return v.dataset && v.dataset.src; }).slice(0, 2);
     var i = 0;
     function next() {
       if (i >= queue.length) return;
@@ -73,7 +73,7 @@
           .catch(function () { warmVideo(v); done(); });
       } else { warmVideo(v); done(); }
     }
-    if ('requestIdleCallback' in window) requestIdleCallback(next, { timeout: 4000 });
+    if ('requestIdleCallback' in window) requestIdleCallback(next, { timeout: 8000 });
     else setTimeout(next, 2500);
   }
   function manageAll() {
@@ -356,7 +356,7 @@
     if (!started) started = true;
     finish();
   });
-  if('requestIdleCallback' in window){requestIdleCallback(warmFilm,{timeout:600});}else{setTimeout(warmFilm,150);}
+  warmFilm();
   /* ── section reveals: one small rise, then still ── */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
