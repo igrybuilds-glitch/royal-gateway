@@ -395,7 +395,7 @@
       if (done) return;
       done = true;
       plaque.style.setProperty('--sp', '1');
-      plaque.classList.add('done');
+      plaque.classList.add('done'); document.body.classList.remove('scratching');
       if (navigator.vibrate) { try { navigator.vibrate([8, 40, 14]); } catch (e) {} }
     }
     if (tapBtn) tapBtn.addEventListener('click', complete);
@@ -568,12 +568,12 @@
       build(); if (!built) return;
       e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       startP = lastP = pos(e); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
-      mode = 'scratch';
+      mode = 'scratch'; document.body.classList.add('scratching');
       velY = 0; lastT = performance.now();
       stamp(startP.x, startP.y);
     });
     canvas.addEventListener('pointermove', function (e) {
-      if (!startP || done) return;
+      if (!startP || done) return; e.preventDefault();
       var pts = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
       for (var i = 0; i < pts.length; i++) {
         var p = pos(pts[i]);
@@ -587,8 +587,9 @@
     });
     function endPointer() {
       if (mode === null && startP && !done) stamp(startP.x, startP.y); /* plain tap */
-      mode = null; startP = lastP = null; startC = lastC = null; buffered = [];
+      document.body.classList.remove('scratching'); mode = null; startP = lastP = null; startC = lastC = null; buffered = [];
     }
+    canvas.addEventListener('touchmove', function(e){ if(startP && !done) e.preventDefault(); }, {passive:false});
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
     var rzT = null;

@@ -1420,3 +1420,13 @@ h1,h2,h3,.event-poetic,.section-title,.hero-names,.paint-names,.closing-names{hy
 #entry.opened .paint-frame{animation:frameGlow20 4.6s ease-in-out infinite alternate}
 #entry.opened .stage-painting::after{animation:gateSweep 9s cubic-bezier(.4,0,.2,1) 2s infinite;opacity:.5}
 @media (prefers-reduced-motion:reduce){#entry.opened .entry-petals,#entry.opened .entry-sparkles{display:none!important}#entry.opened.logo-final .paint-top{animation:none!important}}
+
+/* CORR23 scratch stable + entry smooth */
+html,body{overscroll-behavior:none}
+#scratch-plaque:not(.done),#scratch-plaque:not(.done) #foil,#scratch-plaque:not(.done) .foil{touch-action:none!important}
+#scratch-plaque.done,#scratch-plaque.done #foil{touch-action:pan-y!important}
+body.scratching{overflow:hidden!important;overscroll-behavior:none!important}
+#entry.opened .entry-petals,#entry.opened .entry-sparkles{display:none!important}
+#entry.opened .stage-painting::after,#entry.opened .paint-frame{animation:none!important}
+.painting-img{transform:scale(1)!important}
+#wake-film{transform:scale(1)!important;will-change:auto}
