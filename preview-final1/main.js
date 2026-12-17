@@ -233,7 +233,7 @@
     entry.classList.add('done');
     document.body.classList.remove('locked');
     document.documentElement.classList.remove('locked');
-    document.body.classList.add('entered');
+    document.body.classList.add('entered');document.documentElement.classList.add('entered');document.body.classList.remove('locked');document.documentElement.classList.remove('locked');
     manageAll();
     stopEntryFilms();
     setTimeout(function () { if (entry.parentNode) entry.parentNode.removeChild(entry); }, 1100);
@@ -242,7 +242,7 @@
     timers.forEach(clearTimeout);
     document.body.classList.remove('locked');
     document.documentElement.classList.remove('locked');
-    document.body.classList.add('entered');
+    document.body.classList.add('entered');document.documentElement.classList.add('entered');document.body.classList.remove('locked');document.documentElement.classList.remove('locked');
     stopEntryFilms();
     if (entry.parentNode) entry.parentNode.removeChild(entry);
     manageAll();
@@ -928,3 +928,6 @@ sync();})();
 
 /* SCROLLFIX failsafe: never leave page locked after entry */
 (function(){var n=0;var iv=setInterval(function(){n++;var e=document.getElementById('entry');if(document.body.classList.contains('entered')||!e||n>40){document.body.classList.remove('locked');document.documentElement.classList.remove('locked');if(n>40||!e)clearInterval(iv);}},500);})();
+
+/* corr31 adaptive entry: HQ default, slow network light */
+(function(){var v=document.getElementById('wake-film');if(!v||v.getAttribute('src'))return;var c=navigator.connection||{};var slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(c.downlink&&c.downlink<1.2);v.src=slow?v.dataset.light:v.dataset.hq;v.preload='auto';try{v.load();}catch(e){}})();
