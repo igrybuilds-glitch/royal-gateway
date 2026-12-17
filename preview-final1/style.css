@@ -1430,3 +1430,12 @@ body.scratching{overflow:hidden!important;overscroll-behavior:none!important}
 #entry.opened .stage-painting::after,#entry.opened .paint-frame{animation:none!important}
 .painting-img{transform:scale(1)!important}
 #wake-film{transform:scale(1)!important;will-change:auto}
+
+/* corr24 smoothness: closed gate cover, no clip repaint, no entry particles */
+.iris video{clip-path:none!important;-webkit-clip-path:none!important;transition:opacity .45s ease!important}
+.entry-petals,.entry-sparkles,.iris-rim,.touch-light{display:none!important}
+main section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.scene-video{will-change:auto}
+#entry .paint-names,#entry .paint-cta{animation:none!important}
+.iris video{opacity:0}
+#entry.opened .iris video{opacity:1}

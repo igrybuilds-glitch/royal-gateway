@@ -142,7 +142,7 @@
        buffered (poster instant, no black/freeze at the seam) */
     var warmIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) warmVideo(e.target); });
-    }, { rootMargin: '200% 0px 200% 0px' });
+    }, { rootMargin: '60% 0px 60% 0px' });
     sceneVideos.forEach(function (v) { warmIO.observe(v); });
     document.addEventListener('visibilitychange', manageAll);
   }
@@ -294,15 +294,7 @@
        starts at zero on the touch point and grows to 142vmax —
        past the farthest corner from any touch — while the rim
        of light, centred on the same point, grows with it */
-    if (wakeFilm) {
-      wakeFilm.style.transition = 'none';
-      wakeFilm.style.clipPath = 'circle(0px at ' + x + 'px ' + y + 'px)';
-      wakeFilm.style.webkitClipPath = 'circle(0px at ' + x + 'px ' + y + 'px)';
-      void wakeFilm.offsetWidth;
-      wakeFilm.style.transition = '';
-      wakeFilm.style.clipPath = 'circle(142vmax at ' + x + 'px ' + y + 'px)';
-      wakeFilm.style.webkitClipPath = 'circle(142vmax at ' + x + 'px ' + y + 'px)';
-    }
+    if (wakeFilm) { wakeFilm.style.clipPath='none'; wakeFilm.style.webkitClipPath='none'; }
     if (irisRim) {
       irisRim.style.left = x + 'px';
       irisRim.style.top = y + 'px';
