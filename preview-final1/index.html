@@ -21,9 +21,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/CormorantGaramond.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/Cinzel.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/GreatVibes.woff2">
-<link rel="preload" as="image" fetchpriority="high" href="assets/hq/entry-hq-poster.webp?v=corr31">
-
-<link rel="stylesheet" href="style.css?v=corr31">
+<link rel="preload" as="image" fetchpriority="high" href="assets/hq/entry-hq-poster.webp?v=corr32">
+<link rel="stylesheet" href="style.css?v=corr32">
 <style id="entrytext-fix">/* ENTRYFONT6 inline: tap ke baad entry video par text bilkul nahi */#entry.opened:not(.logo-final) .paint-top{display:none!important;opacity:0!important;visibility:hidden!important}#entry.opened:not(.logo-final) .paint-overlay{opacity:0!important;visibility:hidden!important}</style>
 <script>document.documentElement.className += ' js locked';</script>
 <noscript><style>#entry{display:none}body.locked{overflow:auto;height:auto}.scene-video{display:none}.foil{display:none}</style></noscript>
@@ -45,7 +44,7 @@
 <div id="veil" aria-hidden="true"></div>
 
 <!-- the golden thread: the folio's binding, lengthening as
-     the guest reads (transform only, driven from main.js?v=corr31) -->
+     the guest reads (transform only, driven from main.js?v=corr32) -->
 <div id="thread" aria-hidden="true"></div>
 
 <div id="entry" role="dialog" aria-label="Invitation opening">
@@ -53,7 +52,7 @@
   <!-- the painting: the film's own first frame, so the first
        paint is the finished cover, never a loader -->
   <div class="stage stage-painting">
-    <img class="painting-img" style="transform:scale(1)" src="assets/hq/entry-hq-poster.webp?v=corr31" alt="" aria-hidden="true" fetchpriority="high">
+    <img class="painting-img" style="transform:scale(1)" src="assets/hq/entry-hq-poster.webp?v=corr32" alt="" aria-hidden="true" fetchpriority="high">
     <div class="paint-shade" aria-hidden="true"></div>
   </div>
 
@@ -62,7 +61,7 @@
        the screen; the clip lives on the film itself, and a rim
        of light rides its edge -->
   <div class="iris" id="iris" aria-hidden="true">
-    <video id="wake-film" muted playsinline preload="auto" fetchpriority="high" poster="assets/hq/entry-hq-poster.webp?v=corr31" data-hq="assets/hq/entry-hq.mp4?v=corr31" data-light="assets/hq/entry-light.mp4?v=corr31"></video>
+    <video id="wake-film" muted playsinline preload="auto" fetchpriority="high" poster="assets/hq/entry-hq-poster.webp?v=corr32" data-hq="assets/hq/entry-hq.mp4?v=corr32" data-light="assets/hq/entry-light.mp4?v=corr32"></video>
     <div class="iris-rim" id="iris-rim"></div>
   </div>
 
@@ -97,7 +96,7 @@
   <section class="section hero" id="hero">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/hero-wedding-slide-poster.webp" data-src="assets/hq/hero-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/hero-wedding-slide-poster.webp" data-src="assets/fast/hero.mp4"></video>
       <div class="scene-veil veil-hero"></div><div class="hero-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div></div>
     <div class="inner reveal">
@@ -112,7 +111,7 @@
   <section class="section" id="scratch">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow2-scratch-poster.webp" data-src="assets/hq/scratch-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow2-scratch-poster.webp" data-src="assets/fast/scratch.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
     <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
@@ -129,7 +128,7 @@
           <p class="scratch-place">Lohagarh Fort Resort · Jaipur</p>
         </div>
         <canvas class="foil" id="foil" tabindex="0" role="button"
-                aria-label="Scratch to unveil the dates. Press Enter to reveal."></canvas>
+                aria-label="Scratch or tap to unveil the dates. Press Enter to reveal."></canvas>
         <canvas id="grains" aria-hidden="true"></canvas>
         <div class="foil-sheen" aria-hidden="true"></div>
         <div class="scratch-progress" aria-hidden="true"><i></i></div>
@@ -143,7 +142,7 @@
   <section class="section" id="invitation">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow2-invitation-poster.webp" data-src="assets/hq/invitation-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow2-invitation-poster.webp" data-src="assets/fast/invitation.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
         <div class="inner">
@@ -173,7 +172,7 @@
   <section class="section" id="venue">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow2-venue-poster.webp" data-src="assets/hq/venue-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow2-venue-poster.webp" data-src="assets/fast/venue.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
     <div class="inner">
@@ -195,7 +194,7 @@
   <section class="section" id="sangeet">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/sangeet-starlit-poster.webp" data-src="assets/hq/sangeet-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/sangeet-starlit-poster.webp" data-src="assets/fast/sangeet-dance.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
     <div class="inner">
@@ -217,7 +216,7 @@
   <section class="section" id="haldi">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow-haldi-poster.webp" data-src="assets/hq/haldi-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow-haldi-poster.webp" data-src="assets/flow/flow-haldi.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
     <div class="inner">
@@ -241,7 +240,7 @@
   <section class="section deep" id="pheras">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow-pheras-poster.webp" data-src="assets/hq/pheras-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow-pheras-poster.webp" data-src="assets/flow/flow-pheras.mp4"></video>
       <div class="scene-veil veil-deep"></div>
           </div></div>
     <div class="pheras-glow" aria-hidden="true"></div>
@@ -264,7 +263,7 @@
   <section class="section" id="blessings">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/flow-blessings-poster.webp" data-src="assets/hq/blessings-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/flow-blessings-poster.webp" data-src="assets/flow/flow-blessings.mp4"></video>
       <div class="scene-veil veil-light"></div>
     </div></div>
         <div class="pathway" aria-hidden="true"><i></i><b>◆</b><i></i></div>
@@ -316,7 +315,7 @@
   <section class="section deep" id="countdown">
     <div class="scene" aria-hidden="true"><div class="scene-pin">
       <video class="scene-video" muted loop playsinline preload="none"
-             data-poster="assets/fast/countdown-aerial-1080-poster.webp" data-src="assets/hq/countdown-hq.mp4?v=corr31"></video>
+             data-poster="assets/fast/countdown-aerial-1080-poster.webp" data-src="assets/fast/countdown-s.mp4?v=corr32"></video>
       <div class="scene-veil veil-dusk"></div>
     </div></div>
     <div class="inner reveal">
@@ -335,7 +334,7 @@
     </div>
   </section>
 
-  <section class="section deep" id="closing"><div class="scene" aria-hidden="true"><div class="scene-pin"><video class="scene-video" muted loop playsinline preload="none" data-poster="assets/fast/flow-closing-poster.webp" data-src="assets/hq/closing-hq.mp4?v=corr31"></video><div class="scene-veil veil-deep"></div></div></div><div class="inner reveal">
+  <section class="section deep" id="closing"><div class="scene" aria-hidden="true"><div class="scene-pin"><video class="scene-video" muted loop playsinline preload="none" data-poster="assets/fast/flow-closing-poster.webp" data-src="assets/flow/flow-closing.mp4"></video><div class="scene-veil veil-deep"></div></div></div><div class="inner reveal">
       <p class="eyebrow gold">With Love &amp; Blessings</p>
       <div class="closing-arch">
         <img class="client-logo closing-logo" loading="lazy" decoding="async" src="assets/fast/logo-full.webp" alt="Angel and Manuj logo">
@@ -352,6 +351,6 @@
 
 <audio id="bg-music" src="assets/music-uploaded-video.mp3?v=music3" loop preload="none" playsinline></audio>
 <button id="music-toggle" type="button" aria-label="Play music">♪</button>
-<script src="main.js?v=corr31"></script>
+<script src="main.js?v=corr32"></script>
 </body>
 </html>
