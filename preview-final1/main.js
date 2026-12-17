@@ -481,7 +481,7 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(62,40,4,.95)';
       ctx.font = '700 19px Cinzel, serif';
-      ctx.fillText('✦  SCRATCH HERE  ✦', W / 2, H / 2 + 26);
+      ctx.fillText('✦  SCRATCH OR TAP  ✦', W / 2, H / 2 + 26);
       ctx.font = 'italic 700 18px "Cormorant Garamond", serif';
       ctx.fillStyle = 'rgba(62,40,4,.92)';
       ctx.fillText('The dates are hidden beneath the gold', W / 2, H / 2 + 50);
@@ -578,7 +578,7 @@
       for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
     }
     /* pointer flow with direction-lock */
-    var mode = null, startP = null, lastP = null, buffered = [], velY = 0, lastT = 0, lastVibe = 0, startC = null, lastC = null;
+    var mode = null, downT = 0, startP = null, lastP = null, buffered = [], velY = 0, lastT = 0, lastVibe = 0, startC = null, lastC = null;
     function pos(e) {
       var b = canvas.getBoundingClientRect();
       return { x: e.clientX - b.left, y: e.clientY - b.top };
@@ -587,7 +587,7 @@
       if (done) return;
       build(); if (!built) return;
       e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(err){}
-      startP = lastP = pos(e); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
+      startP = lastP = pos(e); downT = performance.now(); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
       mode = 'scratch'; document.body.classList.add('scratching');
       velY = 0; lastT = performance.now();
       stamp(startP.x, startP.y);
@@ -605,8 +605,11 @@
         lastP = p; lastC = {x:pts[i].clientX,y:pts[i].clientY};
       }
     });
-    function endPointer() {
-      if (mode === null && startP && !done) stamp(startP.x, startP.y); /* plain tap */
+    function endPointer(e) {
+      /* corr32 tap-to-reveal: short tap with little movement reveals dates */
+      if (startP && startC && e && !done && performance.now() - downT < 450 &&
+          Math.hypot(e.clientX - startC.x, e.clientY - startC.y) < 14) { complete(); }
+      else if (mode === null && startP && !done) stamp(startP.x, startP.y);
       document.body.classList.remove('scratching'); mode = null; startP = lastP = null; startC = lastC = null; buffered = [];
     }
     canvas.addEventListener('touchmove', function(e){ if(startP && !done) e.preventDefault(); }, {passive:false});
