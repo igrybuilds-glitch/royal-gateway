@@ -405,7 +405,7 @@
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     function makeBrush() {
-      brushR = Math.max(30, Math.min(42, W * 0.115));
+      brushR = Math.max(38, Math.min(50, W * 0.14));
       var s = Math.ceil(brushR * 2 * dpr);
       brush = document.createElement('canvas'); brush.width = s; brush.height = s;
       var b = brush.getContext('2d');
@@ -547,14 +547,14 @@
         progQueued = true;
         requestAnimationFrame(function () {
           progQueued = false;
-          plaque.style.setProperty('--sp', Math.min(1, hit / (COLS * ROWS) / .38).toFixed(3));
+          plaque.style.setProperty('--sp', Math.min(1, hit / (COLS * ROWS) / .30).toFixed(3));
         });
       }
-      if (hit / (COLS * ROWS) >= .38) complete();
+      if (hit / (COLS * ROWS) >= .30) complete();
     }
     function stampLine(x0, y0, x1, y1) {
       var dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
-      var n = Math.max(1, Math.floor(dist / 9));
+      var n = Math.max(1, Math.floor(dist / 6));
       for (var i = 1; i <= n; i++) stamp(x0 + dx * i / n, y0 + dy * i / n);
     }
     /* pointer flow with direction-lock */
@@ -566,34 +566,18 @@
     canvas.addEventListener('pointerdown', function (e) {
       if (done) return;
       build(); if (!built) return;
-      if (e.pointerType==='mouse'){e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(err){}}
+      e.preventDefault(); try{canvas.setPointerCapture(e.pointerId);}catch(err){}
       startP = lastP = pos(e); startC = lastC = {x:e.clientX,y:e.clientY}; buffered = [startP];
-      mode = (e.pointerType === 'mouse') ? 'scratch' : null;
+      mode = 'scratch';
       velY = 0; lastT = performance.now();
-      if (mode === 'scratch') stamp(startP.x, startP.y);
+      stamp(startP.x, startP.y);
     });
     canvas.addEventListener('pointermove', function (e) {
       if (!startP || done) return;
       var pts = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
       for (var i = 0; i < pts.length; i++) {
         var p = pos(pts[i]);
-        if (!mode) {
-          buffered.push(p);
-          var dx = pts[i].clientX - startC.x, dy = pts[i].clientY - startC.y;
-          if (Math.hypot(dx, dy) < 11) { lastP = p; continue; }
-          if (Math.abs(dy) > Math.abs(dx) * 1.1) {
-            mode = 'scroll'; /* native pan-y scroll takes over */
-          } else {
-            mode = 'scratch';
-            for (var j = 1; j < buffered.length; j++)
-              stampLine(buffered[j - 1].x, buffered[j - 1].y, buffered[j].x, buffered[j].y);
-            buffered = [];
-          }
-          lastP = p; lastC = {x:pts[i].clientX,y:pts[i].clientY}; continue;
-        }
-        if (mode === 'scroll') {
-          /* do nothing: browser native scroll */
-        } else {
+        if (mode === 'scratch') {
           stampLine(lastP.x, lastP.y, p.x, p.y);
           var t2 = Date.now();
           if (navigator.vibrate && t2 - lastVibe > 110) { try { navigator.vibrate(5); } catch (err) {} lastVibe = t2; }
