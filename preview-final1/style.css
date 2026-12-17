@@ -1450,3 +1450,12 @@ main section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 #wake-film{transform:translateZ(0);backface-visibility:hidden}
 .painting-img{transform:none!important}
 #entry.logo-final .entry-logo-shine{animation:none!important;filter:none!important}
+
+/* corr29 logo small top, face clear */
+.entry-logo-wrap{top:2.5%!important;width:min(26vw,104px)!important}
+
+/* corr31 scroll unlock + HQ */
+html,body{touch-action:pan-y}
+body.entered,html.entered{overflow-y:auto!important;height:auto!important;overscroll-behavior:auto!important}
+#entry.done{pointer-events:none!important;visibility:hidden!important}
+main section,.scene,.scene-pin{touch-action:pan-y}
