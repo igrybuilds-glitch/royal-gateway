@@ -219,7 +219,10 @@
         wakeFilm.appendChild(el);
       });
     }
-    try { wakeFilm.load(); } catch (e) {}
+    /* corr26: src is in markup with preload=auto — never call
+       load() here, it resets the buffer the browser already
+       fetched and tap then waits on a cold download */
+    try { wakeFilm.preload = 'auto'; } catch (e) {}
   }
   function stopEntryFilms() { if (wakeFilm) wakeFilm.pause(); }
   function finish() {
@@ -277,7 +280,9 @@
     });
   }
   function ignite(x, y) {
-    if (finished) return; if (started) { veilFinish(); return; }
+    /* corr26: a second tap while waiting must NEVER skip the
+       entry film straight to the first slide */
+    if (finished || started) return;
     started = true;
     hideEntryText();
     entry.classList.add('opened');
@@ -305,24 +310,47 @@
     /* one motion at a time: the iris opens first, on the still
        painting (the poster's frame is identical); the film
        begins a breath later, inside the opening window */
-    later(0, function () {
-      if (finished) return;
-      if (wakeFilm) {
-        try{wakeFilm.playbackRate=1;}catch(e){} var p = wakeFilm.play();
-        if (p && p.catch) p.catch(function () { later(700, arrivalHandoff); });
-      } else {
-        later(700, arrivalHandoff);
-      }
-    });
+    /* corr26: tap starts the film NOW. If play() is refused or
+       the buffer is not ready, keep retrying on canplay — the
+       poster (closed gate) holds meanwhile. Arrival only on
+       real 'ended', or duration after playback truly began. */
+    var playTries = 0, playingAt = 0;
+    function tryPlay() {
+      if (finished || handedOff || !wakeFilm) return;
+      playTries++;
+      try { wakeFilm.muted = true; wakeFilm.playbackRate = 1; } catch (e) {}
+      var p = wakeFilm.play();
+      if (p && p.catch) p.catch(function () {
+        if (playTries < 12) later(500, tryPlay);
+      });
+    }
+    if (wakeFilm) {
+      wakeFilm.addEventListener('playing', function () {
+        if (!playingAt) {
+          playingAt = Date.now();
+          var dur = (wakeFilm.duration && isFinite(wakeFilm.duration)) ? wakeFilm.duration * 1000 : 9000;
+          later(dur + 1500, arrivalHandoff);
+        }
+      });
+      wakeFilm.addEventListener('canplay', function () { if (started && wakeFilm.paused) tryPlay(); });
+      tryPlay();
+    } else {
+      later(700, arrivalHandoff);
+    }
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { iris.classList.add('open'); });
     });
-    later(9600, arrivalHandoff);   /* timer failsafe if 'ended' is ever lost */
-    later(14000, finish);          /* watchdog: never stalls */
+    later(20000, finish);          /* watchdog: never stalls forever */
   }
   if (wakeFilm) {
     wakeFilm.addEventListener('ended', arrivalHandoff);
-    wakeFilm.addEventListener('error', function () { if (started) later(500, arrivalHandoff); }, true);
+    var entryErrRetried = false;
+    wakeFilm.addEventListener('error', function () {
+      if (!started || entryErrRetried) return;
+      entryErrRetried = true;
+      try { wakeFilm.load(); } catch (e) {}
+      later(600, function () { var p = wakeFilm.play(); if (p && p.catch) p.catch(function () {}); });
+    }, true);
   }
   /* readiness: fonts ready (capped) or the failsafe — the first
      frame itself needs nothing to render beautifully */
